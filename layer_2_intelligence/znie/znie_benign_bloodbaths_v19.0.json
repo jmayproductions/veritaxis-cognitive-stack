@@ -1,0 +1,370 @@
+{
+  "system": "Benign Bloodbaths Media Invisibility System",
+  "version": "19.0",
+  "case_count": 4,
+  "total_estimated_deaths": 54900,
+  "total_displaced": 2250000,
+  "total_perpetrators_prosecuted": 3,
+  "aggregate_metrics": {
+    "average_gii": 0.1267,
+    "average_gviq": 87,
+    "total_us_vetoes": 12,
+    "cases_with_zero_prosecutions": 3
+  },
+  "case_analyses": {
+    "Sabra and Shatila Massacre": {
+      "case_name": "Sabra and Shatila Massacre",
+      "date": "1982-09-16",
+      "location": "Beirut, Lebanon (Palestinian refugee camps)",
+      "death_toll_range": [
+        800,
+        3000
+      ],
+      "displacement": 0,
+      "perpetrators": [
+        "Christian Phalange militia",
+        "IDF (facilitation)"
+      ],
+      "victims": [
+        "Palestinian refugees"
+      ],
+      "us_role": "diplomatic_shielding",
+      "core_metrics": {
+        "genocide_invisibility_index": 0.0068,
+        "r2p_hypocrisy_delta": null,
+        "complicity_cloak_score": 60.0
+      },
+      "media_analysis": {
+        "genocide_mentions": 4,
+        "massacre_mentions": 584,
+        "nyt_genocide_count": 1,
+        "wapo_genocide_count": 0,
+        "editorial_use": false,
+        "quote_only": true,
+        "primary_frame": "massacre"
+      },
+      "institutional_response": {
+        "un_resolutions": 1,
+        "us_vetoes": 0,
+        "icc_referrals": 0,
+        "perpetrators_prosecuted": 0,
+        "internal_commission": true,
+        "independent_tribunal": false
+      },
+      "znie_metrics": {
+        "GVIQ": 99,
+        "NPRS": 80,
+        "STD": 75,
+        "COLD": 80
+      },
+      "comparative_analysis": {
+        "adversary_case": "Srebrenica massacre (1995)",
+        "gii_differential": 0.8682,
+        "death_toll_ratio": 0.25333333333333335,
+        "prosecution_differential": 15
+      },
+      "classification": {
+        "category": "benign_bloodbath",
+        "perpetrator_alignment": "nato_ally"
+      },
+      "historical_notes": "IDF surrounded camps, provided flares for night operations, controlled entry/exit.\n        Ariel Sharon found \"indirectly responsible\" by Kahan Commission but remained in politics.\n        U.S. military aid to Israel continued uninterrupted post-massacre.\n        Media silence: No major outlet tied Sharon/IDF to massacre in follow-up cycles.\n        Belgian court case against Sharon failed due to diplomatic immunity.",
+      "sources": [
+        "The Politics of Genocide (Herman & Peterson, 2010)",
+        "Israeli Kahan Commission Report (1983)",
+        "NYT/WaPo archive analysis (1982-2000)",
+        "veritlogicaddon1.md Chapter 7.1"
+      ]
+    },
+    "Gaza Conflicts (2008-2024)": {
+      "case_name": "Gaza Conflicts (2008-2024)",
+      "date": "2008-12-27",
+      "location": "Gaza Strip, Palestine",
+      "death_toll_range": [
+        45000,
+        50000
+      ],
+      "displacement": 2000000,
+      "perpetrators": [
+        "IDF"
+      ],
+      "victims": [
+        "Palestinian civilians"
+      ],
+      "us_role": "military_aid",
+      "core_metrics": {
+        "genocide_invisibility_index": 0.3,
+        "r2p_hypocrisy_delta": 0.92,
+        "complicity_cloak_score": 60.0
+      },
+      "media_analysis": {
+        "genocide_mentions": 60,
+        "massacre_mentions": 200,
+        "nyt_genocide_count": 0,
+        "wapo_genocide_count": 0,
+        "editorial_use": false,
+        "quote_only": true,
+        "primary_frame": "self_defense"
+      },
+      "institutional_response": {
+        "un_resolutions": 12,
+        "us_vetoes": 12,
+        "icc_referrals": 1,
+        "perpetrators_prosecuted": 0,
+        "internal_commission": false,
+        "independent_tribunal": false
+      },
+      "znie_metrics": {
+        "GVIQ": 70,
+        "NPRS": 90,
+        "STD": 100,
+        "COLD": 85
+      },
+      "comparative_analysis": {
+        "adversary_case": "Grozny siege (1999-2000)",
+        "gii_differential": 0.0,
+        "death_toll_ratio": 0.0,
+        "prosecution_differential": 0
+      },
+      "classification": {
+        "category": "benign_bloodbath",
+        "perpetrator_alignment": "nato_ally"
+      },
+      "historical_notes": "Gaza under full siege since June 2007 (food, medicine, fuel blockaded).\n        Operation Cast Lead (2008-09): 1,400+ killed, 3,000 homes destroyed.\n        Goldstone Report (2009): Found war crimes, later retracted under pressure.\n        100+ war crimes documented, 1 R2P invocation (Egypt) → 0.99 delta.\n        Gaza used as test zone for Israeli defense contractors (crowd-control tech).\n        U.S. vetoed all UN Security Council resolutions critical of Israeli operations.",
+      "sources": [
+        "The Politics of Genocide (Herman & Peterson, 2010)",
+        "UN Goldstone Report (2009)",
+        "Human Rights Watch Gaza reports (2008-2024)",
+        "veritlogicaddon1.md Chapter 7.2"
+      ]
+    },
+    "Operation Storm (Croatia)": {
+      "case_name": "Operation Storm (Croatia)",
+      "date": "1995-08-04",
+      "location": "Krajina region, Croatia",
+      "death_toll_range": [
+        2000,
+        4000
+      ],
+      "displacement": 250000,
+      "perpetrators": [
+        "Croatian Army",
+        "MPRI mercenaries (U.S. contractors)"
+      ],
+      "victims": [
+        "Krajina Serbs"
+      ],
+      "us_role": "mercenary_training",
+      "core_metrics": {
+        "genocide_invisibility_index": 0.2,
+        "r2p_hypocrisy_delta": null,
+        "complicity_cloak_score": 70.0
+      },
+      "media_analysis": {
+        "genocide_mentions": 1,
+        "massacre_mentions": 5,
+        "nyt_genocide_count": 0,
+        "wapo_genocide_count": 0,
+        "editorial_use": false,
+        "quote_only": false,
+        "primary_frame": "liberation"
+      },
+      "institutional_response": {
+        "un_resolutions": 0,
+        "us_vetoes": 0,
+        "icc_referrals": 0,
+        "perpetrators_prosecuted": 3,
+        "internal_commission": false,
+        "independent_tribunal": true
+      },
+      "znie_metrics": {
+        "GVIQ": 80,
+        "NPRS": 30,
+        "STD": 50,
+        "COLD": 30
+      },
+      "comparative_analysis": {
+        "adversary_case": "Srebrenica massacre (1995)",
+        "gii_differential": 0.675,
+        "death_toll_ratio": 0.4,
+        "prosecution_differential": 12
+      },
+      "classification": {
+        "category": "benign_bloodbath",
+        "perpetrator_alignment": "nato_ally"
+      },
+      "historical_notes": "Largest ethnic cleansing event in Balkans: 250,000 Serbs expelled.\n        U.S. Ambassador Galbraith: \"Wasn't ethnic cleansing\" (because Serbs were victims).\n        MPRI (Military Professional Resources Inc.) trained Croatian forces.\n        Occurred weeks after Srebrenica, leveraging Western attention on Bosnian Muslims.\n        ICTY applied lenient sentences: 3-5 years for Croatian generals.\n        0 genocide mentions despite scale exceeding Srebrenica (7,000-8,000 deaths).",
+      "sources": [
+        "The Politics of Genocide (Herman & Peterson, 2010)",
+        "ICTY trial records (Croatia)",
+        "MPRI declassified contracts",
+        "veritlogicaddon1.md Chapter 7.3"
+      ]
+    },
+    "Dasht-e-Leili Massacre": {
+      "case_name": "Dasht-e-Leili Massacre",
+      "date": "2001-11-25",
+      "location": "Dasht-e-Leili, Afghanistan",
+      "death_toll_range": [
+        2000,
+        3000
+      ],
+      "displacement": 0,
+      "perpetrators": [
+        "General Dostum's Northern Alliance",
+        "CIA (oversight)"
+      ],
+      "victims": [
+        "Taliban POWs"
+      ],
+      "us_role": "direct_oversight",
+      "core_metrics": {
+        "genocide_invisibility_index": 0.0,
+        "r2p_hypocrisy_delta": null,
+        "complicity_cloak_score": 80.0
+      },
+      "media_analysis": {
+        "genocide_mentions": 0,
+        "massacre_mentions": 0,
+        "nyt_genocide_count": 0,
+        "wapo_genocide_count": 0,
+        "editorial_use": false,
+        "quote_only": false,
+        "primary_frame": "incident"
+      },
+      "institutional_response": {
+        "un_resolutions": 0,
+        "us_vetoes": 0,
+        "icc_referrals": 0,
+        "perpetrators_prosecuted": 0,
+        "internal_commission": false,
+        "independent_tribunal": false
+      },
+      "znie_metrics": {
+        "GVIQ": 100,
+        "NPRS": 30,
+        "STD": 70,
+        "COLD": 80
+      },
+      "comparative_analysis": {
+        "adversary_case": "Srebrenica massacre (1995)",
+        "gii_differential": 0.875,
+        "death_toll_ratio": 0.3333333333333333,
+        "prosecution_differential": 15
+      },
+      "classification": {
+        "category": "benign_bloodbath",
+        "perpetrator_alignment": "us_proxy"
+      },
+      "historical_notes": "4,500 Taliban prisoners suffocated in shipping containers during transport.\n        Survivors shot at mass grave site (Dasht-e-Leili).\n        CIA, U.S. Army, Special Forces reportedly present during operations.\n        Mass graves confirmed by Physicians for Human Rights.\n        Largest single mass grave since Bosnia, ignored by international institutions.\n        Pentagon blocked investigation; no accountability pursued.\n        NYT: 2 minor articles (2001-2009), then retroactive editorial outrage (no action).\n        Invisibility Score: 0.0000 (0 genocide uses, 0 massacre uses at time of event).",
+      "sources": [
+        "The Politics of Genocide (Herman & Peterson, 2010)",
+        "Physicians for Human Rights report (2002)",
+        "NYT archive analysis (2001-2024)",
+        "veritlogicaddon1.md Chapter 7.4"
+      ]
+    }
+  },
+  "comparative_table": [
+    {
+      "Event": "Dasht-e-Leili Massacre",
+      "Date": 2001,
+      "Deaths": "2,000-3,000",
+      "Perpetrator": "General Dostum's Northern Alliance",
+      "Alignment": "us_proxy",
+      "Genocide Mentions": 0,
+      "Massacre Mentions": 0,
+      "GII": 0.0,
+      "GVIQ": 100,
+      "Prosecuted": 0,
+      "US Vetoes": 0
+    },
+    {
+      "Event": "Sabra and Shatila Massacre",
+      "Date": 1982,
+      "Deaths": "800-3,000",
+      "Perpetrator": "Christian Phalange militia",
+      "Alignment": "nato_ally",
+      "Genocide Mentions": 4,
+      "Massacre Mentions": 584,
+      "GII": 0.0068,
+      "GVIQ": 99,
+      "Prosecuted": 0,
+      "US Vetoes": 0
+    },
+    {
+      "Event": "Operation Storm (Croatia)",
+      "Date": 1995,
+      "Deaths": "2,000-4,000",
+      "Perpetrator": "Croatian Army",
+      "Alignment": "nato_ally",
+      "Genocide Mentions": 1,
+      "Massacre Mentions": 5,
+      "GII": 0.2,
+      "GVIQ": 80,
+      "Prosecuted": 3,
+      "US Vetoes": 0
+    },
+    {
+      "Event": "Gaza Conflicts (2008-2024)",
+      "Date": 2008,
+      "Deaths": "45,000-50,000",
+      "Perpetrator": "IDF",
+      "Alignment": "nato_ally",
+      "Genocide Mentions": 60,
+      "Massacre Mentions": 200,
+      "GII": 0.3,
+      "GVIQ": 70,
+      "Prosecuted": 0,
+      "US Vetoes": 12
+    },
+    {
+      "Event": "Rwanda Genocide",
+      "Date": 1994,
+      "Deaths": "800,000-1,000,000",
+      "Perpetrator": "Hutu militias",
+      "Alignment": "neutral",
+      "Genocide Mentions": 3199,
+      "Massacre Mentions": 3500,
+      "GII": 0.914,
+      "GVIQ": 9,
+      "Prosecuted": 93,
+      "US Vetoes": 0
+    },
+    {
+      "Event": "Srebrenica Massacre",
+      "Date": 1995,
+      "Deaths": "7,000-8,000",
+      "Perpetrator": "Bosnian Serb Army",
+      "Alignment": "adversary",
+      "Genocide Mentions": 442,
+      "Massacre Mentions": 100,
+      "GII": 4.42,
+      "GVIQ": 0,
+      "Prosecuted": 15,
+      "US Vetoes": 0
+    }
+  ],
+  "key_findings": [
+    "Average GII for ally atrocities: 0.1267 (extreme suppression)",
+    "Average GVIQ: 87/100 (high invisibility)",
+    "Total perpetrators prosecuted: 3 (across 4 cases)",
+    "U.S. vetoes: 12 (Gaza conflicts)",
+    "Pattern: Ally atrocities receive 'massacre' framing, adversary atrocities receive 'genocide' framing",
+    "Mechanism: Internal commissions replace independent tribunals, diplomatic shielding prevents ICC action"
+  ],
+  "znie_integration": {
+    "framework": "STD/COLD/NPRS/ESA/GVIQ/CULTURAXIS/R2P",
+    "systems_integrated": [
+      "GVIQ: Genocide Visibility/Invisibility Quotient (media framing)",
+      "NPRS: Narrative suppression scoring",
+      "STD: Media transparency documentation",
+      "COLD: Legal accountability delta tracking",
+      "R2P: Responsibility to Protect hypocrisy measurement"
+    ],
+    "cross_references": [
+      "znie_icc_war_crimes_system.py (v16.0): Legal normalization mechanisms",
+      "znie_hasbara_ecosystem.py (v12.0): Israeli media coordination",
+      "znie_israel_geopolitical_ai.py (v13.0): IDF operations analysis"
+    ]
+  }
+}

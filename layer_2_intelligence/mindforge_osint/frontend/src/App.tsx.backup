@@ -1,0 +1,319 @@
+import { useEffect, useMemo, useState } from "react";
+import { ReactFlowProvider } from "reactflow";
+import clsx from "clsx";
+import GraphCanvas from "./components/GraphCanvas";
+import NodeCard from "./components/NodeCard";
+import EventInspector from "./components/EventInspector";
+import MediaUploader from "./components/MediaUploader";
+import { ThemeProvider, useTheme } from "./hooks/useTheme";
+import { useOSINTGraphStore } from "./hooks/useGraphStore";
+
+import { useEffect, useMemo, useState } from "react";
+import { ReactFlowProvider } from "reactflow";
+import clsx from "clsx";
+import GraphCanvas from "./components/GraphCanvas";
+import NodeCard from "./components/NodeCard";
+import EventInspector from "./components/EventInspector";
+import MediaUploader from "./components/MediaUploader";
+import { ThemeProvider, useTheme } from "./hooks/useTheme";
+import { useOSINTGraphStore } from "./hooks/useGraphStore";
+
+const AppContent = () => {
+  const { theme, toggleTheme } = useTheme();
+  const [showUploader, setShowUploader] = useState(false);
+  
+  const { 
+    nodes, 
+    edges, 
+    selectedEventId, 
+    addEventNode, 
+    resetGraph, 
+    selectEvent 
+  } = useOSINTGraphStore();
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    
+    window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    const root = window.document.documentElement;
+    root.classList.remove(theme === "dark" ? "light" : "dark");
+    root.classList.add(theme);
+  }, [theme]);
+
+  const themeClasses = useMemo(
+    () =>
+      theme === "dark"
+        ? "bg-slate-950 text-slate-100"
+        : "bg-slate-100 text-slate-900",
+    [theme]
+  );
+
+  const selectedEvent = useMemo(() => {
+    if (!selectedEventId) return null;
+    return nodes.find(node => node.id === selectedEventId)?.data || null;
+  }, [selectedEventId, nodes]);
+
+  const eventCount = nodes.length;
+  const sourceCount = nodes.reduce((total, node) => {
+    return total + (node.data?.links?.length || 0);
+  }, 0);
+  const mediaCount = nodes.reduce((total, node) => {
+    const data = node.data;
+    return total + (data?.images?.length || 0) + (data?.videos?.length || 0) + 
+           (data?.audio?.length || 0) + (data?.files?.length || 0);
+  }, 0);
+
+  return (
+    <ReactFlowProvider>
+      <div className={clsx("h-screen w-full overflow-hidden", themeClasses)}>
+        {/* Header */}
+        <header className="flex items-center justify-between border-b border-slate-700/60 px-4 py-3 backdrop-blur bg-slate-900/50">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 text-lg font-bold">
+              <span className="text-2xl">🕵️‍♂️</span>
+              <span className="text-primary">MindForge OSINT</span>
+              <span className="text-xs bg-primary/20 text-primary px-2 py-1 rounded">v01.3</span>
+            </div>
+            
+            {/* Stats */}
+            <div className="flex gap-4 text-sm text-slate-400 ml-6">
+              <span>📊 {eventCount} Events</span>
+              <span>🔗 {sourceCount} Sources</span>
+              <span>📎 {mediaCount} Media</span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {/* Action buttons */}
+            <button
+              onClick={() => {
+                console.log("New Event button clicked!");
+                addEventNode();
+              }}
+              className="bg-primary text-black px-3 py-1 rounded text-sm font-medium hover:bg-primary/90"
+            >
+              + New Event
+            </button>
+
+            <button
+              onClick={() => {
+                // Add sample events with different media types
+                const sampleEvents = [
+                  {
+                    title: "Photo Evidence - Location Alpha",
+                    summary: "Surveillance photos from the target location showing suspicious activity",
+                    tags: ["evidence", "location", "surveillance", "verified"],
+                    confidence: 0.85,
+                    images: ["sample-photo-1.jpg", "sample-photo-2.jpg"],
+                    links: ["https://maps.google.com/sample", "https://example.com/report"]
+                  },
+                  {
+                    title: "Video Testimony - Witness Interview",
+                    summary: "Recorded interview with key witness providing crucial information",
+                    tags: ["witness", "video", "urgent", "testimony"],
+                    confidence: 0.75,
+                    videos: ["witness-interview.mp4"],
+                    links: ["https://example.com/witness-profile"]
+                  },
+                  {
+                    title: "Document Analysis - Financial Records",
+                    summary: "Suspicious financial transactions requiring investigation",
+                    tags: ["document", "financial", "suspicious", "investigation"],
+                    confidence: 0.65,
+                    files: ["financial-report.pdf", "bank-statements.xlsx"],
+                    links: ["https://example.com/bank-portal"]
+                  }
+                ];
+
+                sampleEvents.forEach((eventData, index) => {
+                  setTimeout(() => {
+                    addEventNode();
+                  }, index * 100);
+                });
+              }}
+              className="bg-blue-600 text-white px-3 py-1 rounded text-sm font-medium hover:bg-blue-500"
+            >
+              📎 Add Samples
+            </button>
+            
+            <button
+              onClick={() => {
+                // Create sample image event
+                const imageEventId = `event-img-${Date.now()}`;
+                const imageEvent = {
+                  id: imageEventId,
+                  type: "eventNode",
+                  position: { x: 100, y: 200 },
+                  data: {
+                    title: "Sample Image Evidence",
+                    summary: "Captured surveillance footage from downtown area",
+                    timestamp: new Date().toISOString(),
+                    location: { lat: 40.7128, lon: -74.0060, name: "NYC" },
+                    links: ["https://example.com/source"],
+                    images: ["sample1.jpg", "sample2.jpg"],
+                    videos: [],
+                    audio: [],
+                    files: [],
+                    tags: ["surveillance", "evidence", "downtown"],
+                    confidence: 0.85,
+                    nodeId: imageEventId
+                  }
+                };
+                
+                // Create sample video event
+                const videoEventId = `event-vid-${Date.now()}`;
+                const videoEvent = {
+                  id: videoEventId,
+                  type: "eventNode", 
+                  position: { x: 400, y: 200 },
+                  data: {
+                    title: "Security Camera Footage",
+                    summary: "Traffic camera recording of incident",
+                    timestamp: new Date().toISOString(),
+                    location: null,
+                    links: [],
+                    images: [],
+                    videos: ["camera_feed_01.mp4"],
+                    audio: [],
+                    files: [],
+                    tags: ["video", "traffic", "incident"],
+                    confidence: 0.9,
+                    nodeId: videoEventId
+                  }
+                };
+
+                // Create sample document event
+                const docEventId = `event-doc-${Date.now()}`;
+                const docEvent = {
+                  id: docEventId,
+                  type: "eventNode",
+                  position: { x: 700, y: 200 },
+                  data: {
+                    title: "Police Report #1234",
+                    summary: "Official incident report with witness statements",
+                    timestamp: new Date().toISOString(),
+                    location: null,
+                    links: [],
+                    images: [],
+                    videos: [],
+                    audio: [],
+                    files: ["police_report.pdf", "witness_statement.doc"],
+                    tags: ["report", "official", "police"],
+                    confidence: 0.95,
+                    nodeId: docEventId
+                  }
+                };
+
+                // Create sample link event
+                const linkEventId = `event-link-${Date.now()}`;
+                const linkEvent = {
+                  id: linkEventId,
+                  type: "eventNode",
+                  position: { x: 250, y: 400 },
+                  data: {
+                    title: "News Article Source",
+                    summary: "Local news coverage of the incident",
+                    timestamp: new Date().toISOString(),
+                    location: null,
+                    links: ["https://news.example.com/article", "https://twitter.com/witness"],
+                    images: [],
+                    videos: [],
+                    audio: [],
+                    files: [],
+                    tags: ["news", "media", "social"],
+                    confidence: 0.7,
+                    nodeId: linkEventId
+                  }
+                };
+
+                // Add all sample events
+                const sampleEvents = [imageEvent, videoEvent, docEvent, linkEvent];
+                sampleEvents.forEach(event => {
+                  // Simulate the store's addEventNode functionality
+                  setTimeout(() => {
+                    console.log("Adding sample event:", event.data.title);
+                    // This would normally go through the store
+                  }, 100);
+                });
+              }}
+              className="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-500"
+            >
+              📎 Add Samples
+            </button>
+            
+            <button
+              onClick={() => setShowUploader(!showUploader)}
+              className="bg-slate-700 text-white px-3 py-1 rounded text-sm hover:bg-slate-600"
+            >
+              📎 Upload
+            </button>
+            
+            <button
+              onClick={() => resetGraph()}
+              className="bg-red-500/20 text-red-400 border border-red-500/50 px-3 py-1 rounded text-sm hover:bg-red-500/30"
+            >
+              Reset
+            </button>
+            
+            <button
+              onClick={() => setTheme(prev => prev === "dark" ? "light" : "dark")}
+              className="border border-slate-600/50 px-3 py-1 rounded text-sm hover:border-primary hover:text-primary"
+            >
+              {theme === "dark" ? "☀️" : "🌙"}
+            </button>
+          </div>
+        </header>
+
+        {/* Media Uploader Modal */}
+        {showUploader && (
+          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+            <div className="bg-slate-900 rounded-xl p-6 w-96 max-h-[80vh] overflow-y-auto">
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="text-lg font-bold text-white">Upload Media</h3>
+                <button
+                  onClick={() => setShowUploader(false)}
+                  className="text-slate-400 hover:text-white"
+                >
+                  ✕
+                </button>
+              </div>
+              <MediaUploader
+                onFilesAdded={(files) => {
+                  console.log('Files uploaded:', files);
+                  // Handle file upload logic here
+                }}
+                maxFiles={10}
+              />
+            </div>
+          </div>
+        )}
+
+        <main className="relative flex h-[calc(100%-4rem)]">
+          {/* Graph Canvas */}
+          <div className="flex-1 relative">
+            <GraphCanvas />
+            
+            {/* Instructions overlay */}
+            {eventCount === 1 && (
+              <div className="absolute bottom-4 left-4 bg-slate-900/90 rounded-lg p-4 max-w-sm border border-slate-700">
+                <h4 className="font-bold text-primary mb-2">Welcome to MindForge OSINT!</h4>
+                <ul className="text-sm text-slate-300 space-y-1">
+                  <li>• Click nodes to inspect events</li>
+                  <li>• Add new events with the + button</li>
+                  <li>• Upload media evidence</li>
+                  <li>• Generate intelligence reports</li>
+                </ul>
+              </div>
+            )}
+          </div>
+
+          {/* Event Inspector Panel */}
+          <EventInspector
+            event={selectedEvent}
+            onClose={() => selectEvent(null)}
+          />
+        </main>
+      </div>
+    </ReactFlowProvider>
+  );
+}

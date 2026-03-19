@@ -1,0 +1,159 @@
+/* 🕶️ Forensic Pin-and-String Edge Styles - Neon Noir Aesthetic */
+
+.forensic-edge-group {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+/* Invisible wide clickable area */
+.edge-hitbox {
+  pointer-events: stroke;
+  cursor: context-menu;
+}
+
+/* Base edge styling */
+.forensic-edge {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px currentColor);
+  transition: all 0.3s ease;
+}
+
+/* Glow effect layer */
+.forensic-edge-glow {
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0.2;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+/* Animation: Flow (forward) */
+.forensic-edge.anim-flow {
+  stroke-dasharray: 8 4;
+  animation: forensic-flow 4s linear infinite;
+}
+
+@keyframes forensic-flow {
+  to { 
+    stroke-dashoffset: -24; 
+  }
+}
+
+/* Animation: Flow (reverse) */
+.forensic-edge.anim-reverse-flow {
+  stroke-dasharray: 8 4;
+  animation: reverse-flow 4s linear infinite;
+}
+
+@keyframes reverse-flow {
+  to { 
+    stroke-dashoffset: 24; 
+  }
+}
+
+/* Animation: Pulse */
+.forensic-edge.anim-pulse {
+  animation: pulse-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+  from {
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+  to {
+    filter: drop-shadow(0 0 12px currentColor);
+  }
+}
+
+/* Animation: Dash (for speculation/proxy) */
+.forensic-edge.anim-dash {
+  stroke-dasharray: 5 5;
+  animation: dash-flow 3s linear infinite;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* Strength variations (handled by inline styles but CSS for overrides) */
+.forensic-edge.strength-weak {
+  opacity: 0.6;
+}
+
+.forensic-edge.strength-medium {
+  opacity: 0.8;
+}
+
+.forensic-edge.strength-strong {
+  opacity: 1;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+/* Flow symbols */
+.flow-symbol {
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 0 0 4px currentColor;
+  pointer-events: none;
+  opacity: 0.9;
+  user-select: none;
+}
+
+/* Energy dots */
+.energy-dot,
+.energy-dot-reverse {
+  filter: drop-shadow(0 0 6px currentColor);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* Hover effects - Pin board investigation style */
+.forensic-edge-group:hover .forensic-edge {
+  filter: drop-shadow(0 0 12px currentColor);
+}
+
+.forensic-edge-group:hover .forensic-edge.anim-flow,
+.forensic-edge-group:hover .forensic-edge.anim-reverse-flow,
+.forensic-edge-group:hover .forensic-edge.anim-dash {
+  animation-duration: 2s;
+}
+
+.forensic-edge-group:hover .forensic-edge-glow {
+  opacity: 0.4;
+}
+
+.forensic-edge-group:hover .energy-dot,
+.forensic-edge-group:hover .energy-dot-reverse {
+  filter: drop-shadow(0 0 15px currentColor);
+}
+
+.forensic-edge-group:hover .flow-symbol {
+  font-size: 14px;
+  opacity: 1;
+}
+
+/* Dark theme adjustments */
+@media (prefers-color-scheme: dark) {
+  .forensic-edge {
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+  
+  .forensic-edge-glow {
+    opacity: 0.3;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .forensic-edge {
+    filter: none;
+  }
+  
+  .forensic-edge-glow {
+    display: none;
+  }
+}

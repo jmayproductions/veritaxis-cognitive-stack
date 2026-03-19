@@ -1,0 +1,24 @@
+# Node
+/frontend/node_modules
+/frontend/dist
+
+# Python
+/backend/__pycache__
+/backend/.pytest_cache
+/backend/.venv
+/backend/osint_events.db
+/backend/storage/*.jpg
+/backend/storage/*.png
+/backend/storage/*.mp4
+/backend/storage/*.pdf
+/backend/storage/*.mp3
+
+# Editor
+*.log
+.DS_Store
+.env
+.env.local
+
+# OSINT specific
+/backend/storage/*
+!/backend/storage/.gitkeep

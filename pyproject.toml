@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "veritaxis"
+version = "2.0.0"
+description = "Drop-in cognitive OS — 164 agent specs, 32 thinking paradigms, 12 intelligence engines"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+keywords = ["ai", "agents", "cognitive", "reasoning", "llm"]
+
+dependencies = [
+    "numpy>=1.24.0",
+    "pyyaml>=6.0.0",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.49.0"]
+gpt   = ["openai>=1.12.0"]
+ollama = ["requests>=2.31.0"]
+mcp   = ["mcp>=1.0.0"]
+all   = ["anthropic>=0.49.0", "openai>=1.12.0", "requests>=2.31.0", "mcp>=1.0.0"]
+dev   = ["pytest>=7.4.0", "pytest-asyncio>=0.23.0"]
+rag   = ["faiss-cpu>=1.7.4", "sentence-transformers>=2.2.0"]
+
+[project.scripts]
+veritaxis        = "agent_runner:_cli"
+veritaxis-mcp    = "mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+exclude = ["MaySkull*", "_assets*", "_boot*", "tests*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+asyncio_mode = "auto"
+
+[tool.setuptools.package-data]
+"*" = ["*.md", "*.yaml", "*.yml"]

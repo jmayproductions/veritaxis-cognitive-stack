@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File-Based Storage Test - MindForge</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #38bdf8;
+            border-bottom: 2px solid #1e293b;
+            padding-bottom: 10px;
+        }
+        .section {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        button.danger {
+            background: #ef4444;
+        }
+        button.danger:hover {
+            background: #dc2626;
+        }
+        button.success {
+            background: #10b981;
+        }
+        button.success:hover {
+            background: #059669;
+        }
+        #output {
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 10px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .status.success {
+            background: #065f46;
+            border: 1px solid #10b981;
+        }
+        .status.error {
+            background: #7f1d1d;
+            border: 1px solid #ef4444;
+        }
+        .status.info {
+            background: #1e3a8a;
+            border: 1px solid #3b82f6;
+        }
+        input, textarea {
+            background: #0f172a;
+            border: 1px solid #475569;
+            color: #e2e8f0;
+            padding: 8px;
+            border-radius: 4px;
+            width: 100%;
+            margin: 5px 0;
+        }
+        .project-item {
+            background: #334155;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            border-left: 3px solid #38bdf8;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 File-Based Storage System Test</h1>
+    
+    <div class="section">
+        <h2>🌐 Backend Connection Status</h2>
+        <button onclick="testConnection()">Test Backend Connection</button>
+        <div id="connectionStatus"></div>
+    </div>
+
+    <div class="section">
+        <h2>💾 Save Test Project</h2>
+        <input type="text" id="projectName" placeholder="Project Name" value="Test Project">
+        <textarea id="projectDesc" placeholder="Description" rows="2">Test project for file-based storage</textarea>
+        <button class="success" onclick="saveTestProject()">Save Test Project to Disk</button>
+    </div>
+
+    <div class="section">
+        <h2>📂 List Saved Projects</h2>
+        <button onclick="listProjects()">List All Projects from Disk</button>
+        <div id="projectsList"></div>
+    </div>
+
+    <div class="section">
+        <h2>📊 Storage Statistics</h2>
+        <button onclick="getStats()">Get Storage Stats</button>
+        <div id="statsOutput"></div>
+    </div>
+
+    <div class="section">
+        <h2>🔍 Debug Output</h2>
+        <div id="output">Click buttons above to test file-based storage...</div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:8000/projects';
+
+        function log(message, type = 'info') {
+            const output = document.getElementById('output');
+            const timestamp = new Date().toLocaleTimeString();
+            output.textContent += `[${timestamp}] ${message}\n`;
+            output.scrollTop = output.scrollHeight;
+        }
+
+        async function testConnection() {
+            const statusDiv = document.getElementById('connectionStatus');
+            log('Testing backend connection...');
+            
+            try {
+                const response = await fetch(`${API_BASE}/stats`);
+                const data = await response.json();
+                
+                statusDiv.innerHTML = `
+                    <div class="status success">
+                        ✅ Backend Connected!<br>
+                        Storage Directory: <code>${data.storageDirectory}</code><br>
+                        Total Projects: ${data.totalProjects}<br>
+                        Total Size: ${data.totalSizeMB.toFixed(2)} MB
+                    </div>
+                `;
+                log(`✅ Backend connected. Found ${data.totalProjects} project(s) on disk.`, 'success');
+            } catch (error) {
+                statusDiv.innerHTML = `
+                    <div class="status error">
+                        ❌ Backend Connection Failed<br>
+                        Error: ${error.message}<br>
+                        Make sure backend is running on port 8000!
+                    </div>
+                `;
+                log(`❌ Connection failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function saveTestProject() {
+            const name = document.getElementById('projectName').value;
+            const description = document.getElementById('projectDesc').value;
+            
+            if (!name.trim()) {
+                alert('Please enter a project name');
+                return;
+            }
+
+            log(`Saving project "${name}" to disk...`);
+
+            const projectData = {
+                metadata: {
+                    id: `project-${Date.now()}`,
+                    name: name,
+                    description: description,
+                    createdAt: new Date().toISOString(),
+                    lastModified: new Date().toISOString(),
+                    nodeCount: 5,
+                    edgeCount: 3,
+                    fenceCount: 0
+                },
+                data: {
+                    nodes: [
+                        { id: '1', data: { title: 'Test Node 1' } },
+                        { id: '2', data: { title: 'Test Node 2' } },
+                        { id: '3', data: { title: 'Test Node 3' } },
+                        { id: '4', data: { title: 'Test Node 4' } },
+                        { id: '5', data: { title: 'Test Node 5' } }
+                    ],
+                    edges: [
+                        { id: 'e1', source: '1', target: '2' },
+                        { id: 'e2', source: '2', target: '3' },
+                        { id: 'e3', source: '3', target: '4' }
+                    ],
+                    fences: []
+                }
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/save`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(projectData)
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    log(`✅ Project saved successfully!`, 'success');
+                    log(`   File: ${result.filePath}`);
+                    log(`   Project ID: ${result.projectId}`);
+                    alert(`✅ Project saved to disk!\n\nFile: ${result.filePath}`);
+                    listProjects(); // Refresh list
+                } else {
+                    log(`❌ Save failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                log(`❌ Save error: ${error.message}`, 'error');
+                alert(`❌ Failed to save: ${error.message}`);
+            }
+        }
+
+        async function listProjects() {
+            log('Loading projects from disk...');
+            const listDiv = document.getElementById('projectsList');
+            
+            try {
+                const response = await fetch(`${API_BASE}/list`);
+                const projects = await response.json();
+                
+                log(`✅ Found ${projects.length} project(s) on disk`, 'success');
+                
+                if (projects.length === 0) {
+                    listDiv.innerHTML = '<div class="status info">📭 No projects saved yet. Create one above!</div>';
+                    return;
+                }
+
+                let html = `<div class="status success">Found ${projects.length} project(s):</div>`;
+                projects.forEach((project, index) => {
+                    html += `
+                        <div class="project-item">
+                            <strong>${index + 1}. ${project.name}</strong><br>
+                            <small>📊 ${project.nodeCount} nodes • 🔗 ${project.edgeCount} edges</small><br>
+                            <small>🕒 Created: ${new Date(project.createdAt).toLocaleString()}</small><br>
+                            <small>📝 ${project.description || 'No description'}</small><br>
+                            <small>🆔 ID: <code>${project.id}</code></small><br>
+                            <button onclick="loadProject('${project.id}')" style="margin-top: 5px;">Load</button>
+                            <button class="danger" onclick="deleteProject('${project.id}')" style="margin-top: 5px;">Delete</button>
+                        </div>
+                    `;
+                    log(`   - ${project.name} (${project.nodeCount} nodes)`);
+                });
+                
+                listDiv.innerHTML = html;
+            } catch (error) {
+                listDiv.innerHTML = `<div class="status error">❌ Failed to load projects: ${error.message}</div>`;
+                log(`❌ List error: ${error.message}`, 'error');
+            }
+        }
+
+        async function loadProject(projectId) {
+            log(`Loading project ${projectId}...`);
+            
+            try {
+                const response = await fetch(`${API_BASE}/load/${projectId}`);
+                const project = await response.json();
+                
+                log(`✅ Loaded: ${project.metadata.name}`, 'success');
+                log(`   Nodes: ${project.data.nodes.length}`);
+                log(`   Edges: ${project.data.edges.length}`);
+                alert(`✅ Loaded "${project.metadata.name}"!\n\nNodes: ${project.data.nodes.length}\nEdges: ${project.data.edges.length}`);
+            } catch (error) {
+                log(`❌ Load error: ${error.message}`, 'error');
+                alert(`❌ Failed to load: ${error.message}`);
+            }
+        }
+
+        async function deleteProject(projectId) {
+            if (!confirm('Delete this project from disk permanently?')) {
+                return;
+            }
+
+            log(`Deleting project ${projectId}...`);
+            
+            try {
+                const response = await fetch(`${API_BASE}/delete/${projectId}`, {
+                    method: 'DELETE'
+                });
+                const result = await response.json();
+                
+                if (result.success) {
+                    log(`✅ Project deleted from disk`, 'success');
+                    alert('✅ Project deleted!');
+                    listProjects(); // Refresh list
+                } else {
+                    log(`❌ Delete failed: ${result.message}`, 'error');
+                }
+            } catch (error) {
+                log(`❌ Delete error: ${error.message}`, 'error');
+                alert(`❌ Failed to delete: ${error.message}`);
+            }
+        }
+
+        async function getStats() {
+            log('Getting storage statistics...');
+            const statsDiv = document.getElementById('statsOutput');
+            
+            try {
+                const response = await fetch(`${API_BASE}/stats`);
+                const stats = await response.json();
+                
+                statsDiv.innerHTML = `
+                    <div class="status info">
+                        📁 Storage Directory: <code>${stats.storageDirectory}</code><br>
+                        📊 Total Projects: ${stats.totalProjects}<br>
+                        💾 Total Size: ${stats.totalSizeBytes.toLocaleString()} bytes (${stats.totalSizeMB.toFixed(2)} MB)
+                    </div>
+                `;
+                
+                log(`✅ Stats retrieved`, 'success');
+                log(`   Directory: ${stats.storageDirectory}`);
+                log(`   Projects: ${stats.totalProjects}`);
+                log(`   Size: ${stats.totalSizeMB.toFixed(2)} MB`);
+            } catch (error) {
+                statsDiv.innerHTML = `<div class="status error">❌ Failed to get stats: ${error.message}</div>`;
+                log(`❌ Stats error: ${error.message}`, 'error');
+            }
+        }
+
+        // Test connection on load
+        window.addEventListener('load', () => {
+            log('=== File-Based Storage Test Page Loaded ===');
+            log('Backend API: ' + API_BASE);
+            setTimeout(testConnection, 500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+{
+  "snapshots": [
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-01-28T23:52:43.775442",
+      "snapshot_path": ".mayskull\\test_integration_snapshots\\snapshot_1.0.0_20260128_235243.tar.gz",
+      "checksum": "a51861077cd8a08b5789692f75f49ed05d1e129e4640c940ffefd0dff22b6f30",
+      "metadata": {
+        "description": "Integration test snapshot",
+        "include_data": false,
+        "file_count": 1527,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-01-29T00:01:12.682026",
+      "snapshot_path": ".mayskull\\test_integration_snapshots\\snapshot_1.0.0_20260129_000112.tar.gz",
+      "checksum": "8d1279ca2f718d06af7eb4d81f19329d14fc5aca18a3e82cc9f29a2e688693eb",
+      "metadata": {
+        "description": "Integration test snapshot",
+        "include_data": false,
+        "file_count": 1527,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-01-29T00:01:40.108662",
+      "snapshot_path": ".mayskull\\test_integration_snapshots\\snapshot_1.0.0_20260129_000140.tar.gz",
+      "checksum": "6632214705e48fd4438195f5080a885a05c992c352366be01eb9edf68686df16",
+      "metadata": {
+        "description": "Integration test snapshot",
+        "include_data": false,
+        "file_count": 1527,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-01-29T00:02:08.967232",
+      "snapshot_path": ".mayskull\\test_integration_snapshots\\snapshot_1.0.0_20260129_000208.tar.gz",
+      "checksum": "628e1a2d01917cf638e3c3112335f076404455d1d461023e4c428a0d0be338db",
+      "metadata": {
+        "description": "Integration test snapshot",
+        "include_data": false,
+        "file_count": 1527,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-01-29T00:03:01.364883",
+      "snapshot_path": ".mayskull\\test_integration_snapshots\\snapshot_1.0.0_20260129_000301.tar.gz",
+      "checksum": "8a1552aa101f514b33f6fc6a65111fcee2b9dd57a2014dae9317a2e987cd787a",
+      "metadata": {
+        "description": "Integration test snapshot",
+        "include_data": false,
+        "file_count": 1527,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-01-29T17:45:26.200881",
+      "snapshot_path": ".mayskull\\test_integration_snapshots\\snapshot_1.0.0_20260129_174526.tar.gz",
+      "checksum": "060178a96b6417eddfbe5329e57dc77a929bbc565984bf5b1f6f4674e124f00d",
+      "metadata": {
+        "description": "Integration test snapshot",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-01-29T17:45:54.170334",
+      "snapshot_path": ".mayskull\\test_integration_snapshots\\snapshot_1.0.0_20260129_174554.tar.gz",
+      "checksum": "2f430e967db667821fad3b1777e8e862a95eb3764d26cb74eff317ba55ff8027",
+      "metadata": {
+        "description": "Integration test snapshot",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-01-29T20:48:11.037871",
+      "snapshot_path": ".mayskull\\test_integration_snapshots\\snapshot_1.0.0_20260129_204811.tar.gz",
+      "checksum": "9cf9630cce0b5180cb9d8c5d616d621835f0aa923a59eb3686ce232043fd8067",
+      "metadata": {
+        "description": "Integration test snapshot",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-01-29T20:48:36.260906",
+      "snapshot_path": ".mayskull\\test_integration_snapshots\\snapshot_1.0.0_20260129_204836.tar.gz",
+      "checksum": "924b2fb97bf029c450b7ca89bcb7de19bbb1dbd01e414e412c186a7e441d5e38",
+      "metadata": {
+        "description": "Integration test snapshot",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-01-29T20:49:14.194307",
+      "snapshot_path": ".mayskull\\test_integration_snapshots\\snapshot_1.0.0_20260129_204914.tar.gz",
+      "checksum": "f5ce87576708f9c2a31334582cc722bf7e80ba8f6eb623832cbcef62d0dfbb02",
+      "metadata": {
+        "description": "Integration test snapshot",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    }
+  ],
+  "current_version": "1.0.0"
+}

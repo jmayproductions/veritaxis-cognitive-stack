@@ -1,0 +1,375 @@
+/* 🧠 MindForge OSINT - 20-Channel Edge FX System */
+/* Intel Noir / Dossier Grey Forensic Visual Effects */
+
+.forensic-edge-group {
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+.edge-hitbox {
+  pointer-events: stroke;
+  cursor: context-menu;
+}
+
+/* ============================================ */
+/* BASE EDGE STYLING */
+/* ============================================ */
+
+.forensic-edge {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px currentColor);
+  transition: all 0.3s ease;
+}
+
+.forensic-edge-glow {
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0.3;
+  pointer-events: none;
+  filter: blur(4px);
+  mix-blend-mode: screen;
+}
+
+/* ============================================ */
+/* FX TYPE ANIMATIONS - 20 CHANNELS */
+/* ============================================ */
+
+/* 1. BRAIDED - Counter-pulsing flows (Money Flow) */
+.fx-braided {
+  stroke-dasharray: 8 4;
+  animation: braided-flow 3s linear infinite, braided-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes braided-flow {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes braided-pulse {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+/* 2. PULSE - Dashed radar-pulse (Communication) */
+.fx-pulse {
+  stroke-dasharray: 6 10;
+  animation: pulse-flow 2s linear infinite, pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-flow {
+  to { stroke-dashoffset: -32; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { filter: drop-shadow(0 0 4px currentColor); }
+  50% { filter: drop-shadow(0 0 12px currentColor) brightness(1.3); }
+}
+
+/* 3. DRIP - Droplet particles (Information Leak) */
+.fx-drip {
+  stroke-dasharray: 3 6;
+  animation: drip-fall 2.5s linear infinite;
+}
+
+@keyframes drip-fall {
+  to { stroke-dashoffset: -18; }
+}
+
+/* 4. GLOW - Breathing neon aura (Influence) */
+.fx-glow {
+  animation: breathe-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes breathe-glow {
+  from { 
+    filter: drop-shadow(0 0 6px currentColor) brightness(1);
+  }
+  to { 
+    filter: drop-shadow(0 0 16px currentColor) brightness(1.8);
+  }
+}
+
+/* 5. SCALES - Balanced flares (Legal Proceedings) */
+.fx-scales {
+  animation: scales-balance 4s ease-in-out infinite;
+}
+
+@keyframes scales-balance {
+  0%, 100% { opacity: 1; }
+  25% { opacity: 0.7; }
+  50% { opacity: 1; }
+  75% { opacity: 0.7; }
+}
+
+/* 6. STATIC - Flicker jitter (Harassment) */
+.fx-static {
+  animation: static-flicker 0.3s infinite;
+}
+
+@keyframes static-flicker {
+  0%, 100% { opacity: 1; transform: translateX(0); }
+  25% { opacity: 0.6; transform: translateX(-0.5px); }
+  50% { opacity: 0.3; transform: translateX(0.5px); }
+  75% { opacity: 0.8; transform: translateX(-0.3px); }
+}
+
+/* 7. RIPPLE - Distorted echo waves (Defamation) */
+.fx-ripple {
+  stroke-dasharray: 4 4;
+  animation: ripple-wave 2s ease-in-out infinite;
+}
+
+@keyframes ripple-wave {
+  0% { stroke-dashoffset: 0; opacity: 1; }
+  50% { stroke-dashoffset: -16; opacity: 0.5; }
+  100% { stroke-dashoffset: -32; opacity: 1; }
+}
+
+/* 8. HAZARD - Zig-zag with bursts (Threat) */
+.fx-hazard {
+  stroke-dasharray: 2 4;
+  animation: hazard-burst 1s linear infinite, hazard-flash 0.5s ease-in-out infinite;
+}
+
+@keyframes hazard-burst {
+  to { stroke-dashoffset: -12; }
+}
+
+@keyframes hazard-flash {
+  0%, 100% { filter: drop-shadow(0 0 4px currentColor); }
+  50% { filter: drop-shadow(0 0 12px currentColor) brightness(1.5); }
+}
+
+/* 9. TRACE - Dotted → solid (Evidence) */
+.fx-trace {
+  stroke-dasharray: 2 8;
+  animation: trace-verify 4s ease-in-out infinite;
+}
+
+@keyframes trace-verify {
+  0% { stroke-dasharray: 2 8; opacity: 0.6; }
+  50% { stroke-dasharray: 2 8; opacity: 1; }
+  100% { stroke-dasharray: 0; opacity: 1; }
+}
+
+/* 10. GHOST - Faint flicker with blur (Speculation) */
+.fx-ghost {
+  opacity: 0.5;
+  animation: ghost-fade 3s ease-in-out infinite;
+}
+
+@keyframes ghost-fade {
+  0%, 100% { opacity: 0.3; filter: blur(1px); }
+  50% { opacity: 0.6; filter: blur(0px); }
+}
+
+/* 11. GRID - Evenly spaced segments (Organizational) */
+.fx-grid {
+  stroke-dasharray: 8 8;
+}
+
+/* 12. BOND - Rope with heartbeat (Familial/Social) */
+.fx-bond {
+  animation: bond-heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes bond-heartbeat {
+  0%, 100% { stroke-width: 2; }
+  10% { stroke-width: 3; }
+  20% { stroke-width: 2; }
+  30% { stroke-width: 3; }
+  40%, 100% { stroke-width: 2; }
+}
+
+/* 13. WAVE - Sine oscillation (Ideological) */
+.fx-wave {
+  animation: wave-flow 3s ease-in-out infinite;
+}
+
+@keyframes wave-flow {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-1px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(1px); }
+}
+
+/* 14. GEO - Arc with ticks (Geographic) */
+.fx-geo {
+  stroke-dasharray: 12 3;
+}
+
+/* 15. BEAM - Laser core + dash flow (Digital Infra) */
+.fx-beam {
+  stroke-dasharray: 10 5;
+  animation: beam-flow 2s linear infinite, beam-glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes beam-flow {
+  to { stroke-dashoffset: -30; }
+}
+
+@keyframes beam-glow {
+  from { filter: drop-shadow(0 0 4px currentColor); }
+  to { filter: drop-shadow(0 0 10px currentColor) brightness(1.4); }
+}
+
+/* 16. LEDGER - Parallel lines (Contractual) */
+.fx-ledger {
+  stroke-dasharray: 6 2;
+}
+
+/* 17. BROADCAST - Radiating pulses (Media Amplification) */
+.fx-broadcast {
+  animation: broadcast-pulse 2s ease-out infinite;
+}
+
+@keyframes broadcast-pulse {
+  0% { opacity: 1; filter: drop-shadow(0 0 2px currentColor); }
+  50% { opacity: 0.7; filter: drop-shadow(0 0 8px currentColor); }
+  100% { opacity: 1; filter: drop-shadow(0 0 14px currentColor) brightness(1.3); }
+}
+
+/* 18. PHANTOM - Alternating visible/invisible (Proxy) */
+.fx-phantom {
+  stroke-dasharray: 10 10;
+  animation: phantom-fade 3s linear infinite;
+}
+
+@keyframes phantom-fade {
+  0% { stroke-dashoffset: 0; opacity: 1; }
+  50% { stroke-dashoffset: -20; opacity: 0.3; }
+  100% { stroke-dashoffset: -40; opacity: 1; }
+}
+
+/* 19. TENSION - Snap oscillation (Coercion) */
+.fx-tension {
+  animation: tension-snap 0.8s ease-in-out infinite;
+}
+
+@keyframes tension-snap {
+  0%, 100% { transform: scaleY(1); }
+  25% { transform: scaleY(1.05); }
+  50% { transform: scaleY(0.95); }
+  75% { transform: scaleY(1.02); }
+}
+
+/* 20. CONVOY - Moving dots like trucks (Logistical) */
+.fx-convoy {
+  stroke-dasharray: 2 8;
+  animation: convoy-move 1.5s linear infinite;
+}
+
+@keyframes convoy-move {
+  to { stroke-dashoffset: -20; }
+}
+
+/* ============================================ */
+/* STRENGTH MODIFIERS */
+/* ============================================ */
+
+.strength-weak {
+  opacity: 0.6;
+}
+
+.strength-medium {
+  opacity: 0.8;
+}
+
+.strength-strong {
+  opacity: 1;
+}
+
+/* ============================================ */
+/* FLOW SYMBOLS & PARTICLES */
+/* ============================================ */
+
+.flow-symbol {
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 0 0 4px currentColor;
+  pointer-events: none;
+  opacity: 0.9;
+  user-select: none;
+}
+
+.energy-dot,
+.energy-dot-reverse {
+  filter: drop-shadow(0 0 6px currentColor);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* ============================================ */
+/* HOVER EFFECTS */
+/* ============================================ */
+
+.forensic-edge-group:hover .forensic-edge {
+  filter: drop-shadow(0 0 12px currentColor);
+}
+
+.forensic-edge-group:hover .forensic-edge-glow {
+  opacity: 0.5;
+}
+
+.forensic-edge-group:hover .energy-dot,
+.forensic-edge-group:hover .energy-dot-reverse {
+  filter: drop-shadow(0 0 15px currentColor);
+}
+
+.forensic-edge-group:hover .flow-symbol {
+  font-size: 14px;
+  opacity: 1;
+}
+
+/* Speed up animations on hover */
+.forensic-edge-group:hover .fx-pulse,
+.forensic-edge-group:hover .fx-braided,
+.forensic-edge-group:hover .fx-beam,
+.forensic-edge-group:hover .fx-convoy {
+  animation-duration: 1s;
+}
+
+/* ============================================ */
+/* THEME ADAPTATIONS */
+/* ============================================ */
+
+/* Light theme (Dossier Grey) - desaturated + drop-shadow */
+.theme-light .forensic-edge {
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.3));
+  mix-blend-mode: multiply;
+}
+
+.theme-light .forensic-edge-glow {
+  opacity: 0.15;
+  mix-blend-mode: multiply;
+}
+
+/* Dark theme (Intel Noir) - bright glows */
+.theme-dark .forensic-edge-glow {
+  opacity: 0.3;
+  mix-blend-mode: screen;
+}
+
+/* ============================================ */
+/* RESPONSIVE & ACCESSIBILITY */
+/* ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .forensic-edge,
+  .forensic-edge-glow,
+  .energy-dot,
+  .energy-dot-reverse {
+    animation: none !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .forensic-edge {
+    filter: none;
+  }
+  
+  .forensic-edge-glow {
+    display: none;
+  }
+}

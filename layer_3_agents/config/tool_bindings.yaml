@@ -1,0 +1,521 @@
+# Tool Bindings Configuration
+# Maps abstract tool names to concrete implementations across multiple stacks.
+# Enables portability: same agent spec runs on Claude (API) or Ollama (local).
+#
+# Stack support:
+# - claude: Anthropic API (no local inference)
+# - gpt: OpenAI API (no local inference)
+# - ollama: Local open-source models
+# - hybrid: Try primary, fallback to secondary
+#
+# USAGE in agent specs:
+#   ## TOOLS
+#   - NER_model — extract named entities
+#
+# At runtime, runner.py resolves:
+#   NER_model → tool_bindings[NER_model][provider_impl]
+
+---
+
+# Named Entity Recognition
+NER_model:
+  claude:
+    primary: "builtin"  # Claude handles NER natively
+    fallback: null
+    config:
+      method: "entity_extraction_via_prompt"
+
+  gpt:
+    primary: "builtin"  # GPT handles NER natively
+    fallback: null
+    config:
+      method: "entity_extraction_via_prompt"
+
+  ollama:
+    primary: "spacy"
+    fallback: "regex_dictionary"
+    config:
+      spacy_model: "en_core_web_md"
+      max_entities: 100
+
+# Embedding & Semantic Similarity
+embedding_model:
+  claude:
+    primary: "builtin_embeddings"
+    fallback: null
+    config:
+      dimension: 1536
+
+  gpt:
+    primary: "text-embedding-3-small"
+    fallback: "text-embedding-3-large"
+    config:
+      dimension: 1536
+
+  ollama:
+    primary: "nomic-embed-text"
+    fallback: "all-minilm"
+    config:
+      dimension: 768
+
+# Semantic Similarity (cosine distance)
+cosine_similarity:
+  claude:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "vector_dot_product"
+
+  gpt:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "vector_dot_product"
+
+  ollama:
+    primary: "numpy_cosine"
+    fallback: "sklearn_cosine_similarity"
+    config:
+      method: "vector_dot_product"
+
+# Natural Language Inference (contradiction, entailment)
+NLI_model:
+  claude:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "reasoning_via_prompt"
+
+  gpt:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "reasoning_via_prompt"
+
+  ollama:
+    primary: "deberta-large-mnli"
+    fallback: "roberta-nli"
+    config:
+      classes: ["entailment", "neutral", "contradiction"]
+
+# Text Classification (sentiment, intent)
+classifier:
+  claude:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "classification_via_prompt"
+
+  gpt:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "classification_via_prompt"
+
+  ollama:
+    primary: "roberta-classifier"
+    fallback: "distilbert"
+    config:
+      max_classes: 10
+
+# Knowledge Graph Operations
+knowledge_graph:
+  claude:
+    primary: "builtin_reasoning"
+    fallback: null
+    config:
+      method: "conceptual_linkage"
+
+  gpt:
+    primary: "builtin_reasoning"
+    fallback: null
+    config:
+      method: "conceptual_linkage"
+
+  ollama:
+    primary: "neo4j"
+    fallback: "networkx_in_memory"
+    config:
+      backend: "neo4j_enterprise"
+      max_nodes: 10000
+
+# Vector Store (retrieval augmented generation)
+vector_store:
+  claude:
+    primary: "api_cache"
+    fallback: null
+    config:
+      method: "context_window_management"
+
+  gpt:
+    primary: "vector_store_external"
+    fallback: null
+    config:
+      providers: ["pinecone", "weaviate", "milvus"]
+
+  ollama:
+    primary: "chromadb"
+    fallback: "faiss"
+    config:
+      backend: "chromadb_persistent"
+      path: "./vector_stores"
+
+# Structured Data Parser
+json_validator:
+  claude:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "json_mode"
+
+  gpt:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "json_mode"
+
+  ollama:
+    primary: "jsonschema"
+    fallback: "pydantic"
+    config:
+      strict: true
+
+# Contradiction Detector (logic)
+contradiction_detector:
+  claude:
+    primary: "builtin_reasoning"
+    fallback: null
+    config:
+      method: "logical_analysis_via_prompt"
+
+  gpt:
+    primary: "builtin_reasoning"
+    fallback: null
+    config:
+      method: "logical_analysis_via_prompt"
+
+  ollama:
+    primary: "deberta_mnli"  # NLI catches most contradictions
+    fallback: "manual_rules"
+    config:
+      threshold: 0.8
+
+# Confidence Calibration
+calibration_model:
+  claude:
+    primary: "meta_reasoning"
+    fallback: null
+    config:
+      method: "uncertainty_quantification"
+
+  gpt:
+    primary: "meta_reasoning"
+    fallback: null
+    config:
+      method: "uncertainty_quantification"
+
+  ollama:
+    primary: "bayesian_inference"
+    fallback: "histogram_smoothing"
+    config:
+      bins: 10
+
+# Coreference Resolution (tracking "he/she/it" pronouns)
+coreference_resolver:
+  claude:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "contextual_tracking"
+
+  gpt:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "contextual_tracking"
+
+  ollama:
+    primary: "allennlp_coref"
+    fallback: "spacy_coref"
+    config:
+      model: "coref-spanbert"
+
+# Argument Extraction (claims + evidence)
+argument_extractor:
+  claude:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "structured_extraction_via_prompt"
+
+  gpt:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "structured_extraction_via_prompt"
+
+  ollama:
+    primary: "deberta_qa"
+    fallback: "regex_patterns"
+    config:
+      qa_pairs: "argument_templates"
+
+# Causal Inference (X causes Y)
+causal_inference:
+  claude:
+    primary: "builtin_reasoning"
+    fallback: null
+    config:
+      method: "causal_reasoning"
+
+  gpt:
+    primary: "builtin_reasoning"
+    fallback: null
+    config:
+      method: "causal_reasoning"
+
+  ollama:
+    primary: "causalml"
+    fallback: "econml"
+    config:
+      max_variables: 20
+
+# Uncertainty Quantification
+uncertainty_model:
+  claude:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "probability_estimation"
+
+  gpt:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "probability_estimation"
+
+  ollama:
+    primary: "bayesian_network"
+    fallback: "mc_dropout"
+    config:
+      samples: 100
+
+# Anomaly Detection
+anomaly_detector:
+  claude:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "deviation_analysis"
+
+  gpt:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "deviation_analysis"
+
+  ollama:
+    primary: "isolation_forest"
+    fallback: "local_outlier_factor"
+    config:
+      contamination: 0.1
+
+# Clustering (grouping similar items)
+clustering_model:
+  claude:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "semantic_grouping"
+
+  gpt:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "semantic_grouping"
+
+  ollama:
+    primary: "kmeans"
+    fallback: "hierarchical"
+    config:
+      algorithm: "kmeans"
+      max_clusters: 20
+
+# Time Series Analysis
+timeseries_analyzer:
+  claude:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "temporal_reasoning"
+
+  gpt:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "temporal_reasoning"
+
+  ollama:
+    primary: "statsmodels_arima"
+    fallback: "prophet"
+    config:
+      models: ["arima", "exponential_smoothing"]
+
+# Sentiment Analysis
+sentiment_analyzer:
+  claude:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "contextual_sentiment"
+
+  gpt:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "contextual_sentiment"
+
+  ollama:
+    primary: "roberta_sentiment"
+    fallback: "vader"
+    config:
+      scale: [-1.0, 1.0]
+
+# Source Credibility Assessment
+credibility_scorer:
+  claude:
+    primary: "builtin_reasoning"
+    fallback: null
+    config:
+      method: "source_evaluation"
+
+  gpt:
+    primary: "builtin_reasoning"
+    fallback: null
+    config:
+      method: "source_evaluation"
+
+  ollama:
+    primary: "manual_rules"
+    fallback: "ml_classifier"
+    config:
+      factors: ["domain_authority", "publication_date", "author_credentials"]
+
+# Fallacy Detection
+fallacy_detector:
+  claude:
+    primary: "builtin_reasoning"
+    fallback: null
+    config:
+      method: "logical_analysis"
+
+  gpt:
+    primary: "builtin_reasoning"
+    fallback: null
+    config:
+      method: "logical_analysis"
+
+  ollama:
+    primary: "manual_rules"
+    fallback: "distilbert_fallacy"
+    config:
+      fallacy_types: ["ad_hominem", "straw_man", "appeal_to_authority", "circular_logic"]
+
+# Summarization
+summarizer:
+  claude:
+    primary: "builtin"
+    fallback: null
+    config:
+      max_tokens: 500
+
+  gpt:
+    primary: "builtin"
+    fallback: null
+    config:
+      max_tokens: 500
+
+  ollama:
+    primary: "bart_large_cnn"
+    fallback: "t5_base"
+    config:
+      max_length: 200
+      min_length: 50
+
+# Question Answering
+qa_model:
+  claude:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "context_aware_qa"
+
+  gpt:
+    primary: "builtin"
+    fallback: null
+    config:
+      method: "context_aware_qa"
+
+  ollama:
+    primary: "deberta_qa"
+    fallback: "distilbert_qa"
+    config:
+      max_answer_length: 200
+
+---
+
+## Resolution Rules
+
+**At startup, runner.py:**
+
+1. Detect the LLM provider from `--model` argument
+   - `gpt-*` → provider: `gpt`
+   - `claude-*` → provider: `claude`
+   - `*:*b` (ollama format) → provider: `ollama`
+
+2. For each tool used by agents in the DAG:
+   - Look up `tool_bindings[tool_name][provider]`
+   - Use `primary` implementation
+   - If error, try `fallback` (if exists)
+   - If both fail, escalate to fallback_handler (degrade or error out)
+
+3. Inject resolved tool names into agent system prompt
+
+---
+
+## Extension (Adding New Tools)
+
+To add a new tool:
+
+1. Create entry: `new_tool_name`
+2. For each stack (claude, gpt, ollama):
+   - Specify `primary` and `fallback`
+   - Add minimal config
+3. Update any agent specs that reference this tool
+4. Test on all three stacks
+
+---
+
+## Testing
+
+```bash
+# Validate tool_bindings.yaml syntax
+python -c "import yaml; yaml.safe_load(open('tool_bindings.yaml'))"
+
+# Check completeness (all referenced tools have entries)
+python -c "
+import yaml
+specs = yaml.safe_load(open('agents/*/*.md'))  # Scan all agents
+tools_referenced = set()
+for spec in specs:
+  for tool in spec.get('tools', []):
+    tools_referenced.add(tool)
+    
+bindings = yaml.safe_load(open('tool_bindings.yaml'))
+missing = tools_referenced - set(bindings.keys())
+if missing:
+  print(f'Missing tools: {missing}')
+else:
+  print('All tools bound ✓')
+"
+```

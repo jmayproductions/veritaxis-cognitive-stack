@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "conflict-resolution"
+version = "1.0.0"
+description = "8-layer intelligent conflict resolution and decision engine"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "DecisionOS Team"}]
+keywords = ["conflict-resolution", "decision-engine", "ml", "safety"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Software Development :: Libraries",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/conflict-resolution"
+Documentation = "https://github.com/yourusername/conflict-resolution/blob/main/README.md"
+Repository = "https://github.com/yourusername/conflict-resolution.git"
+Issues = "https://github.com/yourusername/conflict-resolution/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov>=4.0"]

@@ -1,0 +1,652 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   🌆 NEON NOIR - 1990s Hacker Cyberpunk Theme
+   Forensic SaaS / OSINT Platform Preset
+   Inspired by: Hackers (1995), Blade Runner, CRT terminals, neon-lit cityscapes
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Import modern monospace fonts for terminal aesthetic */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🎨 NEON NOIR COLOR VARIABLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+.neon-noir {
+  /* Core Neon Colors */
+  --neon-green: #00ff00;
+  --neon-green-dim: #00cc00;
+  --neon-pink: #ff00ff;
+  --neon-blue: #00b7eb;
+  --neon-cyan: #00ffff;
+  --neon-purple: #b300ff;
+  --neon-orange: #ff6600;
+  --neon-red: #ff0055;
+  
+  /* Background Colors */
+  --bg-dark: #0d0d0d;
+  --bg-darker: #050505;
+  --bg-panel: #1a1a1a;
+  --bg-card: #222222;
+  --bg-input: #1a1a1a;
+  --bg-hover: #2a2a2a;
+  
+  /* Text Colors */
+  --text-primary: #e0e0e0;
+  --text-secondary: #a0a0a0;
+  --text-dim: #707070;
+  --text-neon: var(--neon-green);
+  
+  /* Border & Outline */
+  --border-primary: var(--neon-green);
+  --border-secondary: var(--neon-blue);
+  --border-accent: var(--neon-pink);
+  
+  /* Glow Effects */
+  --glow-green: 0 0 5px var(--neon-green), 0 0 10px var(--neon-green), 0 0 15px var(--neon-green);
+  --glow-pink: 0 0 5px var(--neon-pink), 0 0 10px var(--neon-pink), 0 0 15px var(--neon-pink);
+  --glow-blue: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue), 0 0 15px var(--neon-blue);
+  --glow-cyan: 0 0 5px var(--neon-cyan), 0 0 10px var(--neon-cyan), 0 0 15px var(--neon-cyan);
+  
+  /* Shadows */
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.7);
+  --shadow-hard: 0 2px 8px rgba(0, 0, 0, 0.9);
+  
+  /* Transitions */
+  --transition-fast: all 0.15s ease;
+  --transition-normal: all 0.3s ease;
+  --transition-slow: all 0.5s ease;
+  
+  /* Border Radius */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🖥️ BASE STYLES - Body, Typography, Scrollbars
+   ═══════════════════════════════════════════════════════════════════════════ */
+.neon-noir body,
+.neon-noir {
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'Fira Mono', 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  
+  /* CRT Scanline Effect */
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15) 0px,
+      transparent 1px,
+      transparent 2px,
+      rgba(0, 0, 0, 0.15) 3px
+    );
+  background-size: 100% 4px;
+  animation: scanline-drift 8s linear infinite;
+}
+
+@keyframes scanline-drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100vh; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   📝 TYPOGRAPHY - Headings, Links, Code
+   ═══════════════════════════════════════════════════════════════════════════ */
+.neon-noir h1,
+.neon-noir h2,
+.neon-noir h3,
+.neon-noir h4,
+.neon-noir h5,
+.neon-noir h6 {
+  color: var(--neon-green);
+  text-shadow: var(--glow-green);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 1rem;
+  font-family: 'JetBrains Mono', 'Fira Mono', monospace;
+}
+
+.neon-noir h1 { font-size: 2.2rem; text-transform: uppercase; }
+.neon-noir h2 { font-size: 1.8rem; }
+.neon-noir h3 { font-size: 1.4rem; }
+.neon-noir h4 { font-size: 1.2rem; }
+.neon-noir h5 { font-size: 1rem; }
+.neon-noir h6 { font-size: 0.9rem; }
+
+.neon-noir a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  border-bottom: 1px solid transparent;
+}
+
+.neon-noir a:hover {
+  color: var(--neon-pink);
+  text-shadow: var(--glow-pink);
+  border-bottom: 1px solid var(--neon-pink);
+}
+
+.neon-noir code,
+.neon-noir pre {
+  font-family: 'JetBrains Mono', 'Fira Mono', 'Courier New', monospace;
+  background: var(--bg-panel);
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--neon-blue);
+  color: var(--neon-cyan);
+}
+
+.neon-noir pre {
+  padding: 1rem;
+  overflow-x: auto;
+  box-shadow: var(--glow-blue);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🎛️ UI COMPONENTS - Buttons, Inputs, Forms
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Buttons */
+.neon-noir button,
+.neon-noir .btn {
+  background: transparent;
+  border: 2px solid var(--neon-green);
+  color: var(--neon-green);
+  padding: 0.6rem 1.2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.neon-noir button:before,
+.neon-noir .btn:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.3), transparent);
+  transition: var(--transition-normal);
+}
+
+.neon-noir button:hover:before,
+.neon-noir .btn:hover:before {
+  left: 100%;
+}
+
+.neon-noir button:hover,
+.neon-noir .btn:hover {
+  background: var(--neon-green);
+  color: var(--bg-dark);
+  box-shadow: var(--glow-green);
+  transform: translateY(-2px);
+}
+
+.neon-noir button:active,
+.neon-noir .btn:active {
+  transform: translateY(0);
+  box-shadow: 0 0 5px var(--neon-green);
+}
+
+/* Button Variants */
+.neon-noir button.btn-pink,
+.neon-noir .btn-pink {
+  border-color: var(--neon-pink);
+  color: var(--neon-pink);
+}
+
+.neon-noir button.btn-pink:hover,
+.neon-noir .btn-pink:hover {
+  background: var(--neon-pink);
+  box-shadow: var(--glow-pink);
+}
+
+.neon-noir button.btn-blue,
+.neon-noir .btn-blue {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+}
+
+.neon-noir button.btn-blue:hover,
+.neon-noir .btn-blue:hover {
+  background: var(--neon-blue);
+  box-shadow: var(--glow-blue);
+}
+
+/* Input Fields */
+.neon-noir input,
+.neon-noir textarea,
+.neon-noir select {
+  background: var(--bg-input);
+  border: 1px solid var(--neon-blue);
+  color: var(--text-primary);
+  font-family: 'Fira Mono', monospace;
+  font-size: 0.9rem;
+  padding: 0.6rem;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+  outline: none;
+}
+
+.neon-noir input:focus,
+.neon-noir textarea:focus,
+.neon-noir select:focus {
+  border-color: var(--neon-pink);
+  box-shadow: var(--glow-pink);
+  background: var(--bg-panel);
+}
+
+.neon-noir input::placeholder,
+.neon-noir textarea::placeholder {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   📊 DATA DISPLAY - Tables, Cards, Panels
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Tables */
+.neon-noir table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-panel);
+  border: 1px solid var(--neon-purple);
+  box-shadow: var(--shadow-soft);
+  font-size: 0.85rem;
+}
+
+.neon-noir th,
+.neon-noir td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(0, 183, 235, 0.3);
+}
+
+.neon-noir th {
+  background: var(--bg-card);
+  color: var(--neon-green);
+  text-shadow: 0 0 5px var(--neon-green);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--neon-blue);
+}
+
+.neon-noir tr:hover {
+  background: rgba(0, 255, 0, 0.08);
+  box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.1);
+}
+
+.neon-noir tbody tr {
+  transition: var(--transition-fast);
+}
+
+/* Cards & Panels */
+.neon-noir .card,
+.neon-noir .panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--neon-blue);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin: 1rem 0;
+  box-shadow: var(--glow-blue);
+  transition: var(--transition-normal);
+  position: relative;
+}
+
+.neon-noir .card:hover,
+.neon-noir .panel:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glow-cyan);
+  border-color: var(--neon-cyan);
+}
+
+/* Pixelated borders for retro feel */
+.neon-noir .card-retro,
+.neon-noir .panel-retro {
+  border-style: dashed;
+  border-width: 2px;
+  image-rendering: pixelated;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🎬 ANIMATIONS & EFFECTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Glitch Animation */
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+@keyframes glitch-color {
+  0% { text-shadow: var(--glow-green); }
+  25% { text-shadow: var(--glow-pink); }
+  50% { text-shadow: var(--glow-blue); }
+  75% { text-shadow: var(--glow-cyan); }
+  100% { text-shadow: var(--glow-green); }
+}
+
+.neon-noir .glitch {
+  position: relative;
+  animation: glitch 3s infinite;
+}
+
+.neon-noir .glitch-color {
+  animation: glitch-color 4s infinite;
+}
+
+/* Neon Pulse */
+@keyframes neon-pulse {
+  0%, 100% { 
+    box-shadow: var(--glow-green);
+    border-color: var(--neon-green);
+  }
+  50% { 
+    box-shadow: 0 0 20px var(--neon-green), 0 0 30px var(--neon-green);
+    border-color: var(--neon-green-dim);
+  }
+}
+
+.neon-noir .pulse-neon {
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+/* Flicker Effect */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  41%, 43% { opacity: 0.8; }
+  45%, 47% { opacity: 0.9; }
+  49%, 51% { opacity: 1; }
+}
+
+.neon-noir .flicker {
+  animation: flicker 4s linear infinite;
+}
+
+/* VHS Distortion */
+@keyframes vhs-distort {
+  0% { transform: skew(0deg); }
+  25% { transform: skew(0.5deg); }
+  50% { transform: skew(0deg); }
+  75% { transform: skew(-0.5deg); }
+  100% { transform: skew(0deg); }
+}
+
+.neon-noir .vhs-effect {
+  animation: vhs-distort 0.5s infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🧭 NAVIGATION
+   ═══════════════════════════════════════════════════════════════════════════ */
+.neon-noir nav {
+  background: var(--bg-darker);
+  padding: 1rem 2rem;
+  border-bottom: 2px solid var(--neon-pink);
+  box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.neon-noir nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.neon-noir nav ul li {
+  margin: 0;
+}
+
+.neon-noir nav ul li a {
+  color: var(--neon-green);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition-fast);
+  border-bottom: 2px solid transparent;
+  padding-bottom: 0.2rem;
+}
+
+.neon-noir nav ul li a:hover {
+  color: var(--neon-pink);
+  border-bottom-color: var(--neon-pink);
+  text-shadow: var(--glow-pink);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   📜 SCROLLBARS
+   ═══════════════════════════════════════════════════════════════════════════ */
+.neon-noir ::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.neon-noir ::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+  border: 1px solid rgba(0, 255, 0, 0.2);
+}
+
+.neon-noir ::-webkit-scrollbar-thumb {
+  background: var(--neon-green);
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--bg-dark);
+  box-shadow: inset 0 0 6px rgba(0, 255, 0, 0.5);
+}
+
+.neon-noir ::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-pink);
+  box-shadow: inset 0 0 6px rgba(255, 0, 255, 0.5);
+}
+
+/* Firefox Scrollbar */
+.neon-noir * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--neon-green) var(--bg-dark);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🎮 CRT OVERLAY EFFECT
+   ═══════════════════════════════════════════════════════════════════════════ */
+.neon-noir .crt-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  opacity: 0.4;
+  z-index: 9999;
+  animation: crt-flicker 0.15s infinite;
+}
+
+@keyframes crt-flicker {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.38; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   📱 RESPONSIVE DESIGN
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .neon-noir {
+    font-size: 13px;
+  }
+  
+  .neon-noir h1 { font-size: 1.8rem; }
+  .neon-noir h2 { font-size: 1.5rem; }
+  .neon-noir h3 { font-size: 1.2rem; }
+  
+  .neon-noir nav {
+    padding: 0.75rem 1rem;
+  }
+  
+  .neon-noir nav ul {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .neon-noir .card,
+  .neon-noir .panel {
+    padding: 1rem;
+  }
+  
+  .neon-noir button,
+  .neon-noir .btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🎨 TAILWIND INTEGRATION - Override Tailwind classes with Neon Noir styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Background overrides */
+.neon-noir .bg-slate-900,
+.neon-noir .bg-stone-100,
+.neon-noir .bg-gray-900 {
+  background-color: var(--bg-dark) !important;
+}
+
+.neon-noir .bg-slate-800,
+.neon-noir .bg-stone-200,
+.neon-noir .bg-gray-800 {
+  background-color: var(--bg-panel) !important;
+}
+
+.neon-noir .bg-slate-700,
+.neon-noir .bg-gray-700 {
+  background-color: var(--bg-card) !important;
+}
+
+/* Text color overrides */
+.neon-noir .text-slate-100,
+.neon-noir .text-stone-900,
+.neon-noir .text-white {
+  color: var(--text-primary) !important;
+}
+
+.neon-noir .text-slate-300,
+.neon-noir .text-stone-700 {
+  color: var(--text-secondary) !important;
+}
+
+.neon-noir .text-green-400,
+.neon-noir .text-emerald-400 {
+  color: var(--neon-green) !important;
+  text-shadow: 0 0 5px var(--neon-green);
+}
+
+.neon-noir .text-blue-400 {
+  color: var(--neon-cyan) !important;
+  text-shadow: 0 0 5px var(--neon-cyan);
+}
+
+.neon-noir .text-pink-400,
+.neon-noir .text-purple-400 {
+  color: var(--neon-pink) !important;
+  text-shadow: 0 0 5px var(--neon-pink);
+}
+
+/* Border overrides */
+.neon-noir .border-slate-700,
+.neon-noir .border-stone-300,
+.neon-noir .border-gray-700 {
+  border-color: var(--neon-blue) !important;
+}
+
+.neon-noir .border-green-500 {
+  border-color: var(--neon-green) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🔲 REACT FLOW GRAPH STYLING
+   ═══════════════════════════════════════════════════════════════════════════ */
+.neon-noir .react-flow__node {
+  background: var(--bg-panel);
+  border: 2px solid var(--neon-green);
+  border-radius: var(--radius-md);
+  box-shadow: var(--glow-green);
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-primary);
+}
+
+.neon-noir .react-flow__node:hover {
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-cyan);
+}
+
+.neon-noir .react-flow__node.selected {
+  border-color: var(--neon-pink);
+  box-shadow: var(--glow-pink);
+}
+
+.neon-noir .react-flow__edge path {
+  stroke: var(--neon-blue);
+  stroke-width: 2px;
+}
+
+.neon-noir .react-flow__edge.selected path {
+  stroke: var(--neon-pink);
+  filter: drop-shadow(0 0 8px var(--neon-pink));
+}
+
+.neon-noir .react-flow__edge:hover path {
+  stroke: var(--neon-cyan);
+  filter: drop-shadow(0 0 6px var(--neon-cyan));
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   🎯 UTILITY CLASSES
+   ═══════════════════════════════════════════════════════════════════════════ */
+.neon-noir .text-neon-green { color: var(--neon-green); text-shadow: var(--glow-green); }
+.neon-noir .text-neon-pink { color: var(--neon-pink); text-shadow: var(--glow-pink); }
+.neon-noir .text-neon-blue { color: var(--neon-blue); text-shadow: var(--glow-blue); }
+.neon-noir .text-neon-cyan { color: var(--neon-cyan); text-shadow: var(--glow-cyan); }
+
+.neon-noir .border-neon-green { border-color: var(--neon-green); }
+.neon-noir .border-neon-pink { border-color: var(--neon-pink); }
+.neon-noir .border-neon-blue { border-color: var(--neon-blue); }
+.neon-noir .border-neon-cyan { border-color: var(--neon-cyan); }
+
+.neon-noir .glow-green { box-shadow: var(--glow-green); }
+.neon-noir .glow-pink { box-shadow: var(--glow-pink); }
+.neon-noir .glow-blue { box-shadow: var(--glow-blue); }
+.neon-noir .glow-cyan { box-shadow: var(--glow-cyan); }
+
+.neon-noir .terminal-text {
+  font-family: 'JetBrains Mono', 'Fira Mono', 'Courier New', monospace;
+  color: var(--neon-green);
+  text-shadow: 0 0 5px var(--neon-green);
+  letter-spacing: 0.5px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   END OF NEON NOIR THEME
+   ═══════════════════════════════════════════════════════════════════════════ */

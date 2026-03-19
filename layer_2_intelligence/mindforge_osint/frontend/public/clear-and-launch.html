@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindForge - Clear & Redirect</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #00ff88;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid #00ff88;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+            max-width: 600px;
+        }
+        h1 {
+            color: #00ff88;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 255, 136, 0.1);
+            border-left: 4px solid #00ff88;
+            text-align: left;
+        }
+        .warning {
+            color: #ff6b6b;
+            border-left-color: #ff6b6b;
+        }
+        .success {
+            color: #00ff88;
+        }
+        .countdown {
+            font-size: 48px;
+            color: #00ff88;
+            margin: 20px 0;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+        }
+        .info {
+            font-size: 14px;
+            color: #888;
+            margin-top: 20px;
+        }
+        button {
+            background: #00ff88;
+            color: #1a1a2e;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #00cc6f;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+        .manual {
+            background: transparent;
+            color: #00ff88;
+            border: 2px solid #00ff88;
+        }
+        .manual:hover {
+            background: rgba(0, 255, 136, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧹 MindForge Startup</h1>
+        
+        <div class="status" id="status">
+            <strong>Initializing...</strong><br>
+            Checking localStorage...
+        </div>
+
+        <div class="countdown" id="countdown">3</div>
+
+        <div class="info">
+            <p><strong>What's happening?</strong></p>
+            <p>Clearing old localStorage to prevent "nana"/"charliek" switching.</p>
+            <p>You'll be redirected to a clean MindForge instance.</p>
+            <p>Use <strong>file-based storage</strong> to save your work!</p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <button onclick="redirectNow()">Launch Now</button>
+            <button class="manual" onclick="window.location.href='http://127.0.0.1:5174'">Skip Cleanup</button>
+        </div>
+    </div>
+
+    <script>
+        let countdown = 3;
+        const statusDiv = document.getElementById('status');
+        const countdownDiv = document.getElementById('countdown');
+
+        function updateStatus(message, isWarning = false) {
+            statusDiv.innerHTML = message;
+            statusDiv.className = 'status ' + (isWarning ? 'warning' : 'success');
+        }
+
+        function clearMindForgeStorage() {
+            const keysToRemove = [];
+            
+            // Find all MindForge-related keys
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && (key.includes('mindforge') || key.includes('osint'))) {
+                    keysToRemove.push(key);
+                }
+            }
+
+            if (keysToRemove.length === 0) {
+                updateStatus('✅ No localStorage found - starting fresh!');
+                return 0;
+            }
+
+            // Remove all found keys
+            keysToRemove.forEach(key => {
+                console.log(`Removing: ${key}`);
+                localStorage.removeItem(key);
+            });
+
+            updateStatus(`✅ Cleared ${keysToRemove.length} localStorage key(s):<br>` + 
+                        keysToRemove.map(k => `• ${k}`).join('<br>'));
+            
+            return keysToRemove.length;
+        }
+
+        function redirectNow() {
+            updateStatus('🚀 Launching MindForge...');
+            window.location.href = 'http://127.0.0.1:5174';
+        }
+
+        // Run cleanup immediately
+        const clearedCount = clearMindForgeStorage();
+        console.log(`Cleared ${clearedCount} localStorage keys`);
+
+        // Start countdown
+        const interval = setInterval(() => {
+            countdown--;
+            countdownDiv.textContent = countdown;
+            
+            if (countdown <= 0) {
+                clearInterval(interval);
+                countdownDiv.textContent = '🚀';
+                redirectNow();
+            }
+        }, 1000);
+    </script>
+</body>
+</html>

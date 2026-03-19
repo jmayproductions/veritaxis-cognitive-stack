@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "id": "project-1760513834514",
+    "name": "Untitled",
+    "description": "Quick save from toolbar",
+    "createdAt": "2025-10-15T08:46:39.943882",
+    "lastModified": "2025-10-15T08:53:11.009416",
+    "nodeCount": 3,
+    "edgeCount": 1,
+    "fenceCount": 0
+  },
+  "data": {
+    "nodes": [
+      {
+        "id": "financial_account-nytvnl4",
+        "type": "eventNode",
+        "position": {
+          "x": 38.600409037174046,
+          "y": 92.50740268069856
+        },
+        "data": {
+          "nodeId": "financial_account-nytvnl4",
+          "category": "financial_account",
+          "title": "Financial Account",
+          "summary": "Bank account, crypto wallet, or payment system",
+          "location": null,
+          "links": [],
+          "images": [],
+          "videos": [],
+          "audio": [],
+          "files": [],
+          "attributes": [
+            {
+              "label": "Account Type",
+              "value": "Unknown"
+            },
+            {
+              "label": "Institution",
+              "value": "TBD"
+            },
+            {
+              "label": "Status",
+              "value": "Active"
+            }
+          ],
+          "tags": [
+            "financial",
+            "account"
+          ],
+          "confidence": 0.5,
+          "forensicGallery": [],
+          "collapsed": false,
+          "timestamp": "2025-10-15T08:51:23.694Z"
+        },
+        "hidden": false
+      },
+      {
+        "id": "property-294rojx",
+        "type": "eventNode",
+        "position": {
+          "x": 376.43936154664334,
+          "y": 146.39578864130502
+        },
+        "data": {
+          "nodeId": "property-294rojx",
+          "category": "property",
+          "title": "Physical Property",
+          "summary": "Real estate, vehicle, or equipment",
+          "location": null,
+          "links": [],
+          "images": [],
+          "videos": [],
+          "audio": [],
+          "files": [],
+          "attributes": [
+            {
+              "label": "Property Type",
+              "value": "Unknown"
+            },
+            {
+              "label": "Owner",
+              "value": "TBD"
+            },
+            {
+              "label": "Value",
+              "value": "Unknown"
+            }
+          ],
+          "tags": [
+            "property",
+            "asset"
+          ],
+          "confidence": 0.5,
+          "forensicGallery": [],
+          "collapsed": false,
+          "timestamp": "2025-10-15T08:51:23.694Z"
+        },
+        "hidden": false
+      },
+      {
+        "id": "evidence_item-y8knm6m",
+        "type": "eventNode",
+        "position": {
+          "x": 160,
+          "y": -580
+        },
+        "data": {
+          "nodeId": "evidence_item-y8knm6m",
+          "category": "evidence_item",
+          "title": "Evidence Item",
+          "summary": "Forensic evidence or investigative material",
+          "timestamp": "2025-10-15T07:31:31.403Z",
+          "location": null,
+          "links": [],
+          "images": [],
+          "videos": [],
+          "audio": [],
+          "files": [],
+          "attributes": [
+            {
+              "label": "Evidence Type",
+              "value": "Unknown"
+            },
+            {
+              "label": "Chain of Custody",
+              "value": "TBD"
+            },
+            {
+              "label": "Status",
+              "value": "Active"
+            }
+          ],
+          "tags": [
+            "evidence",
+            "forensic"
+          ],
+          "confidence": 0.5,
+          "forensicGallery": [],
+          "collapsed": false
+        },
+        "hidden": false
+      }
+    ],
+    "edges": [
+      {
+        "id": "e-financial_account-nytvnl4-left-source-evidence_item-y8knm6m-bottom-target-1760513504334",
+        "source": "financial_account-nytvnl4",
+        "target": "evidence_item-y8knm6m",
+        "sourceHandle": "left-source",
+        "targetHandle": "bottom-target",
+        "type": "forensic",
+        "animated": false,
+        "style": {
+          "stroke": "#94a3b8",
+          "strokeWidth": 2
+        },
+        "label": "related",
+        "labelStyle": {
+          "fill": "#94a3b8",
+          "fontSize": 12,
+          "fontWeight": 600
+        },
+        "labelBgStyle": {
+          "fill": "rgba(15, 23, 42, 0.9)",
+          "fillOpacity": 0.9
+        },
+        "data": {
+          "relationshipType": "related",
+          "type": "info",
+          "strength": "weak",
+          "bidirectional": false,
+          "timestamp": "2025-10-15T07:31:44.334Z"
+        },
+        "hidden": false
+      }
+    ],
+    "fences": []
+  }
+}

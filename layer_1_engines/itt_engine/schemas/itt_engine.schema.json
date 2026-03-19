@@ -1,0 +1,382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/itt_engine.schema.json",
+  "title": "ITT++ Decision Engine Schema",
+  "description": "Canonical JSON Schema for ITT++ (If-This-Then-That Plus Plus) - Source of Truth for all implementations",
+  "type": "object",
+  "required": ["context", "rules", "signals", "result"],
+  "properties": {
+    "context": {
+      "$ref": "#/$defs/EvaluationContext"
+    },
+    "signals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Signal"
+      },
+      "minItems": 1,
+      "description": "Array of input signals extracted from raw data"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Rule"
+      },
+      "minItems": 1,
+      "description": "Array of rules to evaluate"
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Override"
+      },
+      "default": [],
+      "description": "Active overrides that can bypass normal rule evaluation"
+    },
+    "result": {
+      "$ref": "#/$defs/EngineResult",
+      "description": "Complete evaluation output with decisions and audit trail"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Signal": {
+      "title": "Signal",
+      "description": "A typed, named value extracted from input data. Signals are immutable within an evaluation.",
+      "type": "object",
+      "required": ["id", "value", "confidence"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for this signal (e.g., 'toxicity_score', 'user_reputation')",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_.]*$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "value": {
+          "description": "Actual data value. Can be any JSON type.",
+          "oneOf": [
+            { "type": "number" },
+            { "type": "string" },
+            { "type": "boolean" },
+            { "type": "array" },
+            { "type": "object" },
+            { "type": "null" }
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Certainty that this signal is accurate (0 = no confidence, 1 = absolute certainty)"
+        },
+        "source": {
+          "type": "string",
+          "description": "Origin of the signal (e.g., 'nlp_model', 'database', 'input', 'sensor')",
+          "maxLength": 128
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 timestamp when the signal was generated"
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "Condition": {
+      "title": "Condition",
+      "description": "A single testable assertion about a signal",
+      "type": "object",
+      "required": ["id", "operator", "signal_id"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for this condition within the rule",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "signal_id": {
+          "type": "string",
+          "description": "Reference to the signal to evaluate. Must match a Signal.id.",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_.]*$"
+        },
+        "operator": {
+          "type": "string",
+          "enum": ["eq", "neq", "gt", "gte", "lt", "lte", "in", "not_in", "exists"],
+          "description": "Comparison operator to apply. eq=equal, neq=not equal, gt=greater than, gte=greater than or equal, lt=less than, lte=less than or equal, in=value in array, not_in=value not in array, exists=signal is present"
+        },
+        "expected_value": {
+          "description": "Expected value or pattern to compare against. Type depends on operator.",
+          "oneOf": [
+            { "type": "number" },
+            { "type": "string" },
+            { "type": "boolean" },
+            { "type": "array" },
+            { "type": "object" },
+            { "type": "null" }
+          ]
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "default": 1,
+          "description": "Importance multiplier for this condition. Used for weighted confidence calculations."
+        },
+        "required": {
+          "type": "boolean",
+          "default": true,
+          "description": "If true, condition must be satisfied for rule to activate. If false, condition contributes to confidence but doesn't block activation."
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "Decision": {
+      "title": "Decision",
+      "description": "A resolved decision produced by the engine or proposed by a rule",
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Type of decision (e.g., 'allow', 'block', 'review', 'price', 'recommend')",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "payload": {
+          "type": "object",
+          "default": {},
+          "description": "Additional decision data (reason, metadata, domain-specific fields)",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "Rule": {
+      "title": "Rule",
+      "description": "A named, priority-tagged logical unit that evaluates conditions and proposes a decision if activated",
+      "type": "object",
+      "required": [
+        "id",
+        "conditions",
+        "decision",
+        "priority",
+        "confidence_floor"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for this rule. Must be unique across the rule set.",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "description": {
+          "type": "string",
+          "description": "Human-readable explanation of what this rule does",
+          "maxLength": 1024
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Condition"
+          },
+          "minItems": 1,
+          "description": "Array of conditions that must be satisfied for rule to activate"
+        },
+        "decision": {
+          "$ref": "#/$defs/Decision",
+          "description": "Decision to propose if rule activates"
+        },
+        "priority": {
+          "type": "integer",
+          "description": "Numeric rank. Higher = more important. Used for conflict resolution."
+        },
+        "priority_group": {
+          "type": "string",
+          "description": "Categorical tier (e.g., 'safety', 'compliance', 'ux', 'monetization'). Groups are compared before numeric priority.",
+          "maxLength": 64
+        },
+        "confidence_floor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Minimum confidence required for rule to activate. If computed confidence is below this, rule does not activate."
+        },
+        "allow_multi": {
+          "type": "boolean",
+          "default": false,
+          "description": "If true, this rule can co-exist with other activated rules (non-exclusive). If false, conflicts must be resolved."
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "Conflict": {
+      "title": "Conflict",
+      "description": "A detected conflict between multiple activated rules",
+      "type": "object",
+      "required": ["rule_ids", "strategy"],
+      "properties": {
+        "rule_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "description": "IDs of rules that are in conflict"
+        },
+        "strategy": {
+          "type": "string",
+          "enum": ["priority", "confidence", "override", "custom"],
+          "description": "Strategy used to resolve this conflict. priority=highest priority wins, confidence=highest confidence wins, override=manual override applied, custom=domain-specific logic"
+        },
+        "resolved_rule_id": {
+          "type": "string",
+          "description": "ID of the rule that won the conflict resolution"
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "Override": {
+      "title": "Override",
+      "description": "Mechanism to bypass normal rule evaluation and force a specific decision",
+      "type": "object",
+      "required": ["id", "target_rule_id", "reason", "active"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for this override",
+          "pattern": "^[a-zA-Z_][a-zA-Z0-9_-]*$",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "target_rule_id": {
+          "type": "string",
+          "description": "ID of the rule this override affects. Use '*' to override all rules.",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "description": "Mandatory explanation for why this override exists",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "active": {
+          "type": "boolean",
+          "description": "If false, override is disabled and has no effect"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 timestamp when override expires. If omitted, override never expires."
+        },
+        "authority": {
+          "type": "string",
+          "description": "Who or what created this override (e.g., 'admin@example.com', 'system', 'emergency_protocol')",
+          "maxLength": 256
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "EvaluationContext": {
+      "title": "EvaluationContext",
+      "description": "Metadata about the evaluation run",
+      "type": "object",
+      "required": ["run_id", "timestamp"],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "description": "Unique identifier for this evaluation run",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 timestamp when evaluation started"
+        },
+        "domain": {
+          "type": "string",
+          "description": "Domain or application context (e.g., 'moderation', 'pricing', 'recommendation')",
+          "maxLength": 64
+        },
+        "metadata": {
+          "type": "object",
+          "default": {},
+          "description": "Additional context (session_id, user_id, request_id, etc.)",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+
+    "EngineResult": {
+      "title": "EngineResult",
+      "description": "Complete output from an engine evaluation. Contains final decisions and full audit trail.",
+      "type": "object",
+      "required": ["decisions", "confidence", "audit"],
+      "properties": {
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Decision"
+          },
+          "description": "Final resolved decisions. May be empty if no rules activated or all were suppressed."
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Aggregate confidence score for the final decision set"
+        },
+        "audit": {
+          "type": "object",
+          "required": [
+            "rules_triggered",
+            "rules_suppressed",
+            "conflicts",
+            "overrides_applied"
+          ],
+          "properties": {
+            "rules_triggered": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "IDs of all rules that activated (before conflict resolution)"
+            },
+            "rules_suppressed": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "IDs of rules that activated but were suppressed due to conflicts or overrides"
+            },
+            "conflicts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Conflict"
+              },
+              "description": "All conflicts detected during evaluation"
+            },
+            "overrides_applied": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "IDs of overrides that were applied"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

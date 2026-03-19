@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>MindForge Data Backup Tool</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1e293b; color: #e2e8f0; }
+        button { padding: 10px 20px; margin: 10px; font-size: 16px; cursor: pointer; background: #3b82f6; color: white; border: none; border-radius: 5px; }
+        button:hover { background: #2563eb; }
+        pre { background: #0f172a; padding: 20px; border-radius: 5px; overflow-x: auto; }
+        .success { color: #22c55e; }
+        .warning { color: #eab308; }
+        .error { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <h1>ðŸš¨ MindForge OSINT - Data Backup Tool</h1>
+    <p class="warning">âš ï¸ Use this to extract and save your localStorage data</p>
+    
+    <button onclick="extractData()">ðŸ“¦ Extract Data</button>
+    <button onclick="downloadBackup()">ðŸ’¾ Download Backup</button>
+    <button onclick="showSummary()">ðŸ“Š Show Summary</button>
+    
+    <h2>Status:</h2>
+    <pre id="output">Click "Extract Data" to begin...</pre>
+    
+    <script>
+        let backupData = null;
+        
+        function extractData() {
+            const output = document.getElementById('output');
+            output.textContent = 'Extracting data from localStorage...\n\n';
+            
+            const data = {};
+            const keys = [
+                'mindforge-unified.storage',
+                'mindforge-unified.backups',
+                'mindforge-osint.projects',
+                'mindforge-osint.autosaves'
+            ];
+            
+            // Extract known keys
+            keys.forEach(key => {
+                const value = localStorage.getItem(key);
+                if (value) {
+                    try {
+                        data[key] = JSON.parse(value);
+                        output.textContent += 'âœ… Found: ' + key + '\n';
+                    } catch (e) {
+                        data[key] = value;
+                        output.textContent += 'âš ï¸ Found (raw): ' + key + '\n';
+                    }
+                }
+            });
+            
+            // Scan all keys
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if ((key.includes('mindforge') || key.includes('osint')) && !keys.includes(key)) {
+                    try {
+                        data[key] = JSON.parse(localStorage.getItem(key));
+                        output.textContent += 'âœ… Found: ' + key + '\n';
+                    } catch (e) {
+                        data[key] = localStorage.getItem(key);
+                        output.textContent += 'âš ï¸ Found (raw): ' + key + '\n';
+                    }
+                }
+            }
+            
+            // Add metadata
+            data._BACKUP_METADATA = {
+                timestamp: new Date().toISOString(),
+                totalKeys: Object.keys(data).length - 1,
+                url: window.location.href
+            };
+            
+            // Count nodes
+            if (data['mindforge-unified.storage']?.currentProject?.data?.nodes) {
+                const nodeCount = data['mindforge-unified.storage'].currentProject.data.nodes.length;
+                data._BACKUP_METADATA.nodeCount = nodeCount;
+                output.textContent += '\nâœ… Found ' + nodeCount + ' nodes in current project!\n';
+            }
+            
+            backupData = data;
+            output.textContent += '\nâœ… Extraction complete! Click "Download Backup" to save.\n';
+        }
+        
+        function downloadBackup() {
+            if (!backupData) {
+                alert('Please extract data first!');
+                return;
+            }
+            
+            const json = JSON.stringify(backupData, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'mindforge-backup-' + new Date().toISOString().replace(/:/g, '-') + '.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            document.getElementById('output').textContent = 'âœ… Backup downloaded successfully!';
+        }
+        
+        function showSummary() {
+            if (!backupData) {
+                alert('Please extract data first!');
+                return;
+            }
+            
+            const output = document.getElementById('output');
+            let summary = 'ðŸ“Š BACKUP SUMMARY\n';
+            summary += '==================\n\n';
+            summary += 'Timestamp: ' + backupData._BACKUP_METADATA.timestamp + '\n';
+            summary += 'Total Keys: ' + backupData._BACKUP_METADATA.totalKeys + '\n';
+            
+            if (backupData._BACKUP_METADATA.nodeCount) {
+                summary += 'Node Count: ' + backupData._BACKUP_METADATA.nodeCount + '\n';
+            }
+            
+            summary += '\nKeys Found:\n';
+            Object.keys(backupData).forEach(key => {
+                if (key !== '_BACKUP_METADATA') {
+                    summary += '  - ' + key + '\n';
+                    
+                    // Show node count for this key if available
+                    if (backupData[key]?.currentProject?.data?.nodes) {
+                        summary += '    Nodes: ' + backupData[key].currentProject.data.nodes.length + '\n';
+                    }
+                    if (Array.isArray(backupData[key]) && backupData[key][0]?.data?.nodes) {
+                        summary += '    Nodes: ' + backupData[key][0].data.nodes.length + '\n';
+                    }
+                }
+            });
+            
+            output.textContent = summary;
+        }
+    </script>
+</body>
+</html>

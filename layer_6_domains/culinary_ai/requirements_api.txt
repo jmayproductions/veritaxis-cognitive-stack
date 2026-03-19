@@ -1,0 +1,18 @@
+"""
+YES_CHEF API Requirements
+Install with: pip install -r requirements_api.txt
+"""
+
+# Core dependencies (already installed)
+# pydantic
+# dataclasses
+
+# API dependencies
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# Optional (for production)
+# gunicorn==21.2.0
+# python-jose[cryptography]==3.3.0  # For JWT auth
+# passlib[bcrypt]==1.7.4  # For password hashing

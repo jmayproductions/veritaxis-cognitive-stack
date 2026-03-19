@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🔍 Find Your Data</title>
+    <style>
+        body { 
+            font-family: 'Courier New', monospace; 
+            padding: 30px; 
+            background: #0f172a; 
+            color: #e2e8f0; 
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 { color: #ef4444; border-bottom: 2px solid #ef4444; padding-bottom: 10px; }
+        .warning { 
+            background: #7f1d1d; 
+            color: #fecaca; 
+            padding: 20px; 
+            border-radius: 8px; 
+            border-left: 4px solid #ef4444;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+        .step {
+            background: #1e293b;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #3b82f6;
+        }
+        .step strong { color: #22c55e; }
+        button {
+            padding: 15px 30px;
+            margin: 10px 5px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        button:hover { background: #2563eb; }
+        pre {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        .success { color: #22c55e; }
+        .error { color: #ef4444; }
+    </style>
+</head>
+<body>
+    <h1>🔍 MindForge Data Location Finder</h1>
+    
+    <div class="warning">
+        ⚠️ <strong>CRITICAL:</strong> The migration tool opened in a NEW browser window, which has EMPTY localStorage!<br>
+        Your data is in the ORIGINAL MindForge window at <strong>http://127.0.0.1:5175/</strong>
+    </div>
+
+    <h2>📋 Instructions to Find Your Data:</h2>
+
+    <div class="step">
+        <strong>STEP 1:</strong> Close this window
+    </div>
+
+    <div class="step">
+        <strong>STEP 2:</strong> Go back to your MindForge browser tab at:<br>
+        <code style="color: #22c55e; font-size: 18px;">http://127.0.0.1:5175/</code>
+    </div>
+
+    <div class="step">
+        <strong>STEP 3:</strong> In that SAME TAB, press <code style="color: #22c55e;">F12</code> to open Developer Tools
+    </div>
+
+    <div class="step">
+        <strong>STEP 4:</strong> Go to the <strong>Console</strong> tab
+    </div>
+
+    <div class="step">
+        <strong>STEP 5:</strong> Paste this command and press Enter:
+        <pre>
+// Check where your data is
+console.log('=== CHECKING LOCALHOST:5175 STORAGE ===');
+const unified = localStorage.getItem('mindforge-unified.storage');
+if (unified) {
+    const data = JSON.parse(unified);
+    console.log('✅ FOUND DATA!');
+    console.log('Nodes:', data?.currentProject?.data?.nodes?.length);
+    console.log('Project:', data?.currentProject?.name);
+} else {
+    console.log('❌ No data in unified storage');
+}
+
+const projects = localStorage.getItem('mindforge-osint.projects');
+if (projects) {
+    const data = JSON.parse(projects);
+    console.log('✅ FOUND PROJECTS!');
+    console.log('Count:', data.length);
+} else {
+    console.log('❌ No data in project storage');
+}
+
+// List ALL localStorage keys
+console.log('\n=== ALL LOCALSTORAGE KEYS ===');
+for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    console.log(`${i + 1}. ${key}`);
+}
+        </pre>
+    </div>
+
+    <div class="step">
+        <strong>STEP 6:</strong> If you see "✅ FOUND DATA!", continue below. If not, your data may have been cleared.
+    </div>
+
+    <h2>🚨 If No Data Found:</h2>
+    
+    <div class="step">
+        Check if MindForge is open in a DIFFERENT browser (Chrome vs Edge vs Firefox)
+    </div>
+
+    <div class="step">
+        Check if you have multiple browser windows/profiles open
+    </div>
+
+    <div class="step">
+        Check if the port is different (5173, 5174, 5175, etc.)
+    </div>
+
+    <h2>💾 Quick Backup Command (Run in MindForge Console):</h2>
+    
+    <pre id="backupCode">
+// Run this in the MindForge tab console (F12)
+const backup = {};
+for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    try {
+        backup[key] = JSON.parse(localStorage.getItem(key));
+    } catch (e) {
+        backup[key] = localStorage.getItem(key);
+    }
+}
+console.log('Backup ready:', backup);
+console.log('Download this:', JSON.stringify(backup, null, 2));
+
+// Copy the output and save to a file!
+    </pre>
+
+    <button onclick="window.location.href='http://127.0.0.1:5175/'">
+        🚀 Open MindForge (Correct Window)
+    </button>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "itt-engine-ts",
+  "version": "1.0.0",
+  "description": "ITT++ (If-This-Then-That Plus Plus) - Production-grade conditional reasoning engine in TypeScript",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "example": "ts-node examples/basicUsage.ts",
+    "test": "echo \"Tests not yet implemented\" && exit 0",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "decision-engine",
+    "rules-engine",
+    "conditional-logic",
+    "policy-enforcement",
+    "moderation",
+    "pricing"
+  ],
+  "author": "ITT++ Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ]
+}

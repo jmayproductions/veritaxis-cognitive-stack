@@ -1,0 +1,32 @@
+{
+  "drill_id": "dr_drill_20260128_212906",
+  "started_at": "2026-01-28T21:29:06.525381",
+  "objectives": {
+    "rto_hours": 4,
+    "rpo_hours": 1,
+    "rto_description": "System must be recovered within 4 hours",
+    "rpo_description": "Maximum 1 hours of data loss acceptable",
+    "critical": true
+  },
+  "tests": [
+    {
+      "test": "backup_availability",
+      "passed": true,
+      "backup_id": "backup_BackupType.FULL_20260128_212906.tar.gz"
+    },
+    {
+      "test": "backup_integrity",
+      "passed": true
+    },
+    {
+      "test": "restore_simulation",
+      "passed": true,
+      "duration_seconds": 0.000503
+    }
+  ],
+  "rto_met": true,
+  "overall_success": true,
+  "estimated_recovery_time_hours": 1.3972222222222221e-07,
+  "completed_at": "2026-01-28T21:29:06.526886",
+  "total_duration_seconds": 0.001505
+}

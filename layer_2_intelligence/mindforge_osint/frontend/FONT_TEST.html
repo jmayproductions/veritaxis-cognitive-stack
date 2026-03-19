@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SVG Font Test</title>
+</head>
+<body style="background: #1e293b; padding: 40px;">
+    <h1 style="color: white;">SVG Font Family Test</h1>
+    
+    <svg width="1000" height="600" style="border: 1px solid #444;">
+        <!-- Inter (Default) -->
+        <text x="50" y="50" fill="white" font-size="24" font-family="Inter, system-ui, sans-serif">
+            Inter (Default): The quick brown fox
+        </text>
+        
+        <!-- Arial -->
+        <text x="50" y="90" fill="white" font-size="24" font-family="Arial, sans-serif">
+            Arial: The quick brown fox
+        </text>
+        
+        <!-- Courier New -->
+        <text x="50" y="130" fill="white" font-size="24" font-family="'Courier New', monospace">
+            Courier New: The quick brown fox
+        </text>
+        
+        <!-- Georgia -->
+        <text x="50" y="170" fill="white" font-size="24" font-family="Georgia, serif">
+            Georgia: The quick brown fox
+        </text>
+        
+        <!-- Times New Roman -->
+        <text x="50" y="210" fill="white" font-size="24" font-family="'Times New Roman', serif">
+            Times New Roman: The quick brown fox
+        </text>
+        
+        <!-- Verdana -->
+        <text x="50" y="250" fill="white" font-size="24" font-family="Verdana, sans-serif">
+            Verdana: The quick brown fox
+        </text>
+        
+        <!-- Trebuchet MS -->
+        <text x="50" y="290" fill="white" font-size="24" font-family="'Trebuchet MS', sans-serif">
+            Trebuchet MS: The quick brown fox
+        </text>
+        
+        <!-- Impact -->
+        <text x="50" y="330" fill="white" font-size="24" font-family="Impact, fantasy">
+            Impact: The quick brown fox
+        </text>
+        
+        <!-- Comic Sans -->
+        <text x="50" y="370" fill="white" font-size="24" font-family="'Comic Sans MS', cursive">
+            Comic Sans: The quick brown fox
+        </text>
+        
+        <!-- With inline style -->
+        <text x="50" y="450" fill="yellow" font-size="32" style="font-family: 'Courier New', monospace; font-weight: bold;">
+            STYLE TEST: Courier New Bold
+        </text>
+        
+        <text x="50" y="490" fill="lime" font-size="32" style="font-family: Impact, fantasy;">
+            STYLE TEST: Impact
+        </text>
+        
+        <text x="50" y="530" fill="cyan" font-size="32" style="font-family: Georgia, serif; font-style: italic;">
+            STYLE TEST: Georgia Italic
+        </text>
+    </svg>
+    
+    <div style="color: white; margin-top: 20px;">
+        <p>If all fonts look the same, there's a browser/system issue.</p>
+        <p>If fonts look different here but not in the app, there's a CSS conflict.</p>
+    </div>
+</body>
+</html>

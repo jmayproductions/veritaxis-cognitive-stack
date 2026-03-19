@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  mayskull-api:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    image: mayskull-core:latest
+    container_name: mayskull_core
+    volumes:
+      - ./config:/app/config
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+    environment:
+      - MAYSKULL_ENV=production
+      - MAYSKULL_CONFIG=/app/config/mayskull.yaml
+    healthcheck:
+      test: ["CMD", "mayskull", "info"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

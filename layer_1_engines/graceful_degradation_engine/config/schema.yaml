@@ -1,0 +1,65 @@
+# Graceful Degradation Engine - YAML Schema
+# This defines the canonical structure for policy configuration files.
+# Use this as a reference when editing policies.yaml
+
+engine:
+  # Core engine behavior
+  cooldown_seconds: int           # Time to wait before re-evaluating after degradation
+  recovery_threshold: int         # Number of successful checks before recovery
+  max_strategies_per_request: int # Maximum cascading degradations allowed
+  default_fail_mode: string       # "fail_open" or "fail_secure"
+
+thresholds:
+  # System health thresholds (trigger degradation when exceeded)
+  latency_p95_ms: int            # 95th percentile latency threshold
+  latency_p99_ms: int            # 99th percentile latency threshold
+  error_rate: float              # Error rate threshold (0.0-1.0)
+  cost_per_request_usd: float    # Per-request cost limit
+  monthly_cost_usd: float        # Monthly cost budget
+  queue_depth: int               # Maximum queue depth
+  cpu_utilization: float         # CPU utilization threshold (0.0-1.0)
+  memory_utilization: float      # Memory utilization threshold (0.0-1.0)
+
+strategies:
+  # List of degradation strategies with priority and conditions
+  - name: string                 # Strategy identifier (must match StrategyType enum)
+    enabled: bool                # Whether strategy is active
+    weight: float                # Priority weight (higher = higher priority)
+    min_severity: int            # Minimum severity level to trigger (0-4)
+    max_severity: int            # Maximum severity level to apply (0-4)
+    conditions:                  # Optional conditions for activation
+      failure_classes: [string]  # List of failure classes that trigger this
+      subscription_tiers: [string] # List of tiers this applies to
+    metadata:                    # Strategy-specific configuration
+      fallback_model: string     # For model_switch_fallback
+      cache_ttl_seconds: int     # For cache_stale
+      truncate_percentage: float # For context_truncate
+
+circuit_breakers:
+  # Circuit breaker configuration per failure class
+  <failure_class>:
+    threshold: int               # Failures before opening
+    timeout_seconds: int         # Time before attempting recovery
+    half_open_max_requests: int  # Max requests in half-open state
+
+overrides:
+  # Global and tenant-specific overrides
+  global:
+    disable_strategies: [string] # Strategies to disable globally
+    force_strategy: string       # Force specific strategy (emergency)
+    maintenance_mode: bool       # Enable maintenance mode
+  
+  tenants:
+    # Per-tenant overrides (key = tenant_id)
+    <tenant_id>:
+      max_cost_usd: float        # Override cost limit
+      force_strategy: string     # Force strategy for tenant
+      disable_strategies: [string] # Disable strategies for tenant
+      subscription_tier: string  # Override subscription tier
+
+observability:
+  # Logging and metrics configuration
+  audit_enabled: bool            # Enable audit logging
+  metrics_enabled: bool          # Enable metrics collection
+  log_level: string              # "debug", "info", "warn", "error"
+  sample_rate: float             # Sampling rate for traces (0.0-1.0)

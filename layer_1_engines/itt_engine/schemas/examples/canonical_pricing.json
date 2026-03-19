@@ -1,0 +1,199 @@
+{
+  "$schema": "https://example.com/itt_engine.schema.json",
+  "context": {
+    "run_id": "run-pricing-001",
+    "timestamp": "2026-01-05T10:15:00Z",
+    "domain": "pricing",
+    "metadata": {
+      "product_id": "prod_premium_001",
+      "customer_tier": "enterprise"
+    }
+  },
+  "signals": [
+    {
+      "id": "market_demand",
+      "value": 0.85,
+      "confidence": 0.92,
+      "source": "analytics_engine",
+      "timestamp": "2026-01-05T10:15:00Z"
+    },
+    {
+      "id": "customer_lifetime_value",
+      "value": 125000,
+      "confidence": 1.0,
+      "source": "crm_database",
+      "timestamp": "2026-01-05T10:15:00Z"
+    },
+    {
+      "id": "inventory_level",
+      "value": 0.15,
+      "confidence": 1.0,
+      "source": "inventory_system",
+      "timestamp": "2026-01-05T10:15:00Z"
+    },
+    {
+      "id": "competitor_price",
+      "value": 99.99,
+      "confidence": 0.88,
+      "source": "price_intelligence",
+      "timestamp": "2026-01-05T10:15:00Z"
+    }
+  ],
+  "rules": [
+    {
+      "id": "surge_pricing_high_demand",
+      "description": "Apply surge pricing when demand is high",
+      "conditions": [
+        {
+          "id": "demand_check",
+          "signal_id": "market_demand",
+          "operator": "gte",
+          "expected_value": 0.8,
+          "weight": 1.0,
+          "required": true
+        }
+      ],
+      "decision": {
+        "type": "price",
+        "payload": {
+          "base_price": 100.00,
+          "multiplier": 1.5,
+          "final_price": 150.00,
+          "reason": "high_demand_surge"
+        }
+      },
+      "priority": 100,
+      "priority_group": "monetization",
+      "confidence_floor": 0.85,
+      "allow_multi": false
+    },
+    {
+      "id": "vip_customer_discount",
+      "description": "Apply discount for high-value customers",
+      "conditions": [
+        {
+          "id": "ltv_check",
+          "signal_id": "customer_lifetime_value",
+          "operator": "gte",
+          "expected_value": 100000,
+          "weight": 1.0,
+          "required": true
+        }
+      ],
+      "decision": {
+        "type": "price",
+        "payload": {
+          "base_price": 100.00,
+          "discount": 0.20,
+          "final_price": 80.00,
+          "reason": "vip_loyalty_discount"
+        }
+      },
+      "priority": 90,
+      "priority_group": "ux",
+      "confidence_floor": 0.9,
+      "allow_multi": false
+    },
+    {
+      "id": "low_inventory_premium",
+      "description": "Increase price when inventory is low",
+      "conditions": [
+        {
+          "id": "inventory_check",
+          "signal_id": "inventory_level",
+          "operator": "lte",
+          "expected_value": 0.2,
+          "weight": 1.0,
+          "required": true
+        }
+      ],
+      "decision": {
+        "type": "price",
+        "payload": {
+          "base_price": 100.00,
+          "multiplier": 1.3,
+          "final_price": 130.00,
+          "reason": "low_inventory_scarcity"
+        }
+      },
+      "priority": 80,
+      "priority_group": "monetization",
+      "confidence_floor": 0.95,
+      "allow_multi": false
+    },
+    {
+      "id": "match_competitor_price",
+      "description": "Match competitor pricing for competitive parity",
+      "conditions": [
+        {
+          "id": "comp_price_exists",
+          "signal_id": "competitor_price",
+          "operator": "exists",
+          "weight": 1.0,
+          "required": true
+        },
+        {
+          "id": "comp_price_lower",
+          "signal_id": "competitor_price",
+          "operator": "lt",
+          "expected_value": 100.00,
+          "weight": 0.8,
+          "required": false
+        }
+      ],
+      "decision": {
+        "type": "price",
+        "payload": {
+          "base_price": 100.00,
+          "final_price": 99.99,
+          "reason": "competitive_match"
+        }
+      },
+      "priority": 60,
+      "priority_group": "monetization",
+      "confidence_floor": 0.7,
+      "allow_multi": false
+    }
+  ],
+  "overrides": [],
+  "result": {
+    "decisions": [
+      {
+        "type": "price",
+        "payload": {
+          "base_price": 100.00,
+          "multiplier": 1.5,
+          "final_price": 150.00,
+          "reason": "high_demand_surge"
+        }
+      }
+    ],
+    "confidence": 0.92,
+    "audit": {
+      "rules_triggered": [
+        "surge_pricing_high_demand",
+        "vip_customer_discount",
+        "low_inventory_premium",
+        "match_competitor_price"
+      ],
+      "rules_suppressed": [
+        "vip_customer_discount",
+        "low_inventory_premium",
+        "match_competitor_price"
+      ],
+      "conflicts": [
+        {
+          "rule_ids": [
+            "surge_pricing_high_demand",
+            "vip_customer_discount",
+            "low_inventory_premium",
+            "match_competitor_price"
+          ],
+          "strategy": "priority",
+          "resolved_rule_id": "surge_pricing_high_demand"
+        }
+      ],
+      "overrides_applied": []
+    }
+  }
+}

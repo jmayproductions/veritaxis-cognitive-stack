@@ -1,0 +1,242 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   MINDFORGE OSINT - THEMEFORGE EXPANSION
+   Dual-mode forensic interface: Intel Noir (dark) + Dossier Grey (light)
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* CSS Custom Properties for Theme Variables */
+:root {
+  /* Default to Intel Noir (Dark) */
+  --bg: #0E1118;
+  --panel: #141820;
+  --grid: #1B2230;
+  --text: #E4E8EE;
+  --text-muted: #9CA3AF;
+  --accent: #64D2FF;
+  --accent2: #FF4F81;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: rgba(100, 210, 255, 0.3);
+  --overlay: none;
+}
+
+/* Dossier Grey (Light) Theme */
+[data-theme="light"] {
+  --bg: #E7E6E1;
+  --panel: #F1F0EC;
+  --grid: #C8C6BE;
+  --text: #1A1A1A;
+  --text-muted: #6B7280;
+  --accent: #005A7A;
+  --accent2: #8A0033;
+  --border: rgba(0, 0, 0, 0.1);
+  --shadow: rgba(0, 0, 0, 0.15);
+  --overlay: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000' fill-opacity='0.02'%3E%3Ccircle cx='7' cy='7' r='1'/%3E%3Ccircle cx='13' cy='13' r='1'/%3E%3Ccircle cx='25' cy='25' r='1'/%3E%3Ccircle cx='31' cy='31' r='1'/%3E%3Ccircle cx='37' cy='37' r='1'/%3E%3Ccircle cx='43' cy='43' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Global Body Styling */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  position: relative;
+}
+
+/* Paper Grain Texture Overlay (Light Mode Only) */
+[data-theme="light"] body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: var(--overlay);
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Theme-aware Panel Backgrounds */
+.theme-panel {
+  background-color: var(--panel);
+  border-color: var(--border);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+/* Theme-aware Text Colors */
+.theme-text {
+  color: var(--text);
+  transition: color 0.4s ease;
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+  transition: color 0.4s ease;
+}
+
+/* Theme-aware Accent Colors */
+.theme-accent {
+  color: var(--accent);
+  transition: color 0.4s ease;
+}
+
+.theme-accent-bg {
+  background-color: var(--accent);
+  transition: background-color 0.4s ease;
+}
+
+.theme-accent2 {
+  color: var(--accent2);
+  transition: color 0.4s ease;
+}
+
+/* Theme-aware Borders */
+.theme-border {
+  border-color: var(--border);
+  transition: border-color 0.4s ease;
+}
+
+/* Intel Noir (Dark) Specific Styles */
+[data-theme="dark"] .noir-glow {
+  box-shadow: 0 0 20px var(--shadow), 0 0 40px rgba(100, 210, 255, 0.1);
+}
+
+[data-theme="dark"] .noir-panel {
+  background: linear-gradient(135deg, var(--panel) 0%, rgba(20, 24, 32, 0.9) 100%);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+
+[data-theme="dark"] .noir-text-glow {
+  text-shadow: 0 0 10px var(--accent);
+}
+
+/* Dossier Grey (Light) Specific Styles */
+[data-theme="light"] .dossier-emboss {
+  box-shadow: 
+    0 2px 8px var(--shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .dossier-panel {
+  background: linear-gradient(135deg, var(--panel) 0%, #F8F7F3 100%);
+  border: 1px solid var(--border);
+}
+
+[data-theme="light"] .dossier-inset {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Animated Theme Transitions */
+.theme-transition {
+  transition: all 0.4s ease;
+}
+
+.theme-fade-in {
+  animation: themeFade 0.4s ease-in-out;
+}
+
+/* Layout Preset Button Styling */
+.layout-button-active {
+  background-color: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 15px var(--accent);
+}
+
+[data-theme="light"] .layout-button-active {
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+/* Node Card Theme Integration */
+.node-card {
+  background-color: var(--panel);
+  border-color: var(--border);
+  color: var(--text);
+  transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .node-card:hover {
+  box-shadow: 0 0 20px var(--shadow);
+  border-color: var(--accent);
+}
+
+[data-theme="light"] .node-card:hover {
+  box-shadow: 0 4px 12px var(--shadow);
+  transform: translateY(-2px);
+}
+
+/* ReactFlow Graph Styling */
+.react-flow__background {
+  background-color: var(--grid);
+  transition: background-color 0.4s ease;
+}
+
+.react-flow__edge-path {
+  stroke: var(--accent);
+  transition: stroke 0.4s ease;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--accent2);
+}
+
+/* Dropdown Z-index Fix */
+.dropdown-menu {
+  position: absolute;
+  z-index: 9999 !important;
+}
+
+/* Scrollbar Theming */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--panel);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent2);
+}
+
+/* Animation Keyframes */
+@keyframes themeFade {
+  0% { opacity: 0.8; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+@keyframes glowPulse {
+  0% { box-shadow: 0 0 20px var(--shadow); }
+  100% { box-shadow: 0 0 30px var(--shadow); }
+}
+
+/* Utility Classes */
+.theme-animation {
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+/* High contrast mode for accessibility */
+@media (prefers-contrast: high) {
+  :root {
+    --border: rgba(255, 255, 255, 0.2);
+  }
+  
+  [data-theme="light"] {
+    --border: rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

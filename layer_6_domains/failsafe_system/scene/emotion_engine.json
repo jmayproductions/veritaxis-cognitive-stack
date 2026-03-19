@@ -1,0 +1,94 @@
+{
+  "module_name": "EmotionEngine",
+  "version": "2.0",
+  "type": "emotion_driven_reactivity",
+  "description": "Emotion tracking, blending, and reactive systems with memory decay",
+  
+  "emotion_reactivity": {
+    "enabled": true,
+    "emotion_tags": ["confidence", "flirt", "dominance", "joy", "focus"],
+    "pose_variants": {
+      "confidence": "chest_lifted_head_high",
+      "flirt": "side_glance_hip_arc",
+      "dominance": "slow_core_swing_locked_eye",
+      "joy": "bounce_step_expressive_hand",
+      "focus": "centered_still_intense_gaze"
+    },
+    "fx_variants": {
+      "confidence": "subtle_shoulder_rimlight",
+      "flirt": "eye_shimmer_flicker",
+      "dominance": "chroma_bloom_behind_silhouette",
+      "joy": "pulse_wide_aura_every_4_frames"
+    },
+    "transition_rule": "trigger_on_expression_change_plus_pose_snap_within_2_frames"
+  },
+  
+  "emotion_swell_curves": {
+    "enabled": true,
+    "emotion_sequence": ["joy", "focus", "flirt", "dominance"],
+    "curve_type": "cubic_spline",
+    "intensity_map": {
+      "joy": [0.3, 0.5, 0.7],
+      "focus": [0.6, 0.7, 0.4],
+      "flirt": [0.4, 0.7, 0.9],
+      "dominance": [0.5, 0.8, 1.0]
+    },
+    "frame_buckets": ["0-10", "11-20", "21-32"],
+    "trigger_linked_effects": ["fx_style", "facial_expression", "light_color_shift"],
+    "crossfade_policy": "smooth_with_bias_toward_rising_emotion"
+  },
+  
+  "emotion_blending_layer": {
+    "enabled": true,
+    "blend_type": "pose_weighted_plus_fx_fade",
+    "blend_curve": "ease_out_back",
+    "examples": {
+      "joy_plus_dominance": {
+        "pose_ratio": 0.4,
+        "fx": ["halo_bloom", "pulse_ring"],
+        "lighting_shift": "warm_backlight_plus_cool_rim"
+      },
+      "focus_plus_flirt": {
+        "pose_ratio": 0.6,
+        "fx": ["shimmer_line", "slow_trail"],
+        "lighting_shift": "top_fill_plus_bounce"
+      }
+    },
+    "emotion_decay_factor": 0.15
+  },
+  
+  "emotion_memory_engine": {
+    "enabled": true,
+    "track_emotion_per_frame": true,
+    "memory_decay": 0.25,
+    "emotion_reinforcement_rules": {
+      "if_emotion_flirt_for_gt_24_frames": "boost_joy_tendency",
+      "if_emotion_drops_rapidly": "trigger_focus_fallback_pose"
+    },
+    "output_metrics": ["emotion_curve", "dominance_peaks", "fluctuation_index"]
+  },
+  
+  "emotion_lighting_hooks": {
+    "enabled": true,
+    "mappings": {
+      "flirt": "warm_rimlight",
+      "joy": "top_bounce_fill",
+      "dominance": "backlit_edge_glow",
+      "focus": "spot_contrast"
+    },
+    "intensity_range": [0.2, 1.0],
+    "color_shift_allowed": false,
+    "failsafe_on_conflict": "mute_lighting"
+  },
+  
+  "expression_priority_routing": {
+    "emotion_stack": ["flirt", "joy", "focus", "dominance"],
+    "dominance_rules": {
+      "flirt_gt_joy": true,
+      "focus_overrides_flirt": false
+    },
+    "pose_influence_weight": 0.3,
+    "face_reactivity_weight": 0.7,
+    "transition_curve": "ease_out_with_rebound"
+  }
+}

@@ -1,0 +1,39 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - ConfigMap
+# ═══════════════════════════════════════════════════════════════════════════════
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: stier-config
+  namespace: s-tier-llm
+data:
+  S_TIER_ENV: "production"
+  LOG_LEVEL: "info"
+  LOG_FORMAT: "json"
+  
+  # Database connections
+  REDIS_HOST: "redis-service"
+  REDIS_PORT: "6379"
+  POSTGRES_HOST: "postgres-service"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "stier_llm"
+  
+  # API configuration
+  API_HOST: "0.0.0.0"
+  API_PORT: "8000"
+  API_WORKERS: "4"
+  
+  # Cache settings
+  CACHE_ENABLED: "true"
+  CACHE_TTL: "3600"
+  
+  # Observability
+  PROMETHEUS_ENABLED: "true"
+  PROMETHEUS_PORT: "9090"
+  
+  # Safety features
+  ENABLE_INJECTION_DETECTION: "true"
+  ENABLE_PII_DETECTION: "true"
+  ENABLE_CONTENT_MODERATION: "true"
+  ENABLE_AUDIT_LOGGING: "true"

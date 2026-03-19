@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🔧 MindForge Data Migration Tool</title>
+    <style>
+        body { 
+            font-family: 'Courier New', monospace; 
+            padding: 30px; 
+            background: #0f172a; 
+            color: #e2e8f0; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 { color: #22c55e; border-bottom: 2px solid #22c55e; padding-bottom: 10px; }
+        h2 { color: #3b82f6; margin-top: 30px; }
+        button { 
+            padding: 15px 30px; 
+            margin: 10px 5px; 
+            font-size: 16px; 
+            cursor: pointer; 
+            background: #3b82f6; 
+            color: white; 
+            border: none; 
+            border-radius: 8px; 
+            font-weight: bold;
+        }
+        button:hover { background: #2563eb; transform: scale(1.05); }
+        button.danger { background: #ef4444; }
+        button.danger:hover { background: #dc2626; }
+        button.success { background: #22c55e; }
+        button.success:hover { background: #16a34a; }
+        pre { 
+            background: #1e293b; 
+            padding: 20px; 
+            border-radius: 8px; 
+            overflow-x: auto; 
+            border-left: 4px solid #3b82f6;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .success { color: #22c55e; font-weight: bold; }
+        .warning { color: #eab308; font-weight: bold; }
+        .error { color: #ef4444; font-weight: bold; }
+        .info { color: #3b82f6; }
+        .box {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 2px solid #334155;
+        }
+        .step {
+            background: #334155;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #22c55e;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 MindForge OSINT - Data Migration & Recovery Tool</h1>
+    
+    <div class="box">
+        <h2>📊 Current Status</h2>
+        <pre id="status">Checking localStorage...</pre>
+    </div>
+
+    <div class="box">
+        <h2>🔧 Actions</h2>
+        <button class="success" onclick="checkData()">🔍 Check Storage</button>
+        <button class="success" onclick="migrateData()">🔄 Migrate to Project Manager</button>
+        <button onclick="downloadBackup()">💾 Download Full Backup</button>
+        <button class="danger" onclick="viewRawData()">👁️ View Raw Data</button>
+    </div>
+
+    <div class="box">
+        <h2>📝 Migration Log</h2>
+        <pre id="log">Ready to migrate data...</pre>
+    </div>
+
+    <script>
+        function log(message, type = 'info') {
+            const logEl = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            const colors = {
+                success: '#22c55e',
+                warning: '#eab308',
+                error: '#ef4444',
+                info: '#3b82f6'
+            };
+            logEl.innerHTML += `<span style="color: ${colors[type]}">[${timestamp}] ${message}</span>\n`;
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        function checkData() {
+            log('🔍 Checking localStorage...', 'info');
+            
+            const unifiedKey = 'mindforge-unified.storage';
+            const projectsKey = 'mindforge-osint.projects';
+            
+            const unified = localStorage.getItem(unifiedKey);
+            const projects = localStorage.getItem(projectsKey);
+            
+            const statusEl = document.getElementById('status');
+            let status = '';
+            
+            // Check unified storage
+            if (unified) {
+                try {
+                    const data = JSON.parse(unified);
+                    const nodeCount = data?.currentProject?.data?.nodes?.length || 0;
+                    const edgeCount = data?.currentProject?.data?.edges?.length || 0;
+                    const fenceCount = data?.currentProject?.data?.fences?.length || 0;
+                    
+                    status += `✅ UNIFIED STORAGE FOUND\n`;
+                    status += `   Key: ${unifiedKey}\n`;
+                    status += `   Project: ${data?.currentProject?.name || 'Unnamed'}\n`;
+                    status += `   Nodes: ${nodeCount}\n`;
+                    status += `   Edges: ${edgeCount}\n`;
+                    status += `   Fences: ${fenceCount}\n`;
+                    status += `   Last Modified: ${data?.currentProject?.lastModified || 'Unknown'}\n\n`;
+                    
+                    log(`✅ Found unified storage with ${nodeCount} nodes!`, 'success');
+                } catch (e) {
+                    status += `⚠️ Unified storage exists but can't parse: ${e.message}\n\n`;
+                    log(`⚠️ Error parsing unified storage: ${e.message}`, 'warning');
+                }
+            } else {
+                status += `❌ NO UNIFIED STORAGE FOUND\n\n`;
+                log('❌ No unified storage found', 'error');
+            }
+            
+            // Check project manager storage
+            if (projects) {
+                try {
+                    const data = JSON.parse(projects);
+                    const projectCount = Array.isArray(data) ? data.length : 0;
+                    
+                    status += `✅ PROJECT MANAGER STORAGE FOUND\n`;
+                    status += `   Key: ${projectsKey}\n`;
+                    status += `   Projects: ${projectCount}\n`;
+                    
+                    if (projectCount > 0) {
+                        data.forEach((p, i) => {
+                            status += `   [${i + 1}] ${p.name} - ${p.nodeCount || 0} nodes\n`;
+                        });
+                    }
+                    
+                    log(`✅ Found project manager with ${projectCount} projects`, 'success');
+                } catch (e) {
+                    status += `⚠️ Project storage exists but can't parse: ${e.message}\n`;
+                    log(`⚠️ Error parsing project storage: ${e.message}`, 'warning');
+                }
+            } else {
+                status += `❌ NO PROJECT MANAGER STORAGE (This is why it shows empty!)\n`;
+                log('❌ No project manager storage - this is the problem!', 'warning');
+            }
+            
+            statusEl.textContent = status;
+        }
+
+        function migrateData() {
+            log('🔄 Starting migration...', 'info');
+            
+            const unifiedKey = 'mindforge-unified.storage';
+            const projectsKey = 'mindforge-osint.projects';
+            
+            const unified = localStorage.getItem(unifiedKey);
+            if (!unified) {
+                log('❌ No unified storage found to migrate!', 'error');
+                alert('❌ No data found in unified storage!');
+                return;
+            }
+            
+            try {
+                const unifiedData = JSON.parse(unified);
+                const currentProject = unifiedData.currentProject;
+                
+                if (!currentProject) {
+                    log('❌ No current project in unified storage!', 'error');
+                    alert('❌ No current project found!');
+                    return;
+                }
+                
+                log(`📦 Found project: ${currentProject.name}`, 'info');
+                log(`📊 Nodes: ${currentProject.data.nodes.length}`, 'info');
+                log(`📊 Edges: ${currentProject.data.edges.length}`, 'info');
+                log(`📊 Fences: ${currentProject.data.fences?.length || 0}`, 'info');
+                
+                // Create project manager format
+                const projectId = currentProject.id || `project-${Date.now()}`;
+                const now = new Date().toISOString();
+                
+                const newProject = {
+                    id: projectId,
+                    name: currentProject.name || 'Recovered Project',
+                    description: currentProject.description || 'Migrated from unified storage',
+                    createdAt: currentProject.createdAt || now,
+                    lastModified: now,
+                    nodeCount: currentProject.data.nodes.length,
+                    edgeCount: currentProject.data.edges.length,
+                    data: currentProject.data
+                };
+                
+                // Get existing projects or create new array
+                let existingProjects = [];
+                const existing = localStorage.getItem(projectsKey);
+                if (existing) {
+                    try {
+                        existingProjects = JSON.parse(existing);
+                        if (!Array.isArray(existingProjects)) {
+                            existingProjects = [];
+                        }
+                    } catch (e) {
+                        log(`⚠️ Couldn't parse existing projects, creating new: ${e.message}`, 'warning');
+                        existingProjects = [];
+                    }
+                }
+                
+                // Check if project already exists
+                const existingIndex = existingProjects.findIndex(p => p.id === projectId);
+                if (existingIndex >= 0) {
+                    log(`🔄 Updating existing project at index ${existingIndex}`, 'info');
+                    existingProjects[existingIndex] = newProject;
+                } else {
+                    log(`➕ Adding new project`, 'info');
+                    existingProjects.push(newProject);
+                }
+                
+                // Save to project manager storage
+                localStorage.setItem(projectsKey, JSON.stringify(existingProjects));
+                
+                log(`✅ Migration complete!`, 'success');
+                log(`✅ Saved to ${projectsKey}`, 'success');
+                log(`✅ Project ID: ${projectId}`, 'success');
+                
+                alert(`✅ Migration Successful!\n\n` +
+                      `Project: ${newProject.name}\n` +
+                      `Nodes: ${newProject.nodeCount}\n` +
+                      `Edges: ${newProject.edgeCount}\n\n` +
+                      `Reload the page to see your project in the file manager!`);
+                
+                // Auto-check after migration
+                setTimeout(() => checkData(), 500);
+                
+            } catch (e) {
+                log(`❌ Migration failed: ${e.message}`, 'error');
+                log(`Stack: ${e.stack}`, 'error');
+                alert(`❌ Migration failed: ${e.message}`);
+            }
+        }
+
+        function downloadBackup() {
+            log('💾 Creating backup...', 'info');
+            
+            const backup = {};
+            
+            // Get all relevant keys
+            const keys = [
+                'mindforge-unified.storage',
+                'mindforge-unified.backups',
+                'mindforge-osint.projects',
+                'mindforge-osint.autosaves'
+            ];
+            
+            keys.forEach(key => {
+                const value = localStorage.getItem(key);
+                if (value) {
+                    try {
+                        backup[key] = JSON.parse(value);
+                    } catch (e) {
+                        backup[key] = value;
+                    }
+                }
+            });
+            
+            // Add metadata
+            backup._BACKUP_METADATA = {
+                timestamp: new Date().toISOString(),
+                url: window.location.href,
+                userAgent: navigator.userAgent
+            };
+            
+            const json = JSON.stringify(backup, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `mindforge-backup-${new Date().toISOString().replace(/:/g, '-')}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            log('✅ Backup downloaded!', 'success');
+        }
+
+        function viewRawData() {
+            log('👁️ Viewing raw data...', 'info');
+            
+            const unifiedKey = 'mindforge-unified.storage';
+            const unified = localStorage.getItem(unifiedKey);
+            
+            if (!unified) {
+                alert('No unified storage data found!');
+                return;
+            }
+            
+            try {
+                const data = JSON.parse(unified);
+                const formatted = JSON.stringify(data, null, 2);
+                
+                const newWindow = window.open('', '_blank');
+                newWindow.document.write(`
+                    <html>
+                    <head>
+                        <title>Raw Data View</title>
+                        <style>
+                            body { font-family: monospace; background: #0f172a; color: #e2e8f0; padding: 20px; }
+                            pre { white-space: pre-wrap; word-wrap: break-word; }
+                        </style>
+                    </head>
+                    <body>
+                        <h1>Unified Storage Raw Data</h1>
+                        <pre>${formatted}</pre>
+                    </body>
+                    </html>
+                `);
+                
+                log('✅ Raw data opened in new window', 'success');
+            } catch (e) {
+                log(`❌ Error viewing data: ${e.message}`, 'error');
+            }
+        }
+
+        // Auto-check on load
+        window.addEventListener('load', () => {
+            checkData();
+        });
+    </script>
+</body>
+</html>

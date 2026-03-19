@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "id": "project-1760510814262",
+    "name": "Test Project",
+    "description": "Test project for file-based storage",
+    "createdAt": "2025-10-15T06:46:54.262Z",
+    "lastModified": "2025-10-15T06:46:54.263816",
+    "nodeCount": 5,
+    "edgeCount": 3,
+    "fenceCount": 0
+  },
+  "data": {
+    "nodes": [
+      {
+        "id": "1",
+        "data": {
+          "title": "Test Node 1"
+        }
+      },
+      {
+        "id": "2",
+        "data": {
+          "title": "Test Node 2"
+        }
+      },
+      {
+        "id": "3",
+        "data": {
+          "title": "Test Node 3"
+        }
+      },
+      {
+        "id": "4",
+        "data": {
+          "title": "Test Node 4"
+        }
+      },
+      {
+        "id": "5",
+        "data": {
+          "title": "Test Node 5"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "1",
+        "target": "2"
+      },
+      {
+        "id": "e2",
+        "source": "2",
+        "target": "3"
+      },
+      {
+        "id": "e3",
+        "source": "3",
+        "target": "4"
+      }
+    ],
+    "fences": []
+  }
+}

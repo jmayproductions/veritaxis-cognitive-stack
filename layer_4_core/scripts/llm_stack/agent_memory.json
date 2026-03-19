@@ -1,0 +1,8 @@
+{
+  "runs": [],
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2026-01-29",
+    "description": "Persistent memory store for MaySkull agent orchestrator"
+  }
+}

@@ -1,0 +1,74 @@
+# RESPONSE FORMATTER TEMPLATE
+# Adapt to your language: Python, JavaScript, Go, Rust, etc.
+
+# INTERFACE DEFINITION
+"""
+function format_response(domain_result, output_type):
+    input: domain_result (internal model), output_type (JSON/XML/CSV/etc)
+    output: formatted_response (string | bytes)
+    
+    steps:
+        1. Select formatter based on output_type
+        2. Transform internal model to external schema
+        3. Serialize to requested format
+        4. Return formatted response
+"""
+
+# PSEUDO-CODE EXAMPLE
+def format_api_response(domain_result, status_code):
+    # Transform internal model to API schema
+    api_response = {
+        'status': 'success' if status_code < 400 else 'error',
+        'code': status_code,
+        'data': serialize_domain_model(domain_result),
+        'timestamp': current_timestamp(),
+        'version': 'v1'
+    }
+    
+    # Serialize to JSON
+    json_response = to_json(api_response)
+    
+    return {
+        'body': json_response,
+        'headers': {
+            'Content-Type': 'application/json',
+            'X-Response-Time': calculate_response_time()
+        },
+        'status': status_code
+    }
+
+def serialize_domain_model(domain_obj):
+    # Map internal field names to external API contract
+    return {
+        'id': domain_obj.internal_id,
+        'name': domain_obj.full_name,
+        'createdAt': format_timestamp(domain_obj.creation_time),
+        'metadata': filter_internal_fields(domain_obj.meta)
+    }
+
+# OUTPUT WRITERS
+def write_to_database(domain_data):
+    # Transform to database schema
+    db_record = map_to_db_schema(domain_data)
+    
+    # Execute write (use failsafes)
+    result = db_client.insert(table_name, db_record)
+    
+    return result
+
+def write_to_file(domain_data, file_path, format):
+    # Format based on type
+    if format == 'CSV':
+        content = to_csv(domain_data)
+    elif format == 'JSON':
+        content = to_json(domain_data)
+    
+    # Write to file system
+    file_write(file_path, content)
+    
+    return { success: true, path: file_path }
+
+# IMPLEMENT IN YOUR LANGUAGE
+# - Use native serialization libraries
+# - Handle encoding properly (UTF-8, etc.)
+# - Add format-specific error handling

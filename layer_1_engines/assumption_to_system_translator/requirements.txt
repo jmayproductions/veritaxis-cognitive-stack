@@ -1,0 +1,11 @@
+# Assumption-to-System Translator Requirements
+
+# Core dependencies
+anthropic>=0.7.0
+python-dotenv>=0.19.0
+pydantic>=2.0.0
+
+# Optional development dependencies
+# Uncomment to install: pip install -r requirements.txt -r requirements-dev.txt
+# or: pip install -e ".[dev]"
+

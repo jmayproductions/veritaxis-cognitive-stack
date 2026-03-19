@@ -1,0 +1,110 @@
+# License
+
+## Dual License Structure
+
+DecisionOS uses a dual licensing model:
+
+### 1. Open Source Components (Apache 2.0)
+
+The following components are licensed under Apache License 2.0:
+
+- `decisionos/core/` - Core engine, contracts, configuration
+- `decisionos/conflict_detection/` - Layer 1
+- `decisionos/weighting/` - Layer 2
+- `decisionos/deadlock/` - Layer 3
+- `decisionos/escalation/` - Layer 4
+- `decisionos/resolution/` - Layer 5
+- `decisionos/audit/` - Layer 5
+- `decisionos/utils/` - Shared utilities
+- `decisionos/types/` - Type definitions
+
+**Full Text:** See [LICENSE-APACHE](LICENSE-APACHE)
+
+### 2. Enterprise Components (Proprietary License)
+
+The following components require an Enterprise License:
+
+- `decisionos/learning/` - Layer 6: Truth-preserving learning
+- `decisionos/adversarial/` - Layer 7: Adversarial defense
+- `decisionos/governance/` - Layer 8: Human governance
+
+**Enterprise License:** Contact enterprise@decisionos.dev
+
+---
+
+## Apache License 2.0 (OSS Components)
+
+```
+Copyright 2026 ITT++ Team
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
+
+---
+
+## Enterprise License Summary
+
+Enterprise components are NOT open source. They require a valid license key.
+
+**What You Get:**
+- Truth-preserving learning system
+- Adversarial defense against 7 threat types
+- Human governance with versioning
+- Commercial support
+- SLA guarantees
+
+**Pricing:** Contact enterprise@decisionos.dev
+
+**No Dark Patterns:**
+- No trial periods that randomly expire
+- No performance throttling for OSS users
+- No nag screens or telemetry
+- Clear capability boundaries
+
+---
+
+## Frequently Asked Questions
+
+### Can I use OSS components in commercial projects?
+
+Yes. Apache 2.0 allows commercial use. You must:
+- Include license notice
+- Indicate if you modified the code
+- Not use DecisionOS trademarks
+
+### Can I contribute to enterprise components?
+
+Enterprise components are closed-source. You can:
+- Contribute to OSS components (Layers 0-5)
+- Request features for enterprise components
+- Report security issues (rewarded)
+
+### What happens if I use enterprise features without a license?
+
+The system will raise `ConfigurationError` at startup. There's no "grace period" or "trial mode" - either you have a valid license or you don't.
+
+### Can I fork the OSS components?
+
+Yes, under Apache 2.0. You can:
+- Fork and modify OSS components
+- Use in proprietary software
+- Create derivative works
+
+You must:
+- Keep Apache 2.0 license notices
+- Not claim endorsement from DecisionOS
+- Not use DecisionOS trademarks
+
+---
+
+For legal questions: legal@decisionos.dev

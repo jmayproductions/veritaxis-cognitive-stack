@@ -1,0 +1,332 @@
+# Model Routing Configuration
+# Maps abstract model tiers to concrete implementations across providers.
+# Enables stack-agnostic agent specs: say "fast" instead of "qwen2.5:7b".
+#
+# USAGE in agent specs (YAML frontmatter):
+#   model: null                    # Use default routing
+#   # OR
+#   model: standard                # Explicit tier
+#
+# At runtime, runner.py resolves:
+#   tier → --model provider → concrete_model
+
+---
+
+# Model Tiers and Their Roles
+
+# FAST TIER: ~0.1-0.5 sec inference, ~100 tokens
+# Use for: simple classification, routing, filtering
+# Cost: ~$0.0001-0.0005 per 1K tokens
+fast:
+  claude:
+    model: "claude-3-5-haiku-20241022"
+    max_tokens: 500
+    temperature: 0.3
+    cost_per_1k_tokens: 0.00080
+
+  gpt:
+    model: "gpt-4o-mini"
+    max_tokens: 500
+    temperature: 0.3
+    cost_per_1k_tokens: 0.00015
+
+  ollama:
+    model: "qwen2.5:7b"
+    max_tokens: 500
+    temperature: 0.3
+    memory_gb: 8
+
+  local_cpu:
+    model: "mistral-7b"
+    max_tokens: 500
+    temperature: 0.3
+    memory_gb: 8
+
+# STANDARD TIER: ~1-3 sec inference, ~1K-2K tokens
+# Use for: reasoning, evidence evaluation, synthesis
+# Cost: ~$0.001-0.003 per 1K tokens
+standard:
+  claude:
+    model: "claude-3-5-sonnet-20241022"
+    max_tokens: 2048
+    temperature: 0.5
+    cost_per_1k_tokens: 0.00300
+
+  gpt:
+    model: "gpt-4o"
+    max_tokens: 2048
+    temperature: 0.5
+    cost_per_1k_tokens: 0.00500
+
+  ollama:
+    model: "qwen2.5:14b"
+    max_tokens: 2048
+    temperature: 0.5
+    memory_gb: 16
+
+  local_cpu:
+    model: "mistral-14b"
+    max_tokens: 2048
+    temperature: 0.5
+    memory_gb: 16
+
+# PREMIUM TIER: ~5-15 sec inference, ~4K+ tokens (extended thinking)
+# Use for: deep analysis, novel problems, validation
+# Cost: ~$0.01-0.05 per 1K tokens
+premium:
+  claude:
+    model: "claude-3-opus-20250805"
+    max_tokens: 4096
+    temperature: 0.7
+    cost_per_1k_tokens: 0.01500
+    features: ["extended_thinking"]
+
+  gpt:
+    model: "gpt-4-turbo"
+    max_tokens: 4096
+    temperature: 0.7
+    cost_per_1k_tokens: 0.01000
+
+  ollama:
+    model: "mistral-large:123b"
+    max_tokens: 4096
+    temperature: 0.7
+    memory_gb: 128
+
+  local_cpu:
+    model: "llama2-70b-chat"
+    max_tokens: 4096
+    temperature: 0.7
+    memory_gb: 80
+
+# REASONING TIER: Extended thinking for complex inference
+# Extended thinking: ~30-60 sec total time (including internal reasoning)
+# Use for: novel problems, multi-step deduction, contradiction resolution
+# Cost: ~$0.02-0.08 per 1K tokens
+reasoning:
+  claude:
+    model: "claude-3-opus-20250805"
+    max_tokens: 4096
+    temperature: 0.7
+    cost_per_1k_tokens: 0.01500
+    features: ["extended_thinking"]
+    budget_tokens: 10000  # Generous for internal reasoning
+
+  gpt:
+    model: "gpt-4-turbo"
+    max_tokens: 4096
+    temperature: 0.7
+    cost_per_1k_tokens: 0.01000
+
+  ollama:
+    model: "mistral-large:123b"
+    max_tokens: 4096
+    temperature: 0.7
+    memory_gb: 128
+
+# LIGHTWEIGHT TIER: Ultra-cheap, for high-volume tasks
+# Use for: filtering, bulk classification, pre-processing
+# Cost: ~$0.00005-0.0001 per 1K tokens
+lightweight:
+  claude:
+    model: "claude-3-5-haiku-20241022"
+    max_tokens: 200
+    temperature: 0.2
+    cost_per_1k_tokens: 0.00080
+
+  gpt:
+    model: "gpt-4o-mini"
+    max_tokens: 200
+    temperature: 0.2
+    cost_per_1k_tokens: 0.00015
+
+  ollama:
+    model: "tinyllama:1b"
+    max_tokens: 200
+    temperature: 0.2
+    memory_gb: 2
+
+---
+
+## Agent Tier Recommendations
+
+```
+Agent Type              | Recommended Tier | Rationale
+------------------------+------------------+---------------------------------------------
+routing/navigation      | fast             | Simple decision, low cost priority
+input_validation        | lightweight      | High volume, low complexity
+filtering/classification | fast            | Fast turnaround, simple logic
+evidence_evaluation     | standard         | Multi-step reasoning, medium complexity
+reasoning/synthesis     | standard         | Complex logic, balance cost/quality
+contradiction_resolver  | premium          | Highest difficulty, justify cost
+decision_engine         | standard         | Final decision needs quality
+learning_loop           | fast             | Meta-task, low inference complexity
+evolution               | standard         | Sufficient for meta-analysis
+governance              | standard         | Critical, needs thoughtfulness
+```
+
+---
+
+## Default Behavior
+
+If an agent YAML frontmatter omits `model`:
+- Use `standard` tier (balanced cost and quality)
+- Resolve to provider specified in `--model` argument at runtime
+
+---
+
+## Cost Estimation Example
+
+Query: 50 input tokens, expecting 200 total tokens
+
+**Option 1: Fast + Standard**
+```
+Input validation:     30 tokens × $0.00015/1k (gpt fast)  = $0.0000045
+Routing select:       50 tokens × $0.00015/1k (gpt fast)  = $0.0000075
+Reasoning agent:     200 tokens × $0.00500/1k (gpt-4o)    = $0.0010000
+Decision engine:     150 tokens × $0.00300/1k (claude)    = $0.0004500
+TOTAL:                                                      ~$0.0015
+```
+
+**Option 2: All Standard**
+```
+Input + routing:     100 tokens × $0.00300/1k = $0.0003
+Reasoning:           200 tokens × $0.00300/1k = $0.0006
+Decision:            150 tokens × $0.00300/1k = $0.00045
+TOTAL:                                        ~$0.00135
+```
+
+**Option 3: All Premium (overkill)**
+```
+All stages at premium ($0.015/1k):
+450 tokens × $0.015 = $0.00675
+```
+
+---
+
+## Local vs Cloud Trade-offs
+
+| Dimension | Claude API | GPT-4o API | Ollama Local |
+|-----------|-----------|-----------|--------------|
+| Speed (fast tier) | ~2 sec | ~1 sec | ~0.3 sec |
+| Speed (standard) | ~4 sec | ~3 sec | ~2 sec |
+| Cost per query | $0.001-0.01 | $0.001-0.01 | ~$0 (hardware) |
+| Context window (standard) | 200K | 128K | 4K-8K |
+| Reliability | 99.95% | 99.95% | 100% (local) |
+| Requires internet | Yes | Yes | No |
+| Model diversity | Claude only | GPT only | Open source |
+| Extended thinking | Native (claude-opus) | Via batches | Manual |
+
+---
+
+## Tuning Parameters
+
+### Temperature
+- **0.2-0.3:** Classification, validation (deterministic)
+- **0.5:** Reasoning, synthesis (balanced)
+- **0.7:** Creative problem solving, brainstorming
+- **0.9-1.0:** Adversarial reasoning, edge case exploration
+
+### Max Tokens
+Adjust based on output complexity:
+- Comment execution: 200 tokens
+- Structured decision: 500 tokens
+- Multi-step reasoning: 1K+ tokens
+- Extended analysis: 4K+ tokens
+
+### Cost Control
+
+**Hard budget (daily):**
+```yaml
+budget:
+  daily_max: 10.00  # Stop after $10 spent today
+  per_query_max: 0.05  # No single query above $0.05
+```
+
+**Soft budget (warnings):**
+```yaml
+warnings:
+  expensive_threshold: 0.01  # Warn if query costs > $0.01
+  alert_cumulative: 5.00  # Warn if daily cumulative > $5
+```
+
+---
+
+## Runtime Override
+
+Users can override tier at invocation:
+
+```bash
+# Use premium for THIS query only
+python runner.py --query "..." --model gpt-4-turbo --tier premium
+
+# Use fast batch mode for bulk work
+for query in $(cat queries.txt); do
+  python runner.py --query "$query" --tier fast --model gpt-4o-mini
+done
+```
+
+---
+
+## Provider Selection Algorithm
+
+```
+At startup, determine provider from --model arg:
+
+IF --model starts with 'claude':
+  provider = 'claude'
+ELSE IF --model starts with 'gpt':
+  provider = 'gpt'
+ELSE IF --model contains ':' and ends with 'b':
+  provider = 'ollama'
+  model_name = parse_ollama_name(--model)
+ELSE:
+  provider = 'ollama'  # Default for local
+  model_name = --model
+
+Then for each agent in DAG:
+  agent_tier = agent.frontmatter['model'] or 'standard'
+  resolved_model = model_routing[agent_tier][provider]
+  agent_system_prompt += f"Use model: {resolved_model['model']}"
+```
+
+---
+
+## Migration from Hardcoded Models
+
+**OLD (Agent spec hardcoded to Ollama):**
+```yaml
+model: qwen2.5:14b
+```
+
+**NEW (Stack-agnostic):**
+```yaml
+model: standard  # Resolves to qwen2.5:14b on Ollama, gpt-4o on OpenAI, claude-sonnet on Anthropic
+```
+
+---
+
+## Testing
+
+```bash
+# Validate model_routing.yaml
+python -c "import yaml; yaml.safe_load(open('model_routing.yaml'))"
+
+# Test resolution
+python -c "
+import yaml
+config = yaml.safe_load(open('model_routing.yaml'))
+print(config['standard']['gpt']['model'])  # Should print: gpt-4o
+print(config['fast']['ollama']['model'])   # Should print: qwen2.5:7b
+"
+```
+
+---
+
+## Future Considerations
+
+- **Latency SLA:** Enforce max response time across tiers
+- **Fallback chain:** If claude-opus timeout, try gpt-4o, then ollama
+- **Dynamic pricing:** Adjust tier selection based on budget + urgency
+- **Multi-model voting:** Run reasoning on multiple models, aggregate confidence
+

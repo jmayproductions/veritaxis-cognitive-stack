@@ -1,0 +1,156 @@
+/* ============  GLOBAL  ============ */
+
+/* Light grain for paper realism in Dossier Grey mode */
+[data-theme="light"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("/textures/paper-grain.png");
+  opacity: 0.25;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Subtle CRT-noise for Intel Noir mode */
+[data-theme="dark"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255,255,255,0.02) 0px,
+    rgba(255,255,255,0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  opacity: 0.06;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ============  SHADOWS & DEPTH  ============ */
+
+.shadow-dossier {
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.05),
+    0 4px 12px rgba(0,0,0,0.1);
+}
+
+.shadow-glow {
+  box-shadow:
+    0 0 4px rgba(0,255,255,0.4),
+    0 0 12px rgba(0,255,255,0.2);
+}
+
+/* For embedded cards / images */
+.shadow-subtle {
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* ============  TRANSITIONS  ============ */
+
+.dossier-fade {
+  transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}
+
+/* Animated glow loop for active states */
+@keyframes neonPulse {
+  0%, 100% { filter: brightness(1); box-shadow: 0 0 4px rgba(0,255,255,0.4); }
+  50% { filter: brightness(1.4); box-shadow: 0 0 12px rgba(0,255,255,0.6); }
+}
+.animate-neon {
+  animation: neonPulse 3s ease-in-out infinite;
+}
+
+/* Dossier paper pop animation */
+@keyframes dossierPop {
+  0% { transform: scale(0.98) rotateX(-3deg); opacity: 0; }
+  100% { transform: scale(1) rotateX(0deg); opacity: 1; }
+}
+.animate-dossierPop {
+  animation: dossierPop 0.4s ease-out forwards;
+}
+
+/* Slide toggle for sections */
+@keyframes sectionSlide {
+  from { max-height: 0; opacity: 0; }
+  to { max-height: 800px; opacity: 1; }
+}
+.section-open {
+  overflow: hidden;
+  animation: sectionSlide 0.3s ease-out forwards;
+}
+
+/* ============  SCROLLBAR  ============ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100,210,255,0.4);
+  border-radius: 3px;
+}
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.3);
+}
+
+/* ============  BUTTONS & TOGGLES  ============ */
+
+.button-accent {
+  @apply px-3 py-2 rounded-lg text-sm font-medium transition-all;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--accent);
+}
+.button-accent:hover {
+  @apply shadow-glow;
+  color: white;
+  background: var(--accent);
+}
+[data-theme="light"] .button-accent:hover {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(0,0,0,0.2);
+}
+
+/* ============  IMAGE / MEDIA EFFECTS  ============ */
+
+.media-thumb {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.media-thumb:hover {
+  transform: scale(1.03);
+  box-shadow: 0 2px 12px rgba(0,255,255,0.3);
+}
+[data-theme="light"] .media-thumb:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* ============  LINK STATES  ============ */
+
+a.dossier-link {
+  color: var(--accent);
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+a.dossier-link:hover {
+  color: var(--accent2);
+}
+
+/* ============  ICON EFFECTS  ============ */
+
+/* Embossed effect for icons in light mode */
+[data-theme="light"] svg {
+  filter: drop-shadow(0 1px 0 rgba(255,255,255,0.6))
+          drop-shadow(0 -1px 0 rgba(0,0,0,0.1));
+}
+
+/* Icon hover wiggle animation */
+@keyframes iconWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(5deg); }
+}
+.icon-hover:hover {
+  animation: iconWiggle 0.4s ease-in-out;
+}

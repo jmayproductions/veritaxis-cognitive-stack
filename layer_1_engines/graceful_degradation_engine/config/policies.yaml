@@ -1,0 +1,240 @@
+# Graceful Degradation Engine - Production Policies
+# Edit this file to adjust system behavior without redeployment.
+# Changes are detected automatically and applied atomically.
+# See schema.yaml for field descriptions.
+
+engine:
+  cooldown_seconds: 30
+  recovery_threshold: 3
+  max_strategies_per_request: 5
+  default_fail_mode: "fail_open"
+
+thresholds:
+  latency_p95_ms: 5000
+  latency_p99_ms: 10000
+  error_rate: 0.25
+  cost_per_request_usd: 1.0
+  monthly_cost_usd: 10000.0
+  queue_depth: 100
+  cpu_utilization: 0.85
+  memory_utilization: 0.90
+
+strategies:
+  # CRITICAL: Hard stop (fail-secure)
+  - name: hard_stop
+    enabled: true
+    weight: 100
+    min_severity: 0
+    max_severity: 0
+    conditions:
+      failure_classes:
+        - auth_service_down
+        - audit_service_down
+    metadata: {}
+
+  # HIGH PRIORITY: Cost and model management
+  - name: cost_limit_reject
+    enabled: true
+    weight: 95
+    min_severity: 0
+    max_severity: 1
+    conditions:
+      failure_classes:
+        - cost_budget_exceeded
+    metadata: {}
+
+  - name: model_switch_fallback
+    enabled: true
+    weight: 90
+    min_severity: 1
+    max_severity: 3
+    conditions:
+      failure_classes:
+        - primary_model_unavailable
+        - model_overloaded
+    metadata:
+      fallback_model: "gpt-3.5-turbo"
+
+  # MEDIUM PRIORITY: Context and output management
+  - name: context_truncate
+    enabled: true
+    weight: 80
+    min_severity: 2
+    max_severity: 3
+    conditions:
+      failure_classes:
+        - context_overflow
+    metadata:
+      truncate_percentage: 0.75
+
+  - name: context_summarize
+    enabled: true
+    weight: 75
+    min_severity: 2
+    max_severity: 3
+    conditions:
+      failure_classes:
+        - context_overflow
+    metadata: {}
+
+  - name: output_length_reduce
+    enabled: true
+    weight: 70
+    min_severity: 2
+    max_severity: 4
+    conditions:
+      failure_classes:
+        - rate_limit_exceeded
+    metadata:
+      max_tokens: 512
+
+  # CACHING: Use stale/cached responses
+  - name: cache_stale
+    enabled: true
+    weight: 65
+    min_severity: 2
+    max_severity: 4
+    conditions:
+      failure_classes:
+        - primary_model_unavailable
+        - latency_spike
+    metadata:
+      cache_ttl_seconds: 3600
+
+  # QUEUEING: Defer non-urgent requests
+  - name: latency_queue
+    enabled: true
+    weight: 60
+    min_severity: 3
+    max_severity: 4
+    conditions:
+      failure_classes:
+        - system_overload
+        - rate_limit_exceeded
+    metadata:
+      queue_timeout_seconds: 30
+
+  - name: latency_shed
+    enabled: true
+    weight: 55
+    min_severity: 3
+    max_severity: 4
+    conditions:
+      failure_classes:
+        - system_overload
+    metadata: {}
+
+  # FEATURE MANAGEMENT: Disable optional features
+  - name: feature_disable_optional
+    enabled: true
+    weight: 50
+    min_severity: 2
+    max_severity: 4
+    conditions:
+      failure_classes:
+        - plugin_unavailable
+    metadata: {}
+
+  - name: plugin_disable
+    enabled: true
+    weight: 45
+    min_severity: 2
+    max_severity: 4
+    conditions:
+      failure_classes:
+        - plugin_unavailable
+    metadata: {}
+
+  # LOW PRIORITY: Format and optimization
+  - name: output_simplify_format
+    enabled: true
+    weight: 40
+    min_severity: 3
+    max_severity: 4
+    conditions:
+      failure_classes: []
+    metadata: {}
+
+  - name: cost_optimize_compress
+    enabled: true
+    weight: 35
+    min_severity: 3
+    max_severity: 4
+    conditions:
+      failure_classes:
+        - cost_approaching_limit
+    metadata: {}
+
+  - name: output_stream_partial
+    enabled: true
+    weight: 30
+    min_severity: 3
+    max_severity: 4
+    conditions:
+      failure_classes:
+        - latency_spike
+    metadata: {}
+
+  # ESCALATION: Human intervention
+  - name: human_escalate_queue
+    enabled: false
+    weight: 20
+    min_severity: 4
+    max_severity: 4
+    conditions:
+      failure_classes: []
+    metadata:
+      queue_name: "human_review"
+
+  - name: human_escalate_failopen
+    enabled: false
+    weight: 10
+    min_severity: 4
+    max_severity: 4
+    conditions:
+      failure_classes: []
+    metadata: {}
+
+circuit_breakers:
+  primary_model_unavailable:
+    threshold: 5
+    timeout_seconds: 60
+    half_open_max_requests: 3
+  
+  auth_service_down:
+    threshold: 3
+    timeout_seconds: 30
+    half_open_max_requests: 1
+  
+  plugin_unavailable:
+    threshold: 10
+    timeout_seconds: 120
+    half_open_max_requests: 5
+
+overrides:
+  global:
+    disable_strategies: []
+    force_strategy: null
+    maintenance_mode: false
+  
+  tenants:
+    # Example: Enterprise customer with higher limits
+    enterprise_123:
+      max_cost_usd: 10.0
+      force_strategy: null
+      disable_strategies: []
+      subscription_tier: "enterprise"
+    
+    # Example: Free tier with strict limits
+    free_456:
+      max_cost_usd: 0.1
+      force_strategy: null
+      disable_strategies:
+        - model_switch_fallback
+      subscription_tier: "free"
+
+observability:
+  audit_enabled: true
+  metrics_enabled: true
+  log_level: "info"
+  sample_rate: 0.1

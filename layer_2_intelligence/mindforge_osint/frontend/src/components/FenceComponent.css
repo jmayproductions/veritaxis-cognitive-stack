@@ -1,0 +1,161 @@
+/* Fence Component Styles */
+
+.fence-group {
+  cursor: pointer;
+}
+
+/* High specificity to override any global CSS affecting SVG elements */
+.fence-group .fence-body,
+.fence-group .fence-body.fence-body {
+  transition: all 0.3s ease;
+  /* Override any global styles that might interfere */
+  animation: none !important;
+  /* NO blend mode - just pure transparency so nodes aren't affected */
+  mix-blend-mode: normal;
+  opacity: 0.08; /* Very subtle transparency, won't affect node colors */
+}
+
+/* Fence borders stay fully visible and on top */
+.fence-group .fence-border {
+  mix-blend-mode: normal;
+  opacity: 0.6 !important; /* Subtle border */
+  pointer-events: none; /* Borders are visual only, hitbox handles clicks */
+}
+
+/* Fence hitbox - invisible but clickable */
+.fence-hitbox {
+  cursor: move !important;
+  pointer-events: stroke !important;
+}
+
+/* When fence is selected, make it more visible */
+.fence-selected .fence-body {
+  filter: drop-shadow(0 0 12px rgba(59, 130, 246, 0.6)) drop-shadow(0 0 24px rgba(59, 130, 246, 0.4)) !important;
+  opacity: 0.12 !important; /* Slightly more visible when selected */
+}
+
+.fence-selected .fence-border {
+  opacity: 1 !important; /* Full opacity when selected */
+  stroke-width: 3 !important; /* Thicker border when selected */
+  filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor);
+  animation: fence-glow-pulse 2s ease-in-out infinite;
+}
+
+/* Neon glow pulse animation for selected fences */
+@keyframes fence-glow-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 16px currentColor);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px currentColor) drop-shadow(0 0 24px currentColor) drop-shadow(0 0 32px currentColor);
+  }
+}
+
+/* Drag handle styling */
+.fence-drag-handle {
+  transition: all 0.3s ease;
+}
+
+.fence-drag-handle:hover {
+  fill-opacity: 1 !important;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Enhanced watermark logo styling */
+.fence-logo-watermark {
+  filter: blur(0.5px); /* Subtle blur for watermark effect */
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Dark theme watermark gets slight glow */
+.dark .fence-logo-watermark {
+  filter: blur(0.3px) brightness(1.1);
+}
+
+/* Light theme watermark gets slight shadow */
+.light .fence-logo-watermark {
+  filter: blur(0.3px) contrast(0.9);
+}
+
+/* Fence resize handles */
+.fence-resize-handle {
+  cursor: nw-resize;
+  transition: all 0.2s ease;
+}
+
+.fence-resize-handle:hover {
+  stroke-width: 3 !important;
+  stroke: #3b82f6 !important;
+}
+
+/* Logo styling */
+.fence-logo {
+  transition: opacity 0.3s ease;
+  user-select: none;
+  pointer-events: none;
+}
+
+.fence-group:hover .fence-logo {
+  opacity: 0.8 !important;
+}
+
+/* Info block styling */
+.fence-info-block {
+  user-select: none;
+  transition: all 0.3s ease;
+}
+
+.fence-info-block rect {
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+.fence-group:hover .fence-info-block {
+  transform: scale(1.02);
+}
+
+/* Photo styling for info blocks */
+.fence-info-photo {
+  border: 2px solid #e5e7eb;
+}
+
+/* Animation classes */
+.fence-resize-handle {
+  fill: rgba(59, 130, 246, 0.3);
+  stroke: #3b82f6;
+  stroke-width: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fence-resize-handle:hover {
+  fill: rgba(59, 130, 246, 0.6);
+  stroke-width: 2;
+}
+
+/* Fence animations */
+@keyframes fence-pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+@keyframes fence-glow {
+  0%, 100% { filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1)); }
+  50% { filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2)) drop-shadow(0 0 16px currentColor); }
+}
+
+.fence-body.animate-pulse {
+  animation: fence-pulse 2s ease-in-out infinite;
+}
+
+.fence-body.animate-glow {
+  animation: fence-glow 3s ease-in-out infinite;
+}
+
+/* Fence title styling */
+.fence-title {
+  pointer-events: none;
+  user-select: none;
+  /* ✅ Don't hardcode font - let inline styles control it */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}

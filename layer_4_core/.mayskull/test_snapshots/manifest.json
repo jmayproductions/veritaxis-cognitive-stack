@@ -1,0 +1,165 @@
+{
+  "snapshots": [
+    {
+      "version": "1.0.2",
+      "timestamp": "2026-01-29T17:46:06.008498",
+      "snapshot_path": ".mayskull\\test_snapshots\\snapshot_1.0.2_20260129_174606.tar.gz",
+      "checksum": "14e8e3fd5e27c40b815b33b2e518c235ebb9c6fed48595910af4a31988474502",
+      "metadata": {
+        "description": "Test retrieval",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-01-29T20:48:20.653437",
+      "snapshot_path": ".mayskull\\test_snapshots\\snapshot_1.0.0_20260129_204820.tar.gz",
+      "checksum": "34115b9984c7888fa8a8f14417463277298d3771a2a0f025ab436143f537987d",
+      "metadata": {
+        "description": "Test snapshot",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.1",
+      "timestamp": "2026-01-29T20:48:22.277408",
+      "snapshot_path": ".mayskull\\test_snapshots\\snapshot_1.0.1_20260129_204822.tar.gz",
+      "checksum": "f73e858a31fb8e76bfe1cc682a397c4ff79ac961297b69edf81b8cddb046602b",
+      "metadata": {
+        "description": "First snapshot",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.2",
+      "timestamp": "2026-01-29T20:48:23.598408",
+      "snapshot_path": ".mayskull\\test_snapshots\\snapshot_1.0.2_20260129_204823.tar.gz",
+      "checksum": "9f44be8b2d450993b2e00bf882b032109d57cf70c7061e9b972ae719555677b7",
+      "metadata": {
+        "description": "Test retrieval",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-01-29T20:48:44.997211",
+      "snapshot_path": ".mayskull\\test_snapshots\\snapshot_1.0.0_20260129_204844.tar.gz",
+      "checksum": "6f1d62c662368dd41abdc210070d8cc272ec84272354aad4de1a15164f03b3f8",
+      "metadata": {
+        "description": "Test snapshot",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.1",
+      "timestamp": "2026-01-29T20:48:46.903388",
+      "snapshot_path": ".mayskull\\test_snapshots\\snapshot_1.0.1_20260129_204846.tar.gz",
+      "checksum": "d2cb97019f5d0fe07e8b7def43094522334c172c715642865f1417eee316e4da",
+      "metadata": {
+        "description": "First snapshot",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.2",
+      "timestamp": "2026-01-29T20:48:48.737004",
+      "snapshot_path": ".mayskull\\test_snapshots\\snapshot_1.0.2_20260129_204848.tar.gz",
+      "checksum": "2fc02b88766864705c4aadacdefd4f534cb96a03501038b38ce5149969f76f41",
+      "metadata": {
+        "description": "Test retrieval",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-01-29T20:49:24.553394",
+      "snapshot_path": ".mayskull\\test_snapshots\\snapshot_1.0.0_20260129_204924.tar.gz",
+      "checksum": "4c31b7be0e8bb5229598e105d8e1a95554495b96348ff25130a6ae463775ee14",
+      "metadata": {
+        "description": "Test snapshot",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.1",
+      "timestamp": "2026-01-29T20:49:26.001610",
+      "snapshot_path": ".mayskull\\test_snapshots\\snapshot_1.0.1_20260129_204926.tar.gz",
+      "checksum": "a2dc8bcca4a10ad5b6c928457fbfc9938f6bbc9c3af1eca1d71ea3aaacd6e5d4",
+      "metadata": {
+        "description": "First snapshot",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    },
+    {
+      "version": "1.0.2",
+      "timestamp": "2026-01-29T20:49:27.463387",
+      "snapshot_path": ".mayskull\\test_snapshots\\snapshot_1.0.2_20260129_204927.tar.gz",
+      "checksum": "65c7581e44f5b73434f12b8c2cb76b240f3270f37810d5d9e680c6835fa24d50",
+      "metadata": {
+        "description": "Test retrieval",
+        "include_data": false,
+        "file_count": 1563,
+        "database_version": 0,
+        "config_snapshot": {
+          "environment": "production",
+          "log_level": "INFO"
+        }
+      }
+    }
+  ],
+  "current_version": "1.0.2"
+}

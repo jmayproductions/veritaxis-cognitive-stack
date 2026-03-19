@@ -1,0 +1,61 @@
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# === Virtual Environments ===
+.venv/
+venv/
+env/
+
+# === Secrets ===
+.env
+.env.*
+!.env.example
+
+# === Large External Libraries (reference only) ===
+MaySkull/
+utils/
+external_knowledge/
+layer_5_platforms/
+_assets/
+
+# === Databases & Logs ===
+*.db
+*.sqlite
+*.log
+
+# === IDE & OS ===
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+
+# === Large binary/ML assets ===
+*.pkl
+*.pt
+*.safetensors
+*.bin
+*.onnx
+*.h5
+*.zip
+*.tar.gz
+
+# === Large data files (books, cookbooks, datasets) ===
+*.pdf
+*.epub
+*.mobi
+layer_6_domains/*/data/
+layer_6_domains/culinary_ai/data/
+
+# === RAG / Vector Stores ===
+*.faiss
+*.index
+*_vectorstore/
+*_rag_system/
+rag_system/
+rag_store/

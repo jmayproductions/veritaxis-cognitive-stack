@@ -1,0 +1,108 @@
+site_name: MaySkull AI OS Documentation
+site_description: Enterprise AI Operating System - Complete Documentation
+site_author: MaySkull Team
+repo_url: https://github.com/yourusername/mayskull
+repo_name: mayskull/core
+
+theme:
+  name: material
+  palette:
+    primary: indigo
+    accent: cyan
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  icon:
+    repo: fontawesome/brands/github
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quickstart.md
+    - Configuration: getting-started/configuration.md
+  - Core Concepts:
+    - Architecture: concepts/architecture.md
+    - Routing: concepts/routing.md
+    - Caching: concepts/caching.md
+    - Observability: concepts/observability.md
+  - Components:
+    - Security:
+      - Secrets Manager: components/security/secrets-manager.md
+      - Compliance: components/security/compliance.md
+    - Storage:
+      - Migrations: components/storage/migrations.md
+      - Data Retention: components/storage/retention.md
+    - Deployment:
+      - Rollback Engine: components/deployment/rollback.md
+      - Disaster Recovery: components/deployment/disaster-recovery.md
+      - Multi-Region: components/deployment/multi-region.md
+    - Observability:
+      - Distributed Tracing: components/observability/tracing.md
+      - Monitoring: components/observability/monitoring.md
+      - Profiling: components/observability/profiling.md
+    - Routing:
+      - Advanced Strategies: components/routing/advanced-strategies.md
+      - Load Balancing: components/routing/load-balancing.md
+    - Caching:
+      - Advanced Cache: components/caching/advanced-cache.md
+      - Cache Strategies: components/caching/strategies.md
+  - API Reference:
+    - Security: api/security.md
+    - Storage: api/storage.md
+    - Deployment: api/deployment.md
+    - Observability: api/observability.md
+    - Routing: api/routing.md
+    - Caching: api/caching.md
+  - Deployment Guide:
+    - Production Checklist: deployment/checklist.md
+    - Docker: deployment/docker.md
+    - Kubernetes: deployment/kubernetes.md
+    - AWS: deployment/aws.md
+    - Azure: deployment/azure.md
+    - Multi-Region Setup: deployment/multi-region.md
+  - Operations:
+    - Monitoring: operations/monitoring.md
+    - Troubleshooting: operations/troubleshooting.md
+    - Performance Tuning: operations/performance.md
+    - Disaster Recovery: operations/disaster-recovery.md
+  - Development:
+    - Contributing: development/contributing.md
+    - Testing: development/testing.md
+    - Release Process: development/releases.md
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            show_source: true
+            show_root_heading: true
+            show_root_toc_entry: true
+            heading_level: 2
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/yourusername/mayskull
+    - icon: fontawesome/brands/twitter
+      link: https://twitter.com/mayskull

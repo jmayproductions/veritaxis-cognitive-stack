@@ -1,0 +1,52 @@
+# BUSINESS RULE TEMPLATE
+# Adapt to your language: Python, JavaScript, Go, Rust, etc.
+
+# INTERFACE DEFINITION
+"""
+function execute_business_rule(domain_data, context):
+    input: domain_data (validated internal model), context (runtime params)
+    output: { success: boolean, result: data | null, error: string | null }
+    
+    steps:
+        1. Check preconditions
+        2. Apply business logic
+        3. Return result or error
+"""
+
+# PSEUDO-CODE EXAMPLE
+def calculate_discount(order, customer_tier):
+    # Preconditions
+    if order.total <= 0:
+        return { success: false, result: null, error: 'Invalid order total' }
+    
+    # Business logic
+    discount_rate = 0
+    if customer_tier == 'GOLD':
+        discount_rate = 0.15
+    elif customer_tier == 'SILVER':
+        discount_rate = 0.10
+    elif order.total > 1000:
+        discount_rate = 0.05
+    
+    discount_amount = order.total * discount_rate
+    final_total = order.total - discount_amount
+    
+    # Return result
+    return {
+        success: true,
+        result: {
+            original: order.total,
+            discount: discount_amount,
+            final: final_total,
+            rate: discount_rate
+        },
+        error: null
+    }
+
+# KEY PRINCIPLES
+# - No database calls
+# - No API calls
+# - No file I/O
+# - No logging (inject telemetry interface if needed)
+# - Fully testable with mock data
+# - Deterministic output for same input

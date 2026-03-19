@@ -1,0 +1,45 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# MaySkull AI OS v1.0.0 - Production Dependencies
+# ═══════════════════════════════════════════════════════════════════════════════
+# PINNED versions for reproducible, stable production deployments
+# Generated from pyproject.toml
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Core dependencies (STRICT PINNING for production stability)
+pydantic>=2.0.0,<3.0.0
+python-dotenv>=1.0.0,<2.0.0
+pyyaml>=6.0.0,<7.0.0
+typing-extensions>=4.5.0
+aiohttp>=3.9.0,<4.0.0
+
+# Transitive dependencies (pinned for reproducibility)
+yarl>=1.17.0,<2.0.0
+multidict>=4.5.0,<7.0.0
+frozenlist>=1.1.1,<2.0.0
+aiosignal>=1.4.0,<2.0.0
+annotated-types>=0.6.0,<1.0.0
+pydantic-core>=2.0.0,<3.0.0
+propcache>=0.2.0
+aiohappyeyeballs>=2.5.0
+idna>=2.0
+
+# System & utilities
+psutil>=5.9.0,<6.0.0
+requests>=2.31.0,<3.0.0
+loguru>=0.7.0,<1.0.0
+
+# Scientific computing
+numpy>=1.24.0,<2.0.0
+scipy>=1.10.0,<2.0.0
+scikit-learn>=1.2.0,<2.0.0
+pandas>=2.0.0,<3.0.0
+
+# Graph & network analysis
+networkx>=3.0,<4.0.0
+
+# CLI & UI
+typer>=0.9.0,<1.0.0
+rich>=13.0.0,<14.0.0
+
+# Note: For provider integrations (OpenAI, Anthropic), install separately
+# Note: For development tools, see requirements-dev.txt

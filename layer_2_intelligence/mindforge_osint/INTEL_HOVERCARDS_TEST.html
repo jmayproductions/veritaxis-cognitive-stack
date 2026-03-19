@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Intel HoverCards Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+        .test-box {
+            background: #334155;
+            border: 2px solid #475569;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .test-box h2 {
+            color: #38bdf8;
+            margin-top: 0;
+        }
+        code {
+            background: #1e293b;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #fbbf24;
+        }
+        pre {
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid #475569;
+        }
+        .step {
+            margin: 15px 0;
+            padding-left: 10px;
+            border-left: 3px solid #38bdf8;
+        }
+        .success {
+            color: #4ade80;
+        }
+        .warning {
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧠 Intel HoverCards Testing Guide</h1>
+    
+    <div class="test-box">
+        <h2>Step 1: Start the Application</h2>
+        <div class="step">
+            <p>Make sure your MindForge app is running at <code>http://localhost:5173</code></p>
+            <pre>cd frontend
+npm run dev</pre>
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 2: Open Browser Console</h2>
+        <div class="step">
+            <p>Press <code>F12</code> or right-click → <span class="success">Inspect</span> → <span class="success">Console</span> tab</p>
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 3: Create Test Fence with Coalition</h2>
+        <div class="step">
+            <p>Copy and paste this into the console:</p>
+            <pre>createSampleFenceWithCoalition()</pre>
+            <p class="success">✅ You should see:</p>
+            <pre>🧠 Sample fence with Intel HoverCard coalition created!
+💡 Hover over the fence to see the coalition intelligence card!
+📌 Click the fence to pin the card, press Escape to unpin.</pre>
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 4: Test Hover Functionality</h2>
+        <div class="step">
+            <p><strong>Hover Test:</strong></p>
+            <ol>
+                <li>Move your mouse over the <span class="success">"Silicon Valley Policy Alliance"</span> fence</li>
+                <li>Wait 200ms (brief pause)</li>
+                <li>Intelligence card should appear near your cursor</li>
+            </ol>
+            <p class="success">Expected Console Output:</p>
+            <pre>🧠 Fence hover detected: Silicon Valley Policy Alliance Has coalition: true
+✅ Coalition data found, setting up hover card
+📊 Showing coalition card for: Silicon Valley Policy Alliance
+🎯 Hovered Coalition State: Silicon Valley Policy Alliance</pre>
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 5: Test Pin Functionality</h2>
+        <div class="step">
+            <p><strong>Pin Test:</strong></p>
+            <ol>
+                <li>Click on the fence</li>
+                <li>Card should lock to top-right corner</li>
+                <li>A <code>📌 PINNED</code> badge should appear</li>
+            </ol>
+            <p class="success">Expected Console Output:</p>
+            <pre>📌 Pinned Coalition State: Silicon Valley Policy Alliance</pre>
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>Step 6: Test Unpin Functionality</h2>
+        <div class="step">
+            <p><strong>Unpin Test:</strong></p>
+            <ol>
+                <li>Press <code>Escape</code> key</li>
+                <li>OR click anywhere outside the card</li>
+                <li>Card should disappear</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>🔍 Troubleshooting</h2>
+        <div class="step">
+            <p class="warning">⚠️ If nothing happens:</p>
+            <ol>
+                <li><strong>Check Console for Errors:</strong> Look for red error messages</li>
+                <li><strong>Verify Function Exists:</strong> Type <code>typeof createSampleFenceWithCoalition</code> - should return <code>"function"</code></li>
+                <li><strong>Check Fence Created:</strong> You should see a fence rectangle on the canvas</li>
+                <li><strong>Hover Detection:</strong> Look for <code>🧠 Fence hover detected</code> message when hovering</li>
+                <li><strong>Coalition Data:</strong> Should say <code>Has coalition: true</code></li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>🧪 Alternative Test: Manual Coalition</h2>
+        <div class="step">
+            <p>If the test function doesn't work, try creating a fence manually:</p>
+            <pre>// 1. Create a regular fence first (use the UI)
+// 2. Then in console, add coalition data:
+
+const store = window.__MINDFORGE_STORE__ || useOSINTGraphStore.getState();
+const fences = store.fences;
+const fenceId = fences[0]?.id; // Get first fence ID
+
+if (fenceId) {
+  store.updateFence(fenceId, {
+    coalition: {
+      id: "test_coalition",
+      name: "Test Coalition",
+      type: "hybrid",
+      summary: "This is a test coalition to verify Intel HoverCards.",
+      goals: ["Test goal 1", "Test goal 2", "Test goal 3"],
+      confidence: 0.85,
+      operationalScope: "Test Environment",
+      lastVerified: "2025-10-12",
+      members: [],
+      sources: [
+        { title: "Test Source", url: "https://example.com" }
+      ]
+    }
+  });
+  console.log("✅ Coalition added to fence:", fenceId);
+} else {
+  console.error("❌ No fences found. Create a fence first!");
+}</pre>
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>📊 Expected Visual Appearance</h2>
+        <div class="step">
+            <p><strong>The Coalition HoverCard should show:</strong></p>
+            <ul>
+                <li><span class="success">Header:</span> "Silicon Valley Policy Alliance" in cyan/blue</li>
+                <li><span class="success">Badge:</span> "HYBRID COALITION • 82% verified"</li>
+                <li><span class="success">Confidence Bar:</span> Animated green bar at 82%</li>
+                <li><span class="success">Summary:</span> "Cross-sector coalition of technology firms..."</li>
+                <li><span class="success">Scope:</span> "United States, European Union"</li>
+                <li><span class="success">Goals:</span> 3 goals listed with bullet points</li>
+                <li><span class="success">Members:</span> "0 entities"</li>
+                <li><span class="success">Sources:</span> 2 clickable links</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>✅ Success Criteria</h2>
+        <div class="step">
+            <ol>
+                <li class="success">✓ Fence appears on canvas</li>
+                <li class="success">✓ Hovering shows console messages</li>
+                <li class="success">✓ Card appears after 200ms hover delay</li>
+                <li class="success">✓ Card has proper styling and data</li>
+                <li class="success">✓ Click pins card to top-right</li>
+                <li class="success">✓ Escape unpins card</li>
+                <li class="success">✓ Theme toggle changes card colors</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="test-box">
+        <h2>📞 Need More Help?</h2>
+        <div class="step">
+            <p>Check the documentation files:</p>
+            <ul>
+                <li><code>INTEL_HOVERCARDS_GUIDE.md</code> - Complete feature documentation</li>
+                <li><code>INTEL_HOVERCARDS_QUICKSTART.md</code> - Quick start examples</li>
+                <li><code>INTEL_HOVERCARDS_REFERENCE.md</code> - Quick reference</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
