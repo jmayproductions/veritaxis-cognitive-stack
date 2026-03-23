@@ -1,0 +1,400 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mayskull.ai/schemas/camera_rig_config.json",
+  "title": "Camera Rig Configuration Schema",
+  "description": "JSON Schema defining camera rig input configuration for deterministic capture geometry. All camera generation must reference this specification.",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "rig_id",
+    "rig_type",
+    "coordinate_system",
+    "projection_config",
+    "resolution",
+    "distance"
+  ],
+  "properties": {
+    "rig_id": {
+      "type": "string",
+      "description": "Unique identifier for this camera rig configuration",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "rig_name": {
+      "type": "string",
+      "description": "Human-readable name for this rig"
+    },
+    "rig_type": {
+      "type": "string",
+      "description": "Type of camera rig to generate",
+      "enum": [
+        "side_scroller",
+        "top_down",
+        "true_isometric",
+        "faux_isometric",
+        "directional_ring",
+        "orbital_turntable"
+      ]
+    },
+    "coordinate_system": {
+      "type": "object",
+      "description": "Global coordinate system definition (MUST NOT be overridden per-project)",
+      "required": ["axes", "units", "handedness"],
+      "properties": {
+        "axes": {
+          "type": "object",
+          "description": "World axis definitions",
+          "required": ["x_axis", "y_axis", "z_axis"],
+          "properties": {
+            "x_axis": {
+              "type": "string",
+              "description": "X-axis semantic direction",
+              "enum": ["right"]
+            },
+            "y_axis": {
+              "type": "string",
+              "description": "Y-axis semantic direction",
+              "enum": ["forward"]
+            },
+            "z_axis": {
+              "type": "string",
+              "description": "Z-axis semantic direction",
+              "enum": ["up"]
+            }
+          }
+        },
+        "units": {
+          "type": "string",
+          "description": "Distance units",
+          "enum": ["meters"]
+        },
+        "uniform_scale": {
+          "type": "number",
+          "description": "Uniform scale factor (MUST be 1.0)",
+          "const": 1.0
+        },
+        "handedness": {
+          "type": "string",
+          "description": "Coordinate system handedness",
+          "enum": ["right_handed"]
+        }
+      }
+    },
+    "actor_origin": {
+      "type": "object",
+      "description": "Actor root bone placement convention",
+      "required": ["position", "default_facing"],
+      "properties": {
+        "position": {
+          "type": "array",
+          "description": "Root bone position in world space [x, y, z]",
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3,
+          "default": [0.0, 0.0, 0.0]
+        },
+        "default_facing": {
+          "type": "array",
+          "description": "Default facing direction vector [x, y, z]",
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3,
+          "default": [0.0, 1.0, 0.0]
+        }
+      }
+    },
+    "projection_config": {
+      "type": "object",
+      "description": "Camera projection configuration",
+      "required": ["projection_type"],
+      "properties": {
+        "projection_type": {
+          "type": "string",
+          "description": "Type of camera projection",
+          "enum": ["orthographic", "perspective"]
+        },
+        "orthographic": {
+          "type": "object",
+          "description": "Orthographic projection parameters (if projection_type = orthographic)",
+          "properties": {
+            "ortho_scale": {
+              "type": "number",
+              "description": "Orthographic scale in world units per screen height",
+              "exclusiveMinimum": 0
+            },
+            "pixel_scale": {
+              "type": "number",
+              "description": "World units per pixel (must divide resolution evenly)",
+              "exclusiveMinimum": 0
+            },
+            "enforce_pixel_perfect": {
+              "type": "boolean",
+              "description": "Enforce pixel-perfect alignment (snap to integer grid)",
+              "default": true
+            }
+          }
+        },
+        "perspective": {
+          "type": "object",
+          "description": "Perspective projection parameters (if projection_type = perspective)",
+          "properties": {
+            "fov_degrees": {
+              "type": "number",
+              "description": "Field of view in degrees",
+              "minimum": 1,
+              "maximum": 179
+            },
+            "sensor_width_mm": {
+              "type": "number",
+              "description": "Sensor width in millimeters",
+              "exclusiveMinimum": 0,
+              "default": 36.0
+            },
+            "sensor_height_mm": {
+              "type": "number",
+              "description": "Sensor height in millimeters",
+              "exclusiveMinimum": 0,
+              "default": 24.0
+            },
+            "focal_length_mm": {
+              "type": "number",
+              "description": "Focal length in millimeters",
+              "exclusiveMinimum": 0,
+              "default": 50.0
+            }
+          }
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "description": "Output resolution configuration",
+      "required": ["width", "height"],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "description": "Render width in pixels",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "description": "Render height in pixels",
+          "minimum": 1
+        },
+        "aspect_ratio": {
+          "type": "number",
+          "description": "Pixel aspect ratio (width / height)",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "distance": {
+      "type": "number",
+      "description": "Camera distance from actor origin in meters",
+      "exclusiveMinimum": 0
+    },
+    "height": {
+      "type": "number",
+      "description": "Camera height offset from actor origin (for side scroller rigs)",
+      "default": 0.0
+    },
+    "rig_specific_params": {
+      "type": "object",
+      "description": "Rig-type-specific parameters",
+      "oneOf": [
+        {
+          "title": "Side Scroller Params",
+          "properties": {
+            "rig_type": {"const": "side_scroller"},
+            "facing_direction": {
+              "type": "string",
+              "description": "Which direction camera faces",
+              "enum": ["left", "right"],
+              "default": "right"
+            }
+          }
+        },
+        {
+          "title": "Top Down Params",
+          "properties": {
+            "rig_type": {"const": "top_down"}
+          }
+        },
+        {
+          "title": "True Isometric Params",
+          "properties": {
+            "rig_type": {"const": "true_isometric"},
+            "azimuth_count": {
+              "type": "integer",
+              "description": "Number of azimuthal angles (4 or 8)",
+              "enum": [4, 8],
+              "default": 4
+            },
+            "azimuth_offset_degrees": {
+              "type": "number",
+              "description": "Azimuth rotation offset in degrees",
+              "default": 0.0
+            }
+          }
+        },
+        {
+          "title": "Faux Isometric Params",
+          "properties": {
+            "rig_type": {"const": "faux_isometric"},
+            "azimuth_count": {
+              "type": "integer",
+              "description": "Number of azimuthal angles (4 or 8)",
+              "enum": [4, 8],
+              "default": 4
+            },
+            "azimuth_offset_degrees": {
+              "type": "number",
+              "description": "Azimuth rotation offset in degrees",
+              "default": 0.0
+            }
+          }
+        },
+        {
+          "title": "Directional Ring Params",
+          "properties": {
+            "rig_type": {"const": "directional_ring"},
+            "direction_count": {
+              "type": "integer",
+              "description": "Number of directions",
+              "enum": [4, 8, 16],
+              "default": 8
+            },
+            "elevation_degrees": {
+              "type": "number",
+              "description": "Fixed elevation angle in degrees",
+              "default": 0.0,
+              "minimum": -90,
+              "maximum": 90
+            },
+            "azimuth_offset_degrees": {
+              "type": "number",
+              "description": "Starting azimuth offset in degrees",
+              "default": 0.0
+            }
+          }
+        },
+        {
+          "title": "Orbital Turntable Params",
+          "properties": {
+            "rig_type": {"const": "orbital_turntable"},
+            "camera_count": {
+              "type": "integer",
+              "description": "Total number of cameras on sphere",
+              "minimum": 4,
+              "default": 32
+            },
+            "distribution_method": {
+              "type": "string",
+              "description": "Method for distributing cameras on sphere",
+              "enum": ["fibonacci_sphere", "uv_grid", "icosahedron"],
+              "default": "fibonacci_sphere"
+            },
+            "elevation_min_degrees": {
+              "type": "number",
+              "description": "Minimum elevation angle",
+              "default": -45.0,
+              "minimum": -90,
+              "maximum": 90
+            },
+            "elevation_max_degrees": {
+              "type": "number",
+              "description": "Maximum elevation angle",
+              "default": 45.0,
+              "minimum": -90,
+              "maximum": 90
+            }
+          }
+        }
+      ]
+    },
+    "camera_immutability": {
+      "type": "object",
+      "description": "Camera transform immutability enforcement",
+      "properties": {
+        "allow_per_frame_updates": {
+          "type": "boolean",
+          "description": "Allow camera transforms to change per frame (MUST be false)",
+          "const": false
+        },
+        "enforce_hash_verification": {
+          "type": "boolean",
+          "description": "Enforce hash verification for camera matrices",
+          "default": true
+        }
+      }
+    },
+    "naming_convention": {
+      "type": "object",
+      "description": "Camera naming convention specification",
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "description": "Naming pattern template",
+          "default": "cam_{rig}_{index:02d}_{azimuth:03d}_{elevation:02d}"
+        },
+        "index_ordering": {
+          "type": "string",
+          "description": "How camera indices are assigned",
+          "enum": ["azimuth_sequential", "elevation_then_azimuth", "custom"],
+          "default": "azimuth_sequential"
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "description": "Validation and verification settings",
+      "properties": {
+        "enforce_pixel_alignment": {
+          "type": "boolean",
+          "description": "Enforce pixel-perfect alignment",
+          "default": true
+        },
+        "require_integer_transforms": {
+          "type": "boolean",
+          "description": "Require transforms to snap to integer pixel grid",
+          "default": true
+        },
+        "decimal_precision": {
+          "type": "integer",
+          "description": "Decimal precision for floating-point values",
+          "default": 8,
+          "minimum": 4,
+          "maximum": 16
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata",
+      "properties": {
+        "created_timestamp_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "schema_version": {
+          "type": "string",
+          "default": "1.0.0"
+        },
+        "blender_version_min": {
+          "type": "string",
+          "default": "3.6.0"
+        },
+        "blender_version_max": {
+          "type": "string",
+          "default": "4.2.0"
+        },
+        "description": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    }
+  }
+}

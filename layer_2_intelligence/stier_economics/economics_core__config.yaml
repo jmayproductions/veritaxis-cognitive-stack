@@ -1,0 +1,201 @@
+# EconomicsCore Configuration
+
+# Economic Thresholds
+economic:
+  # Margin requirements
+  min_margin: 0.10  # 10% minimum margin
+  target_margin: 0.30  # 30% target margin
+  warning_margin: 0.15  # 15% warning threshold
+  
+  # Budget limits
+  daily_budget: 100.0  # Daily budget limit
+  weekly_budget: 500.0  # Weekly budget limit
+  monthly_budget: 2000.0  # Monthly budget limit
+  
+  # Risk management
+  max_exposure: 10000.0  # Maximum financial exposure
+  critical_margin: 0.0  # Critical margin threshold
+  
+  # Optimization
+  enable_cost_optimization: true
+  enable_roi_optimization: true
+  enable_margin_protection: true
+  enable_budget_rollover: true
+  rollover_limit: 0.5  # 50% max rollover
+
+# Model Pricing (per 1000 tokens)
+model_pricing:
+  gpt-4:
+    input: 0.03
+    output: 0.06
+  gpt-4-turbo:
+    input: 0.01
+    output: 0.03
+  gpt-3.5-turbo:
+    input: 0.0015
+    output: 0.002
+  claude-3-opus:
+    input: 0.015
+    output: 0.075
+  claude-3-sonnet:
+    input: 0.003
+    output: 0.015
+  claude-3-haiku:
+    input: 0.00025
+    output: 0.00125
+  gemini-pro:
+    input: 0.00025
+    output: 0.0005
+  gemini-ultra:
+    input: 0.01
+    output: 0.02
+
+# Compute Pricing (per hour)
+compute_pricing:
+  H100:
+    hourly: 5.0
+    spot: 2.5
+    memory_gb: 80
+    performance: 1.0
+  A100:
+    hourly: 3.0
+    spot: 1.5
+    memory_gb: 40
+    performance: 0.8
+  V100:
+    hourly: 1.5
+    spot: 0.75
+    memory_gb: 16
+    performance: 0.5
+  T4:
+    hourly: 0.5
+    spot: 0.25
+    memory_gb: 16
+    performance: 0.3
+  CPU:
+    hourly: 0.1
+    spot: 0.05
+    memory_gb: 32
+    performance: 0.1
+
+# Pricing Tiers
+pricing_tiers:
+  free:
+    name: "Free"
+    max_usage: 1000
+    price_per_unit: 0.0
+    features:
+      - "Basic access"
+      - "Community support"
+  
+  starter:
+    name: "Starter"
+    max_usage: 10000
+    price_per_unit: 0.01
+    discount: 0.0
+    features:
+      - "Standard access"
+      - "Email support"
+      - "Basic analytics"
+  
+  professional:
+    name: "Professional"
+    max_usage: 100000
+    price_per_unit: 0.008
+    discount: 0.20
+    features:
+      - "Priority access"
+      - "Priority support"
+      - "Advanced analytics"
+      - "API access"
+  
+  enterprise:
+    name: "Enterprise"
+    max_usage: 1000000
+    price_per_unit: 0.005
+    discount: 0.50
+    features:
+      - "Dedicated resources"
+      - "24/7 support"
+      - "Custom analytics"
+      - "SLA guarantees"
+
+# Subscription Pricing
+subscription_pricing:
+  starter:
+    monthly: 29.0
+    annual: 290.0  # ~17% discount
+    features:
+      - "10K requests/month"
+      - "Email support"
+  
+  professional:
+    monthly: 99.0
+    annual: 990.0  # ~17% discount
+    features:
+      - "100K requests/month"
+      - "Priority support"
+      - "API access"
+  
+  enterprise:
+    monthly: 499.0
+    annual: 4990.0  # ~17% discount
+    features:
+      - "Unlimited requests"
+      - "Dedicated support"
+      - "Custom SLA"
+
+# Task Value Estimates (USD)
+task_values:
+  code_generation: 10.0
+  code_review: 8.0
+  analysis: 15.0
+  summarization: 5.0
+  translation: 7.0
+  qa: 3.0
+  research: 20.0
+  planning: 12.0
+
+# Value Multipliers
+value_multipliers:
+  performance: 10.0  # $10 per 0.1 performance point
+  speed: 5.0  # $5 per 0.1 speed improvement
+  efficiency: 15.0  # $15 per 0.1 efficiency gain
+  reliability: 8.0  # $8 per 0.1 reliability increase
+
+# Allocation Strategies
+allocation_strategies:
+  default: "greedy_roi"
+  available:
+    - "greedy_roi"      # Highest ROI first
+    - "greedy_value"    # Highest value first
+    - "fair"            # Equal allocation
+    - "proportional"    # Proportional to value
+    - "priority"        # Priority-based
+    - "balanced"        # Balance ROI and priority
+
+# Feature Flags
+features:
+  enable_dynamic_pricing: true
+  enable_spot_instances: true
+  enable_batch_optimization: true
+  enable_margin_enforcement: true
+  enable_budget_alerts: true
+  enable_cost_forecasting: true
+  enable_revenue_tracking: true
+  enable_risk_assessment: true
+
+# Monitoring
+monitoring:
+  enable_metrics: true
+  enable_logging: true
+  log_level: "INFO"
+  metrics_retention_days: 30
+  history_size: 10000
+
+# Integration
+integration:
+  cognitive_router: true
+  model_intelligence_core: true
+  memory_core: true
+  governance_core: true

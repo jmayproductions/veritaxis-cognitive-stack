@@ -1,0 +1,410 @@
+{
+  "schema_version": "1.0.0",
+  "frame_index": 0,
+  "frame_number": 1,
+  "timestamp_seconds": 0.0,
+  "framerate": 30.0,
+  "sequence_id": "seq_20260104_walk_cycle_001",
+  "scene_name": "MotionCapture_Studio",
+  
+  "actors": [
+    {
+      "actor_id": "actor_synth_humanoid_001",
+      "actor_name": "SyntheticHumanoid_A",
+      "actor_type": "humanoid_base",
+      "skeleton_id": "humanoid_base_65",
+      "skeleton_hash": "a1b2c3d4e5f6789012345678901234567890123456789012345678901234abcd",
+      "pose_id": "Walk_Contact_Left",
+      "pose_confidence": 0.98,
+      "motion_id": "Walk_Cycle",
+      "motion_phase": "contact_left",
+      "motion_normalized_time": 0.0,
+      "is_grounded": true,
+      
+      "armature_world_matrix": [
+        [1.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 0.0],
+        [0.0, 0.0, 1.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ],
+      
+      "bones": [
+        {
+          "bone_name": "Hips",
+          "bone_index": 0,
+          "parent_bone": null,
+          "local_matrix": [
+            [0.99750312, 0.0, 0.07059289, 0.0],
+            [0.0, 1.0, 0.0, 0.0],
+            [-0.07059289, 0.0, 0.99750312, 0.95],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "world_matrix": [
+            [0.99750312, 0.0, 0.07059289, 0.0],
+            [0.0, 1.0, 0.0, 0.15],
+            [-0.07059289, 0.0, 0.99750312, 0.95],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "local_location": [0.0, 0.15, 0.95],
+          "local_rotation_quaternion": [0.998, 0.0, 0.05, 0.03],
+          "local_rotation_euler": [0.0, 0.1002, 0.06],
+          "local_scale": [1.0, 1.0, 1.0],
+          "world_location": [0.0, 0.15, 0.95],
+          "world_rotation_quaternion": [0.998, 0.0, 0.05, 0.03],
+          "bone_head_world": [0.0, 0.15, 0.95],
+          "bone_tail_world": [0.0, 0.15, 1.05],
+          "bone_length": 0.1,
+          "screen_position_head": [640.0, 320.0],
+          "screen_position_tail": [640.0, 295.0],
+          "ndc_position_head": [0.0, -0.2, 0.85],
+          "ndc_position_tail": [0.0, -0.15, 0.84],
+          "bounding_box_screen": {
+            "x_min": 600.0,
+            "y_min": 280.0,
+            "x_max": 680.0,
+            "y_max": 360.0,
+            "center": [640.0, 320.0],
+            "width": 80.0,
+            "height": 80.0,
+            "area": 6400.0
+          },
+          "bounding_box_world": {
+            "min_corner": [-0.15, 0.0, 0.9],
+            "max_corner": [0.15, 0.3, 1.1],
+            "center": [0.0, 0.15, 1.0],
+            "dimensions": [0.3, 0.3, 0.2],
+            "volume": 0.018,
+            "corners": [
+              [-0.15, 0.0, 0.9], [0.15, 0.0, 0.9], [-0.15, 0.3, 0.9], [0.15, 0.3, 0.9],
+              [-0.15, 0.0, 1.1], [0.15, 0.0, 1.1], [-0.15, 0.3, 1.1], [0.15, 0.3, 1.1]
+            ]
+          },
+          "visibility": {
+            "is_visible": true,
+            "is_occluded": false,
+            "is_clipped": false,
+            "in_frustum": true,
+            "occlusion_percentage": 0.0,
+            "behind_camera": false
+          },
+          "depth_value": 0.425,
+          "segmentation_id": 1,
+          "is_ik_bone": false,
+          "is_deform_bone": true
+        },
+        {
+          "bone_name": "Spine",
+          "bone_index": 1,
+          "parent_bone": "Hips",
+          "local_matrix": [
+            [0.99875026, 0.04997917, 0.0, 0.0],
+            [-0.04997917, 0.99875026, 0.0, 0.0],
+            [0.0, 0.0, 1.0, 0.1],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "world_matrix": [
+            [0.99625078, 0.04997917, 0.07029578, 0.0],
+            [-0.04997917, 0.99875026, 0.0, 0.15],
+            [-0.07020719, -0.00351446, 0.99752656, 1.05],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "local_location": [0.0, 0.0, 0.1],
+          "local_rotation_quaternion": [0.998, 0.05, -0.03, 0.0],
+          "local_rotation_euler": [0.1002, -0.06, 0.0],
+          "local_scale": [1.0, 1.0, 1.0],
+          "world_location": [0.0, 0.15, 1.05],
+          "world_rotation_quaternion": [0.996, 0.05, 0.02, 0.03],
+          "bone_head_world": [0.0, 0.15, 1.05],
+          "bone_tail_world": [0.0, 0.15, 1.15],
+          "bone_length": 0.1,
+          "screen_position_head": [640.0, 295.0],
+          "screen_position_tail": [640.0, 270.0],
+          "ndc_position_head": [0.0, -0.15, 0.84],
+          "ndc_position_tail": [0.0, -0.1, 0.83],
+          "visibility": {
+            "is_visible": true,
+            "is_occluded": false,
+            "is_clipped": false,
+            "in_frustum": true,
+            "occlusion_percentage": 0.0,
+            "behind_camera": false
+          },
+          "depth_value": 0.42,
+          "segmentation_id": 2,
+          "is_ik_bone": false,
+          "is_deform_bone": true
+        },
+        {
+          "bone_name": "LeftUpLeg",
+          "bone_index": 14,
+          "parent_bone": "Hips",
+          "local_matrix": [
+            [0.8775826, 0.47942555, 0.0, -0.1],
+            [-0.47942555, 0.8775826, 0.0, 0.0],
+            [0.0, 0.0, 1.0, -0.05],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "world_matrix": [
+            [0.87538653, 0.47942555, 0.06188252, -0.1],
+            [-0.47840927, 0.8775826, -0.03381741, 0.15],
+            [-0.07054292, 0.0, 0.99750915, 0.9],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "local_location": [-0.1, 0.0, -0.05],
+          "local_rotation_quaternion": [0.95, 0.3, 0.0, 0.05],
+          "local_rotation_euler": [0.6155, 0.0, 0.1002],
+          "local_scale": [1.0, 1.0, 1.0],
+          "world_location": [-0.1, 0.15, 0.9],
+          "world_rotation_quaternion": [0.948, 0.3, 0.05, 0.08],
+          "bone_head_world": [-0.1, 0.15, 0.9],
+          "bone_tail_world": [-0.1, 0.35, 0.55],
+          "bone_length": 0.4,
+          "screen_position_head": [600.0, 330.0],
+          "screen_position_tail": [595.0, 420.0],
+          "ndc_position_head": [-0.0625, -0.225, 0.86],
+          "ndc_position_tail": [-0.066, -0.05, 0.91],
+          "visibility": {
+            "is_visible": true,
+            "is_occluded": false,
+            "is_clipped": false,
+            "in_frustum": true,
+            "occlusion_percentage": 0.0,
+            "behind_camera": false
+          },
+          "depth_value": 0.43,
+          "segmentation_id": 15,
+          "is_ik_bone": false,
+          "is_deform_bone": true
+        },
+        {
+          "bone_name": "LeftLeg",
+          "bone_index": 15,
+          "parent_bone": "LeftUpLeg",
+          "local_matrix": [
+            [1.0, 0.0, 0.0, 0.0],
+            [0.0, 1.0, 0.0, 0.0],
+            [0.0, 0.0, 1.0, -0.4],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "world_matrix": [
+            [0.87538653, 0.47942555, 0.06188252, -0.1],
+            [-0.47840927, 0.8775826, -0.03381741, 0.35],
+            [-0.07054292, 0.0, 0.99750915, 0.55],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "local_location": [0.0, 0.0, -0.4],
+          "local_rotation_quaternion": [1.0, 0.0, 0.0, 0.0],
+          "local_rotation_euler": [0.0, 0.0, 0.0],
+          "local_scale": [1.0, 1.0, 1.0],
+          "world_location": [-0.1, 0.35, 0.55],
+          "world_rotation_quaternion": [0.948, 0.3, 0.05, 0.08],
+          "bone_head_world": [-0.1, 0.35, 0.55],
+          "bone_tail_world": [-0.1, 0.35, 0.15],
+          "bone_length": 0.4,
+          "screen_position_head": [595.0, 420.0],
+          "screen_position_tail": [590.0, 520.0],
+          "ndc_position_head": [-0.066, -0.05, 0.91],
+          "ndc_position_tail": [-0.072, 0.15, 0.96],
+          "visibility": {
+            "is_visible": true,
+            "is_occluded": false,
+            "is_clipped": false,
+            "in_frustum": true,
+            "occlusion_percentage": 0.0,
+            "behind_camera": false
+          },
+          "depth_value": 0.455,
+          "segmentation_id": 16,
+          "is_ik_bone": false,
+          "is_deform_bone": true
+        },
+        {
+          "bone_name": "LeftFoot",
+          "bone_index": 16,
+          "parent_bone": "LeftLeg",
+          "local_matrix": [
+            [0.70710678, 0.70710678, 0.0, 0.0],
+            [-0.70710678, 0.70710678, 0.0, 0.0],
+            [0.0, 0.0, 1.0, -0.4],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "world_matrix": [
+            [0.6187184, 0.78535388, 0.04375762, -0.1],
+            [-0.78462089, 0.61937085, -0.02391102, 0.35],
+            [-0.04988857, -0.01955411, 0.99855727, 0.15],
+            [0.0, 0.0, 0.0, 1.0]
+          ],
+          "local_location": [0.0, 0.0, -0.4],
+          "local_rotation_quaternion": [0.65, 0.76, 0.0, 0.0],
+          "local_rotation_euler": [1.703, 0.0, 0.0],
+          "local_scale": [1.0, 1.0, 1.0],
+          "world_location": [-0.1, 0.35, 0.15],
+          "world_rotation_quaternion": [0.618, 0.785, 0.035, 0.05],
+          "bone_head_world": [-0.1, 0.35, 0.15],
+          "bone_tail_world": [-0.1, 0.35, 0.0],
+          "bone_length": 0.15,
+          "screen_position_head": [590.0, 520.0],
+          "screen_position_tail": [590.0, 560.0],
+          "ndc_position_head": [-0.072, 0.15, 0.96],
+          "ndc_position_tail": [-0.072, 0.25, 0.98],
+          "visibility": {
+            "is_visible": true,
+            "is_occluded": false,
+            "is_clipped": false,
+            "in_frustum": true,
+            "occlusion_percentage": 0.0,
+            "behind_camera": false
+          },
+          "depth_value": 0.49,
+          "segmentation_id": 17,
+          "is_ik_bone": false,
+          "is_deform_bone": true
+        }
+      ],
+      
+      "bone_count": 22,
+      
+      "bounding_box_screen": {
+        "x_min": 520.0,
+        "y_min": 120.0,
+        "x_max": 760.0,
+        "y_max": 580.0,
+        "center": [640.0, 350.0],
+        "width": 240.0,
+        "height": 460.0,
+        "area": 110400.0
+      },
+      
+      "bounding_box_world": {
+        "min_corner": [-0.5, -0.3, 0.0],
+        "max_corner": [0.5, 0.6, 1.8],
+        "center": [0.0, 0.15, 0.9],
+        "dimensions": [1.0, 0.9, 1.8],
+        "volume": 1.62,
+        "corners": [
+          [-0.5, -0.3, 0.0], [0.5, -0.3, 0.0], [-0.5, 0.6, 0.0], [0.5, 0.6, 0.0],
+          [-0.5, -0.3, 1.8], [0.5, -0.3, 1.8], [-0.5, 0.6, 1.8], [0.5, 0.6, 1.8]
+        ]
+      },
+      
+      "center_of_mass_world": [0.0, 0.15, 0.95],
+      "root_velocity": [0.0, 1.2, 0.0]
+    }
+  ],
+  
+  "cameras": [
+    {
+      "camera_id": "cam_front_001",
+      "camera_name": "Camera_Front",
+      "projection_type": "perspective",
+      
+      "intrinsics": {
+        "focal_length_mm": 50.0,
+        "sensor_width_mm": 36.0,
+        "sensor_height_mm": 24.0,
+        "focal_length_x_px": 1777.77777778,
+        "focal_length_y_px": 1777.77777778,
+        "principal_point_x": 640.0,
+        "principal_point_y": 360.0,
+        "intrinsic_matrix": [
+          [1777.77777778, 0.0, 640.0],
+          [0.0, 1777.77777778, 360.0],
+          [0.0, 0.0, 1.0]
+        ],
+        "distortion_coefficients": [0.0, 0.0, 0.0, 0.0, 0.0]
+      },
+      
+      "extrinsics": {
+        "view_matrix": [
+          [1.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, -1.0, 1.0],
+          [0.0, 1.0, 0.0, -5.0],
+          [0.0, 0.0, 0.0, 1.0]
+        ],
+        "world_matrix": [
+          [1.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 1.0, -5.0],
+          [0.0, -1.0, 0.0, 1.0],
+          [0.0, 0.0, 0.0, 1.0]
+        ],
+        "location": [0.0, -5.0, 1.0],
+        "rotation_quaternion": [0.70710678, 0.70710678, 0.0, 0.0],
+        "rotation_euler": [1.5707963, 0.0, 0.0],
+        "forward_vector": [0.0, 1.0, 0.0],
+        "up_vector": [0.0, 0.0, 1.0],
+        "right_vector": [1.0, 0.0, 0.0]
+      },
+      
+      "projection_matrix": [
+        [2.7777777778, 0.0, 0.0, 0.0],
+        [0.0, 4.9382716049, 0.0, 0.0],
+        [0.0, 0.0, -1.0002, -0.2],
+        [0.0, 0.0, -1.0, 0.0]
+      ],
+      
+      "view_projection_matrix": [
+        [2.7777777778, 0.0, 0.0, 0.0],
+        [0.0, 0.0, -4.9382716049, 4.9382716049],
+        [0.0, 1.0002, 0.0, -5.001],
+        [0.0, 1.0, 0.0, -5.0]
+      ],
+      
+      "near_clip": 0.1,
+      "far_clip": 1000.0,
+      "fov_x_degrees": 39.5977878,
+      "fov_y_degrees": 22.619865,
+      "aspect_ratio": 1.7777777778
+    }
+  ],
+  
+  "active_camera_id": "cam_front_001",
+  
+  "render_metadata": {
+    "resolution_x": 1280,
+    "resolution_y": 720,
+    "render_engine": "CYCLES",
+    "pixel_aspect_x": 1.0,
+    "pixel_aspect_y": 1.0,
+    "resolution_percentage": 100,
+    "samples": 128,
+    "color_depth": 16,
+    "file_format": "EXR",
+    "passes_enabled": ["rgb", "depth", "normal", "segmentation"]
+  },
+  
+  "sampling_config": {
+    "sampling_mode": "every_frame",
+    "frame_interval": 1,
+    "keyframe_types": [],
+    "adaptive_threshold": 0.01,
+    "motion_phases": ["contact_left", "pass_left", "contact_right", "pass_right"]
+  },
+  
+  "determinism": {
+    "blender_version": "4.0.2",
+    "scene_hash": "c3d4e5f6789012345678901234567890123456789012345678901234567890ab",
+    "random_seed": 42,
+    "float_precision": 8,
+    "frame_hash": "d4e5f6789012345678901234567890123456789012345678901234567890abcd",
+    "parent_frame_hash": null,
+    "capture_timestamp_utc": "2026-01-04T12:00:00.000000Z",
+    "capture_duration_ms": 45.32
+  },
+  
+  "pose_library_ref": "canonical-humanoid-base-v1",
+  "pose_library_hash": "b2c3d4e5f6789012345678901234567890123456789012345678901234567890",
+  
+  "pixelsynth_output_ref": "renders/seq_20260104_walk_cycle_001/frame_000000.exr",
+  
+  "extension_data": {
+    "ml_training": {
+      "dataset_split": "train",
+      "augmentation_seed": 42,
+      "difficulty_level": 0.3
+    },
+    "validation": {
+      "engine_target": "unreal",
+      "retarget_validated": true
+    }
+  }
+}

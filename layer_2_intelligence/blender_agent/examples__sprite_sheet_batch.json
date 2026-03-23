@@ -1,0 +1,53 @@
+[
+    {
+        "command": "scene.create_scene",
+        "params": {"name": "SpriteScene", "clear_existing": true}
+    },
+    {
+        "command": "scene.create_primitive",
+        "params": {
+            "type": "CUBE",
+            "name": "Character",
+            "size": 1.5
+        }
+    },
+    {
+        "command": "pixel_shader.setup_pixel_scene",
+        "params": {
+            "resolution": [64, 64],
+            "scale_factor": 1
+        }
+    },
+    {
+        "command": "camera_array.create_camera_array",
+        "params": {
+            "preset": "SPRITE_8",
+            "target": "Character",
+            "distance": 4.0,
+            "orthographic": true,
+            "ortho_scale": 3.0
+        }
+    },
+    {
+        "command": "animation.create_animation_loop",
+        "params": {
+            "object_name": "Character",
+            "loop_type": "BOUNCE",
+            "frame_start": 1,
+            "frame_end": 8,
+            "axis": "Z",
+            "amplitude": 0.3
+        }
+    },
+    {
+        "command": "dataset_capture.generate_sprite_sheet",
+        "params": {
+            "object_name": "Character",
+            "output_path": "./output/sprite_sheet.png",
+            "angles": 8,
+            "frames_per_angle": 8,
+            "cell_size": [64, 64],
+            "include_metadata": true
+        }
+    }
+]

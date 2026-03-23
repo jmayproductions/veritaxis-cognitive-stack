@@ -1,0 +1,786 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://standards.telemetry.org/sts/001/schema",
+  "title": "System Telemetry Standard STS-001",
+  "description": "Universal telemetry schema for APIs, LLM agents, workflows, and human-in-the-loop systems",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "sts_version",
+    "timestamp",
+    "event_id",
+    "event_type",
+    "confidence",
+    "decision_path",
+    "latency",
+    "error_class",
+    "user_impact"
+  ],
+  "properties": {
+    "sts_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "STS specification version (semver format)"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when the event occurred"
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9\\-_]{8,64}$",
+      "description": "Unique identifier for this specific event instance"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "decision.classification",
+        "decision.routing", 
+        "decision.approval",
+        "decision.escalation",
+        "decision.resource_allocation",
+        "inference.generation",
+        "inference.prediction",
+        "inference.classification",
+        "inference.embedding",
+        "inference.reasoning",
+        "validation.input",
+        "validation.schema",
+        "validation.business_rules",
+        "validation.security",
+        "validation.data_quality",
+        "validation.quality_degradation",
+        "fallback.service",
+        "fallback.algorithm",
+        "fallback.data_source", 
+        "fallback.cache",
+        "fallback.default",
+        "failure.timeout",
+        "failure.resource",
+        "failure.dependency",
+        "failure.validation",
+        "failure.authentication",
+        "failure.authorization",
+        "override.human",
+        "override.admin",
+        "override.emergency",
+        "override.policy",
+        "override.escalation",
+        "api.request",
+        "api.response",
+        "api.webhook",
+        "workflow.start",
+        "workflow.step",
+        "workflow.branch",
+        "workflow.merge", 
+        "workflow.complete",
+        "workflow.abort",
+        "workflow.degradation",
+        "workflow.recovery",
+        "workflow.self_healing",
+        "failure.hard",
+        "failure.soft",
+        "data.ingestion",
+        "data.transformation",
+        "data.validation",
+        "data.storage",
+        "data.retrieval"
+      ],
+      "description": "Categorizes the type of telemetry event using formal STS taxonomy"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "System confidence in the decision/action taken (0.0 = no confidence, 1.0 = full confidence)"
+    },
+    "decision_path": {
+      "type": "object",
+      "description": "Structured encoding of the complete decision chain. See DECISION-PATH-ENCODING.md for full specification.",
+      "required": ["path_id", "execution_mode", "steps"],
+      "properties": {
+        "path_id": {
+          "type": "string",
+          "pattern": "^dp_[a-zA-Z0-9]{12,32}$",
+          "description": "Unique identifier for this decision path instance"
+        },
+        "path_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "default": "1.0.0",
+          "description": "Decision path schema version"
+        },
+        "execution_mode": {
+          "type": "string",
+          "enum": ["deterministic", "probabilistic", "hybrid"],
+          "description": "Primary decision-making paradigm used"
+        },
+        "total_steps": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Total number of steps in the path"
+        },
+        "final_confidence": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Final confidence after all steps"
+        },
+        "confidence_trajectory": {
+          "type": "array",
+          "items": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+          "description": "Confidence value after each step for trend analysis"
+        },
+        "branches_taken": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of branching decisions made"
+        },
+        "branches_available": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total branches that were available across all decision points"
+        },
+        "redaction_applied": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether any sensitive data was redacted"
+        },
+        "redaction_summary": {
+          "type": "object",
+          "properties": {
+            "redacted_steps": {"type": "integer"},
+            "redaction_categories": {"type": "array", "items": {"type": "string"}}
+          },
+          "description": "Summary of redactions applied"
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["step_id", "step_type", "reasoning"],
+            "properties": {
+              "step_id": {
+                "type": "string",
+                "pattern": "^s[0-9]{3}$",
+                "description": "Sequential step identifier (s001, s002, etc.)"
+              },
+              "step_type": {
+                "type": "string",
+                "enum": ["input_analysis", "classification", "branching", "model_invocation", "model_switch", "rule_evaluation", "rule_override", "confidence_adjustment", "aggregation", "validation", "output_generation", "fallback_trigger", "human_escalation", "redacted"],
+                "description": "Category of decision step"
+              },
+              "reasoning": {
+                "type": "string",
+                "maxLength": 500,
+                "description": "Human-readable explanation of this step"
+              },
+              "input_ref": {
+                "type": "object",
+                "properties": {
+                  "ref_type": {"type": "string", "enum": ["inline", "hash", "pointer", "redacted", "omitted"]},
+                  "ref_id": {"type": "string"},
+                  "data_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+                  "data_type": {"type": "string"},
+                  "inline_value": {},
+                  "summary": {"type": "string", "maxLength": 200}
+                },
+                "description": "Reference to input data for this step"
+              },
+              "output_ref": {
+                "type": "object",
+                "properties": {
+                  "ref_type": {"type": "string", "enum": ["inline", "hash", "pointer", "redacted", "omitted"]},
+                  "ref_id": {"type": "string"},
+                  "data_hash": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+                  "data_type": {"type": "string"},
+                  "inline_value": {},
+                  "summary": {"type": "string", "maxLength": 200}
+                },
+                "description": "Reference to output data from this step"
+              },
+              "confidence_before": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "description": "Confidence level entering this step"
+              },
+              "confidence_after": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "description": "Confidence level after this step"
+              },
+              "confidence_delta": {
+                "type": "number",
+                "minimum": -1.0,
+                "maximum": 1.0,
+                "description": "Change in confidence (positive = increased, negative = decreased)"
+              },
+              "confidence_factors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["factor_type", "impact"],
+                  "properties": {
+                    "factor_type": {"type": "string", "enum": ["model_score", "rule_match", "data_quality", "historical_accuracy", "ensemble_agreement", "uncertainty_reduction", "ambiguity_detection", "validation_result", "human_feedback", "external_signal"]},
+                    "factor_name": {"type": "string"},
+                    "impact": {"type": "number", "minimum": -1.0, "maximum": 1.0},
+                    "weight": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+                    "raw_value": {}
+                  }
+                },
+                "description": "Factors that influenced confidence change"
+              },
+              "uncertainty": {
+                "type": "object",
+                "properties": {
+                  "uncertainty_type": {"type": "string", "enum": ["aleatoric", "epistemic", "model_uncertainty", "data_uncertainty", "ambiguity", "out_of_distribution"]},
+                  "uncertainty_score": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+                  "ambiguity_markers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "marker_type": {"type": "string", "enum": ["multiple_interpretations", "insufficient_data", "conflicting_signals", "novel_input", "edge_case"]},
+                        "description": {"type": "string"},
+                        "severity": {"type": "string", "enum": ["low", "medium", "high"]}
+                      }
+                    }
+                  },
+                  "alternatives_considered": {"type": "integer", "minimum": 0},
+                  "margin_of_victory": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+                  "entropy": {"type": "number", "minimum": 0.0}
+                },
+                "description": "Explicit uncertainty and ambiguity markers"
+              },
+              "branching": {
+                "type": "object",
+                "properties": {
+                  "branch_type": {"type": "string", "enum": ["conditional", "probabilistic", "parallel", "fallback"]},
+                  "branches_available": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "branch_id": {"type": "string"},
+                        "branch_name": {"type": "string"},
+                        "probability": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+                        "condition": {"type": "string"},
+                        "selected": {"type": "boolean"}
+                      }
+                    }
+                  },
+                  "selection_reasoning": {"type": "string"},
+                  "selection_method": {"type": "string", "enum": ["highest_probability", "rule_match", "threshold", "random_sample", "ensemble_vote"]}
+                },
+                "description": "Information about branching decisions"
+              },
+              "model_info": {
+                "type": "object",
+                "properties": {
+                  "model_id": {"type": "string"},
+                  "model_version": {"type": "string"},
+                  "model_type": {"type": "string", "enum": ["llm", "classifier", "regressor", "embedding", "ensemble", "rule_engine"]},
+                  "invocation_type": {"type": "string", "enum": ["primary", "fallback", "ensemble_member", "verification"]},
+                  "switch_reason": {"type": "string"},
+                  "previous_model": {"type": "string"},
+                  "model_confidence": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+                  "token_usage": {
+                    "type": "object",
+                    "properties": {
+                      "input_tokens": {"type": "integer"},
+                      "output_tokens": {"type": "integer"},
+                      "total_tokens": {"type": "integer"}
+                    }
+                  }
+                },
+                "description": "Information about model invocation or switching"
+              },
+              "rule_info": {
+                "type": "object",
+                "properties": {
+                  "rule_id": {"type": "string"},
+                  "rule_name": {"type": "string"},
+                  "rule_version": {"type": "string"},
+                  "rule_type": {"type": "string", "enum": ["business_rule", "validation_rule", "security_rule", "compliance_rule", "threshold_rule"]},
+                  "evaluation_result": {"type": "string", "enum": ["pass", "fail", "partial", "not_applicable"]},
+                  "override_applied": {"type": "boolean"},
+                  "override_source": {"type": "string", "enum": ["human", "admin", "emergency", "policy", "model"]},
+                  "override_reason": {"type": "string"},
+                  "override_authorization": {"type": "string"}
+                },
+                "description": "Information about rule evaluation or override"
+              },
+              "parent_step": {
+                "type": "string",
+                "pattern": "^s[0-9]{3}$",
+                "description": "ID of parent step (for branched paths)"
+              },
+              "child_steps": {
+                "type": "array",
+                "items": {"type": "string", "pattern": "^s[0-9]{3}$"},
+                "description": "IDs of child steps (for parallel branches)"
+              },
+              "duration_ms": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Time spent on this step in milliseconds"
+              },
+              "redacted": {
+                "type": "boolean",
+                "default": false,
+                "description": "Whether this step contains redacted information"
+              },
+              "redaction_reason": {
+                "type": "string",
+                "enum": ["pii", "phi", "financial", "security", "proprietary", "legal"],
+                "description": "Category of redaction applied"
+              }
+            }
+          },
+          "description": "Ordered sequence of decision steps"
+        }
+      }
+    },
+    "latency": {
+      "type": "object",
+      "required": ["total_ms"],
+      "properties": {
+        "total_ms": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Total time from event start to completion in milliseconds"
+        },
+        "processing_ms": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Time spent in active processing (excluding wait times)"
+        },
+        "wait_ms": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Time spent waiting (I/O, human input, external services)"
+        },
+        "breakdown": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-zA-Z0-9_\\-\\.]+$": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "description": "Detailed latency breakdown by component/phase"
+        }
+      },
+      "description": "Timing information for the event"
+    },
+    "error_class": {
+      "type": "string",
+      "enum": [
+        "none",
+        "system.hardware",
+        "system.os", 
+        "system.network",
+        "system.storage",
+        "system.memory",
+        "system.cpu",
+        "model.inference",
+        "model.training",
+        "model.loading",
+        "model.version",
+        "model.performance",
+        "data.format",
+        "data.validation",
+        "data.corruption",
+        "data.missing",
+        "data.consistency",
+        "user.input",
+        "user.authentication",
+        "user.authorization",
+        "user.rate_limit",
+        "user.behavior",
+        "infrastructure.service",
+        "infrastructure.api",
+        "infrastructure.cloud", 
+        "infrastructure.database",
+        "infrastructure.cache",
+        "unknown.transient",
+        "unknown.configuration",
+        "unknown.race_condition",
+        "unknown.external"
+      ],
+      "description": "Hierarchical classification of any error that occurred using formal STS taxonomy"
+    },
+    "user_impact": {
+      "type": "object",
+      "required": ["severity", "affected_users"],
+      "properties": {
+        "severity": {
+          "type": "string",
+          "enum": ["info", "degraded", "warning", "critical"],
+          "description": "Impact severity using formal STS taxonomy: info(0), degraded(1), warning(2), critical(3)"
+        },
+        "severity_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Numeric impact level: 0=no impact, 1=minimal, 2=low, 3=medium, 4=high, 5=critical"
+        },
+        "affected_users": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of users potentially affected by this event"
+        },
+        "business_impact": {
+          "type": "string",
+          "enum": ["none", "minor", "moderate", "major", "severe"],
+          "description": "Impact on business operations or revenue"
+        },
+        "degradation_type": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["performance", "functionality", "availability", "data_quality", "user_experience"]
+          },
+          "description": "Types of service degradation caused"
+        }
+      },
+      "description": "Assessment of how this event impacts users and business using formal STS taxonomy"
+    },
+    "degradation_state": {
+      "type": "object",
+      "required": ["current_state", "previous_state"],
+      "properties": {
+        "current_state": {
+          "type": "string",
+          "enum": ["operational", "degraded_functional", "degraded_silent", "degraded_critical", "failed", "recovering", "recovered"],
+          "description": "Current operational state of the system"
+        },
+        "previous_state": {
+          "type": "string",
+          "enum": ["operational", "degraded_functional", "degraded_silent", "degraded_critical", "failed", "recovering", "recovered"],
+          "description": "State before current transition"
+        },
+        "transition_time": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 timestamp when state transition occurred"
+        },
+        "detection_time": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When degradation was detected (may differ from transition_time for silent degradation)"
+        },
+        "detection_lag_ms": {
+          "type": "number",
+          "description": "Milliseconds between transition and detection"
+        },
+        "recovery_possible": {
+          "type": "boolean",
+          "description": "Whether automatic recovery is possible"
+        },
+        "fallback_active": {
+          "type": "boolean",
+          "description": "Whether a fallback mechanism is currently active"
+        },
+        "fallback_mechanism": {
+          "type": "string",
+          "description": "Name/description of active fallback"
+        },
+        "degradation_trigger": {
+          "type": "string",
+          "description": "What caused the degradation"
+        },
+        "degradation_actions": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "List of actions taken to handle degradation"
+        },
+        "core_functionality_preserved": {
+          "type": "boolean",
+          "description": "Whether core business functionality remains operational"
+        },
+        "quality_metrics": {
+          "type": "object",
+          "properties": {
+            "expected_accuracy": {"type": "number"},
+            "actual_accuracy": {"type": "number"},
+            "degradation_percent": {"type": "number"},
+            "performance_baseline_ms": {"type": "number"},
+            "performance_actual_ms": {"type": "number"}
+          },
+          "description": "Quality/performance metrics showing degradation severity"
+        }
+      },
+      "description": "Current degradation state and transition information. See DEGRADATION-AND-ERROR-SEMANTICS.md"
+    },
+    "retry_tracking": {
+      "type": "object",
+      "properties": {
+        "retry_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of retry attempts (0 = first attempt, 1 = first retry)"
+        },
+        "max_retries": {
+          "type": "integer",
+          "description": "Maximum retry attempts configured"
+        },
+        "retry_strategy": {
+          "type": "string",
+          "enum": ["immediate", "fixed_delay", "exponential_backoff", "jittered_backoff"],
+          "description": "Retry strategy being used"
+        },
+        "retry_delays_ms": {
+          "type": "array",
+          "items": {"type": "number"},
+          "description": "Actual delay before each retry attempt"
+        },
+        "total_retry_time_ms": {
+          "type": "number",
+          "description": "Total time spent on retries"
+        },
+        "retry_outcomes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "attempt": {"type": "integer"},
+              "outcome": {"type": "string", "enum": ["success", "failure", "timeout", "rate_limited"]},
+              "duration_ms": {"type": "number"},
+              "error_class": {"type": "string"}
+            }
+          },
+          "description": "Outcome of each retry attempt"
+        },
+        "final_outcome": {
+          "type": "string",
+          "enum": ["success", "exhausted", "circuit_breaker_open", "timeout"],
+          "description": "Final result after all retries"
+        }
+      },
+      "description": "Retry attempt tracking. See DEGRADATION-AND-ERROR-SEMANTICS.md"
+    },
+    "recovery_tracking": {
+      "type": "object",
+      "properties": {
+        "recovery_initiated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When recovery process started"
+        },
+        "recovery_completed": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When recovery process finished"
+        },
+        "recovery_duration_ms": {
+          "type": "number",
+          "description": "Total time taken for recovery"
+        },
+        "recovery_strategy": {
+          "type": "string",
+          "description": "Strategy used for recovery"
+        },
+        "recovery_actions": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Ordered list of recovery actions taken"
+        },
+        "recovery_outcome": {
+          "type": "string",
+          "enum": ["full_recovery", "partial_recovery", "failed", "manual_intervention_required"],
+          "description": "Final recovery outcome"
+        },
+        "recovery_trigger": {
+          "type": "string",
+          "enum": ["automatic", "manual", "scheduled", "health_check"],
+          "description": "What initiated recovery"
+        },
+        "pre_recovery_state": {
+          "type": "string",
+          "description": "degradation_state.current_state before recovery"
+        },
+        "post_recovery_state": {
+          "type": "string",
+          "description": "degradation_state.current_state after recovery"
+        },
+        "recovery_confidence": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Confidence that recovery was successful"
+        }
+      },
+      "description": "Recovery process tracking. See DEGRADATION-AND-ERROR-SEMANTICS.md"
+    },
+    "self_healing_metadata": {
+      "type": "object",
+      "properties": {
+        "problem_detected": {
+          "type": "object",
+          "properties": {
+            "detection_method": {
+              "type": "string",
+              "enum": ["health_check", "anomaly_detection", "error_threshold", "resource_monitor"],
+              "description": "How the problem was detected"
+            },
+            "detection_time": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When problem was detected"
+            },
+            "problem_type": {
+              "type": "string",
+              "enum": ["service_unresponsive", "resource_exhaustion", "quality_degradation", "performance_degradation"],
+              "description": "Type of problem detected"
+            }
+          },
+          "description": "Problem detection information"
+        },
+        "healing_actions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "action": {"type": "string"},
+              "time": {"type": "string", "format": "date-time"},
+              "duration_ms": {"type": "number"},
+              "details": {"type": "string"},
+              "fallback_target": {"type": "string"}
+            }
+          },
+          "description": "Ordered list of healing actions taken"
+        },
+        "healing_outcome": {
+          "type": "string",
+          "enum": ["success", "partial_success", "failed"],
+          "description": "Final healing outcome"
+        },
+        "time_to_detection_ms": {
+          "type": "number",
+          "description": "Time between problem start and detection"
+        },
+        "time_to_mitigation_ms": {
+          "type": "number",
+          "description": "Time between detection and first healing action"
+        },
+        "time_to_recovery_ms": {
+          "type": "number",
+          "description": "Time between detection and full recovery"
+        },
+        "user_impact_prevented": {
+          "type": "object",
+          "properties": {
+            "estimated_affected_users_without_healing": {"type": "integer"},
+            "actual_affected_users": {"type": "integer"},
+            "prevented_severity": {"type": "string"},
+            "actual_severity": {"type": "string"}
+          },
+          "description": "Impact metrics showing effectiveness of self-healing"
+        }
+      },
+      "description": "Self-healing behavior tracking. See DEGRADATION-AND-ERROR-SEMANTICS.md"
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "type": "string",
+          "description": "Identifier linking related events in a session"
+        },
+        "user_id": {
+          "type": "string",
+          "description": "Identifier of the user (if applicable)"
+        },
+        "trace_id": {
+          "type": "string",
+          "description": "Distributed tracing identifier"
+        },
+        "span_id": {
+          "type": "string",
+          "description": "Span identifier within the trace"
+        },
+        "parent_event_id": {
+          "type": "string",
+          "description": "Event ID of the parent event (for hierarchical events)"
+        },
+        "workflow_id": {
+          "type": "string",
+          "description": "Identifier for multi-step workflows"
+        },
+        "agent_id": {
+          "type": "string",
+          "description": "Identifier of the LLM agent (if applicable)"
+        },
+        "environment": {
+          "type": "string",
+          "enum": ["development", "staging", "production", "test"],
+          "description": "Environment where the event occurred"
+        }
+      },
+      "description": "Contextual information linking events together"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "source_system": {
+          "type": "string",
+          "description": "System or service that generated this telemetry"
+        },
+        "source_version": {
+          "type": "string",
+          "description": "Version of the source system"
+        },
+        "tags": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-zA-Z0-9_\\-\\.]+$": {
+              "type": "string"
+            }
+          },
+          "description": "Custom key-value tags for filtering and grouping"
+        },
+        "taxonomy_version": {
+          "type": "string",
+          "pattern": "^STS-TAX-\\d+\\.\\d+\\.\\d+$",
+          "description": "STS taxonomy version used (format: STS-TAX-X.Y.Z)"
+        },
+        "custom_fields": {
+          "type": "object",
+          "description": "System-specific additional fields not covered by the standard"
+        }
+      },
+      "description": "Additional metadata and system-specific information"
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "input": {
+          "description": "Input data or parameters (sanitized for privacy)"
+        },
+        "output": {
+          "description": "Output data or results (sanitized for privacy)"
+        },
+        "error_details": {
+          "type": "object",
+          "properties": {
+            "message": {"type": "string"},
+            "code": {"type": "string"},
+            "stack_trace": {"type": "string"},
+            "recovery_suggestions": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          },
+          "description": "Detailed error information when error_class != 'none'"
+        }
+      },
+      "description": "Event-specific data payload (must comply with privacy policies)"
+    }
+  },
+  "additionalProperties": false
+}

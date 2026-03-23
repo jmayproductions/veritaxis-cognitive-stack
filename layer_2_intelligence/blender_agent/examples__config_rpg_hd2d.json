@@ -1,0 +1,58 @@
+{
+  "$schema": "pixelsynth_config_schema.json",
+  "_comment": "HD-2D / Octopath-style faux 3D sprite generation for RPG characters",
+  
+  "pipeline_id": "rpg_hd2d_training_001",
+  
+  "actor": {
+    "type": "HUMANOID_STYLIZED",
+    "physique_profile": {
+      "height": 1.7,
+      "style": "fantasy_proportions",
+      "head_scale": 1.2,
+      "torso_scale": 0.9
+    },
+    "skeleton_variant": "rpg",
+    "output_collection": "RPGActor"
+  },
+  
+  "motion": {
+    "source": "pose_library",
+    "library_id": "rpg_standard",
+    "sequence_ids": [
+      "idle_1", "idle_2", "idle_3",
+      "walk_1", "walk_2", "walk_3", "walk_4",
+      "run_1", "run_2", "run_3", "run_4",
+      "attack_slash_1", "attack_slash_2", "attack_slash_3",
+      "attack_thrust_1", "attack_thrust_2",
+      "cast_spell_1", "cast_spell_2", "cast_spell_3",
+      "hit_react", "death_1", "death_2", "death_3",
+      "victory_1", "victory_2"
+    ],
+    "frame_range": [0, 96]
+  },
+  
+  "camera": {
+    "rig_type": "iso_faux",
+    "distance": 6.0,
+    "direction_count": 8,
+    "elevation_angle": 30.0
+  },
+  
+  "style": {
+    "output_type": "faux_3d",
+    "platform": "2.5d",
+    "palette_size": 64,
+    "dithering": "none",
+    "resolution": [128, 128],
+    "outline": "colored",
+    "add_film_grain": false
+  },
+  
+  "export": {
+    "formats": ["sprite_sheet", "frames", "controlnet", "animatediff"],
+    "output_dir": "./output/rpg_hd2d_001",
+    "include_ground_truth": true,
+    "include_masks": true
+  }
+}

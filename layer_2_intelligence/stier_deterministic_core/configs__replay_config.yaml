@@ -1,0 +1,107 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_DETERMINISTIC_CORE - Replay Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Replay engine settings
+engine:
+  # Replay mode
+  mode: "strict"  # strict, lenient, simulation
+  
+  # Step-by-step execution
+  step_by_step: false
+  
+  # Pause on divergence
+  pause_on_divergence: true
+  
+  # Maximum replay steps
+  max_steps: 10000
+  
+  # Timeout per step (seconds)
+  step_timeout: 30
+
+# Validation settings
+validation:
+  # Validate each step
+  validate_steps: true
+  
+  # Validation mode
+  mode: "STRICT"  # STRICT, STANDARD, LENIENT
+  
+  # Hash verification
+  verify_hashes: true
+  
+  # State comparison
+  compare_states: true
+  
+  # Allow minor differences
+  allow_minor_diff: false
+
+# Divergence handling
+divergence:
+  # Action on divergence
+  action: "stop"  # stop, continue, fork
+  
+  # Log divergence details
+  log_details: true
+  
+  # Maximum allowed divergences
+  max_divergences: 0
+  
+  # Divergence threshold
+  threshold: 0.0
+
+# Speed control
+speed:
+  # Playback speed multiplier
+  multiplier: 1.0
+  
+  # Minimum delay between steps (ms)
+  min_delay_ms: 0
+  
+  # Maximum delay between steps (ms)
+  max_delay_ms: 1000
+  
+  # Use original timing
+  preserve_timing: false
+
+# Recording settings
+recording:
+  # Enable recording during replay
+  record_replay: true
+  
+  # Record format
+  format: "trace"  # trace, full, minimal
+  
+  # Include screenshots (for UI)
+  screenshots: false
+
+# Hooks
+hooks:
+  # Pre-step hook
+  pre_step:
+    enabled: false
+    timeout_ms: 1000
+  
+  # Post-step hook
+  post_step:
+    enabled: false
+    timeout_ms: 1000
+  
+  # On divergence hook
+  on_divergence:
+    enabled: true
+    timeout_ms: 5000
+
+# Debugging
+debug:
+  # Enable debug mode
+  enabled: false
+  
+  # Verbose logging
+  verbose: false
+  
+  # Breakpoints
+  breakpoints: []
+  
+  # Watch expressions
+  watch_expressions: []

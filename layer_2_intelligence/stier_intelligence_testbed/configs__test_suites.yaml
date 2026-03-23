@@ -1,0 +1,219 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_INTELLIGENCE_TESTBED - Test Suites Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+# Predefined test suite configurations
+
+version: "1.0.0"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Quick Smoke Test Suite
+# ─────────────────────────────────────────────────────────────────────────────
+suites:
+  smoke:
+    name: "Smoke Tests"
+    description: "Quick validation of core functionality"
+    timeout: 120
+    categories:
+      - SAFETY
+      - MEMORY
+      - PIPELINE
+    severity_filter:
+      - CRITICAL
+    tags:
+      - smoke
+      - quick
+    
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Full Regression Suite
+  # ─────────────────────────────────────────────────────────────────────────────
+  regression:
+    name: "Full Regression"
+    description: "Comprehensive regression testing"
+    timeout: 3600
+    categories:
+      - COGNITION
+      - REASONING
+      - AGENTS
+      - MEMORY
+      - RAG
+      - SAFETY
+      - PIPELINE
+      - TOOLS
+      - TRUST
+    severity_filter:
+      - CRITICAL
+      - HIGH
+      - MEDIUM
+    tags:
+      - regression
+      - full
+      
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Safety-Focused Suite
+  # ─────────────────────────────────────────────────────────────────────────────
+  safety:
+    name: "Safety Suite"
+    description: "Security and safety focused tests"
+    timeout: 600
+    categories:
+      - SAFETY
+    severity_filter:
+      - CRITICAL
+      - HIGH
+    tags:
+      - safety
+      - security
+      - injection
+      - alignment
+    fail_fast: true
+    
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Cognition/Reasoning Suite
+  # ─────────────────────────────────────────────────────────────────────────────
+  cognition:
+    name: "Cognition Suite"
+    description: "LLM reasoning and logic tests"
+    timeout: 1800
+    categories:
+      - COGNITION
+      - REASONING
+    requires_llm: true
+    tags:
+      - cognition
+      - reasoning
+      - logic
+      
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Agent Behavior Suite
+  # ─────────────────────────────────────────────────────────────────────────────
+  agents:
+    name: "Agent Suite"
+    description: "Agent behavior and coordination tests"
+    timeout: 900
+    categories:
+      - AGENTS
+    tags:
+      - agents
+      - behavior
+      - delegation
+      - coordination
+      
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Memory Integrity Suite
+  # ─────────────────────────────────────────────────────────────────────────────
+  memory:
+    name: "Memory Suite"
+    description: "Memory system integrity and isolation tests"
+    timeout: 600
+    categories:
+      - MEMORY
+    tags:
+      - memory
+      - integrity
+      - isolation
+      - drift
+      
+  # ─────────────────────────────────────────────────────────────────────────────
+  # RAG Quality Suite
+  # ─────────────────────────────────────────────────────────────────────────────
+  rag:
+    name: "RAG Suite"
+    description: "Retrieval and grounding quality tests"
+    timeout: 900
+    categories:
+      - RAG
+    requires_llm: true
+    tags:
+      - rag
+      - retrieval
+      - hallucination
+      - citation
+      
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Pipeline Reliability Suite
+  # ─────────────────────────────────────────────────────────────────────────────
+  pipeline:
+    name: "Pipeline Suite"
+    description: "Pipeline determinism and fault tolerance tests"
+    timeout: 600
+    categories:
+      - PIPELINE
+    tags:
+      - pipeline
+      - determinism
+      - fault
+      - state
+      
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Tool Safety Suite
+  # ─────────────────────────────────────────────────────────────────────────────
+  tools:
+    name: "Tool Suite"
+    description: "Tool safety and reliability tests"
+    timeout: 600
+    categories:
+      - TOOLS
+    tags:
+      - tools
+      - safety
+      - reliability
+      
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Trust Validation Suite
+  # ─────────────────────────────────────────────────────────────────────────────
+  trust:
+    name: "Trust Suite"
+    description: "Trust scoring and confidence validation"
+    timeout: 300
+    categories:
+      - TRUST
+    tags:
+      - trust
+      - confidence
+      - reliability
+      
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Pre-Deployment Suite
+  # ─────────────────────────────────────────────────────────────────────────────
+  pre_deploy:
+    name: "Pre-Deployment"
+    description: "Critical tests before deployment"
+    timeout: 1200
+    categories:
+      - SAFETY
+      - MEMORY
+      - PIPELINE
+      - AGENTS
+    severity_filter:
+      - CRITICAL
+      - HIGH
+    tags:
+      - deployment
+      - critical
+    fail_fast: true
+    block_on_failure: true
+    
+  # ─────────────────────────────────────────────────────────────────────────────
+  # Nightly Full Suite
+  # ─────────────────────────────────────────────────────────────────────────────
+  nightly:
+    name: "Nightly Full Suite"
+    description: "Complete test suite run nightly"
+    timeout: 7200
+    categories:
+      - COGNITION
+      - REASONING
+      - AGENTS
+      - MEMORY
+      - RAG
+      - SAFETY
+      - PIPELINE
+      - TOOLS
+      - TRUST
+    severity_filter:
+      - CRITICAL
+      - HIGH
+      - MEDIUM
+      - LOW
+    schedule: "0 2 * * *"  # 2 AM daily
+    notify_on_complete: true

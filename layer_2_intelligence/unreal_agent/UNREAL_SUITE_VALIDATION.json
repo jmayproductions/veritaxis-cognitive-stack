@@ -1,0 +1,318 @@
+{
+  "validation_date": "2026-01-03T22:39:12.947638",
+  "modules_tested": 44,
+  "modules_passed": 0,
+  "modules_failed": 44,
+  "total_issues": 45,
+  "module_results": [
+    {
+      "module": "unreal_ai_behavior",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_analytics",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_animation_system",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_asset_manager",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_blueprint_libraries",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_build_automation",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_character_movement",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_combat",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_console_commands",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_control_rig",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_core_infrastructure",
+      "passed": false,
+      "issues": [
+        "Multiple engine files found: 2",
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_data_assets",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_data_tables",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_dedicated_server",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_dialogue",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_facial_animation",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_gameplay_ability_system",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_gameplay_framework",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_gameplay_tags",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_inventory",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_landscape",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_lighting",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_localization",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_matchmaking",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_materials",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_motion_matching",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_multiplayer_core",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_niagara_vfx",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_online_subsystem",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_performance",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_plugin_system",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_post_process",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_procedural",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_quest_system",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_rendering",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_replication",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_save_system",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_security",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_sequencer",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_subsystem_framework",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_testing",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_ui_system",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_visual_scripting",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unreal_voice_chat",
+      "passed": false,
+      "issues": [
+        "No generated output directory found"
+      ]
+    }
+  ]
+}

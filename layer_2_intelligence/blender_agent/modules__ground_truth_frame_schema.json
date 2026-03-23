@@ -1,0 +1,721 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blender-agent.local/schemas/ground_truth/v1.0.0",
+  "title": "GroundTruthFrameSchema",
+  "description": "Ground Truth Frame Schema - Perfect Truth Emission Per Frame. Ground truth is NOT inferred. Ground truth is emitted directly from the source of motion. This schema represents what Blender KNOWS, not what an observer infers.",
+  "version": "1.0.0",
+  
+  "definitions": {
+    
+    "vector2": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "2D vector [x, y]"
+    },
+    
+    "vector3": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "3D vector [x, y, z]"
+    },
+    
+    "vector4": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "4D vector [x, y, z, w]"
+    },
+    
+    "quaternion": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Quaternion [w, x, y, z] - normalized"
+    },
+    
+    "matrix3x3": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {"type": "number"},
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "3x3 matrix (row-major)"
+    },
+    
+    "matrix4x4": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {"type": "number"},
+        "minItems": 4,
+        "maxItems": 4
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "4x4 transformation matrix (row-major)"
+    },
+    
+    "bounding_box_2d": {
+      "type": "object",
+      "properties": {
+        "x_min": {"type": "number", "description": "Left edge in pixels"},
+        "y_min": {"type": "number", "description": "Top edge in pixels"},
+        "x_max": {"type": "number", "description": "Right edge in pixels"},
+        "y_max": {"type": "number", "description": "Bottom edge in pixels"},
+        "center": {"$ref": "#/definitions/vector2"},
+        "width": {"type": "number"},
+        "height": {"type": "number"},
+        "area": {"type": "number"}
+      },
+      "required": ["x_min", "y_min", "x_max", "y_max"]
+    },
+    
+    "bounding_box_3d": {
+      "type": "object",
+      "properties": {
+        "min_corner": {"$ref": "#/definitions/vector3"},
+        "max_corner": {"$ref": "#/definitions/vector3"},
+        "center": {"$ref": "#/definitions/vector3"},
+        "dimensions": {"$ref": "#/definitions/vector3"},
+        "volume": {"type": "number"},
+        "corners": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/vector3"},
+          "minItems": 8,
+          "maxItems": 8,
+          "description": "8 corner points of the bounding box"
+        }
+      },
+      "required": ["min_corner", "max_corner", "center", "dimensions"]
+    },
+    
+    "visibility_flags": {
+      "type": "object",
+      "properties": {
+        "is_visible": {
+          "type": "boolean",
+          "description": "Bone is in camera frustum and at least partially visible"
+        },
+        "is_occluded": {
+          "type": "boolean",
+          "description": "Bone is hidden by another object"
+        },
+        "is_clipped": {
+          "type": "boolean",
+          "description": "Bone is clipped by camera near/far planes"
+        },
+        "occlusion_percentage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Percentage of bone that is occluded (0 = fully visible, 1 = fully hidden)"
+        },
+        "in_frustum": {
+          "type": "boolean",
+          "description": "Bone center is within camera frustum"
+        },
+        "behind_camera": {
+          "type": "boolean",
+          "description": "Bone is behind camera plane"
+        }
+      },
+      "required": ["is_visible", "is_occluded", "is_clipped", "in_frustum"]
+    },
+    
+    "bone_ground_truth": {
+      "type": "object",
+      "properties": {
+        "bone_name": {
+          "type": "string",
+          "description": "Canonical bone name"
+        },
+        "bone_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Bone index in skeleton hierarchy"
+        },
+        "parent_bone": {
+          "type": ["string", "null"],
+          "description": "Parent bone name or null for root"
+        },
+        "local_matrix": {
+          "$ref": "#/definitions/matrix4x4",
+          "description": "4x4 transform matrix in local (parent) space"
+        },
+        "world_matrix": {
+          "$ref": "#/definitions/matrix4x4",
+          "description": "4x4 transform matrix in world space"
+        },
+        "armature_matrix": {
+          "$ref": "#/definitions/matrix4x4",
+          "description": "4x4 transform matrix in armature object space"
+        },
+        "local_location": {
+          "$ref": "#/definitions/vector3",
+          "description": "Location in local space"
+        },
+        "local_rotation_quaternion": {
+          "$ref": "#/definitions/quaternion",
+          "description": "Rotation quaternion in local space"
+        },
+        "local_rotation_euler": {
+          "$ref": "#/definitions/vector3",
+          "description": "Rotation euler (radians) in local space"
+        },
+        "local_scale": {
+          "$ref": "#/definitions/vector3",
+          "description": "Scale in local space"
+        },
+        "world_location": {
+          "$ref": "#/definitions/vector3",
+          "description": "Bone head position in world space"
+        },
+        "world_rotation_quaternion": {
+          "$ref": "#/definitions/quaternion",
+          "description": "Rotation quaternion in world space"
+        },
+        "bone_head_world": {
+          "$ref": "#/definitions/vector3",
+          "description": "Bone head position in world coordinates"
+        },
+        "bone_tail_world": {
+          "$ref": "#/definitions/vector3",
+          "description": "Bone tail position in world coordinates"
+        },
+        "bone_length": {
+          "type": "number",
+          "description": "Bone length in world units"
+        },
+        "screen_position_head": {
+          "$ref": "#/definitions/vector2",
+          "description": "Bone head projected to screen (pixels)"
+        },
+        "screen_position_tail": {
+          "$ref": "#/definitions/vector2",
+          "description": "Bone tail projected to screen (pixels)"
+        },
+        "ndc_position_head": {
+          "$ref": "#/definitions/vector3",
+          "description": "Bone head in normalized device coordinates [-1, 1]"
+        },
+        "ndc_position_tail": {
+          "$ref": "#/definitions/vector3",
+          "description": "Bone tail in normalized device coordinates [-1, 1]"
+        },
+        "bounding_box_screen": {
+          "$ref": "#/definitions/bounding_box_2d",
+          "description": "2D bounding box in screen space"
+        },
+        "bounding_box_world": {
+          "$ref": "#/definitions/bounding_box_3d",
+          "description": "3D bounding box in world space"
+        },
+        "visibility": {
+          "$ref": "#/definitions/visibility_flags"
+        },
+        "depth_value": {
+          "type": "number",
+          "description": "Depth value at bone center (normalized 0-1)"
+        },
+        "segmentation_id": {
+          "type": "integer",
+          "description": "Unique ID for segmentation mask"
+        },
+        "is_ik_bone": {
+          "type": "boolean",
+          "default": false
+        },
+        "is_deform_bone": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [
+        "bone_name", 
+        "bone_index", 
+        "parent_bone", 
+        "local_matrix", 
+        "world_matrix", 
+        "world_location",
+        "visibility"
+      ]
+    },
+    
+    "camera_intrinsics": {
+      "type": "object",
+      "properties": {
+        "focal_length_mm": {
+          "type": "number",
+          "description": "Focal length in millimeters"
+        },
+        "sensor_width_mm": {
+          "type": "number",
+          "description": "Sensor width in millimeters"
+        },
+        "sensor_height_mm": {
+          "type": "number",
+          "description": "Sensor height in millimeters"
+        },
+        "focal_length_x_px": {
+          "type": "number",
+          "description": "Focal length in pixels (x)"
+        },
+        "focal_length_y_px": {
+          "type": "number",
+          "description": "Focal length in pixels (y)"
+        },
+        "principal_point_x": {
+          "type": "number",
+          "description": "Principal point X (pixels)"
+        },
+        "principal_point_y": {
+          "type": "number",
+          "description": "Principal point Y (pixels)"
+        },
+        "intrinsic_matrix": {
+          "$ref": "#/definitions/matrix3x3",
+          "description": "3x3 camera intrinsic matrix (K)"
+        },
+        "distortion_coefficients": {
+          "type": "array",
+          "items": {"type": "number"},
+          "description": "Lens distortion coefficients [k1, k2, p1, p2, k3]"
+        }
+      },
+      "required": ["focal_length_mm", "intrinsic_matrix"]
+    },
+    
+    "camera_extrinsics": {
+      "type": "object",
+      "properties": {
+        "view_matrix": {
+          "$ref": "#/definitions/matrix4x4",
+          "description": "4x4 view matrix (world to camera)"
+        },
+        "world_matrix": {
+          "$ref": "#/definitions/matrix4x4",
+          "description": "4x4 camera world matrix (camera to world)"
+        },
+        "location": {
+          "$ref": "#/definitions/vector3",
+          "description": "Camera position in world space"
+        },
+        "rotation_quaternion": {
+          "$ref": "#/definitions/quaternion",
+          "description": "Camera rotation in world space"
+        },
+        "rotation_euler": {
+          "$ref": "#/definitions/vector3",
+          "description": "Camera euler rotation (radians)"
+        },
+        "forward_vector": {
+          "$ref": "#/definitions/vector3",
+          "description": "Camera forward direction"
+        },
+        "up_vector": {
+          "$ref": "#/definitions/vector3",
+          "description": "Camera up direction"
+        },
+        "right_vector": {
+          "$ref": "#/definitions/vector3",
+          "description": "Camera right direction"
+        }
+      },
+      "required": ["view_matrix", "world_matrix", "location", "rotation_quaternion"]
+    },
+    
+    "camera_ground_truth": {
+      "type": "object",
+      "properties": {
+        "camera_id": {
+          "type": "string",
+          "description": "Unique camera identifier"
+        },
+        "camera_name": {
+          "type": "string",
+          "description": "Blender camera object name"
+        },
+        "projection_type": {
+          "type": "string",
+          "enum": ["perspective", "orthographic", "panoramic"],
+          "description": "Camera projection type"
+        },
+        "intrinsics": {
+          "$ref": "#/definitions/camera_intrinsics"
+        },
+        "extrinsics": {
+          "$ref": "#/definitions/camera_extrinsics"
+        },
+        "projection_matrix": {
+          "$ref": "#/definitions/matrix4x4",
+          "description": "4x4 projection matrix"
+        },
+        "view_projection_matrix": {
+          "$ref": "#/definitions/matrix4x4",
+          "description": "Combined view-projection matrix (P * V)"
+        },
+        "near_clip": {
+          "type": "number",
+          "description": "Near clipping plane distance"
+        },
+        "far_clip": {
+          "type": "number",
+          "description": "Far clipping plane distance"
+        },
+        "ortho_scale": {
+          "type": "number",
+          "description": "Orthographic camera scale (if applicable)"
+        },
+        "fov_x_degrees": {
+          "type": "number",
+          "description": "Horizontal field of view in degrees"
+        },
+        "fov_y_degrees": {
+          "type": "number",
+          "description": "Vertical field of view in degrees"
+        },
+        "aspect_ratio": {
+          "type": "number",
+          "description": "Width / Height aspect ratio"
+        }
+      },
+      "required": [
+        "camera_id",
+        "camera_name",
+        "projection_type",
+        "intrinsics",
+        "extrinsics",
+        "projection_matrix",
+        "near_clip",
+        "far_clip"
+      ]
+    },
+    
+    "actor_ground_truth": {
+      "type": "object",
+      "properties": {
+        "actor_id": {
+          "type": "string",
+          "description": "Unique actor identifier"
+        },
+        "actor_name": {
+          "type": "string",
+          "description": "Blender armature/object name"
+        },
+        "actor_type": {
+          "type": "string",
+          "enum": ["humanoid_base", "humanoid_stylized", "humanoid_realistic", "quadruped_base", "abstract_rig", "custom"],
+          "description": "Actor body type classification"
+        },
+        "skeleton_id": {
+          "type": "string",
+          "description": "Reference to skeleton definition"
+        },
+        "skeleton_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hash of skeleton for validation"
+        },
+        "armature_world_matrix": {
+          "$ref": "#/definitions/matrix4x4",
+          "description": "Armature object world transform"
+        },
+        "pose_id": {
+          "type": ["string", "null"],
+          "description": "Canonical pose ID if actor is in a defined pose"
+        },
+        "pose_confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Confidence that actor matches the pose_id"
+        },
+        "motion_id": {
+          "type": ["string", "null"],
+          "description": "Active motion ID if in a phased motion"
+        },
+        "motion_phase": {
+          "type": ["string", "null"],
+          "description": "Current phase within the motion"
+        },
+        "motion_normalized_time": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Normalized time within motion cycle"
+        },
+        "bones": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/bone_ground_truth"},
+          "description": "Per-bone ground truth data"
+        },
+        "bone_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bounding_box_screen": {
+          "$ref": "#/definitions/bounding_box_2d",
+          "description": "Overall 2D bounding box in screen space"
+        },
+        "bounding_box_world": {
+          "$ref": "#/definitions/bounding_box_3d",
+          "description": "Overall 3D bounding box in world space"
+        },
+        "center_of_mass_world": {
+          "$ref": "#/definitions/vector3",
+          "description": "Approximate center of mass in world space"
+        },
+        "root_velocity": {
+          "$ref": "#/definitions/vector3",
+          "description": "Root bone velocity (units per second)"
+        },
+        "is_grounded": {
+          "type": "boolean",
+          "description": "Whether actor has ground contact"
+        }
+      },
+      "required": [
+        "actor_id",
+        "actor_name",
+        "skeleton_id",
+        "armature_world_matrix",
+        "bones",
+        "bone_count"
+      ]
+    },
+    
+    "render_metadata": {
+      "type": "object",
+      "properties": {
+        "resolution_x": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Render width in pixels"
+        },
+        "resolution_y": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Render height in pixels"
+        },
+        "pixel_aspect_x": {
+          "type": "number",
+          "default": 1.0
+        },
+        "pixel_aspect_y": {
+          "type": "number",
+          "default": 1.0
+        },
+        "resolution_percentage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 100
+        },
+        "render_engine": {
+          "type": "string",
+          "enum": ["CYCLES", "BLENDER_EEVEE", "BLENDER_WORKBENCH"],
+          "description": "Blender render engine"
+        },
+        "samples": {
+          "type": "integer",
+          "description": "Render samples (for path tracing)"
+        },
+        "color_depth": {
+          "type": "integer",
+          "enum": [8, 16, 32],
+          "description": "Bits per color channel"
+        },
+        "file_format": {
+          "type": "string",
+          "enum": ["PNG", "JPEG", "EXR", "TIFF", "BMP"],
+          "description": "Output image format"
+        },
+        "passes_enabled": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["rgb", "depth", "normal", "segmentation", "albedo", "ao", "optical_flow", "position", "uv", "mist"]
+          },
+          "description": "Render passes captured"
+        }
+      },
+      "required": ["resolution_x", "resolution_y", "render_engine"]
+    },
+    
+    "frame_sampling_config": {
+      "type": "object",
+      "properties": {
+        "sampling_mode": {
+          "type": "string",
+          "enum": ["every_frame", "keyframes_only", "fixed_interval", "adaptive", "phase_aligned"],
+          "description": "Frame sampling strategy"
+        },
+        "frame_interval": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Sample every N frames (for fixed_interval mode)"
+        },
+        "keyframe_types": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Keyframe types to capture (for keyframes_only mode)"
+        },
+        "adaptive_threshold": {
+          "type": "number",
+          "description": "Motion change threshold for adaptive sampling"
+        },
+        "motion_phases": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Phase names to align sampling to (for phase_aligned mode)"
+        }
+      },
+      "required": ["sampling_mode"]
+    },
+    
+    "determinism_metadata": {
+      "type": "object",
+      "properties": {
+        "blender_version": {
+          "type": "string",
+          "description": "Blender version string"
+        },
+        "scene_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hash of scene state at capture time"
+        },
+        "random_seed": {
+          "type": "integer",
+          "description": "Random seed used for any stochastic operations"
+        },
+        "float_precision": {
+          "type": "integer",
+          "enum": [32, 64],
+          "description": "Floating point precision used"
+        },
+        "frame_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hash of this frame's ground truth data"
+        },
+        "parent_frame_hash": {
+          "type": ["string", "null"],
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Hash of previous frame for chain verification"
+        },
+        "capture_timestamp_utc": {
+          "type": "string",
+          "format": "date-time",
+          "description": "UTC timestamp when ground truth was captured"
+        },
+        "capture_duration_ms": {
+          "type": "number",
+          "description": "Time taken to capture this frame's ground truth"
+        }
+      },
+      "required": ["blender_version", "frame_hash", "capture_timestamp_utc"]
+    }
+  },
+  
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Ground truth schema version"
+    },
+    "frame_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Zero-indexed frame number in sequence"
+    },
+    "frame_number": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "One-indexed frame number (Blender convention)"
+    },
+    "timestamp_seconds": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Time in seconds from sequence start"
+    },
+    "framerate": {
+      "type": "number",
+      "minimum": 1,
+      "description": "Frames per second"
+    },
+    "sequence_id": {
+      "type": "string",
+      "description": "Unique sequence/take identifier"
+    },
+    "scene_name": {
+      "type": "string",
+      "description": "Blender scene name"
+    },
+    "actors": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/actor_ground_truth"},
+      "description": "All actors in this frame"
+    },
+    "cameras": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/camera_ground_truth"},
+      "description": "All cameras capturing this frame"
+    },
+    "active_camera_id": {
+      "type": "string",
+      "description": "ID of the primary/active camera"
+    },
+    "render_metadata": {
+      "$ref": "#/definitions/render_metadata"
+    },
+    "sampling_config": {
+      "$ref": "#/definitions/frame_sampling_config"
+    },
+    "determinism": {
+      "$ref": "#/definitions/determinism_metadata"
+    },
+    "pose_library_ref": {
+      "type": "string",
+      "description": "Reference to pose library ID used"
+    },
+    "pose_library_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "Hash of pose library for version tracking"
+    },
+    "pixelsynth_output_ref": {
+      "type": ["string", "null"],
+      "description": "Cross-reference to PixelSynth output file"
+    },
+    "extension_data": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Custom extension data for integrations"
+    }
+  },
+  "required": [
+    "schema_version",
+    "frame_index",
+    "frame_number",
+    "timestamp_seconds",
+    "framerate",
+    "sequence_id",
+    "actors",
+    "cameras",
+    "active_camera_id",
+    "render_metadata",
+    "determinism"
+  ]
+}

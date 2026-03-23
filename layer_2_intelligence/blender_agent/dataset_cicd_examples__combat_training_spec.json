@@ -1,0 +1,186 @@
+{
+  "name": "combat_training_dataset",
+  "version": "v1.0.0",
+  "intent": "ml_training",
+  "description": "High-quality combat animation dataset for ML training with diverse fighting styles",
+  "target_consumers": ["pytorch", "tensorflow"],
+  "determinism_level": "strict",
+  "ci_policy_profile": "production_strict",
+  
+  "source_assets": [
+    {
+      "path": "S:/Assets/Characters/warrior_rig.fbx",
+      "type": "rig",
+      "hash": "8a3f2b7c9d1e5f6a4b8c2d9e1f3a5b7c9d2e4f6a8b1c3d5e7f9a2b4c6d8e1f3",
+      "version": "1.2.0"
+    },
+    {
+      "path": "S:/Assets/Environments/arena.blend",
+      "type": "scene",
+      "hash": "3c5d7e9f1a2b4c6d8e9f1a3b5c7d9e1f2a4b6c8d9e1f3a5b7c9d1e2f4a6b8c",
+      "version": "2.1.0"
+    },
+    {
+      "path": "S:/Assets/Animations/combat_library.fbx",
+      "type": "rig",
+      "hash": "f1e3d5c7b9a1f2e4d6c8b9a1f3e5d7c9b2a4f6d8e1c3a5b7d9f1e2c4a6b8d9",
+      "version": "3.0.1"
+    }
+  ],
+  
+  "pipeline_steps": [
+    {
+      "module": "ExternalMeshIngestModule",
+      "version": "1.0.0",
+      "config": {
+        "validate_topology": true,
+        "validate_materials": true,
+        "auto_fix_normals": true
+      },
+      "seed": 1000
+    },
+    {
+      "module": "AssetQALintModule",
+      "version": "1.2.0",
+      "config": {
+        "strict_mode": true,
+        "check_rig_validity": true,
+        "check_material_nodes": true
+      },
+      "seed": 2000
+    },
+    {
+      "module": "PoseGenerationModule",
+      "config": {
+        "fighting_styles": ["boxing", "karate", "wrestling"],
+        "pose_count": 300,
+        "variation_range": 0.15
+      },
+      "seed": 3000
+    },
+    {
+      "module": "PixelSynthCaptureModule",
+      "version": "2.0.0",
+      "config": {
+        "camera_orbits": 8,
+        "capture_depth": true,
+        "capture_normals": true,
+        "capture_segmentation": true
+      },
+      "seed": 4000
+    }
+  ],
+  
+  "render_settings": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 128,
+    "use_denoising": false,
+    "use_adaptive_sampling": false,
+    "resolution": {
+      "width": 1920,
+      "height": 1080,
+      "percentage": 100
+    },
+    "frame_range": {
+      "start": 0,
+      "end": 299,
+      "step": 1
+    },
+    "file_format": "PNG",
+    "color_depth": "16",
+    "color_mode": "RGBA",
+    "compression": 15
+  },
+  
+  "random_seeds": {
+    "global_seed": 42,
+    "blender_seed": 42,
+    "python_seed": 42,
+    "numpy_seed": 42,
+    "module_seeds": {
+      "ExternalMeshIngestModule": 1000,
+      "AssetQALintModule": 2000,
+      "PoseGenerationModule": 3000,
+      "PixelSynthCaptureModule": 4000
+    }
+  },
+  
+  "output_format": {
+    "type": "combined",
+    "frame_format": "PNG",
+    "metadata_format": "COCO",
+    "include_depth": true,
+    "include_normals": true,
+    "include_segmentation": true,
+    "include_pose_annotations": true,
+    "compression": true,
+    "naming_convention": "frame_{:06d}.png"
+  },
+  
+  "storage_targets": [
+    {
+      "type": "local",
+      "path": "S:/Datasets/combat_training_dataset",
+      "publish_on_complete": true
+    },
+    {
+      "type": "s3",
+      "path": "mayskull-datasets/combat_training_dataset",
+      "credentials_ref": "aws_production",
+      "publish_on_complete": true
+    }
+  ],
+  
+  "budget": {
+    "max_duration_seconds": 21600,
+    "max_frame_count": 300,
+    "max_output_size_mb": 5000,
+    "max_memory_mb": 16384,
+    "max_render_time_per_frame_seconds": 60
+  },
+  
+  "regression_rules": [
+    {
+      "name": "frame_count_exact",
+      "category": "structural",
+      "metric": "frame_count_exact",
+      "threshold": 0.0,
+      "severity": "error",
+      "enabled": true
+    },
+    {
+      "name": "pixel_variance_l2",
+      "category": "content",
+      "metric": "pixel_variance_l2",
+      "threshold": 0.01,
+      "severity": "warning",
+      "enabled": true
+    },
+    {
+      "name": "render_time_regression",
+      "category": "performance",
+      "metric": "render_time_regression",
+      "threshold": 0.10,
+      "severity": "warning",
+      "enabled": true
+    },
+    {
+      "name": "memory_regression",
+      "category": "performance",
+      "metric": "memory_regression",
+      "threshold": 0.15,
+      "severity": "warning",
+      "enabled": true
+    }
+  ],
+  
+  "tags": ["combat", "training", "ml", "animation", "rigged"],
+  
+  "metadata": {
+    "license": "CC-BY-4.0",
+    "author": "MaySkull Dataset Team",
+    "created_at": "2026-01-04T15:00:00Z",
+    "notes": "Production training dataset for combat classification model v3.0"
+  }
+}

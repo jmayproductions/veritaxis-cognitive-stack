@@ -1,0 +1,91 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_DETERMINISTIC_CORE - Snapshot Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Snapshot capture settings
+capture:
+  # Enable automatic snapshots
+  auto_capture: true
+  
+  # Capture triggers
+  triggers:
+    - "execution_start"
+    - "execution_end"
+    - "state_change"
+    - "checkpoint"
+    - "error"
+  
+  # Capture depth
+  depth: "deep"  # shallow, deep, full
+  
+  # Include execution context
+  include_context: true
+  
+  # Include environment
+  include_environment: true
+
+# Storage settings
+storage:
+  # Storage backend
+  backend: "memory"  # memory, file, database
+  
+  # File storage path
+  file_path: "./snapshots"
+  
+  # Compression
+  compression:
+    enabled: true
+    algorithm: "gzip"
+    level: 6
+  
+  # Maximum snapshots to retain
+  max_snapshots: 1000
+  
+  # Retention policy
+  retention:
+    max_age_days: 30
+    keep_checkpoints: true
+
+# Hashing settings
+hashing:
+  # Primary hash algorithm
+  algorithm: "sha256"  # sha256, sha512, sha3_256, blake2b
+  
+  # Hash components
+  components:
+    - "state"
+    - "inputs"
+    - "outputs"
+    - "metadata"
+  
+  # Merkle tree depth
+  merkle_depth: 10
+  
+  # Include timestamps in hash
+  include_timestamps: false
+
+# Comparison settings
+comparison:
+  # Diff algorithm
+  algorithm: "deep"  # shallow, deep
+  
+  # Ignore fields
+  ignore_fields:
+    - "timestamp"
+    - "snapshot_id"
+  
+  # Tolerance for numeric comparison
+  numeric_tolerance: 0.0001
+
+# Export/Import settings
+export:
+  # Export format
+  format: "json"  # json, msgpack, pickle
+  
+  # Include binary data
+  include_binary: false
+  
+  # Encryption
+  encryption:
+    enabled: false
+    algorithm: "aes-256-gcm"

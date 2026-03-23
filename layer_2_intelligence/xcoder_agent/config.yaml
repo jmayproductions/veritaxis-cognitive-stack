@@ -1,0 +1,191 @@
+# =============================================================================
+# XCODER Configuration
+# =============================================================================
+# Configuration for the XCODER autonomous porting agent
+# All settings are optional - defaults will be used if not specified
+
+# -----------------------------------------------------------------------------
+# LLM Provider Configuration
+# -----------------------------------------------------------------------------
+llm:
+  # Provider: openai, anthropic, ollama, or mock
+  provider: "openai"
+  
+  # Model name (provider-specific)
+  model: "gpt-4"
+  
+  # API key (can also use environment variables)
+  # Leave empty to use OPENAI_API_KEY or ANTHROPIC_API_KEY env vars
+  api_key: ""
+  
+  # Request settings
+  max_tokens: 4096
+  temperature: 0.1
+  timeout: 60
+  max_retries: 3
+  
+  # Performance optimization
+  cache_enabled: true
+  cost_tracking_enabled: true
+
+# -----------------------------------------------------------------------------
+# Porting Configuration
+# -----------------------------------------------------------------------------
+porting:
+  # Target platform: ios, macos, or both
+  target_platform: "ios"
+  
+  # Target language: swift or objc
+  target_language: "swift"
+  
+  # UI framework: uikit, swiftui, or appkit
+  ui_framework: "uikit"
+  
+  # Bundle identifier prefix
+  bundle_id_prefix: "com.example"
+  
+  # Team ID (for signing)
+  team_id: ""
+  
+  # Minimum deployment target
+  min_ios_version: "15.0"
+  min_macos_version: "12.0"
+
+# -----------------------------------------------------------------------------
+# Translation Settings
+# -----------------------------------------------------------------------------
+translation:
+  # Use LLM for complex translations
+  llm_enabled: true
+  
+  # Use pattern matching for simple translations
+  pattern_matching_enabled: true
+  
+  # Preserve comments in translated code
+  preserve_comments: true
+  
+  # Add translation markers
+  add_markers: false
+  
+  # Complexity threshold for LLM usage (low, medium, high)
+  llm_complexity_threshold: "medium"
+
+# -----------------------------------------------------------------------------
+# Build Configuration
+# -----------------------------------------------------------------------------
+build:
+  # Xcode build scheme
+  scheme: "App"
+  
+  # Build configuration: debug or release
+  configuration: "debug"
+  
+  # Run tests after build
+  run_tests: true
+  
+  # Simulator device for testing
+  simulator_device: "iPhone 15 Pro"
+  
+  # Clean build folder before building
+  clean_build: false
+
+# -----------------------------------------------------------------------------
+# Debug & Hardening
+# -----------------------------------------------------------------------------
+debug:
+  # Debug level: silent, error, warning, info, debug, trace
+  level: "info"
+  
+  # Log to file
+  log_file_enabled: true
+  log_file_path: "logs/xcoder.log"
+  
+  # Validation settings
+  validate_inputs: true
+  validate_outputs: true
+  
+  # Testing settings
+  test_syntax: true
+  test_imports: true
+  test_naming: true
+  test_quality: true
+  
+  # Safe execution
+  safe_execution_enabled: true
+  retry_on_failure: true
+  max_retries: 3
+
+# -----------------------------------------------------------------------------
+# Autonomous Agent Behavior
+# -----------------------------------------------------------------------------
+agent:
+  # Maximum refinement iterations
+  max_iterations: 5
+  
+  # Stop on first error vs continue
+  stop_on_error: false
+  
+  # Phases to run (comment out to skip)
+  phases:
+    - analyze
+    - plan
+    - translate
+    - generate
+    - build
+    - test
+    - refine
+  
+  # Auto-fix common issues
+  auto_fix_enabled: true
+  
+  # Human-in-the-loop for critical decisions
+  hitl_enabled: false
+
+# -----------------------------------------------------------------------------
+# Output Settings
+# -----------------------------------------------------------------------------
+output:
+  # Output directory for generated projects
+  output_dir: "./output"
+  
+  # Create timestamped subdirectories
+  timestamped_output: true
+  
+  # Generate reports
+  generate_reports: true
+  report_format: "markdown"  # markdown, json, or html
+  
+  # Preserve intermediate files
+  preserve_intermediate: false
+
+# -----------------------------------------------------------------------------
+# Performance & Optimization
+# -----------------------------------------------------------------------------
+performance:
+  # Parallel processing
+  parallel_enabled: true
+  max_workers: 4
+  
+  # Cache translated code
+  cache_translations: true
+  cache_dir: ".xcoder_cache"
+  
+  # Rate limiting for LLM requests
+  rate_limit_enabled: true
+  requests_per_minute: 60
+
+# -----------------------------------------------------------------------------
+# Advanced Settings
+# -----------------------------------------------------------------------------
+advanced:
+  # Custom pattern files
+  custom_patterns_dir: ""
+  
+  # Custom templates directory
+  custom_templates_dir: ""
+  
+  # Plugin directory
+  plugins_dir: ""
+  
+  # Experimental features
+  experimental_features_enabled: false

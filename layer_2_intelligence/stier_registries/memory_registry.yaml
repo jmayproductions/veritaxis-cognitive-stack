@@ -1,0 +1,196 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Memory Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+description: Memory backend configurations and memory system policies
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MEMORY TYPES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+memory_types:
+  working:
+    description: Short-term, session-scoped memory
+    persistence: session
+    capacity: limited
+    access_pattern: frequent
+    
+  episodic:
+    description: Event and interaction history
+    persistence: long_term
+    capacity: large
+    access_pattern: sequential
+    
+  semantic:
+    description: Knowledge and facts
+    persistence: permanent
+    capacity: unlimited
+    access_pattern: random
+    
+  procedural:
+    description: Skills and learned behaviors
+    persistence: permanent
+    capacity: moderate
+    access_pattern: pattern_based
+    
+  vector:
+    description: Embedding-based similarity memory
+    persistence: configurable
+    capacity: large
+    access_pattern: similarity
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# STORAGE BACKENDS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+backends:
+  sqlite:
+    type: relational
+    adapter: memory.backends.SQLiteBackend
+    config:
+      path: ./data/memory.db
+      journal_mode: wal
+      synchronous: normal
+    suitable_for:
+      - working
+      - episodic
+      - semantic
+      
+  postgres:
+    type: relational
+    adapter: memory.backends.PostgresBackend
+    config:
+      host: ${POSTGRES_HOST}
+      port: 5432
+      database: s_tier_llm
+      user: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
+      pool_size: 10
+    suitable_for:
+      - episodic
+      - semantic
+      - procedural
+      
+  redis:
+    type: key_value
+    adapter: memory.backends.RedisBackend
+    config:
+      host: ${REDIS_HOST}
+      port: 6379
+      db: 0
+      password: ${REDIS_PASSWORD}
+    suitable_for:
+      - working
+      - cache
+      
+  faiss:
+    type: vector
+    adapter: memory.backends.FAISSBackend
+    config:
+      index_type: IVFFlat
+      nlist: 100
+      nprobe: 10
+      persist_path: ./data/faiss_index
+    suitable_for:
+      - vector
+      - semantic
+      
+  chroma:
+    type: vector
+    adapter: memory.backends.ChromaBackend
+    config:
+      persist_directory: ./data/chroma
+      collection_name: default
+    suitable_for:
+      - vector
+      - semantic
+      
+  pinecone:
+    type: vector
+    adapter: memory.backends.PineconeBackend
+    config:
+      api_key: ${PINECONE_API_KEY}
+      environment: ${PINECONE_ENV}
+      index_name: s_tier_llm
+    suitable_for:
+      - vector
+      - semantic
+    cloud_only: true
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# EMBEDDING CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+embeddings:
+  default_model: text-embedding-3-small
+  
+  models:
+    text-embedding-3-small:
+      provider: openai
+      dimensions: 1536
+      max_tokens: 8191
+      batch_size: 100
+      
+    text-embedding-3-large:
+      provider: openai
+      dimensions: 3072
+      max_tokens: 8191
+      batch_size: 100
+      
+    local:
+      provider: local
+      model_path: ./models/embeddings
+      dimensions: 768
+      batch_size: 32
+      
+  caching:
+    enabled: true
+    backend: redis
+    ttl_seconds: 86400
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MEMORY POLICIES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+policies:
+  retention:
+    working_memory_ttl_seconds: 3600
+    episodic_memory_ttl_days: 365
+    semantic_memory_ttl: permanent
+    
+  capacity:
+    working_memory_max_items: 100
+    episodic_memory_max_per_session: 10000
+    vector_index_max_vectors: 1000000
+    
+  consolidation:
+    enabled: true
+    schedule: daily
+    working_to_episodic_threshold: 0.8
+    episodic_to_semantic_threshold: 0.9
+    
+  privacy:
+    pii_detection: true
+    auto_redact: true
+    encryption_at_rest: true
+    encryption_in_transit: true
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# RETRIEVAL CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+retrieval:
+  default_top_k: 5
+  max_top_k: 100
+  min_relevance_score: 0.3
+  
+  reranking:
+    enabled: true
+    model: cross-encoder
+    top_k_to_rerank: 20
+    
+  hybrid:
+    enabled: true
+    keyword_weight: 0.3
+    semantic_weight: 0.7

@@ -1,0 +1,542 @@
+{
+  "library_id": "mk-demo-poses-001",
+  "library_name": "Mortal Kombat Demo Pose Library",
+  "version": "1.0.0",
+  "description": "Reference pose library for MK-style demo: idle, walk, punch, kick",
+  "target_skeleton": {
+    "skeleton_id": "humanoid_base",
+    "naming_convention": "mixamo",
+    "bone_hierarchy": [
+      {"bone_name": "Hips", "parent_bone": null, "bone_index": 0},
+      {"bone_name": "Spine", "parent_bone": "Hips", "bone_index": 1},
+      {"bone_name": "Spine1", "parent_bone": "Spine", "bone_index": 2},
+      {"bone_name": "Spine2", "parent_bone": "Spine1", "bone_index": 3},
+      {"bone_name": "Neck", "parent_bone": "Spine2", "bone_index": 4},
+      {"bone_name": "Head", "parent_bone": "Neck", "bone_index": 5},
+      {"bone_name": "LeftShoulder", "parent_bone": "Spine2", "bone_index": 6},
+      {"bone_name": "LeftArm", "parent_bone": "LeftShoulder", "bone_index": 7},
+      {"bone_name": "LeftForeArm", "parent_bone": "LeftArm", "bone_index": 8},
+      {"bone_name": "LeftHand", "parent_bone": "LeftForeArm", "bone_index": 9},
+      {"bone_name": "RightShoulder", "parent_bone": "Spine2", "bone_index": 10},
+      {"bone_name": "RightArm", "parent_bone": "RightShoulder", "bone_index": 11},
+      {"bone_name": "RightForeArm", "parent_bone": "RightArm", "bone_index": 12},
+      {"bone_name": "RightHand", "parent_bone": "RightForeArm", "bone_index": 13},
+      {"bone_name": "LeftUpLeg", "parent_bone": "Hips", "bone_index": 14},
+      {"bone_name": "LeftLeg", "parent_bone": "LeftUpLeg", "bone_index": 15},
+      {"bone_name": "LeftFoot", "parent_bone": "LeftLeg", "bone_index": 16},
+      {"bone_name": "RightUpLeg", "parent_bone": "Hips", "bone_index": 17},
+      {"bone_name": "RightLeg", "parent_bone": "RightUpLeg", "bone_index": 18},
+      {"bone_name": "RightFoot", "parent_bone": "RightLeg", "bone_index": 19}
+    ],
+    "bone_count": 20
+  },
+  "poses": [
+    {
+      "pose_id": "Idle_Guard",
+      "pose_name": "Idle Guard Stance",
+      "category": "static",
+      "semantic_type": "idle",
+      "bone_transforms": [
+        {
+          "bone_name": "Hips",
+          "rotation": [1.0, 0.0, 0.0, 0.0],
+          "rotation_mode": "quaternion",
+          "location": [0.0, 0.0, 0.95],
+          "scale": [1.0, 1.0, 1.0],
+          "coordinate_space": "local"
+        },
+        {
+          "bone_name": "Spine",
+          "rotation": [0.998, 0.05, 0.0, 0.0],
+          "rotation_mode": "quaternion"
+        },
+        {
+          "bone_name": "LeftArm",
+          "rotation": [0.92, 0.0, 0.39, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Arms in guard position"
+        },
+        {
+          "bone_name": "RightArm",
+          "rotation": [0.92, 0.0, -0.39, 0.0],
+          "rotation_mode": "quaternion"
+        },
+        {
+          "bone_name": "LeftUpLeg",
+          "rotation": [0.98, 0.15, 0.0, 0.1],
+          "rotation_mode": "quaternion",
+          "note": "Slight stance"
+        },
+        {
+          "bone_name": "RightUpLeg",
+          "rotation": [0.98, -0.15, 0.0, -0.1],
+          "rotation_mode": "quaternion"
+        }
+      ],
+      "version": "1.0.0",
+      "description": "Neutral guard stance for idle loop",
+      "tags": ["idle", "guard", "neutral"],
+      "duration_seconds": 0.0,
+      "frame_count": 1
+    },
+    {
+      "pose_id": "Walk_Contact_Left",
+      "pose_name": "Walk - Left Contact",
+      "category": "phased",
+      "semantic_type": "walk",
+      "bone_transforms": [
+        {
+          "bone_name": "Hips",
+          "rotation": [1.0, 0.0, 0.0, 0.0],
+          "location": [0.0, 0.0, 0.92]
+        },
+        {
+          "bone_name": "LeftUpLeg",
+          "rotation": [0.95, -0.25, 0.0, 0.1],
+          "rotation_mode": "quaternion",
+          "note": "Left leg forward contact"
+        },
+        {
+          "bone_name": "LeftLeg",
+          "rotation": [0.98, 0.15, 0.0, 0.0],
+          "rotation_mode": "quaternion"
+        },
+        {
+          "bone_name": "RightUpLeg",
+          "rotation": [0.95, 0.25, 0.0, -0.1],
+          "rotation_mode": "quaternion",
+          "note": "Right leg back"
+        },
+        {
+          "bone_name": "RightLeg",
+          "rotation": [0.99, -0.1, 0.0, 0.0],
+          "rotation_mode": "quaternion"
+        },
+        {
+          "bone_name": "LeftArm",
+          "rotation": [0.96, 0.0, 0.2, -0.2],
+          "rotation_mode": "quaternion",
+          "note": "Counter-swing"
+        },
+        {
+          "bone_name": "RightArm",
+          "rotation": [0.96, 0.0, -0.2, 0.2],
+          "rotation_mode": "quaternion"
+        }
+      ],
+      "version": "1.0.0",
+      "tags": ["walk", "contact", "left"]
+    },
+    {
+      "pose_id": "Walk_Pass_Left",
+      "pose_name": "Walk - Left Pass",
+      "category": "phased",
+      "semantic_type": "walk",
+      "bone_transforms": [
+        {
+          "bone_name": "Hips",
+          "rotation": [1.0, 0.0, 0.0, 0.0],
+          "location": [0.0, 0.0, 0.98]
+        },
+        {
+          "bone_name": "LeftUpLeg",
+          "rotation": [0.99, 0.0, 0.0, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Left leg passing"
+        },
+        {
+          "bone_name": "RightUpLeg",
+          "rotation": [0.98, -0.15, 0.0, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Right leg planted"
+        }
+      ],
+      "version": "1.0.0",
+      "tags": ["walk", "pass", "left"]
+    },
+    {
+      "pose_id": "Walk_Contact_Right",
+      "pose_name": "Walk - Right Contact",
+      "category": "phased",
+      "semantic_type": "walk",
+      "bone_transforms": [
+        {
+          "bone_name": "Hips",
+          "rotation": [1.0, 0.0, 0.0, 0.0],
+          "location": [0.0, 0.0, 0.92]
+        },
+        {
+          "bone_name": "RightUpLeg",
+          "rotation": [0.95, -0.25, 0.0, -0.1],
+          "rotation_mode": "quaternion",
+          "note": "Right leg forward contact"
+        },
+        {
+          "bone_name": "LeftUpLeg",
+          "rotation": [0.95, 0.25, 0.0, 0.1],
+          "rotation_mode": "quaternion",
+          "note": "Left leg back"
+        }
+      ],
+      "version": "1.0.0",
+      "tags": ["walk", "contact", "right"]
+    },
+    {
+      "pose_id": "Walk_Pass_Right",
+      "pose_name": "Walk - Right Pass",
+      "category": "phased",
+      "semantic_type": "walk",
+      "bone_transforms": [
+        {
+          "bone_name": "Hips",
+          "rotation": [1.0, 0.0, 0.0, 0.0],
+          "location": [0.0, 0.0, 0.98]
+        },
+        {
+          "bone_name": "RightUpLeg",
+          "rotation": [0.99, 0.0, 0.0, 0.0],
+          "rotation_mode": "quaternion"
+        },
+        {
+          "bone_name": "LeftUpLeg",
+          "rotation": [0.98, 0.15, 0.0, 0.0],
+          "rotation_mode": "quaternion"
+        }
+      ],
+      "version": "1.0.0",
+      "tags": ["walk", "pass", "right"]
+    },
+    {
+      "pose_id": "Punch_Start",
+      "pose_name": "Punch - Windup",
+      "category": "phased",
+      "semantic_type": "attack",
+      "bone_transforms": [
+        {
+          "bone_name": "Hips",
+          "rotation": [0.99, 0.0, -0.1, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Slight hip rotation for power"
+        },
+        {
+          "bone_name": "Spine",
+          "rotation": [0.98, 0.0, -0.15, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Wind up rotation"
+        },
+        {
+          "bone_name": "RightArm",
+          "rotation": [0.85, 0.0, -0.5, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Right arm cocked back"
+        },
+        {
+          "bone_name": "RightForeArm",
+          "rotation": [0.95, 0.0, 0.0, -0.3],
+          "rotation_mode": "quaternion"
+        },
+        {
+          "bone_name": "LeftArm",
+          "rotation": [0.92, 0.0, 0.39, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Left guard up"
+        }
+      ],
+      "version": "1.0.0",
+      "tags": ["punch", "windup", "attack"]
+    },
+    {
+      "pose_id": "Punch_Impact",
+      "pose_name": "Punch - Impact",
+      "category": "phased",
+      "semantic_type": "attack",
+      "bone_transforms": [
+        {
+          "bone_name": "Hips",
+          "rotation": [0.99, 0.0, 0.1, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Hip rotation follow-through"
+        },
+        {
+          "bone_name": "Spine",
+          "rotation": [0.98, 0.0, 0.15, 0.0],
+          "rotation_mode": "quaternion"
+        },
+        {
+          "bone_name": "RightArm",
+          "rotation": [0.92, 0.0, 0.39, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Right arm fully extended"
+        },
+        {
+          "bone_name": "RightForeArm",
+          "rotation": [0.99, 0.0, 0.0, 0.1],
+          "rotation_mode": "quaternion",
+          "note": "Nearly straight"
+        },
+        {
+          "bone_name": "RightHand",
+          "rotation": [0.95, 0.0, 0.0, 0.3],
+          "rotation_mode": "quaternion",
+          "note": "Fist clenched forward"
+        }
+      ],
+      "version": "1.0.0",
+      "tags": ["punch", "impact", "attack"]
+    },
+    {
+      "pose_id": "Punch_Recovery",
+      "pose_name": "Punch - Recovery",
+      "category": "phased",
+      "semantic_type": "attack",
+      "bone_transforms": [
+        {
+          "bone_name": "Hips",
+          "rotation": [1.0, 0.0, 0.0, 0.0],
+          "rotation_mode": "quaternion"
+        },
+        {
+          "bone_name": "Spine",
+          "rotation": [0.998, 0.05, 0.0, 0.0],
+          "rotation_mode": "quaternion"
+        },
+        {
+          "bone_name": "RightArm",
+          "rotation": [0.95, 0.0, 0.2, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Pulling back"
+        }
+      ],
+      "version": "1.0.0",
+      "tags": ["punch", "recovery", "attack"]
+    },
+    {
+      "pose_id": "Kick_Windup",
+      "pose_name": "Kick - Windup",
+      "category": "phased",
+      "semantic_type": "attack",
+      "bone_transforms": [
+        {
+          "bone_name": "Hips",
+          "rotation": [1.0, 0.0, 0.0, 0.0],
+          "location": [0.0, 0.0, 0.95]
+        },
+        {
+          "bone_name": "LeftUpLeg",
+          "rotation": [0.98, 0.0, 0.0, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Support leg stable"
+        },
+        {
+          "bone_name": "RightUpLeg",
+          "rotation": [0.85, 0.5, 0.0, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Right leg chambered"
+        },
+        {
+          "bone_name": "RightLeg",
+          "rotation": [0.7, 0.7, 0.0, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Knee bent"
+        }
+      ],
+      "version": "1.0.0",
+      "tags": ["kick", "windup", "attack"]
+    },
+    {
+      "pose_id": "Kick_Extension",
+      "pose_name": "Kick - Extension",
+      "category": "phased",
+      "semantic_type": "attack",
+      "bone_transforms": [
+        {
+          "bone_name": "Hips",
+          "rotation": [0.99, 0.0, 0.1, 0.0],
+          "location": [0.0, 0.0, 0.92]
+        },
+        {
+          "bone_name": "RightUpLeg",
+          "rotation": [0.7, 0.7, 0.0, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Leg extended forward"
+        },
+        {
+          "bone_name": "RightLeg",
+          "rotation": [0.95, 0.3, 0.0, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Knee almost straight"
+        },
+        {
+          "bone_name": "RightFoot",
+          "rotation": [0.92, 0.0, 0.39, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Foot flexed for impact"
+        }
+      ],
+      "version": "1.0.0",
+      "tags": ["kick", "extension", "attack"]
+    },
+    {
+      "pose_id": "Kick_Recovery",
+      "pose_name": "Kick - Recovery",
+      "category": "phased",
+      "semantic_type": "attack",
+      "bone_transforms": [
+        {
+          "bone_name": "Hips",
+          "rotation": [1.0, 0.0, 0.0, 0.0],
+          "location": [0.0, 0.0, 0.95]
+        },
+        {
+          "bone_name": "RightUpLeg",
+          "rotation": [0.95, 0.25, 0.0, 0.0],
+          "rotation_mode": "quaternion",
+          "note": "Retracting"
+        },
+        {
+          "bone_name": "RightLeg",
+          "rotation": [0.98, 0.15, 0.0, 0.0],
+          "rotation_mode": "quaternion"
+        }
+      ],
+      "version": "1.0.0",
+      "tags": ["kick", "recovery", "attack"]
+    }
+  ],
+  "phased_motions": [
+    {
+      "motion_id": "Idle_Loop",
+      "motion_name": "Idle Guard Loop",
+      "motion_type": "loop",
+      "phases": [
+        {
+          "phase_index": 0,
+          "pose_id": "Idle_Guard",
+          "duration_seconds": 1.0,
+          "transition_type": "hold"
+        }
+      ],
+      "total_duration_seconds": 1.0,
+      "loop_start_phase": 0,
+      "loop_end_phase": 0,
+      "tags": ["idle", "loop"]
+    },
+    {
+      "motion_id": "Walk_Cycle",
+      "motion_name": "Walk Cycle",
+      "motion_type": "loop",
+      "phases": [
+        {
+          "phase_index": 0,
+          "pose_id": "Walk_Contact_Left",
+          "duration_seconds": 0.25,
+          "transition_type": "linear"
+        },
+        {
+          "phase_index": 1,
+          "pose_id": "Walk_Pass_Left",
+          "duration_seconds": 0.25,
+          "transition_type": "linear"
+        },
+        {
+          "phase_index": 2,
+          "pose_id": "Walk_Contact_Right",
+          "duration_seconds": 0.25,
+          "transition_type": "linear"
+        },
+        {
+          "phase_index": 3,
+          "pose_id": "Walk_Pass_Right",
+          "duration_seconds": 0.25,
+          "transition_type": "linear"
+        }
+      ],
+      "total_duration_seconds": 1.0,
+      "loop_start_phase": 0,
+      "loop_end_phase": 3,
+      "tags": ["walk", "loop", "cycle"]
+    },
+    {
+      "motion_id": "Punch_Full",
+      "motion_name": "Punch Full Sequence",
+      "motion_type": "oneshot",
+      "phases": [
+        {
+          "phase_index": 0,
+          "pose_id": "Punch_Start",
+          "duration_seconds": 0.15,
+          "transition_type": "ease_in"
+        },
+        {
+          "phase_index": 1,
+          "pose_id": "Punch_Impact",
+          "duration_seconds": 0.1,
+          "transition_type": "snap"
+        },
+        {
+          "phase_index": 2,
+          "pose_id": "Punch_Recovery",
+          "duration_seconds": 0.25,
+          "transition_type": "ease_out"
+        }
+      ],
+      "total_duration_seconds": 0.5,
+      "tags": ["punch", "attack", "oneshot"]
+    },
+    {
+      "motion_id": "Kick_Full",
+      "motion_name": "Kick Full Sequence",
+      "motion_type": "oneshot",
+      "phases": [
+        {
+          "phase_index": 0,
+          "pose_id": "Kick_Windup",
+          "duration_seconds": 0.2,
+          "transition_type": "ease_in"
+        },
+        {
+          "phase_index": 1,
+          "pose_id": "Kick_Extension",
+          "duration_seconds": 0.15,
+          "transition_type": "snap"
+        },
+        {
+          "phase_index": 2,
+          "pose_id": "Kick_Recovery",
+          "duration_seconds": 0.3,
+          "transition_type": "ease_out"
+        }
+      ],
+      "total_duration_seconds": 0.65,
+      "tags": ["kick", "attack", "oneshot"]
+    }
+  ],
+  "extension_hooks": {
+    "ml_training": {
+      "classification_labels": ["idle", "walk", "punch", "kick"],
+      "pose_embedding_dim": 128,
+      "motion_embedding_dim": 256
+    },
+    "retargeting": {
+      "source_skeleton": "humanoid_base",
+      "compatible_targets": ["unreal_mannequin", "unity_humanoid", "godot_skeleton"]
+    },
+    "engine_import": {
+      "gamemaker": {
+        "sprite_naming": "{motion_id}_{direction}",
+        "frame_rate": 30
+      },
+      "unity": {
+        "animation_clip_format": "humanoid",
+        "sprite_ppu": 128
+      }
+    }
+  },
+  "metadata": {
+    "created": "2026-01-04T12:00:00Z",
+    "author": "MaySkull AI Systems",
+    "license": "MIT",
+    "schema_version": "1.0.0",
+    "notes": "Demo pose library for Mortal Kombat-style capture pipeline. All poses are simplified for clarity."
+  }
+}

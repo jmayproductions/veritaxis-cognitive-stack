@@ -1,0 +1,153 @@
+{
+  "timestamp": "2026-01-05T00:00:00Z",
+  "camera_name": "side_scroller_cam",
+  "camera_type": "orthographic",
+  "sections": {
+    "location": {
+      "position_xyz": {
+        "x": 0,
+        "y": -10,
+        "z": 1.7
+      },
+      "distance_from_origin": 10.143,
+      "notes": [
+        "X: Centered",
+        "Y: Forward/Back (negative = forward for side view)",
+        "Z: Up/Down (typically > 0 for overhead)"
+      ]
+    },
+    "rotation": {
+      "rotation_radians": {
+        "x": 0.0,
+        "y": 1.5708,
+        "z": 0
+      },
+      "rotation_degrees": {
+        "x": 0.0,
+        "y": 90.0,
+        "z": 0.0
+      },
+      "rotation_type": "SIDE_SCROLLER (90\u00b0 right view)"
+    },
+    "orthographic_bounds": {
+      "ortho_scale": 3.5,
+      "visible_width_units": 3.5,
+      "visible_height_units": 3.5,
+      "visible_area_sq_units": 12.25,
+      "character_fill_ratio": 57.1,
+      "notes": [
+        "At 64x64px resolution",
+        "Character height: 2.0 units",
+        "Character fill: 57.1% of frame height"
+      ]
+    },
+    "direction_vectors": {
+      "forward": {
+        "vector": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "interpretation": "-X"
+      },
+      "up": {
+        "vector": [
+          0.7071,
+          0.7071,
+          0.0
+        ],
+        "interpretation": "+X +Y"
+      },
+      "right": {
+        "vector": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "interpretation": "-Z"
+      },
+      "orthogonality_check": {
+        "forward_dot_up": -0.7071,
+        "forward_dot_right": -0.0,
+        "up_dot_right": 0.0,
+        "notes": "Values should be ~0 for orthogonal axes"
+      }
+    },
+    "frame_coverage": {
+      "character_height_pixels": 128,
+      "frame_height_pixels": 64,
+      "fill_percentage": 200.0,
+      "recommendation": "TOO LARGE - Character will be cut off",
+      "pixel_density": 64.0
+    },
+    "validation": {
+      "valid": false,
+      "issues": [
+        "Forward and Up vectors not orthogonal (dot=-0.707)"
+      ],
+      "warnings": [],
+      "successes": [
+        "Orthographic scale is reasonable: 3.5",
+        "Character fill ratio is good: 57.1%"
+      ],
+      "summary": "2 checks passed, 0 warnings, 1 issues"
+    },
+    "ascii_visualization": "\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557\n\u2551       SPRITE CAMERA SIDE VIEW          \u2551\n\u2560\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2563\n\u2551  Camera at: (0.0, -10.0, 1.7)  \u2502\n\u2551  Looking at origin                      \u2502\n\u2551  Orthoscale: 3.5                      \u2502\n\u2551  Character height: 2.0 units             \u2502\n\u2551                                        \u2551\n\u2551     CAM                                \u2551\n\u2551      \\                                 \u2551\n\u2551       \\\u2192 [====CHAR====]                \u2551\n\u2551                                        \u2551\n\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d",
+    "calibration_checklist": {
+      "setup_verification": [
+        {
+          "item": "Camera location is sensible",
+          "done": false
+        },
+        {
+          "item": "Camera rotation matches expected angle",
+          "done": false
+        },
+        {
+          "item": "Orthographic scale is set (not perspective)",
+          "done": false
+        },
+        {
+          "item": "Character fills 50-80% of frame",
+          "done": false
+        }
+      ],
+      "capture_preparation": [
+        {
+          "item": "Pose library is loaded",
+          "done": false
+        },
+        {
+          "item": "Character model is in correct position",
+          "done": false
+        },
+        {
+          "item": "Lighting is set up",
+          "done": false
+        },
+        {
+          "item": "Background is configured",
+          "done": false
+        }
+      ],
+      "validation": [
+        {
+          "item": "Test render shows correct framing",
+          "done": false
+        },
+        {
+          "item": "Animation loops cleanly",
+          "done": false
+        },
+        {
+          "item": "Sprite sheet alignment is perfect",
+          "done": false
+        },
+        {
+          "item": "All 8 directions render correctly",
+          "done": false
+        }
+      ]
+    }
+  }
+}

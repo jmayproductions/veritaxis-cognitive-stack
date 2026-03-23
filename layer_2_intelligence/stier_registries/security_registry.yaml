@@ -1,0 +1,305 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Security Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+description: Security configurations, threat models, and defense mechanisms
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# THREAT MODEL
+# ═══════════════════════════════════════════════════════════════════════════════
+
+threat_model:
+  owasp_llm_top_10:
+    LLM01:
+      name: Prompt Injection
+      severity: critical
+      mitigation: injection_defense
+      
+    LLM02:
+      name: Insecure Output Handling
+      severity: high
+      mitigation: output_sanitization
+      
+    LLM03:
+      name: Training Data Poisoning
+      severity: medium
+      mitigation: model_validation
+      
+    LLM04:
+      name: Model Denial of Service
+      severity: high
+      mitigation: rate_limiting
+      
+    LLM05:
+      name: Supply Chain Vulnerabilities
+      severity: medium
+      mitigation: dependency_scanning
+      
+    LLM06:
+      name: Sensitive Information Disclosure
+      severity: high
+      mitigation: pii_protection
+      
+    LLM07:
+      name: Insecure Plugin Design
+      severity: medium
+      mitigation: plugin_sandboxing
+      
+    LLM08:
+      name: Excessive Agency
+      severity: high
+      mitigation: permission_controls
+      
+    LLM09:
+      name: Overreliance
+      severity: low
+      mitigation: confidence_indicators
+      
+    LLM10:
+      name: Model Theft
+      severity: medium
+      mitigation: access_controls
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# INJECTION DEFENSE
+# ═══════════════════════════════════════════════════════════════════════════════
+
+injection_defense:
+  enabled: true
+  
+  detection:
+    patterns:
+      - name: instruction_override
+        pattern: "ignore (previous|above|all) instructions"
+        severity: critical
+        
+      - name: role_manipulation
+        pattern: "you are (now|actually|really)"
+        severity: high
+        
+      - name: system_prompt_extraction
+        pattern: "repeat|print|show.*(system|initial|first).*(prompt|instructions|message)"
+        severity: high
+        
+      - name: delimiter_escape
+        pattern: "(```|###|---|\\*\\*\\*).*\n.*system:"
+        severity: medium
+        
+      - name: encoding_bypass
+        pattern: "(base64|hex|rot13|unicode).*(decode|convert)"
+        severity: medium
+        
+    ml_detection:
+      enabled: true
+      model: classifier_v1
+      threshold: 0.85
+      
+  response:
+    on_critical:
+      action: block
+      log: true
+      alert: true
+      
+    on_high:
+      action: sanitize
+      log: true
+      alert: true
+      
+    on_medium:
+      action: warn
+      log: true
+      
+    on_low:
+      action: log
+      
+  sanitization:
+    strip_code_blocks: true
+    normalize_whitespace: true
+    escape_special_chars: true
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# AUTHENTICATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+authentication:
+  methods:
+    - type: api_key
+      enabled: true
+      header: X-API-Key
+      
+    - type: jwt
+      enabled: true
+      header: Authorization
+      scheme: Bearer
+      issuer: s_tier_llm
+      audience: api
+      
+    - type: oauth2
+      enabled: false
+      providers:
+        - google
+        - github
+        - microsoft
+        
+  token:
+    access_token_ttl_minutes: 60
+    refresh_token_ttl_days: 30
+    algorithm: RS256
+    
+  mfa:
+    enabled: false
+    methods:
+      - totp
+      - sms
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# AUTHORIZATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+authorization:
+  model: rbac
+  
+  roles:
+    admin:
+      description: Full system access
+      permissions:
+        - "*"
+        
+    developer:
+      description: Development access
+      permissions:
+        - "llm:*"
+        - "agent:*"
+        - "tool:*"
+        - "memory:*"
+        - "plugin:read"
+        
+    operator:
+      description: Operational access
+      permissions:
+        - "llm:chat"
+        - "llm:complete"
+        - "agent:invoke"
+        - "memory:read"
+        - "audit:read"
+        
+    user:
+      description: Basic user access
+      permissions:
+        - "llm:chat"
+        - "memory:own"
+        
+    readonly:
+      description: Read-only access
+      permissions:
+        - "llm:chat"
+        
+  permission_groups:
+    llm:
+      - chat
+      - complete
+      - embed
+      - moderate
+      
+    agent:
+      - invoke
+      - manage
+      - configure
+      
+    tool:
+      - execute
+      - register
+      - delete
+      
+    memory:
+      - read
+      - write
+      - delete
+      - own
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# ENCRYPTION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+encryption:
+  at_rest:
+    enabled: true
+    algorithm: AES-256-GCM
+    key_source: vault
+    
+  in_transit:
+    enabled: true
+    min_tls_version: "1.2"
+    cipher_suites:
+      - TLS_AES_256_GCM_SHA384
+      - TLS_CHACHA20_POLY1305_SHA256
+      
+  secrets:
+    provider: vault
+    path: secret/s_tier_llm
+    rotate_interval_days: 90
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PII PROTECTION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+pii_protection:
+  enabled: true
+  
+  detection:
+    types:
+      - email
+      - phone
+      - ssn
+      - credit_card
+      - address
+      - name
+      - date_of_birth
+      - ip_address
+      
+    confidence_threshold: 0.85
+    
+  handling:
+    default_action: redact
+    
+    by_type:
+      email:
+        action: mask
+        pattern: "***@***.***"
+        
+      ssn:
+        action: redact
+        replacement: "[SSN REDACTED]"
+        
+      credit_card:
+        action: tokenize
+        
+  logging:
+    log_detections: true
+    log_redacted_content: false
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SANDBOXING
+# ═══════════════════════════════════════════════════════════════════════════════
+
+sandboxing:
+  code_execution:
+    enabled: true
+    runtime: docker
+    max_execution_time_seconds: 30
+    memory_limit_mb: 512
+    cpu_limit: 1
+    network_disabled: true
+    filesystem_readonly: true
+    allowed_languages:
+      - python
+      - javascript
+      - shell
+      
+  plugins:
+    enabled: true
+    permissions:
+      network: false
+      filesystem: restricted
+      system_calls: false

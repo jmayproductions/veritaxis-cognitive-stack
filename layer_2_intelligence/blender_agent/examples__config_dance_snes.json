@@ -1,0 +1,50 @@
+{
+  "$schema": "pixelsynth_config_schema.json",
+  "_comment": "Example PixelSynth ML Pipeline configuration for SNES-style dance animation",
+  
+  "pipeline_id": "dance_snes_training_001",
+  
+  "actor": {
+    "type": "HUMANOID_STYLIZED",
+    "physique_profile": {
+      "ethnicity": "Mixed",
+      "height": 1.65,
+      "hip_scale": 1.1,
+      "chest_scale": 1.0,
+      "waist_scale": 0.5,
+      "motion_style": "latin"
+    },
+    "skeleton_variant": "standard",
+    "output_collection": "DanceActor"
+  },
+  
+  "motion": {
+    "source": "dance_factory",
+    "library_id": "reggaeton_basic",
+    "sequence_ids": [],
+    "frame_range": [0, 64]
+  },
+  
+  "camera": {
+    "rig_type": "directional_ring",
+    "distance": 5.0,
+    "direction_count": 8,
+    "elevation_angle": 15.0
+  },
+  
+  "style": {
+    "output_type": "pixel_art",
+    "platform": "snes",
+    "palette_size": 16,
+    "dithering": "none",
+    "resolution": [32, 32],
+    "outline": "none"
+  },
+  
+  "export": {
+    "formats": ["sprite_sheet", "controlnet", "animatediff"],
+    "output_dir": "./output/dance_snes_001",
+    "include_ground_truth": true,
+    "include_masks": true
+  }
+}

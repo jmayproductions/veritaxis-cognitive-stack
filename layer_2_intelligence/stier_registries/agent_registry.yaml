@@ -1,0 +1,222 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Agent Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+description: Agent type definitions, capabilities, and coordination patterns
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# AGENT TYPES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+agent_types:
+  reactive:
+    description: Stimulus-response agents with no internal state planning
+    characteristics:
+      - fast_response
+      - stateless
+      - rule_based
+    use_cases:
+      - simple_qa
+      - classification
+      - routing
+      
+  deliberative:
+    description: Planning-based agents with goal-oriented behavior
+    characteristics:
+      - planning
+      - goal_tracking
+      - resource_management
+    use_cases:
+      - complex_tasks
+      - multi_step_workflows
+      - project_management
+      
+  hybrid:
+    description: Combined reactive and deliberative capabilities
+    characteristics:
+      - adaptive
+      - context_aware
+      - balanced
+    use_cases:
+      - general_assistant
+      - coding_agent
+      - research_agent
+      
+  cognitive:
+    description: Advanced reasoning with reflection and self-improvement
+    characteristics:
+      - reasoning
+      - reflection
+      - learning
+    use_cases:
+      - analysis
+      - decision_support
+      - complex_reasoning
+      
+  collaborative:
+    description: Agents designed for multi-agent coordination
+    characteristics:
+      - communication
+      - negotiation
+      - consensus
+    use_cases:
+      - team_tasks
+      - distributed_problems
+      - brainstorming
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# AGENT ROLES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+agent_roles:
+  coordinator:
+    description: Orchestrates other agents and manages workflows
+    authority_level: high
+    can_delegate: true
+    can_supervise: true
+    
+  executor:
+    description: Executes tasks assigned by coordinators
+    authority_level: medium
+    can_delegate: false
+    can_supervise: false
+    
+  specialist:
+    description: Domain expert for specific tasks
+    authority_level: medium
+    domains_required: true
+    
+  monitor:
+    description: Observes execution and reports issues
+    authority_level: low
+    read_only: true
+    
+  advisor:
+    description: Provides recommendations without execution
+    authority_level: low
+    advisory_only: true
+    
+  supervisor:
+    description: Human-in-the-loop approval authority
+    authority_level: critical
+    requires_human: true
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PREDEFINED AGENTS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+predefined_agents:
+  general_assistant:
+    type: hybrid
+    role: executor
+    description: General-purpose assistant for common tasks
+    capabilities:
+      - conversation
+      - qa
+      - summarization
+      - translation
+    tools:
+      - search
+      - calculator
+    model_preference: balanced
+    
+  coding_agent:
+    type: cognitive
+    role: specialist
+    description: Code generation and software development
+    domains:
+      - programming
+      - debugging
+      - code_review
+    capabilities:
+      - code_generation
+      - code_analysis
+      - refactoring
+      - testing
+    tools:
+      - file_read
+      - file_write
+      - terminal
+      - search
+    model_preference: claude-3-5-sonnet-20241022
+    
+  research_agent:
+    type: deliberative
+    role: specialist
+    description: Deep research and analysis
+    domains:
+      - research
+      - analysis
+    capabilities:
+      - web_search
+      - document_analysis
+      - synthesis
+      - citation
+    tools:
+      - web_search
+      - document_reader
+      - summarizer
+    model_preference: quality_first
+    
+  orchestrator_agent:
+    type: deliberative
+    role: coordinator
+    description: Coordinates multi-agent workflows
+    capabilities:
+      - planning
+      - delegation
+      - monitoring
+      - aggregation
+    max_supervised_agents: 10
+    model_preference: gpt-4o
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# COORDINATION PATTERNS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+coordination_patterns:
+  hierarchical:
+    description: Tree-structured coordination with clear authority
+    topology: tree
+    communication: top_down
+    decision_making: centralized
+    
+  peer_to_peer:
+    description: Flat coordination with equal agents
+    topology: mesh
+    communication: broadcast
+    decision_making: consensus
+    
+  pipeline:
+    description: Sequential processing through agent chain
+    topology: linear
+    communication: sequential
+    decision_making: local
+    
+  blackboard:
+    description: Shared workspace for collaborative problem-solving
+    topology: star
+    communication: shared_state
+    decision_making: opportunistic
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# AGENT POLICIES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+policies:
+  resource_limits:
+    max_tokens_per_turn: 8000
+    max_tool_calls_per_turn: 10
+    max_turns: 50
+    timeout_seconds: 300
+    
+  safety:
+    require_tool_confirmation: false
+    dangerous_tools_require_approval: true
+    max_concurrent_tools: 3
+    
+  escalation:
+    confidence_threshold: 0.3
+    escalate_on_failure: true
+    max_retries_before_escalation: 3

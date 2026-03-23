@@ -1,0 +1,592 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mayskull.io/schemas/dataset-manifest/v1.0.0",
+  "title": "DatasetManifest",
+  "description": "Complete manifest of a built dataset artifact with lineage, determinism report, and outputs",
+  "type": "object",
+  "required": [
+    "dataset_id",
+    "version",
+    "build_timestamp",
+    "spec_hash",
+    "outputs",
+    "determinism_report"
+  ],
+  "properties": {
+    "dataset_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique dataset identifier"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v\\d+\\.\\d+\\.\\d+-[0-9TZ]+$",
+      "description": "Semantic version with build timestamp",
+      "examples": ["v1.0.0-20260104T153022Z"]
+    },
+    "name": {
+      "type": "string",
+      "description": "Dataset name"
+    },
+    "build_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of build start"
+    },
+    "build_duration_seconds": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total build duration"
+    },
+    "spec_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hash of the dataset specification"
+    },
+    "execution_plan_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hash of the complete execution plan (spec + module versions + config)"
+    },
+    "environment": {
+      "type": "object",
+      "description": "Build environment details",
+      "properties": {
+        "blender_version": {
+          "type": "string",
+          "description": "Blender version used",
+          "examples": ["4.0.0", "3.6.5"]
+        },
+        "python_version": {
+          "type": "string",
+          "description": "Python interpreter version"
+        },
+        "platform": {
+          "type": "string",
+          "description": "OS and architecture",
+          "examples": ["Linux-x86_64", "Windows-x86_64", "Darwin-arm64"]
+        },
+        "hostname": {
+          "type": "string",
+          "description": "Build machine hostname"
+        },
+        "module_versions": {
+          "type": "object",
+          "description": "Versions of all pipeline modules used",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "environment_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Combined hash of environment config"
+        }
+      }
+    },
+    "source_assets": {
+      "type": "array",
+      "description": "All input assets used in build",
+      "items": {
+        "type": "object",
+        "required": ["path", "hash"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Asset file path"
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "SHA-256 hash of asset"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "outputs": {
+      "type": "object",
+      "description": "All generated outputs",
+      "properties": {
+        "frames": {
+          "type": "array",
+          "description": "Rendered frame outputs",
+          "items": {
+            "type": "object",
+            "required": ["frame_number", "file_path", "hash"],
+            "properties": {
+              "frame_number": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "file_path": {
+                "type": "string",
+                "description": "Relative path from dataset root"
+              },
+              "hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$",
+                "description": "SHA-256 hash of frame file"
+              },
+              "size_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "render_time_seconds": {
+                "type": "number",
+                "minimum": 0
+              },
+              "camera_matrix": {
+                "type": "array",
+                "description": "4x4 camera transform matrix (flattened)",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 16,
+                "maxItems": 16
+              }
+            }
+          }
+        },
+        "metadata_files": {
+          "type": "array",
+          "description": "Metadata outputs (annotations, poses, etc.)",
+          "items": {
+            "type": "object",
+            "required": ["file_path", "hash"],
+            "properties": {
+              "file_path": {
+                "type": "string"
+              },
+              "hash": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size_bytes": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "type": {
+                "type": "string",
+                "enum": ["annotations", "poses", "segmentation", "depth", "normals"]
+              }
+            }
+          }
+        },
+        "auxiliary_outputs": {
+          "type": "array",
+          "description": "Additional outputs (logs, reports, etc.)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "file_path": {"type": "string"},
+              "hash": {"type": "string"},
+              "size_bytes": {"type": "integer"}
+            }
+          }
+        },
+        "total_frame_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total frames generated"
+        },
+        "total_file_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total files generated"
+        },
+        "total_size_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total output size"
+        }
+      }
+    },
+    "determinism_report": {
+      "type": "object",
+      "required": ["level", "validated", "violations"],
+      "description": "Determinism validation results",
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": ["strict", "reproducible", "relaxed"],
+          "description": "Determinism level enforced"
+        },
+        "validated": {
+          "type": "boolean",
+          "description": "Whether all determinism checks passed"
+        },
+        "violations": {
+          "type": "array",
+          "description": "List of determinism violations detected",
+          "items": {
+            "type": "object",
+            "required": ["type", "message", "severity"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "examples": ["random_seed_uncontrolled", "adaptive_sampling", "gpu_rendering"]
+              },
+              "message": {
+                "type": "string",
+                "description": "Human-readable violation description"
+              },
+              "severity": {
+                "type": "string",
+                "enum": ["blocker", "error", "warning", "info"]
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "context": {
+                "type": "object",
+                "description": "Additional context about violation"
+              }
+            }
+          }
+        },
+        "random_seeds": {
+          "type": "object",
+          "description": "All random seeds used in build",
+          "properties": {
+            "global_seed": {"type": "integer"},
+            "blender_seed": {"type": "integer"},
+            "python_seed": {"type": "integer"},
+            "numpy_seed": {"type": "integer"},
+            "module_seeds": {
+              "type": "object",
+              "additionalProperties": {"type": "integer"}
+            }
+          }
+        },
+        "reproducibility_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Composite hash of all outputs for rebuild verification"
+        },
+        "blender_settings_snapshot": {
+          "type": "object",
+          "description": "Snapshot of critical Blender settings",
+          "properties": {
+            "render_engine": {"type": "string"},
+            "device_type": {"type": "string"},
+            "samples": {"type": "integer"},
+            "use_denoising": {"type": "boolean"},
+            "use_adaptive_sampling": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "regression_report": {
+      "type": "object",
+      "description": "Regression comparison results (if baseline provided)",
+      "properties": {
+        "baseline_version": {
+          "type": "string",
+          "description": "Version being compared against"
+        },
+        "comparison_timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "structural": {
+          "type": "object",
+          "description": "Structural differences",
+          "properties": {
+            "frame_count_diff": {"type": "integer"},
+            "file_count_diff": {"type": "integer"},
+            "directory_structure_match": {"type": "boolean"},
+            "status": {
+              "type": "string",
+              "enum": ["PASS", "FAIL", "WARNING"]
+            }
+          }
+        },
+        "content": {
+          "type": "object",
+          "description": "Content differences",
+          "properties": {
+            "pixel_variance": {
+              "type": "object",
+              "properties": {
+                "l2_norm": {"type": "number"},
+                "max_pixel_diff": {"type": "integer"},
+                "mean_pixel_diff": {"type": "number"},
+                "affected_frames": {
+                  "type": "array",
+                  "items": {"type": "integer"}
+                },
+                "status": {"type": "string"}
+              }
+            },
+            "camera_drift": {
+              "type": "object",
+              "properties": {
+                "max_translation_drift": {"type": "number"},
+                "max_rotation_drift": {"type": "number"},
+                "affected_frames": {
+                  "type": "array",
+                  "items": {"type": "integer"}
+                },
+                "status": {"type": "string"}
+              }
+            },
+            "pose_drift": {
+              "type": "object",
+              "properties": {
+                "max_joint_displacement": {"type": "number"},
+                "mean_joint_displacement": {"type": "number"},
+                "status": {"type": "string"}
+              }
+            }
+          }
+        },
+        "performance": {
+          "type": "object",
+          "description": "Performance regressions",
+          "properties": {
+            "render_time": {
+              "type": "object",
+              "properties": {
+                "baseline_seconds": {"type": "number"},
+                "current_seconds": {"type": "number"},
+                "change_percent": {"type": "number"},
+                "status": {"type": "string"}
+              }
+            },
+            "memory_peak": {
+              "type": "object",
+              "properties": {
+                "baseline_mb": {"type": "number"},
+                "current_mb": {"type": "number"},
+                "change_percent": {"type": "number"},
+                "status": {"type": "string"}
+              }
+            },
+            "file_size": {
+              "type": "object",
+              "properties": {
+                "baseline_bytes": {"type": "integer"},
+                "current_bytes": {"type": "integer"},
+                "change_percent": {"type": "number"},
+                "status": {"type": "string"}
+              }
+            }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "description": "Metadata schema regressions",
+          "properties": {
+            "schema_version_match": {"type": "boolean"},
+            "missing_fields": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "extra_fields": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "type_violations": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "status": {"type": "string"}
+          }
+        },
+        "overall_status": {
+          "type": "string",
+          "enum": ["PASS", "FAIL", "WARNING"],
+          "description": "Overall regression test result"
+        },
+        "violations": {
+          "type": "array",
+          "description": "List of regression rule violations",
+          "items": {
+            "type": "object",
+            "properties": {
+              "rule_name": {"type": "string"},
+              "category": {"type": "string"},
+              "severity": {"type": "string"},
+              "message": {"type": "string"},
+              "expected": {},
+              "actual": {}
+            }
+          }
+        }
+      }
+    },
+    "lineage": {
+      "type": "object",
+      "description": "Dataset lineage and relationships",
+      "properties": {
+        "parent_dataset_ids": {
+          "type": "array",
+          "description": "Parent dataset UUIDs",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "child_dataset_ids": {
+          "type": "array",
+          "description": "Child dataset UUIDs",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "derived_from": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Direct parent for derived datasets"
+        },
+        "derivation_strategy": {
+          "type": "string",
+          "enum": ["subset", "augmentation", "merge", "split", "transform"]
+        },
+        "consumed_by": {
+          "type": "array",
+          "description": "Downstream consumers",
+          "items": {
+            "type": "object",
+            "required": ["consumer_type", "consumer_id", "timestamp"],
+            "properties": {
+              "consumer_type": {
+                "type": "string",
+                "enum": ["ml_model", "game_engine", "benchmark", "dataset_derived", "marketplace"]
+              },
+              "consumer_id": {
+                "type": "string",
+                "description": "Unique identifier of consumer"
+              },
+              "consumer_version": {
+                "type": "string"
+              },
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "metadata": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "performance_metrics": {
+      "type": "object",
+      "description": "Build performance metrics",
+      "properties": {
+        "total_render_time_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "average_frame_time_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min_frame_time_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_frame_time_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "peak_memory_mb": {
+          "type": "number",
+          "minimum": 0
+        },
+        "average_memory_mb": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cpu_utilization_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "io_wait_seconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "qa_report": {
+      "type": "object",
+      "description": "Quality assurance results",
+      "properties": {
+        "passed": {
+          "type": "boolean",
+          "description": "Overall QA status"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "check_name": {"type": "string"},
+              "passed": {"type": "boolean"},
+              "message": {"type": "string"},
+              "details": {"type": "object"}
+            }
+          }
+        },
+        "asset_qa_results": {
+          "type": "object",
+          "description": "Results from AssetQALintModule"
+        }
+      }
+    },
+    "storage_locations": {
+      "type": "array",
+      "description": "Where dataset is stored/published",
+      "items": {
+        "type": "object",
+        "required": ["type", "url"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["local", "s3", "gcs", "azure", "ftp"]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "uploaded_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "access_level": {
+            "type": "string",
+            "enum": ["public", "private", "restricted"]
+          }
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata",
+      "properties": {
+        "license": {"type": "string"},
+        "author": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

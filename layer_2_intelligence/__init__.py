@@ -1,7 +1,7 @@
 """
 Layer 2 Intelligence — Cognitive Forensic Stack
 ================================================
-157 modules spanning HUMINT, OSINT, forensic science, geopolitics,
+197 modules spanning HUMINT, OSINT, forensic science, geopolitics,
 behavioral analysis, mathematical reasoning, AI/ML pipelines,
 kinematic intelligence, influence operations, RAG infrastructure,
 production intelligence engines, agent systems, and creative/generative systems.
@@ -284,6 +284,61 @@ REGISTRY: dict[str, str] = {
 
     # Cross-Integration Hub
     "cross_integration_hub":    "layer_2_intelligence.cross_integration_hub",
+
+    # ── Phase 28 — S-Tier + Gamedev + Inference Adapters (2026-03-23) ─────────
+    # Model-agnostic inference layer: sits on top of any LLM/inference engine
+
+    # S-Tier Civilizational Systems
+    "stier_agent_civilization":  "layer_2_intelligence.stier_agent_civilization",
+    "stier_ai_governance":       "layer_2_intelligence.stier_ai_governance",
+    "stier_deterministic_core":  "layer_2_intelligence.stier_deterministic_core",
+    "stier_distributed_intel":   "layer_2_intelligence.stier_distributed_intel",
+    "stier_self_evolution":      "layer_2_intelligence.stier_self_evolution",
+    "stier_intelligence_testbed":"layer_2_intelligence.stier_intelligence_testbed",
+
+    # S-Tier Core Runtime (LLM-agnostic provider/reliability layer)
+    "stier_governance_os":       "layer_2_intelligence.stier_governance_os",
+    "stier_orchestration":       "layer_2_intelligence.stier_orchestration",
+    "stier_reliability":         "layer_2_intelligence.stier_reliability",
+    "stier_safety":              "layer_2_intelligence.stier_safety",
+    "stier_memory":              "layer_2_intelligence.stier_memory",
+    "stier_providers":           "layer_2_intelligence.stier_providers",
+    "stier_agents_runtime":      "layer_2_intelligence.stier_agents_runtime",
+    "stier_confidence":          "layer_2_intelligence.stier_confidence",
+    "stier_economics":           "layer_2_intelligence.stier_economics",
+    "stier_security":            "layer_2_intelligence.stier_security",
+    "stier_observability":       "layer_2_intelligence.stier_observability",
+    "stier_metrics":             "layer_2_intelligence.stier_metrics",
+    "stier_registries":          "layer_2_intelligence.stier_registries",
+    "stier_rag":                 "layer_2_intelligence.stier_rag",
+    "stier_tools":               "layer_2_intelligence.stier_tools",
+    "stier_identity":            "layer_2_intelligence.stier_identity",
+    "stier_enterprise":          "layer_2_intelligence.stier_enterprise",
+    "stier_langchain_compat":    "layer_2_intelligence.stier_langchain_compat",
+    "stier_adapters":            "layer_2_intelligence.stier_adapters",
+    "stier_api":                 "layer_2_intelligence.stier_api",
+    "stier_hardening":           "layer_2_intelligence.stier_hardening",
+    "stier_plugins":             "layer_2_intelligence.stier_plugins",
+    "stier_profiling":           "layer_2_intelligence.stier_profiling",
+
+    # Inference Adapters (bayesian, causal, game_theory, neuro_symbolic, etc.)
+    "inference_adapters":        "layer_2_intelligence.inference_adapters",
+
+    # XCoder Agent System
+    "xcoder_agent":              "layer_2_intelligence.xcoder_agent",
+
+    # Telemetry Standard STS-001
+    "telemetry_standard":        "layer_2_intelligence.telemetry_standard",
+
+    # Gamedev Agent Systems (model-agnostic game intelligence)
+    "blender_agent":             "layer_2_intelligence.blender_agent",
+    "gamemaker_agent":           "layer_2_intelligence.gamemaker_agent",
+    "godot_agent":               "layer_2_intelligence.godot_agent",
+    "unity_agent":               "layer_2_intelligence.unity_agent",
+    "unreal_agent":              "layer_2_intelligence.unreal_agent",
+    "game_design_intelligence":  "layer_2_intelligence.game_design_intelligence",
+    "sprite_sheet_parser":       "layer_2_intelligence.sprite_sheet_parser",
+    "content_sanitization_mi":   "layer_2_intelligence.content_sanitization_mi",
 }
 
 
@@ -305,7 +360,7 @@ def list_modules(category: str | None = None) -> list[str]:
 
 
 __module_count__ = len(REGISTRY)
-__version__ = "2.1.0"
-__description__ = "Veritaxis Cognitive Forensic Stack — Layer 2 Intelligence (157 modules)"
+__version__ = "2.2.0"
+__description__ = "Veritaxis Cognitive Forensic Stack — Layer 2 Intelligence (197 modules)"
 
 __all__ = ["geo_pol", "ciss", "cdes", "orchestrator"]

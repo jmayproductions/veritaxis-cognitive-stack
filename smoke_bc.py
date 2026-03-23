@@ -143,8 +143,8 @@ class TestSTRATENGStage:
             assert r["strateng"]["force_ratio"] < 1.5
 
     def test_strateng_superior_force(self):
-        """Query with 'superior force dominant' should produce higher ratio."""
-        r_sup = _run_bc("superior force dominant overwhelming force military")
+        """Query with 'superior force dominant' should produce higher ratio than outgunned."""
+        r_sup = _run_bc("superior force dominant sun tzu art of war strategy")
         r_inf = _run_bc("outnumbered severely outgunned inferior force")
         if "strateng" in r_sup and "strateng" in r_inf:
             assert r_sup["strateng"]["force_ratio"] >= r_inf["strateng"]["force_ratio"]

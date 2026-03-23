@@ -1,0 +1,52 @@
+{
+  "$schema": "pixelsynth_config_schema.json",
+  "_comment": "Example configuration for fighting game sprite generation with ML training data",
+  
+  "pipeline_id": "combat_modern_pixel_001",
+  
+  "actor": {
+    "type": "HUMANOID_BASE",
+    "physique_profile": {
+      "height": 1.8,
+      "build": "athletic",
+      "arm_scale": 1.1,
+      "leg_scale": 1.0
+    },
+    "skeleton_variant": "combat",
+    "output_collection": "FighterActor"
+  },
+  
+  "motion": {
+    "source": "combat_library",
+    "library_id": "fighting_martial_arts",
+    "sequence_ids": [
+      "jab", "cross", "hook", "uppercut",
+      "front_kick", "roundhouse", "block_high", "block_low",
+      "idle", "walk_forward", "walk_backward"
+    ],
+    "frame_range": [0, 120]
+  },
+  
+  "camera": {
+    "rig_type": "side_scroller",
+    "distance": 5.0,
+    "direction_count": 2,
+    "elevation_angle": 0.0
+  },
+  
+  "style": {
+    "output_type": "pixel_art",
+    "platform": "modern",
+    "palette_size": 32,
+    "dithering": "bayer",
+    "resolution": [64, 64],
+    "outline": "selective"
+  },
+  
+  "export": {
+    "formats": ["sprite_sheet", "frames", "controlnet", "motion_lora"],
+    "output_dir": "./output/combat_modern_001",
+    "include_ground_truth": true,
+    "include_masks": true
+  }
+}

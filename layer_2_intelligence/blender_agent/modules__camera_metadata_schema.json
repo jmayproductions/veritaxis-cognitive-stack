@@ -1,0 +1,388 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mayskull.ai/schemas/camera_metadata.json",
+  "title": "Camera Metadata Output Schema",
+  "description": "JSON Schema defining camera metadata output format. This is emitted for each camera in a rig and must be reproducible.",
+  "version": "1.0.0",
+  "type": "object",
+  "required": [
+    "camera_id",
+    "camera_name",
+    "rig_id",
+    "rig_type",
+    "camera_index",
+    "projection",
+    "transform",
+    "matrices",
+    "determinism"
+  ],
+  "properties": {
+    "camera_id": {
+      "type": "string",
+      "description": "Unique camera identifier (UUID format)"
+    },
+    "camera_name": {
+      "type": "string",
+      "description": "Camera name following naming convention: cam_{rig}_{index}_{azimuth}_{elevation}"
+    },
+    "rig_id": {
+      "type": "string",
+      "description": "Parent rig identifier"
+    },
+    "rig_type": {
+      "type": "string",
+      "description": "Type of camera rig",
+      "enum": [
+        "side_scroller",
+        "top_down",
+        "true_isometric",
+        "faux_isometric",
+        "directional_ring",
+        "orbital_turntable"
+      ]
+    },
+    "camera_index": {
+      "type": "integer",
+      "description": "Zero-based index of this camera in the rig",
+      "minimum": 0
+    },
+    "projection": {
+      "type": "object",
+      "description": "Projection configuration",
+      "required": ["projection_type"],
+      "properties": {
+        "projection_type": {
+          "type": "string",
+          "enum": ["orthographic", "perspective"]
+        },
+        "orthographic": {
+          "type": "object",
+          "description": "Orthographic projection parameters",
+          "properties": {
+            "ortho_scale": {
+              "type": "number",
+              "description": "Orthographic scale (world units per screen height)"
+            },
+            "clip_start": {
+              "type": "number",
+              "description": "Near clipping plane distance"
+            },
+            "clip_end": {
+              "type": "number",
+              "description": "Far clipping plane distance"
+            }
+          }
+        },
+        "perspective": {
+          "type": "object",
+          "description": "Perspective projection parameters",
+          "properties": {
+            "fov_degrees": {
+              "type": "number",
+              "description": "Field of view in degrees"
+            },
+            "focal_length_mm": {
+              "type": "number",
+              "description": "Focal length in millimeters"
+            },
+            "sensor_width_mm": {
+              "type": "number"
+            },
+            "sensor_height_mm": {
+              "type": "number"
+            },
+            "clip_start": {
+              "type": "number"
+            },
+            "clip_end": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "transform": {
+      "type": "object",
+      "description": "Camera spatial transform",
+      "required": [
+        "world_location",
+        "world_rotation_euler",
+        "world_rotation_quaternion"
+      ],
+      "properties": {
+        "world_location": {
+          "type": "array",
+          "description": "Camera position in world space [x, y, z] (meters)",
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "world_rotation_euler": {
+          "type": "array",
+          "description": "Camera rotation in Euler angles [x, y, z] (radians)",
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "world_rotation_quaternion": {
+          "type": "array",
+          "description": "Camera rotation as quaternion [w, x, y, z]",
+          "items": {"type": "number"},
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "world_rotation_euler_degrees": {
+          "type": "array",
+          "description": "Camera rotation in Euler angles [x, y, z] (degrees)",
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "facing_direction": {
+          "type": "array",
+          "description": "Forward-facing direction vector [x, y, z]",
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "up_direction": {
+          "type": "array",
+          "description": "Up direction vector [x, y, z]",
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "right_direction": {
+          "type": "array",
+          "description": "Right direction vector [x, y, z]",
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "spherical_coords": {
+      "type": "object",
+      "description": "Spherical coordinates relative to actor origin",
+      "properties": {
+        "distance": {
+          "type": "number",
+          "description": "Radial distance from origin (meters)"
+        },
+        "azimuth_degrees": {
+          "type": "number",
+          "description": "Azimuthal angle in degrees (0° = +Y axis)",
+          "minimum": 0,
+          "maximum": 360
+        },
+        "elevation_degrees": {
+          "type": "number",
+          "description": "Elevation angle in degrees (0° = horizon)",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "azimuth_radians": {
+          "type": "number",
+          "description": "Azimuthal angle in radians"
+        },
+        "elevation_radians": {
+          "type": "number",
+          "description": "Elevation angle in radians"
+        }
+      }
+    },
+    "matrices": {
+      "type": "object",
+      "description": "Camera transformation matrices (4x4, column-major)",
+      "required": [
+        "world_matrix",
+        "view_matrix",
+        "projection_matrix"
+      ],
+      "properties": {
+        "world_matrix": {
+          "type": "array",
+          "description": "4x4 world transformation matrix (camera to world)",
+          "items": {
+            "type": "array",
+            "items": {"type": "number"},
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "view_matrix": {
+          "type": "array",
+          "description": "4x4 view matrix (world to camera)",
+          "items": {
+            "type": "array",
+            "items": {"type": "number"},
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "projection_matrix": {
+          "type": "array",
+          "description": "4x4 projection matrix (camera to clip space)",
+          "items": {
+            "type": "array",
+            "items": {"type": "number"},
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "view_projection_matrix": {
+          "type": "array",
+          "description": "4x4 combined view-projection matrix",
+          "items": {
+            "type": "array",
+            "items": {"type": "number"},
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "description": "Rendering resolution",
+      "required": ["width", "height"],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "description": "Render width in pixels"
+        },
+        "height": {
+          "type": "integer",
+          "description": "Render height in pixels"
+        },
+        "aspect_ratio": {
+          "type": "number",
+          "description": "Aspect ratio (width / height)"
+        }
+      }
+    },
+    "pixel_alignment": {
+      "type": "object",
+      "description": "Pixel-perfect alignment metadata",
+      "properties": {
+        "is_pixel_aligned": {
+          "type": "boolean",
+          "description": "Whether camera is pixel-perfect aligned"
+        },
+        "pixel_scale": {
+          "type": "number",
+          "description": "World units per pixel"
+        },
+        "snap_to_grid": {
+          "type": "boolean",
+          "description": "Whether transforms are snapped to integer grid"
+        },
+        "grid_alignment_errors": {
+          "type": "array",
+          "description": "List of alignment validation errors",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "determinism": {
+      "type": "object",
+      "description": "Determinism and verification metadata",
+      "required": [
+        "camera_hash",
+        "transform_hash",
+        "matrix_hash"
+      ],
+      "properties": {
+        "camera_hash": {
+          "type": "string",
+          "description": "SHA-256 hash of complete camera metadata"
+        },
+        "transform_hash": {
+          "type": "string",
+          "description": "SHA-256 hash of transform data only"
+        },
+        "matrix_hash": {
+          "type": "string",
+          "description": "SHA-256 hash of all matrices"
+        },
+        "rig_config_hash": {
+          "type": "string",
+          "description": "SHA-256 hash of parent rig configuration"
+        },
+        "decimal_precision": {
+          "type": "integer",
+          "description": "Decimal precision used for float rounding",
+          "default": 8
+        },
+        "blender_version": {
+          "type": "string",
+          "description": "Blender version used for generation"
+        },
+        "generation_timestamp_utc": {
+          "type": "string",
+          "format": "date-time",
+          "description": "UTC timestamp of camera generation"
+        }
+      }
+    },
+    "coordinate_system": {
+      "type": "object",
+      "description": "Coordinate system reference (must match rig config)",
+      "properties": {
+        "axes": {
+          "type": "object",
+          "properties": {
+            "x_axis": {"type": "string", "const": "right"},
+            "y_axis": {"type": "string", "const": "forward"},
+            "z_axis": {"type": "string", "const": "up"}
+          }
+        },
+        "units": {"type": "string", "const": "meters"},
+        "handedness": {"type": "string", "const": "right_handed"}
+      }
+    },
+    "rendering_hints": {
+      "type": "object",
+      "description": "Hints for render engines",
+      "properties": {
+        "is_immutable": {
+          "type": "boolean",
+          "description": "Camera transform must not change during sequence",
+          "const": true
+        },
+        "use_for_pixelsynth": {
+          "type": "boolean",
+          "description": "Whether this camera is intended for PixelSynth capture"
+        },
+        "use_for_ml_training": {
+          "type": "boolean",
+          "description": "Whether this camera is for ML dataset generation"
+        },
+        "preferred_render_engine": {
+          "type": "string",
+          "enum": ["CYCLES", "EEVEE", "WORKBENCH"]
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata",
+      "properties": {
+        "description": {"type": "string"},
+        "tags": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

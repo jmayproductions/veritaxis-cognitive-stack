@@ -1,0 +1,209 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_SELF_EVOLUTION - Evolution Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+codename: "ADAPTIVE_INTELLIGENCE"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Evolution Engine Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+evolution_engine:
+  enabled: true
+  
+  # Evolution phases
+  phases:
+    - observe
+    - evaluate
+    - learn
+    - simulate
+    - validate
+    - approve
+    - apply
+    - monitor
+    - rollback
+  
+  # Phase timeouts (seconds)
+  phase_timeouts:
+    observe: 30
+    evaluate: 60
+    learn: 120
+    simulate: 180
+    validate: 60
+    approve: 300
+    apply: 120
+    monitor: 600
+    rollback: 60
+  
+  # Rate limits
+  rate_limits:
+    max_evolutions_per_hour: 10
+    max_mutations_per_evolution: 5
+    cooldown_between_evolutions: 60
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Adaptation Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+adaptation:
+  enabled: true
+  
+  # Adaptation strategies
+  strategies:
+    - reactive
+    - proactive
+    - corrective
+    - preventive
+    - evolutionary
+  
+  # Default strategy
+  default_strategy: reactive
+  
+  # Thresholds for triggering adaptation
+  triggers:
+    performance_degradation: 0.1
+    error_rate_increase: 0.05
+    resource_pressure: 0.8
+    alignment_drift: 0.1
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Mutation Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+mutation:
+  enabled: true
+  
+  # Allowed mutation types
+  allowed_types:
+    - point
+    - block
+    - parametric
+  
+  # Restricted mutation types (require special approval)
+  restricted_types:
+    - structural
+    - behavioral
+  
+  # Mutation scope limits
+  scope_limits:
+    local: 100
+    module: 10
+    system: 3
+    core: 1
+  
+  # Mutation magnitude limits
+  magnitude_limits:
+    max_magnitude: 0.3
+    default_magnitude: 0.1
+    min_magnitude: 0.01
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Selection Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+selection:
+  enabled: true
+  
+  # Selection criteria
+  criteria:
+    - fitness
+    - stability
+    - performance
+    - safety
+    - alignment
+    - cost
+  
+  # Selection methods
+  methods:
+    - tournament
+    - rank_based
+    - weighted
+    - elitist
+    - pareto
+  
+  # Default method
+  default_method: weighted
+  
+  # Weights for weighted selection
+  weights:
+    fitness: 0.3
+    stability: 0.25
+    performance: 0.2
+    safety: 0.15
+    alignment: 0.1
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Stability Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+stability:
+  enabled: true
+  
+  # Stability thresholds
+  thresholds:
+    critical: 0.3
+    low: 0.5
+    moderate: 0.7
+    high: 0.85
+    stable: 0.95
+  
+  # Stability gate (minimum stability to allow evolution)
+  gate_threshold: 0.7
+  
+  # Recovery configuration
+  recovery:
+    auto_recovery: true
+    max_recovery_attempts: 3
+    recovery_timeout: 300
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Boundary Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+boundaries:
+  enabled: true
+  
+  # Resource boundaries
+  resources:
+    max_memory_percent: 80
+    max_cpu_percent: 70
+    max_tokens_per_evolution: 10000
+    max_storage_mb: 1000
+  
+  # Scope boundaries
+  scope:
+    max_components_affected: 10
+    max_depth: 5
+    max_cascade_level: 3
+  
+  # Time boundaries
+  time:
+    max_evolution_duration: 3600
+    max_learning_duration: 7200
+    min_stability_duration: 300
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Control Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+control:
+  enabled: true
+  
+  # Control modes
+  modes:
+    - autonomous
+    - supervised
+    - restricted
+    - manual
+    - emergency
+  
+  # Default mode
+  default_mode: supervised
+  
+  # Anti-runaway settings
+  anti_runaway:
+    enabled: true
+    max_cascade_depth: 5
+    max_evolution_rate: 0.1
+    circuit_breaker_threshold: 3

@@ -1,0 +1,74 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PixelLoop Package Metadata v3.1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "gif",
+        "sheet"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "frame_count": {
+      "type": "integer"
+    },
+    "size": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "properties": {
+        "colors_rgba": {
+          "type": "array"
+        },
+        "limit": {
+          "type": "integer"
+        }
+      }
+    },
+    "per_frame": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hash": {
+            "type": "string"
+          },
+          "delay_ms": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "paths": {
+      "type": "object"
+    },
+    "options": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "type",
+    "name",
+    "frame_count",
+    "size",
+    "paths",
+    "options"
+  ]
+}

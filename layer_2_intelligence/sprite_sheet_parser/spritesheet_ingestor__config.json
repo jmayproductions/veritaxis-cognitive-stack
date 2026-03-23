@@ -1,0 +1,8 @@
+{
+    "bg_color": [255, 255, 255],
+    "tolerance": 10,
+    "block_size": 11,
+    "C": 2,
+    "kernel_size": 3,
+    "grid_size": null
+}

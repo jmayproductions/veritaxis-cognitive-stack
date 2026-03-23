@@ -1,0 +1,463 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mayskull.io/schemas/dataset-spec/v1.0.0",
+  "title": "DatasetSpecification",
+  "description": "Production-grade specification for deterministic Blender dataset generation",
+  "type": "object",
+  "required": [
+    "name",
+    "version",
+    "intent",
+    "determinism_level",
+    "source_assets",
+    "pipeline_steps",
+    "output_format"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$",
+      "description": "Dataset identifier (lowercase, alphanumeric, hyphens, underscores)",
+      "examples": ["combat_training_dataset", "pose_validation_set"]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version",
+      "examples": ["v1.0.0", "v2.3.1"]
+    },
+    "intent": {
+      "type": "string",
+      "enum": [
+        "ml_training",
+        "ml_validation",
+        "game_asset",
+        "benchmark",
+        "derived"
+      ],
+      "description": "Primary purpose of the dataset"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of dataset purpose"
+    },
+    "target_consumers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "pytorch",
+          "tensorflow",
+          "unity",
+          "godot",
+          "unreal",
+          "gamemaker",
+          "custom"
+        ]
+      },
+      "description": "Target platforms/frameworks that will consume this dataset",
+      "minItems": 1
+    },
+    "determinism_level": {
+      "type": "string",
+      "enum": ["strict", "reproducible", "relaxed"],
+      "description": "Level of determinism enforcement: strict=bit-for-bit, reproducible=statistical, relaxed=best-effort"
+    },
+    "ci_policy_profile": {
+      "type": "string",
+      "description": "Reference to CI policy configuration",
+      "examples": ["production_strict", "development_relaxed", "fast_iteration"]
+    },
+    "source_assets": {
+      "type": "array",
+      "description": "All input assets required for dataset generation",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "type", "hash"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Absolute or workspace-relative path to asset file"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["mesh", "rig", "material", "texture", "scene", "collection", "world"],
+            "description": "Type of Blender asset"
+          },
+          "hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "SHA-256 hash of asset file for verification"
+          },
+          "version": {
+            "type": "string",
+            "description": "Asset version identifier"
+          },
+          "metadata": {
+            "type": "object",
+            "description": "Additional asset metadata"
+          }
+        }
+      }
+    },
+    "pipeline_steps": {
+      "type": "array",
+      "description": "Ordered list of processing modules to execute",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["module", "config"],
+        "properties": {
+          "module": {
+            "type": "string",
+            "enum": [
+              "PixelSynthCaptureModule",
+              "AssetQALintModule",
+              "GameEngineValidationAgent",
+              "ExternalMeshIngestModule",
+              "PoseGenerationModule",
+              "MaterialVariationModule",
+              "LightingVariationModule",
+              "CameraOrbitModule"
+            ],
+            "description": "Module identifier"
+          },
+          "version": {
+            "type": "string",
+            "description": "Module version (if unspecified, uses latest)",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          },
+          "config": {
+            "type": "object",
+            "description": "Module-specific configuration"
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Module-specific random seed (overrides global seed)",
+            "minimum": 0
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether this step is active"
+          }
+        }
+      }
+    },
+    "render_settings": {
+      "type": "object",
+      "description": "Blender render configuration",
+      "properties": {
+        "engine": {
+          "type": "string",
+          "enum": ["CYCLES"],
+          "description": "Only Cycles supported in strict mode (Eevee is non-deterministic)"
+        },
+        "device": {
+          "type": "string",
+          "enum": ["CPU"],
+          "description": "CPU only for strict determinism (GPU has hardware variance)"
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000,
+          "description": "Fixed sample count per pixel"
+        },
+        "use_denoising": {
+          "type": "boolean",
+          "default": false,
+          "description": "Denoising disabled in strict mode (non-deterministic)"
+        },
+        "use_adaptive_sampling": {
+          "type": "boolean",
+          "default": false,
+          "description": "Must be false in strict mode"
+        },
+        "resolution": {
+          "type": "object",
+          "required": ["width", "height"],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8192
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8192
+            },
+            "percentage": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100
+            }
+          }
+        },
+        "frame_range": {
+          "type": "object",
+          "required": ["start", "end"],
+          "properties": {
+            "start": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "step": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "description": "Frame increment (must be fixed for determinism)"
+            }
+          }
+        },
+        "file_format": {
+          "type": "string",
+          "enum": ["PNG", "OPEN_EXR", "JPEG"],
+          "description": "Output image format"
+        },
+        "color_depth": {
+          "type": "string",
+          "enum": ["8", "16", "32"],
+          "description": "Bit depth per channel"
+        },
+        "color_mode": {
+          "type": "string",
+          "enum": ["RGB", "RGBA", "BW"],
+          "default": "RGBA"
+        },
+        "compression": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Compression level (format-dependent)"
+        }
+      }
+    },
+    "random_seeds": {
+      "type": "object",
+      "description": "Random seed configuration for deterministic execution",
+      "properties": {
+        "global_seed": {
+          "type": "integer",
+          "description": "Master seed for all randomness",
+          "default": 42
+        },
+        "blender_seed": {
+          "type": "integer",
+          "description": "Blender Cycles seed",
+          "default": 42
+        },
+        "python_seed": {
+          "type": "integer",
+          "description": "Python random module seed",
+          "default": 42
+        },
+        "numpy_seed": {
+          "type": "integer",
+          "description": "NumPy random seed",
+          "default": 42
+        },
+        "module_seeds": {
+          "type": "object",
+          "description": "Per-module seed overrides",
+          "additionalProperties": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "output_format": {
+      "type": "object",
+      "required": ["type"],
+      "description": "Output data format specification",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["frames", "video", "poses", "metadata", "combined"],
+          "description": "Primary output type"
+        },
+        "frame_format": {
+          "type": "string",
+          "enum": ["PNG", "EXR", "JPEG", "TIFF"],
+          "description": "Image file format"
+        },
+        "metadata_format": {
+          "type": "string",
+          "enum": ["JSON", "YAML", "COCO", "YOLO", "CUSTOM"],
+          "description": "Metadata serialization format"
+        },
+        "include_depth": {
+          "type": "boolean",
+          "default": false,
+          "description": "Export depth channel"
+        },
+        "include_normals": {
+          "type": "boolean",
+          "default": false,
+          "description": "Export normal vectors"
+        },
+        "include_segmentation": {
+          "type": "boolean",
+          "default": false,
+          "description": "Export segmentation masks"
+        },
+        "include_pose_annotations": {
+          "type": "boolean",
+          "default": false,
+          "description": "Export bone/joint positions"
+        },
+        "compression": {
+          "type": "boolean",
+          "default": false,
+          "description": "Apply lossless compression"
+        },
+        "naming_convention": {
+          "type": "string",
+          "pattern": "^[a-z0-9_{}.]+$",
+          "description": "File naming pattern (e.g., 'frame_{:06d}.png')",
+          "default": "frame_{:06d}.png"
+        }
+      }
+    },
+    "storage_targets": {
+      "type": "array",
+      "description": "Where to publish dataset artifacts",
+      "items": {
+        "type": "object",
+        "required": ["type", "path"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["local", "s3", "gcs", "azure", "ftp", "custom"],
+            "description": "Storage backend type"
+          },
+          "path": {
+            "type": "string",
+            "description": "Storage path/URL"
+          },
+          "credentials_ref": {
+            "type": "string",
+            "description": "Reference to credential store entry"
+          },
+          "publish_on_complete": {
+            "type": "boolean",
+            "default": true,
+            "description": "Auto-publish after successful build"
+          }
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "description": "Resource budgets and limits",
+      "properties": {
+        "max_duration_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum build duration (hard timeout)"
+        },
+        "max_frame_count": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum number of frames to generate"
+        },
+        "max_output_size_mb": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Maximum total output size in megabytes"
+        },
+        "max_memory_mb": {
+          "type": "integer",
+          "minimum": 512,
+          "description": "Maximum memory usage in megabytes"
+        },
+        "max_render_time_per_frame_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Per-frame render time limit"
+        }
+      }
+    },
+    "regression_rules": {
+      "type": "array",
+      "description": "Rules for detecting dataset regressions",
+      "items": {
+        "type": "object",
+        "required": ["name", "category", "threshold", "severity"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Rule identifier"
+          },
+          "category": {
+            "type": "string",
+            "enum": ["structural", "content", "performance", "metadata"],
+            "description": "Rule category"
+          },
+          "metric": {
+            "type": "string",
+            "description": "Metric to compare (e.g., 'frame_count', 'pixel_l2_variance')"
+          },
+          "threshold": {
+            "type": "number",
+            "description": "Acceptable deviation (interpretation depends on metric)"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["error", "warning", "info"],
+            "description": "Violation severity level"
+          },
+          "enabled": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether this rule is active"
+          }
+        }
+      }
+    },
+    "parent_dataset_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "UUID of parent dataset (for derived datasets)"
+    },
+    "derivation_strategy": {
+      "type": "string",
+      "enum": ["subset", "augmentation", "merge", "split", "transform"],
+      "description": "How this dataset relates to parent"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Searchable tags for dataset categorization"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Arbitrary metadata (license, author, notes, etc.)",
+      "properties": {
+        "license": {
+          "type": "string",
+          "examples": ["MIT", "CC-BY-4.0", "Proprietary"]
+        },
+        "author": {
+          "type": "string"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,787 @@
+{
+  "pixel_art_schema": {
+    "version": "1.0",
+    "description": "Master Pixel Art Schema for Pixel Loop Config, defining rules for retro and HD2D pixel art generation and ML training",
+    "systems": [
+      {
+        "system": "Atari 2600 / VCS",
+        "era": "block",
+        "palette_rules": {
+          "total_colors": 128,
+          "per_sprite": [2, 4],
+          "type": "TIA",
+          "dithering": "none",
+          "constraints": ["single_color_objects"]
+        },
+        "sprite_size": ["8x8", "16x16"],
+        "notable_styles": ["abstract_minimalism", "geometric_blocky"],
+        "resolution": {
+          "native": "128x192",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["flicker"],
+          "modern": [],
+          "constraints": ["no_transparency"]
+        },
+        "animation_rules": {
+          "min_frames": 1,
+          "max_frames": 4,
+          "frame_rate": "15fps"
+        },
+        "constraints": ["color_limit", "no_outlines"],
+        "ml_tags": [
+          "era:block",
+          "palette:2bit",
+          "style:abstract",
+          "resolution:low",
+          "sprite_size:8-16px",
+          "platform:atari2600",
+          "constraint:color_limit"
+        ],
+        "rom_formats": [".bin", ".a26"]
+      },
+      {
+        "system": "ZX Spectrum",
+        "era": "block",
+        "palette_rules": {
+          "total_colors": 15,
+          "per_sprite": 2,
+          "type": "spectrum",
+          "dithering": "required",
+          "constraints": ["attribute_clash_8x8_block"]
+        },
+        "sprite_size": ["8x8"],
+        "notable_styles": ["dithered_outlines", "blocky_with_clash_artifacts"],
+        "resolution": {
+          "native": "256x192",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["attribute_clash"],
+          "modern": [],
+          "constraints": ["no_transparency"]
+        },
+        "animation_rules": {
+          "min_frames": 1,
+          "max_frames": 6,
+          "frame_rate": "20fps"
+        },
+        "constraints": ["attribute_clash"],
+        "ml_tags": [
+          "era:block",
+          "palette:clash",
+          "style:dithered_outlines",
+          "resolution:mid",
+          "artifact:clash",
+          "platform:zx_spectrum"
+        ],
+        "rom_formats": [".z80", ".sna", ".tap"]
+      },
+      {
+        "system": "VIC-20",
+        "era": "block",
+        "palette_rules": {
+          "total_colors": 8,
+          "per_sprite": 2,
+          "type": "vic",
+          "dithering": "optional",
+          "constraints": ["blocky_color"]
+        },
+        "sprite_size": ["8x8"],
+        "notable_styles": ["blocky_minimal", "geometric"],
+        "resolution": {
+          "native": "160x200",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": [],
+          "modern": [],
+          "constraints": ["no_transparency"]
+        },
+        "animation_rules": {
+          "min_frames": 1,
+          "max_frames": 4,
+          "frame_rate": "15fps"
+        },
+        "constraints": ["no_transparency"],
+        "ml_tags": [
+          "era:block",
+          "palette:clash",
+          "style:dithered_outlines",
+          "resolution:low",
+          "platform:vic20"
+        ],
+        "rom_formats": [".prg", ".crt"]
+      },
+      {
+        "system": "Apple II",
+        "era": "block",
+        "palette_rules": {
+          "total_colors": [4, 6],
+          "per_sprite": 4,
+          "type": "apple_hi_res",
+          "dithering": "optional",
+          "constraints": ["rigid_tilemap"]
+        },
+        "sprite_size": ["8x8", "16x16"],
+        "notable_styles": ["tile_based", "blocky_tiles"],
+        "resolution": {
+          "native": "280x192",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": [],
+          "modern": [],
+          "constraints": ["no_transparency"]
+        },
+        "animation_rules": {
+          "min_frames": 1,
+          "max_frames": 4,
+          "frame_rate": "15fps"
+        },
+        "constraints": ["rigid_tilemap"],
+        "ml_tags": [
+          "era:block",
+          "palette:4cga",
+          "style:tile_base",
+          "resolution:mid",
+          "platform:apple2"
+        ],
+        "rom_formats": [".dsk", ".nib"]
+      },
+      {
+        "system": "CGA/EGA PC",
+        "era": "block",
+        "palette_rules": {
+          "total_colors": [4, 16],
+          "per_sprite": [4, 16],
+          "type": "cga_ega",
+          "dithering": "optional",
+          "constraints": ["blocky_color"]
+        },
+        "sprite_size": ["8x8", "16x16"],
+        "notable_styles": ["tile_based", "blocky_tiles"],
+        "resolution": {
+          "native": ["320x200", "640x350"],
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": [],
+          "modern": [],
+          "constraints": ["no_transparency"]
+        },
+        "animation_rules": {
+          "min_frames": 1,
+          "max_frames": 6,
+          "frame_rate": "20fps"
+        },
+        "constraints": ["blocky_color"],
+        "ml_tags": [
+          "era:block",
+          "palette:4cga_16ega",
+          "style:tile_base",
+          "resolution:mid",
+          "platform:cga_ega"
+        ],
+        "rom_formats": [".img", ".exe"]
+      },
+      {
+        "system": "NES / Famicom",
+        "era": "8bit",
+        "palette_rules": {
+          "total_colors": 54,
+          "per_sprite": 3,
+          "per_tile": "3+1_transparent",
+          "type": "nes",
+          "dithering": "optional",
+          "constraints": ["strict_tile_rules"]
+        },
+        "sprite_size": ["8x8", "8x16"],
+        "notable_styles": ["outline_fill", "chibi_proportions"],
+        "resolution": {
+          "native": "256x240",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["sprite_flicker", "scrolling"],
+          "modern": [],
+          "constraints": ["8_sprites_per_scanline"]
+        },
+        "animation_rules": {
+          "min_frames": 2,
+          "max_frames": 8,
+          "frame_rate": "30fps"
+        },
+        "constraints": ["8_sprites_per_scanline"],
+        "ml_tags": [
+          "era:8bit",
+          "palette:3+1rule",
+          "style:outline_fill",
+          "resolution:mid",
+          "sprite_size:8x8_8x16",
+          "platform:nes"
+        ],
+        "rom_formats": [".nes"]
+      },
+      {
+        "system": "Sega Master System",
+        "era": "8bit",
+        "palette_rules": {
+          "total_colors": 64,
+          "per_sprite": 16,
+          "type": "master_system",
+          "dithering": "optional",
+          "constraints": []
+        },
+        "sprite_size": ["8x8", "16x16"],
+        "notable_styles": ["saturated", "larger_sprites"],
+        "resolution": {
+          "native": "256x192",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["scrolling"],
+          "modern": [],
+          "constraints": ["8_sprites_per_scanline"]
+        },
+        "animation_rules": {
+          "min_frames": 2,
+          "max_frames": 10,
+          "frame_rate": "30fps"
+        },
+        "constraints": ["8_sprites_per_scanline"],
+        "ml_tags": [
+          "era:8bit",
+          "palette:16",
+          "style:saturated",
+          "resolution:mid",
+          "sprite_size:16x16",
+          "platform:master_system"
+        ],
+        "rom_formats": [".sms", ".bin"]
+      },
+      {
+        "system": "Game Boy",
+        "era": "8bit_handheld",
+        "palette_rules": {
+          "total_colors": 4,
+          "per_sprite": 4,
+          "type": "monochrome_green",
+          "dithering": "required",
+          "constraints": ["4_shade_ramp"]
+        },
+        "sprite_size": ["8x8", "8x16"],
+        "notable_styles": ["dithered_chibi", "compact_chibi"],
+        "resolution": {
+          "native": "160x144",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["scrolling"],
+          "modern": [],
+          "constraints": ["10_sprites_per_scanline"]
+        },
+        "animation_rules": {
+          "min_frames": 2,
+          "max_frames": 6,
+          "frame_rate": "20fps"
+        },
+        "constraints": ["10_sprites_per_scanline"],
+        "ml_tags": [
+          "era:8bit_handheld",
+          "palette:4mono",
+          "style:dithered_chibi",
+          "resolution:low",
+          "platform:gameboy"
+        ],
+        "rom_formats": [".gb"]
+      },
+      {
+        "system": "SNES / Super Famicom",
+        "era": "16bit",
+        "palette_rules": {
+          "total_colors": 32768,
+          "per_sprite": 32,
+          "per_background": 256,
+          "type": "snes",
+          "dithering": "optional",
+          "constraints": ["pastel_gradients"]
+        },
+        "sprite_size": ["8x8", "16x16", "32x32", "64x64"],
+        "notable_styles": ["rpg_anime", "anime_proportions", "cinematic_cut"],
+        "resolution": {
+          "native": "256x224",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["mode7_scaling", "mode7_rotation", "transparency", "mosaic", "color_blending"],
+          "modern": ["parallax", "bloom", "depth_of_field"],
+          "constraints": ["32_sprites_per_scanline"]
+        },
+        "animation_rules": {
+          "min_frames": 4,
+          "max_frames": 16,
+          "frame_rate": "60fps"
+        },
+        "constraints": ["32_sprites_per_scanline"],
+        "ml_tags": [
+          "era:16bit",
+          "palette:pastel",
+          "style:rpg_anime",
+          "resolution:mid",
+          "sprite_size:16x16_64x64",
+          "platform:snes",
+          "effect:mode7",
+          "genre:rpg",
+          "genre:platformer"
+        ],
+        "rom_formats": [".sfc", ".smc"]
+      },
+      {
+        "system": "Sega Genesis / Mega Drive",
+        "era": "16bit",
+        "palette_rules": {
+          "total_colors": 512,
+          "per_sprite": 61,
+          "type": "genesis",
+          "dithering": "required",
+          "constraints": ["high_contrast"]
+        },
+        "sprite_size": ["8x8", "16x16", "32x32"],
+        "notable_styles": ["arcade_edge", "dynamic_action"],
+        "resolution": {
+          "native": "320x224",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["scrolling", "dithering"],
+          "modern": ["parallax"],
+          "constraints": ["20_sprites_per_scanline"]
+        },
+        "animation_rules": {
+          "min_frames": 4,
+          "max_frames": 12,
+          "frame_rate": "60fps"
+        },
+        "constraints": ["20_sprites_per_scanline"],
+        "ml_tags": [
+          "era:16bit",
+          "palette:contrast",
+          "style:arcade_edge",
+          "resolution:mid",
+          "sprite_size:8x8_32x32",
+          "platform:genesis",
+          "effect:dithering"
+        ],
+        "rom_formats": [".md", ".bin"]
+      },
+      {
+        "system": "Neo Geo (MVS/AES)",
+        "era": "16bit_arcade",
+        "palette_rules": {
+          "total_colors": 65536,
+          "per_sprite": 4096,
+          "type": "neo_geo",
+          "dithering": "optional",
+          "constraints": ["vibrant_colors"]
+        },
+        "sprite_size": ["16x16", "32x32", "64x64", "128x128"],
+        "notable_styles": ["fighting", "large_detailed_sprites"],
+        "resolution": {
+          "native": "320x224",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["scaling", "transparency"],
+          "modern": ["parallax"],
+          "constraints": []
+        },
+        "animation_rules": {
+          "min_frames": 8,
+          "max_frames": 32,
+          "frame_rate": "60fps"
+        },
+        "constraints": [],
+        "ml_tags": [
+          "era:16bit_arcade",
+          "palette:4096",
+          "style:fighting",
+          "resolution:mid",
+          "sprite_size:large",
+          "platform:neo_geo"
+        ],
+        "rom_formats": [".neo", ".bin"]
+      },
+      {
+        "system": "TurboGrafx-16 / PC Engine",
+        "era": "16bit",
+        "palette_rules": {
+          "total_colors": 512,
+          "per_sprite": 482,
+          "type": "turbografx",
+          "dithering": "optional",
+          "constraints": ["vibrant_colors"]
+        },
+        "sprite_size": ["8x8", "16x16", "32x32"],
+        "notable_styles": ["hybrid_small", "compact_detailed"],
+        "resolution": {
+          "native": "256x224",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["scrolling"],
+          "modern": ["parallax"],
+          "constraints": ["16_sprites_per_scanline"]
+        },
+        "animation_rules": {
+          "min_frames": 4,
+          "max_frames": 12,
+          "frame_rate": "60fps"
+        },
+        "constraints": ["16_sprites_per_scanline"],
+        "ml_tags": [
+          "era:16bit",
+          "palette:vibrant",
+          "style:hybrid_small",
+          "resolution:mid",
+          "sprite_size:8x8_32x32",
+          "platform:turbografx"
+        ],
+        "rom_formats": [".pce", ".iso"]
+      },
+      {
+        "system": "Game Boy Color",
+        "era": "handheld",
+        "palette_rules": {
+          "total_colors": 32768,
+          "per_sprite": 32,
+          "type": "gbc",
+          "dithering": "optional",
+          "constraints": ["nes_like_rules"]
+        },
+        "sprite_size": ["8x8", "8x16"],
+        "notable_styles": ["bright_cartoon", "chibi_proportions"],
+        "resolution": {
+          "native": "160x144",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["scrolling"],
+          "modern": [],
+          "constraints": ["10_sprites_per_scanline"]
+        },
+        "animation_rules": {
+          "min_frames": 2,
+          "max_frames": 8,
+          "frame_rate": "20fps"
+        },
+        "constraints": ["10_sprites_per_scanline"],
+        "ml_tags": [
+          "era:handheld",
+          "palette:color_expand",
+          "style:bright_cartoon",
+          "resolution:low",
+          "platform:gbc"
+        ],
+        "rom_formats": [".gbc"]
+      },
+      {
+        "system": "Game Gear",
+        "era": "handheld",
+        "palette_rules": {
+          "total_colors": 4096,
+          "per_sprite": 32,
+          "type": "game_gear",
+          "dithering": "optional",
+          "constraints": ["genesis_like"]
+        },
+        "sprite_size": ["8x8", "16x16"],
+        "notable_styles": ["chunky", "bold_sprites"],
+        "resolution": {
+          "native": "160x144",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["scrolling"],
+          "modern": [],
+          "constraints": ["8_sprites_per_scanline"]
+        },
+        "animation_rules": {
+          "min_frames": 2,
+          "max_frames": 10,
+          "frame_rate": "30fps"
+        },
+        "constraints": ["8_sprites_per_scanline"],
+        "ml_tags": [
+          "era:handheld",
+          "palette:genesis",
+          "style:chunky",
+          "resolution:low",
+          "platform:game_gear"
+        ],
+        "rom_formats": [".gg"]
+      },
+      {
+        "system": "Neo Geo Pocket / Color",
+        "era": "handheld",
+        "palette_rules": {
+          "total_colors": [16, 146],
+          "per_sprite": [16, 146],
+          "type": "neo_geo_pocket",
+          "dithering": "optional",
+          "constraints": ["sd_chibi"]
+        },
+        "sprite_size": ["8x8", "16x16"],
+        "notable_styles": ["sd_chibi", "compact_chibi"],
+        "resolution": {
+          "native": "160x152",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["scrolling"],
+          "modern": [],
+          "constraints": ["10_sprites_per_scanline"]
+        },
+        "animation_rules": {
+          "min_frames": 2,
+          "max_frames": 8,
+          "frame_rate": "20fps"
+        },
+        "constraints": ["10_sprites_per_scanline"],
+        "ml_tags": [
+          "era:handheld",
+          "palette:neo_geo_mini",
+          "style:sd_chibi",
+          "resolution:low",
+          "platform:ng_pocket"
+        ],
+        "rom_formats": [".ngp", ".ngc"]
+      },
+      {
+        "system": "PlayStation 1",
+        "era": "32bit",
+        "palette_rules": {
+          "total_colors": ["8bit", "16bit"],
+          "per_sprite": [256, 65536],
+          "type": "tim_texture",
+          "dithering": "optional",
+          "constraints": ["2d_on_3d"]
+        },
+        "sprite_size": ["16x16", "32x32", "64x64"],
+        "notable_styles": ["semi_realistic", "cinematic"],
+        "resolution": {
+          "native": "320x240",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["3d_backgrounds", "texture_warping"],
+          "modern": ["parallax", "bloom", "depth_of_field"],
+          "constraints": []
+        },
+        "animation_rules": {
+          "min_frames": 4,
+          "max_frames": 20,
+          "frame_rate": "60fps"
+        },
+        "constraints": [],
+        "ml_tags": [
+          "era:32bit",
+          "palette:tim8bit_16bit",
+          "style:semi_realistic",
+          "resolution:mid",
+          "platform:ps1",
+          "effect:3d_bg"
+        ],
+        "rom_formats": [".iso", ".bin", ".cue", ".chd"]
+      },
+      {
+        "system": "Sega Saturn",
+        "era": "32bit_arcade",
+        "palette_rules": {
+          "total_colors": 65536,
+          "per_sprite": 65536,
+          "type": "saturn",
+          "dithering": "optional",
+          "constraints": ["anime_fighter"]
+        },
+        "sprite_size": ["16x16", "32x32", "64x64", "128x128"],
+        "notable_styles": ["capcom_snk", "large_anime_sprites"],
+        "resolution": {
+          "native": "704x480",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["scaling", "transparency"],
+          "modern": ["parallax"],
+          "constraints": []
+        },
+        "animation_rules": {
+          "min_frames": 8,
+          "max_frames": 40,
+          "frame_rate": "60fps"
+        },
+        "constraints": [],
+        "ml_tags": [
+          "era:32bit_arcade",
+          "palette:anime_fighter",
+          "style:capcom_snk",
+          "resolution:high",
+          "sprite_size:large",
+          "platform:saturn"
+        ],
+        "rom_formats": [".iso", ".bin", ".cue", ".chd"]
+      },
+      {
+        "system": "CPS-2/3 Arcade",
+        "era": "32bit_arcade",
+        "palette_rules": {
+          "total_colors": 65536,
+          "per_sprite": 65536,
+          "type": "cps",
+          "dithering": "optional",
+          "constraints": ["anime_fighter"]
+        },
+        "sprite_size": ["16x16", "32x32", "64x64", "128x128"],
+        "notable_styles": ["capcom_snk", "large_anime_sprites"],
+        "resolution": {
+          "native": "384x224",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": ["scaling", "transparency"],
+          "modern": ["parallax"],
+          "constraints": []
+        },
+        "animation_rules": {
+          "min_frames": 8,
+          "max_frames": 40,
+          "frame_rate": "60fps"
+        },
+        "constraints": [],
+        "ml_tags": [
+          "era:32bit_arcade",
+          "palette:anime_fighter",
+          "style:capcom_snk",
+          "resolution:mid",
+          "sprite_size:large",
+          "platform:cps2_cps3"
+        ],
+        "rom_formats": [".zip"]
+      },
+      {
+        "system": "PC / Modern Consoles",
+        "era": "modern_indie",
+        "palette_rules": {
+          "total_colors": "unlimited",
+          "per_sprite": [32, 256],
+          "type": "dynamic",
+          "dithering": "optional",
+          "constraints": ["snes_inspired"]
+        },
+        "sprite_size": ["16x16", "32x32", "64x64"],
+        "notable_styles": ["hd2d", "neo_retro", "cinematic_retro", "cyberpunk_snes", "neo_chibi"],
+        "resolution": {
+          "native": ["320x240", "1920x1080"],
+          "upscaling": "pixel_perfect",
+          "max_output": "3840x2160"
+        },
+        "effects": {
+          "hardware": [],
+          "modern": ["parallax", "dynamic_lighting", "bloom", "depth_of_field", "shaders", "weather"],
+          "constraints": []
+        },
+        "animation_rules": {
+          "min_frames": 4,
+          "max_frames": 32,
+          "frame_rate": "60fps"
+        },
+        "constraints": [],
+        "ml_tags": [
+          "style:hd2d",
+          "style:neo_retro",
+          "palette:dynamic",
+          "palette:snes_inspired",
+          "resolution:high",
+          "sprite_size:16x16_64x64",
+          "effect:3d_bg",
+          "effect:dynamic_lighting",
+          "effect:bloom",
+          "platform:unity_godot"
+        ],
+        "rom_formats": ["none", "asset_packs"]
+      },
+      {
+        "system": "PICO-8",
+        "era": "modern_indie",
+        "palette_rules": {
+          "total_colors": 16,
+          "per_sprite": 16,
+          "type": "pico8",
+          "dithering": "required",
+          "constraints": ["minimalist"]
+        },
+        "sprite_size": ["8x8"],
+        "notable_styles": ["1bit", "lofi_minimal"],
+        "resolution": {
+          "native": "128x128",
+          "upscaling": "pixel_perfect",
+          "max_output": "1920x1080"
+        },
+        "effects": {
+          "hardware": [],
+          "modern": [],
+          "constraints": ["strict_memory_limits"]
+        },
+        "animation_rules": {
+          "min_frames": 2,
+          "max_frames": 8,
+          "frame_rate": "30fps"
+        },
+        "constraints": ["strict_memory_limits"],
+        "ml_tags": [
+          "style:1bit",
+          "style:lofi_minimal",
+          "palette:minimal",
+          "resolution:low",
+          "platform:pico8"
+        ],
+        "rom_formats": [".p8"]
+      }
+    ],
+    "coloring_methods": {
+      "Eastern": {
+        "description": "Shifts toward cooler hues for shading and warmer hues for highlights.",
+        "rules": {
+          "shading": "cooler hues",
+          "highlights": "warmer hues"
+        }
+      },
+      "Western": {
+        "description": "Keeps the hue constant while adjusting lightness and saturation.",
+        "rules": {
+          "shading": "add black",
+          "highlights": "add white"
+        }
+      }
+    }
+  }
+}

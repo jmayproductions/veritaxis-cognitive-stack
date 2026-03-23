@@ -1,0 +1,8 @@
+{
+    "name": "com.stacktemplate.quest",
+    "version": "1.0.0",
+    "displayName": "Quest",
+    "description": "Quest and mission system",
+    "unity": "2021.3",
+    "dependencies": {}
+}

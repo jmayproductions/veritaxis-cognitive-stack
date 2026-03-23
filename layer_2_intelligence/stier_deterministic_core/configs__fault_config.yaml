@@ -1,0 +1,138 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_DETERMINISTIC_CORE - Fault Tolerance Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Circuit breaker settings
+circuit_breaker:
+  # Enable circuit breaker
+  enabled: true
+  
+  # Failure threshold to open circuit
+  failure_threshold: 5
+  
+  # Success threshold to close circuit
+  success_threshold: 3
+  
+  # Timeout in half-open state (seconds)
+  half_open_timeout: 30
+  
+  # Reset timeout (seconds)
+  reset_timeout: 60
+  
+  # Per-component configuration
+  components:
+    llm_calls:
+      failure_threshold: 3
+      timeout: 60
+    tool_execution:
+      failure_threshold: 5
+      timeout: 30
+    external_api:
+      failure_threshold: 2
+      timeout: 120
+
+# Isolation settings
+isolation:
+  # Default isolation level
+  default_level: "STANDARD"  # NONE, MINIMAL, STANDARD, STRICT, COMPLETE
+  
+  # Protected keys (never modified)
+  protected_keys:
+    - "system_config"
+    - "security_context"
+  
+  # Isolation method
+  method: "deep_copy"  # shallow_copy, deep_copy, snapshot
+  
+  # Enable nested isolation
+  nested_isolation: true
+
+# Fallback settings
+fallback:
+  # Enable fallback system
+  enabled: true
+  
+  # Default fallback type
+  default_type: "CACHED"  # DEFAULT, CACHED, COMPUTED, DEGRADED, NONE
+  
+  # Cache TTL (seconds)
+  cache_ttl: 3600
+  
+  # Maximum cache entries
+  max_cache_entries: 1000
+  
+  # Fallback chain depth
+  max_chain_depth: 5
+
+# Degradation settings
+degradation:
+  # Enable graceful degradation
+  enabled: true
+  
+  # Initial level
+  initial_level: "FULL"  # FULL, REDUCED, MINIMAL, EMERGENCY
+  
+  # Auto-degradation
+  auto_degrade:
+    enabled: true
+    error_threshold: 10
+    latency_threshold_ms: 5000
+  
+  # Auto-recovery
+  auto_recover:
+    enabled: true
+    check_interval_seconds: 60
+    success_threshold: 5
+
+# Recovery settings
+recovery:
+  # Enable recovery engine
+  enabled: true
+  
+  # Recovery strategies (in order of preference)
+  strategies:
+    - "RETRY"
+    - "FALLBACK"
+    - "SKIP"
+  
+  # Retry configuration
+  retry:
+    max_attempts: 3
+    base_delay_ms: 1000
+    max_delay_ms: 30000
+    exponential_backoff: true
+    jitter: true
+  
+  # Timeout (seconds)
+  timeout: 300
+
+# Health check settings
+health_check:
+  # Enable health checks
+  enabled: true
+  
+  # Check interval (seconds)
+  interval: 30
+  
+  # Unhealthy threshold
+  unhealthy_threshold: 3
+  
+  # Healthy threshold
+  healthy_threshold: 2
+  
+  # Endpoints to check
+  endpoints: []
+
+# Logging
+logging:
+  # Log fault events
+  enabled: true
+  
+  # Log level
+  level: "WARNING"
+  
+  # Include stack traces
+  include_traces: true
+  
+  # Alert on critical faults
+  alert_on_critical: true

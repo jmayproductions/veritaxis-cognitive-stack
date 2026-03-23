@@ -1,0 +1,211 @@
+{
+  "camera_id": "b4e9d0c3-5f2a-4b9e-ad3c-8f6e7a9b0c1d",
+  "camera_name": "cam_iso_true_00_000_35",
+  "rig_id": "true_isometric_e5f6g7h8",
+  "rig_type": "true_isometric",
+  "camera_index": 0,
+  "projection": {
+    "projection_type": "orthographic",
+    "orthographic": {
+      "ortho_scale": 6.0,
+      "clip_start": 0.1,
+      "clip_end": 1000.0
+    }
+  },
+  "transform": {
+    "world_location": [
+      0.0,
+      4.08248291,
+      2.88675135
+    ],
+    "world_rotation_euler": [
+      0.61547971,
+      0.0,
+      0.0
+    ],
+    "world_rotation_quaternion": [
+      0.95105652,
+      0.30901699,
+      0.0,
+      0.0
+    ],
+    "world_rotation_euler_degrees": [
+      35.26438968,
+      0.0,
+      0.0
+    ],
+    "facing_direction": [
+      0.0,
+      -0.81649658,
+      -0.57735027
+    ],
+    "up_direction": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "right_direction": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "spherical_coords": {
+    "distance": 5.0,
+    "azimuth_degrees": 0.0,
+    "elevation_degrees": 35.26438968,
+    "azimuth_radians": 0.0,
+    "elevation_radians": 0.61547971
+  },
+  "matrices": {
+    "world_matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.81649658,
+        -0.57735027,
+        4.08248291
+      ],
+      [
+        0.0,
+        0.57735027,
+        0.81649658,
+        2.88675135
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "view_matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.81649658,
+        0.57735027,
+        -4.08248291
+      ],
+      [
+        0.0,
+        -0.57735027,
+        0.81649658,
+        -2.88675135
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "projection_matrix": [
+      [
+        0.18518519,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.33333333,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -0.002002,
+        -1.002002
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "view_projection_matrix": [
+      [
+        0.18518519,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.27216553,
+        0.19245009,
+        -1.36082764
+      ],
+      [
+        0.0,
+        0.0011566,
+        -0.00163517,
+        4.75900132
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "aspect_ratio": 1.77777778
+  },
+  "pixel_alignment": {
+    "is_pixel_aligned": true,
+    "pixel_scale": 0.00555556,
+    "snap_to_grid": true,
+    "grid_alignment_errors": []
+  },
+  "determinism": {
+    "camera_hash": "f8b4c6d8e0a2b4c6d8e0f2a4b6c8d0e2f4a6b8c0d2e4f6a8b0c2d4e6f8a0b2c4",
+    "transform_hash": "c5d7e9a1b3c5d7e9a1b3c5d7e9a1b3c5d7e9a1b3c5d7e9a1b3c5d7e9a1b3c5d7",
+    "matrix_hash": "d6e8f0a2b4c6d8e0f2a4b6c8d0e2f4a6b8c0d2e4f6a8b0c2d4e6f8a0b2c4d6e8",
+    "rig_config_hash": "e7f9a1b3c5d7e9a1b3c5d7e9a1b3c5d7e9a1b3c5d7e9a1b3c5d7e9a1b3c5d7e9",
+    "decimal_precision": 8,
+    "blender_version": "4.0.0",
+    "generation_timestamp_utc": "2026-01-04T12:00:00.000000+00:00"
+  },
+  "coordinate_system": {
+    "axes": {
+      "x_axis": "right",
+      "y_axis": "forward",
+      "z_axis": "up"
+    },
+    "units": "meters",
+    "handedness": "right_handed"
+  },
+  "rendering_hints": {
+    "is_immutable": true,
+    "use_for_pixelsynth": true,
+    "use_for_ml_training": false,
+    "preferred_render_engine": "EEVEE"
+  },
+  "metadata": {
+    "description": "True isometric camera at 35.264° elevation, 0° azimuth",
+    "tags": [
+      "isometric",
+      "true_iso",
+      "orthographic",
+      "strategy"
+    ],
+    "notes": "Elevation angle arctan(1/sqrt(2)) creates authentic isometric projection"
+  }
+}

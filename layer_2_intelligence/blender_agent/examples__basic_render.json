@@ -1,0 +1,56 @@
+[
+    {
+        "command": "scene.create_scene",
+        "params": {
+            "name": "ExampleScene",
+            "clear_existing": true
+        }
+    },
+    {
+        "command": "scene.create_primitive",
+        "params": {
+            "type": "CUBE",
+            "name": "MyCube",
+            "size": 2.0,
+            "location": [0, 0, 1]
+        }
+    },
+    {
+        "command": "material.create_material",
+        "params": {
+            "name": "RedMaterial",
+            "base_color": [1.0, 0.2, 0.2, 1.0]
+        }
+    },
+    {
+        "command": "material.assign_material",
+        "params": {
+            "object_name": "MyCube",
+            "material_name": "RedMaterial"
+        }
+    },
+    {
+        "command": "camera_array.create_camera",
+        "params": {
+            "name": "MainCamera",
+            "location": [5, -5, 5],
+            "look_at": [0, 0, 1],
+            "type": "PERSP"
+        }
+    },
+    {
+        "command": "render.configure_render",
+        "params": {
+            "engine": "EEVEE",
+            "resolution": [1920, 1080],
+            "samples": 64
+        }
+    },
+    {
+        "command": "render.render_frame",
+        "params": {
+            "output_path": "./output/example_render.png",
+            "frame": 1
+        }
+    }
+]

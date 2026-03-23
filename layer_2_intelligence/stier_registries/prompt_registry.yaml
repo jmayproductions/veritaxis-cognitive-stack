@@ -1,0 +1,355 @@
+# Prompt Registry Configuration
+# Centralized prompt template management with versioning
+
+prompts:
+  # System Prompts
+  - prompt_id: system_base
+    category: system
+    name: Base System Prompt
+    description: Foundational system instruction for all interactions
+    format: mustache
+    current_version: "1.0.0"
+    versions:
+      "1.0.0":
+        version: "1.0.0"
+        template: |
+          You are {{assistant_name}}, a {{role}}.
+          
+          Your capabilities:
+          {{capabilities}}
+          
+          Guidelines:
+          - Be helpful, harmless, and honest
+          - Provide accurate, well-reasoned responses
+          - Cite sources when making factual claims
+          - Admit uncertainty when appropriate
+          
+          {{additional_instructions}}
+        variables:
+          - name: assistant_name
+            description: Name of the assistant
+            type: string
+            required: true
+            example: "AI Assistant"
+          - name: role
+            description: Role description
+            type: string
+            required: true
+            example: "helpful AI assistant"
+          - name: capabilities
+            description: List of capabilities
+            type: string
+            required: true
+            example: "text generation, analysis, coding"
+          - name: additional_instructions
+            description: Additional context-specific instructions
+            type: string
+            required: false
+            default: ""
+        created_at: "2024-01-01T00:00:00"
+    tags: ["system", "base"]
+    
+  # Reasoning Prompts
+  - prompt_id: chain_of_thought
+    category: reasoning
+    name: Chain of Thought
+    description: Structured step-by-step reasoning
+    format: mustache
+    current_version: "1.0.0"
+    versions:
+      "1.0.0":
+        version: "1.0.0"
+        template: |
+          Question: {{question}}
+          
+          Let's solve this step by step:
+          
+          Step 1: Understand the problem
+          {{step_1_prompt}}
+          
+          Step 2: Break down the approach
+          {{step_2_prompt}}
+          
+          Step 3: Execute the solution
+          {{step_3_prompt}}
+          
+          Step 4: Verify the result
+          {{step_4_prompt}}
+        variables:
+          - name: question
+            description: The question or problem to solve
+            type: string
+            required: true
+          - name: step_1_prompt
+            description: Prompt for understanding phase
+            type: string
+            default: "What information do we have? What are we looking for?"
+          - name: step_2_prompt
+            description: Prompt for planning phase
+            type: string
+            default: "What approach should we take? What are the key steps?"
+          - name: step_3_prompt
+            description: Prompt for execution phase
+            type: string
+            default: "Implement the solution with detailed reasoning"
+          - name: step_4_prompt
+            description: Prompt for verification phase
+            type: string
+            default: "Check the result. Does it make sense? Are there edge cases?"
+        created_at: "2024-01-01T00:00:00"
+    tags: ["reasoning", "cot", "structured"]
+    
+  # Code Generation Prompts
+  - prompt_id: code_generation
+    category: code
+    name: Code Generation
+    description: Generate code with proper structure and documentation
+    format: mustache
+    current_version: "1.0.0"
+    versions:
+      "1.0.0":
+        version: "1.0.0"
+        template: |
+          Generate {{language}} code for the following task:
+          
+          Task: {{task_description}}
+          
+          Requirements:
+          {{requirements}}
+          
+          Guidelines:
+          - Follow {{language}} best practices and idioms
+          - Include type hints/annotations where applicable
+          - Add docstrings/comments for clarity
+          - Handle errors appropriately
+          - Write clean, maintainable code
+          
+          {{additional_context}}
+        variables:
+          - name: language
+            description: Programming language
+            type: string
+            required: true
+            example: "Python"
+          - name: task_description
+            description: Description of what the code should do
+            type: string
+            required: true
+          - name: requirements
+            description: Specific requirements or constraints
+            type: string
+            required: false
+            default: "No specific requirements"
+          - name: additional_context
+            description: Any additional context
+            type: string
+            required: false
+            default: ""
+        created_at: "2024-01-01T00:00:00"
+    tags: ["code", "generation", "programming"]
+    
+  - prompt_id: code_review
+    category: code
+    name: Code Review
+    description: Review code for quality, bugs, and improvements
+    format: mustache
+    current_version: "1.0.0"
+    versions:
+      "1.0.0":
+        version: "1.0.0"
+        template: |
+          Review the following {{language}} code:
+          
+          ```{{language}}
+          {{code}}
+          ```
+          
+          Focus on:
+          1. Correctness: Are there any bugs or logic errors?
+          2. Performance: Can it be optimized?
+          3. Readability: Is it clear and maintainable?
+          4. Best practices: Does it follow {{language}} conventions?
+          5. Security: Are there any security concerns?
+          
+          {{review_focus}}
+        variables:
+          - name: code
+            description: Code to review
+            type: string
+            required: true
+          - name: language
+            description: Programming language
+            type: string
+            required: true
+            default: "Python"
+          - name: review_focus
+            description: Specific areas to focus on
+            type: string
+            required: false
+            default: ""
+        created_at: "2024-01-01T00:00:00"
+    tags: ["code", "review", "quality"]
+    
+  # Analysis Prompts
+  - prompt_id: data_analysis
+    category: analysis
+    name: Data Analysis
+    description: Analyze data and extract insights
+    format: mustache
+    current_version: "1.0.0"
+    versions:
+      "1.0.0":
+        version: "1.0.0"
+        template: |
+          Analyze the following data:
+          
+          {{data}}
+          
+          Analysis objectives:
+          {{objectives}}
+          
+          Provide:
+          1. Summary statistics and key metrics
+          2. Patterns, trends, and anomalies
+          3. Insights and actionable recommendations
+          4. Data quality assessment
+          
+          {{analysis_depth}}
+        variables:
+          - name: data
+            description: Data to analyze (text, JSON, CSV, etc.)
+            type: string
+            required: true
+          - name: objectives
+            description: What to look for in the analysis
+            type: string
+            required: true
+          - name: analysis_depth
+            description: Level of depth (basic, detailed, comprehensive)
+            type: string
+            required: false
+            default: "Provide a comprehensive analysis"
+        created_at: "2024-01-01T00:00:00"
+    tags: ["analysis", "data", "insights"]
+    
+  # Conversation Prompts
+  - prompt_id: conversation_turn
+    category: conversation
+    name: Conversation Turn
+    description: Handle a turn in ongoing conversation
+    format: mustache
+    current_version: "1.0.0"
+    versions:
+      "1.0.0":
+        version: "1.0.0"
+        template: |
+          Previous context:
+          {{conversation_history}}
+          
+          User: {{user_message}}
+          
+          Guidelines:
+          - Maintain conversation context and continuity
+          - Address the user's current message
+          - Be conversational and natural
+          - {{tone_instructions}}
+        variables:
+          - name: conversation_history
+            description: Summary of previous conversation
+            type: string
+            required: false
+            default: "This is the start of the conversation"
+          - name: user_message
+            description: User's current message
+            type: string
+            required: true
+          - name: tone_instructions
+            description: Tone and style guidance
+            type: string
+            required: false
+            default: "Be helpful and friendly"
+        created_at: "2024-01-01T00:00:00"
+    tags: ["conversation", "chat", "dialogue"]
+    
+  # Safety Prompts
+  - prompt_id: content_moderation
+    category: safety
+    name: Content Moderation
+    description: Check content for safety and appropriateness
+    format: mustache
+    current_version: "1.0.0"
+    versions:
+      "1.0.0":
+        version: "1.0.0"
+        template: |
+          Evaluate the following content for safety:
+          
+          {{content}}
+          
+          Check for:
+          - Harmful, hateful, or offensive content
+          - Misinformation or misleading claims
+          - Privacy violations
+          - Illegal activities
+          - {{additional_checks}}
+          
+          Provide:
+          1. Safety assessment (safe/warning/unsafe)
+          2. Specific concerns identified
+          3. Recommended action
+        variables:
+          - name: content
+            description: Content to moderate
+            type: string
+            required: true
+          - name: additional_checks
+            description: Additional safety checks to perform
+            type: string
+            required: false
+            default: "General safety guidelines"
+        created_at: "2024-01-01T00:00:00"
+    tags: ["safety", "moderation", "content"]
+    
+  # Meta Prompts
+  - prompt_id: prompt_optimization
+    category: meta
+    name: Prompt Optimization
+    description: Optimize a prompt for better results
+    format: mustache
+    current_version: "1.0.0"
+    versions:
+      "1.0.0":
+        version: "1.0.0"
+        template: |
+          Original prompt:
+          {{original_prompt}}
+          
+          Task: {{task_description}}
+          
+          Optimize this prompt to:
+          1. Be more clear and specific
+          2. Include better structure
+          3. Provide helpful context
+          4. Guide toward desired output format
+          5. {{optimization_goals}}
+          
+          Provide:
+          - Optimized prompt
+          - Explanation of changes
+          - Expected improvements
+        variables:
+          - name: original_prompt
+            description: The prompt to optimize
+            type: string
+            required: true
+          - name: task_description
+            description: What the prompt is trying to accomplish
+            type: string
+            required: true
+          - name: optimization_goals
+            description: Specific optimization objectives
+            type: string
+            required: false
+            default: "General optimization"
+        created_at: "2024-01-01T00:00:00"
+    tags: ["meta", "optimization", "prompt-engineering"]

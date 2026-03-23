@@ -1,0 +1,293 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mayskull.io/schemas/lineage-record/v1.0.0",
+  "title": "DatasetLineageRecord",
+  "description": "Lineage tracking record for dataset version in registry",
+  "type": "object",
+  "required": [
+    "dataset_id",
+    "version",
+    "created_at",
+    "status"
+  ],
+  "properties": {
+    "dataset_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique dataset identifier"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v\\d+\\.\\d+\\.\\d+-[0-9TZ]+$",
+      "description": "Full semantic version with build timestamp"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable dataset name"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Creation timestamp"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "User or system that created this version"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "deprecated", "archived", "failed", "building"],
+      "description": "Current dataset status"
+    },
+    "parent_datasets": {
+      "type": "array",
+      "description": "Parent datasets (for derived/merged datasets)",
+      "items": {
+        "type": "object",
+        "required": ["dataset_id", "version", "relationship"],
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string"
+          },
+          "relationship": {
+            "type": "string",
+            "enum": ["derived", "merged", "split", "augmented", "transformed"],
+            "description": "Type of parent-child relationship"
+          },
+          "contribution_weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "How much this parent contributed (for merged datasets)"
+          }
+        }
+      }
+    },
+    "child_datasets": {
+      "type": "array",
+      "description": "Child datasets derived from this one",
+      "items": {
+        "type": "object",
+        "required": ["dataset_id", "version", "created_at"],
+        "properties": {
+          "dataset_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "relationship": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "consumers": {
+      "type": "array",
+      "description": "Systems/models that consume this dataset",
+      "items": {
+        "type": "object",
+        "required": ["consumer_type", "consumer_id", "consumed_at"],
+        "properties": {
+          "consumer_type": {
+            "type": "string",
+            "enum": [
+              "ml_model",
+              "game_engine",
+              "benchmark",
+              "dataset_derived",
+              "marketplace",
+              "research",
+              "production_pipeline"
+            ],
+            "description": "Type of consumer"
+          },
+          "consumer_id": {
+            "type": "string",
+            "description": "Unique identifier of consuming system"
+          },
+          "consumer_version": {
+            "type": "string",
+            "description": "Version of consumer (e.g., model v2.3.0)"
+          },
+          "consumed_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When consumption started"
+          },
+          "consumption_metadata": {
+            "type": "object",
+            "description": "Consumer-specific metadata",
+            "properties": {
+              "model_architecture": {"type": "string"},
+              "training_accuracy": {"type": "number"},
+              "training_duration_hours": {"type": "number"},
+              "game_title": {"type": "string"},
+              "engine_version": {"type": "string"},
+              "purchase_price": {"type": "number"},
+              "license_type": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "rebuild_history": {
+      "type": "array",
+      "description": "Record of rebuild attempts for verification",
+      "items": {
+        "type": "object",
+        "required": ["rebuild_timestamp", "hash_match"],
+        "properties": {
+          "rebuild_timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "hash_match": {
+            "type": "boolean",
+            "description": "Whether rebuild matched original hash"
+          },
+          "reproducibility_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Why rebuild was triggered",
+            "examples": ["periodic_verification", "bug_investigation", "regression_test"]
+          },
+          "duration_seconds": {
+            "type": "number"
+          },
+          "environment_match": {
+            "type": "boolean",
+            "description": "Whether build environment matched original"
+          },
+          "differences": {
+            "type": "array",
+            "description": "Detected differences if hash_match is false",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "manifest_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hash of the dataset manifest file"
+    },
+    "spec_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hash of the dataset specification"
+    },
+    "artifact_locations": {
+      "type": "array",
+      "description": "Where dataset artifacts are stored",
+      "items": {
+        "type": "object",
+        "properties": {
+          "storage_type": {"type": "string"},
+          "url": {"type": "string", "format": "uri"},
+          "size_bytes": {"type": "integer"},
+          "uploaded_at": {"type": "string", "format": "date-time"}
+        }
+      }
+    },
+    "statistics": {
+      "type": "object",
+      "description": "Dataset statistics",
+      "properties": {
+        "total_size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "file_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "build_duration_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "average_frame_time_seconds": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "quality_metrics": {
+      "type": "object",
+      "description": "Quality assessment metrics",
+      "properties": {
+        "qa_passed": {"type": "boolean"},
+        "determinism_validated": {"type": "boolean"},
+        "regression_status": {
+          "type": "string",
+          "enum": ["PASS", "FAIL", "WARNING", "N/A"]
+        },
+        "quality_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Overall quality score (0-100)"
+        }
+      }
+    },
+    "deprecation_info": {
+      "type": "object",
+      "description": "Deprecation details (if status is deprecated)",
+      "properties": {
+        "deprecated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "replacement_dataset_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "UUID of dataset that replaces this one"
+        },
+        "sunset_date": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When this dataset will be archived/deleted"
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Searchable tags"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata",
+      "properties": {
+        "license": {"type": "string"},
+        "author": {"type": "string"},
+        "organization": {"type": "string"},
+        "project": {"type": "string"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

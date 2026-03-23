@@ -1,0 +1,211 @@
+{
+  "camera_id": "c5f0e1d4-6g3b-5c0f-be4d-9g7f8a0c1d2e",
+  "camera_name": "cam_side_00_000_00",
+  "rig_id": "side_scroller_i9j0k1l2",
+  "rig_type": "side_scroller",
+  "camera_index": 0,
+  "projection": {
+    "projection_type": "orthographic",
+    "orthographic": {
+      "ortho_scale": 3.0,
+      "clip_start": 0.1,
+      "clip_end": 1000.0
+    }
+  },
+  "transform": {
+    "world_location": [
+      5.0,
+      0.0,
+      0.0
+    ],
+    "world_rotation_euler": [
+      1.57079633,
+      0.0,
+      1.57079633
+    ],
+    "world_rotation_quaternion": [
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    "world_rotation_euler_degrees": [
+      90.0,
+      0.0,
+      90.0
+    ],
+    "facing_direction": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "up_direction": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "right_direction": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "spherical_coords": {
+    "distance": 5.0,
+    "azimuth_degrees": 0.0,
+    "elevation_degrees": 0.0,
+    "azimuth_radians": 0.0,
+    "elevation_radians": 0.0
+  },
+  "matrices": {
+    "world_matrix": [
+      [
+        0.0,
+        0.0,
+        1.0,
+        5.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        -1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "view_matrix": [
+      [
+        0.0,
+        0.0,
+        -1.0,
+        5.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "projection_matrix": [
+      [
+        0.37037037,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.66666667,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        -0.002002,
+        -1.002002
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "view_projection_matrix": [
+      [
+        0.0,
+        0.0,
+        0.002002,
+        -8.998002
+      ],
+      [
+        0.0,
+        0.66666667,
+        0.0,
+        0.0
+      ],
+      [
+        0.37037037,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "resolution": {
+    "width": 1280,
+    "height": 720,
+    "aspect_ratio": 1.77777778
+  },
+  "pixel_alignment": {
+    "is_pixel_aligned": true,
+    "pixel_scale": 0.00416667,
+    "snap_to_grid": true,
+    "grid_alignment_errors": []
+  },
+  "determinism": {
+    "camera_hash": "a9c7e5b3d1f9a7c5e3b1d9f7a5c3e1b9d7f5a3c1e9b7d5f3a1c9e7b5d3f1a9c7",
+    "transform_hash": "b0d8f6a4c2e0b8d6f4a2c0e8b6d4f2a0c8e6b4d2f0a8c6e4b2d0f8a6c4e2b0d8",
+    "matrix_hash": "c1e9f7a5c3e1b9d7f5a3c1e9b7d5f3a1c9e7b5d3f1a9c7e5b3d1f9a7c5e3b1d9",
+    "rig_config_hash": "d2f0a8c6e4b2d0f8a6c4e2b0d8f6a4c2e0b8d6f4a2c0e8b6d4f2a0c8e6b4d2f0",
+    "decimal_precision": 8,
+    "blender_version": "4.0.0",
+    "generation_timestamp_utc": "2026-01-04T12:00:00.000000+00:00"
+  },
+  "coordinate_system": {
+    "axes": {
+      "x_axis": "right",
+      "y_axis": "forward",
+      "z_axis": "up"
+    },
+    "units": "meters",
+    "handedness": "right_handed"
+  },
+  "rendering_hints": {
+    "is_immutable": true,
+    "use_for_pixelsynth": true,
+    "use_for_ml_training": false,
+    "preferred_render_engine": "EEVEE"
+  },
+  "metadata": {
+    "description": "Side scroller camera facing left (looking at actor from right side)",
+    "tags": [
+      "side_scroller",
+      "platformer",
+      "orthographic",
+      "2d"
+    ],
+    "notes": "Perfect for 2D platformers, fighting games, side-scrolling shooters"
+  }
+}

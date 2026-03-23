@@ -1,0 +1,463 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://blender-agent.local/schemas/pose_library/v1.0.0",
+  "title": "PoseLibrarySchema",
+  "description": "Canonical Pose Library Schema - Motion Canon & Truth Layer. Animation is a sequence of canonical poses observed through time. This schema defines the data contract for pose canonization.",
+  "version": "1.0.0",
+  
+  "definitions": {
+    
+    "coordinate_space": {
+      "type": "string",
+      "enum": ["local", "world", "parent", "armature"],
+      "description": "Coordinate space for transforms. LOCAL=bone space, WORLD=scene origin, PARENT=parent bone, ARMATURE=armature object"
+    },
+    
+    "rotation_mode": {
+      "type": "string",
+      "enum": ["quaternion", "euler_xyz", "euler_xzy", "euler_yxz", "euler_yzx", "euler_zxy", "euler_zyx", "axis_angle"],
+      "default": "quaternion",
+      "description": "Rotation representation mode. Quaternion is canonical for interpolation safety"
+    },
+    
+    "quaternion": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Quaternion [w, x, y, z] - normalized unit quaternion"
+    },
+    
+    "euler": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Euler angles [x, y, z] in radians"
+    },
+    
+    "vector3": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "3D vector [x, y, z]"
+    },
+    
+    "matrix4x4": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {"type": "number"},
+        "minItems": 4,
+        "maxItems": 4
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "4x4 transformation matrix (row-major)"
+    },
+    
+    "pose_category": {
+      "type": "string",
+      "enum": [
+        "static",
+        "phased",
+        "abstract",
+        "reference",
+        "transition"
+      ],
+      "description": "Pose classification for semantic grouping"
+    },
+    
+    "pose_semantic_type": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "locomotion",
+        "combat",
+        "damage",
+        "death",
+        "interaction",
+        "emotion",
+        "athletic",
+        "utility",
+        "calibration"
+      ],
+      "description": "Semantic meaning of the pose action"
+    },
+    
+    "bone_constraint": {
+      "type": "object",
+      "properties": {
+        "constraint_type": {
+          "type": "string",
+          "enum": ["locked", "clamped", "ik_target", "copy_rotation", "damped_track"],
+          "description": "Type of constraint applied to bone"
+        },
+        "target_bone": {
+          "type": "string",
+          "description": "Target bone name for constraint (if applicable)"
+        },
+        "influence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1.0,
+          "description": "Constraint influence weight"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Constraint-specific parameters"
+        }
+      },
+      "required": ["constraint_type"]
+    },
+    
+    "bone_transform": {
+      "type": "object",
+      "properties": {
+        "bone_name": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_\\.\\-]*$",
+          "description": "Canonical bone name (alphanumeric, dots, underscores, hyphens)"
+        },
+        "rotation": {
+          "oneOf": [
+            {"$ref": "#/definitions/quaternion"},
+            {"$ref": "#/definitions/euler"}
+          ],
+          "description": "Bone rotation relative to rest pose"
+        },
+        "rotation_mode": {
+          "$ref": "#/definitions/rotation_mode"
+        },
+        "location": {
+          "$ref": "#/definitions/vector3",
+          "description": "Bone location offset from rest pose (optional)"
+        },
+        "scale": {
+          "$ref": "#/definitions/vector3",
+          "description": "Bone scale multiplier from rest pose (optional)"
+        },
+        "coordinate_space": {
+          "$ref": "#/definitions/coordinate_space",
+          "default": "local"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/bone_constraint"},
+          "description": "Optional constraints active during this pose"
+        }
+      },
+      "required": ["bone_name", "rotation", "rotation_mode"]
+    },
+    
+    "pose_definition": {
+      "type": "object",
+      "properties": {
+        "pose_id": {
+          "type": "string",
+          "pattern": "^[A-Z][a-zA-Z0-9_]*$",
+          "description": "Unique canonical pose identifier (PascalCase_with_underscores)"
+        },
+        "pose_name": {
+          "type": "string",
+          "description": "Human-readable pose name"
+        },
+        "category": {
+          "$ref": "#/definitions/pose_category"
+        },
+        "semantic_type": {
+          "$ref": "#/definitions/pose_semantic_type"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of pose purpose and characteristics"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Semantic version of this pose definition"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 creation timestamp"
+        },
+        "author": {
+          "type": "string",
+          "description": "Pose author or 'system'"
+        },
+        "bone_transforms": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/bone_transform"},
+          "minItems": 1,
+          "description": "Array of bone transforms defining this pose"
+        },
+        "rest_pose_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hash of the rest pose this pose is relative to"
+        },
+        "symmetry_info": {
+          "type": "object",
+          "properties": {
+            "is_symmetric": {"type": "boolean"},
+            "mirror_axis": {"type": "string", "enum": ["x", "y", "z"]},
+            "left_prefix": {"type": "string", "default": "L_"},
+            "right_prefix": {"type": "string", "default": "R_"}
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Searchable tags for pose discovery"
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Extension metadata for custom integrations"
+        }
+      },
+      "required": ["pose_id", "pose_name", "category", "semantic_type", "bone_transforms", "version"]
+    },
+    
+    "phased_motion_phase": {
+      "type": "object",
+      "properties": {
+        "phase_id": {
+          "type": "string",
+          "description": "Phase identifier within motion (e.g., 'contact_left', 'pass_right')"
+        },
+        "phase_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Zero-indexed phase order"
+        },
+        "pose_ref": {
+          "type": "string",
+          "description": "Reference to pose_id in the library"
+        },
+        "normalized_time": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Phase timing as 0-1 normalized within motion cycle"
+        },
+        "is_key_phase": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether this is a key pose or interpolation target"
+        },
+        "phase_flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["ground_contact", "airborne", "impact", "recovery", "anticipation", "follow_through"]
+          },
+          "description": "Semantic flags for phase characteristics"
+        }
+      },
+      "required": ["phase_id", "phase_index", "pose_ref", "normalized_time"]
+    },
+    
+    "phased_motion": {
+      "type": "object",
+      "properties": {
+        "motion_id": {
+          "type": "string",
+          "pattern": "^[A-Z][a-zA-Z0-9_]*$",
+          "description": "Unique motion identifier"
+        },
+        "motion_name": {
+          "type": "string",
+          "description": "Human-readable motion name"
+        },
+        "motion_type": {
+          "type": "string",
+          "enum": ["cyclic", "one_shot", "blendable", "additive"],
+          "description": "Motion playback type"
+        },
+        "semantic_type": {
+          "$ref": "#/definitions/pose_semantic_type"
+        },
+        "phases": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/phased_motion_phase"},
+          "minItems": 2,
+          "description": "Ordered phases of this motion"
+        },
+        "cycle_duration_frames": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Full cycle duration in frames (at reference framerate)"
+        },
+        "reference_framerate": {
+          "type": "number",
+          "default": 30,
+          "description": "Framerate this motion was authored at"
+        },
+        "root_motion": {
+          "type": "object",
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "displacement_per_cycle": {"$ref": "#/definitions/vector3"},
+            "rotation_per_cycle": {"$ref": "#/definitions/quaternion"}
+          },
+          "description": "Root motion data for locomotion"
+        },
+        "blend_in_frames": {
+          "type": "integer",
+          "default": 5
+        },
+        "blend_out_frames": {
+          "type": "integer",
+          "default": 5
+        }
+      },
+      "required": ["motion_id", "motion_name", "motion_type", "phases", "cycle_duration_frames"]
+    },
+    
+    "skeleton_definition": {
+      "type": "object",
+      "properties": {
+        "skeleton_id": {
+          "type": "string",
+          "description": "Unique skeleton identifier"
+        },
+        "naming_convention": {
+          "type": "string",
+          "enum": ["rigify", "unreal", "mecanim", "mixamo", "custom"],
+          "description": "Bone naming convention used"
+        },
+        "bone_hierarchy": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "bone_name": {"type": "string"},
+              "parent_bone": {"type": ["string", "null"]},
+              "bone_index": {"type": "integer"},
+              "rest_transform": {"$ref": "#/definitions/matrix4x4"},
+              "is_deform_bone": {"type": "boolean", "default": true}
+            },
+            "required": ["bone_name", "parent_bone", "bone_index"]
+          }
+        },
+        "bone_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "skeleton_hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 hash of skeleton definition for compatibility checking"
+        }
+      },
+      "required": ["skeleton_id", "naming_convention", "bone_hierarchy", "bone_count", "skeleton_hash"]
+    }
+  },
+  
+  "type": "object",
+  "properties": {
+    "library_id": {
+      "type": "string",
+      "description": "Unique library identifier (UUID recommended)"
+    },
+    "library_name": {
+      "type": "string",
+      "description": "Human-readable library name"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Library semantic version"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Schema version for compatibility"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "author": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string",
+      "description": "License identifier (SPDX)"
+    },
+    "description": {
+      "type": "string"
+    },
+    "target_skeleton": {
+      "$ref": "#/definitions/skeleton_definition",
+      "description": "Skeleton this library targets"
+    },
+    "poses": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/pose_definition"},
+      "description": "Static and abstract pose definitions"
+    },
+    "phased_motions": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/phased_motion"},
+      "description": "Multi-phase motion sequences"
+    },
+    "library_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "description": "SHA-256 hash of entire library for integrity verification"
+    },
+    "compatibility": {
+      "type": "object",
+      "properties": {
+        "blender_versions": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "engine_targets": {
+          "type": "array",
+          "items": {"type": "string", "enum": ["unreal", "unity", "godot", "gamemaker", "custom"]}
+        },
+        "ml_frameworks": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "extension_hooks": {
+      "type": "object",
+      "properties": {
+        "ml_training": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "ML training integration metadata"
+        },
+        "retargeting": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Animation retargeting configuration"
+        },
+        "engine_import": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Game engine import settings"
+        },
+        "motion_analysis": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Motion analysis tool configuration"
+        }
+      }
+    }
+  },
+  "required": ["library_id", "library_name", "version", "schema_version", "poses"]
+}
