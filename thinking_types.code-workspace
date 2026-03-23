@@ -1,0 +1,47 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../../../../MaySkull"
+		},
+		{
+			"path": "../../../frameworks"
+		},
+		{
+			"path": "../../../gamedev"
+		},
+		{
+			"path": "../../../../Parmenion"
+		},
+		{
+			"path": "../../../../dev/Veritaxis/omnicopilot"
+		},
+		{
+			"path": "../../../frameworks/old_frameworks"
+		},
+		{
+			"path": "../../../../dev/Veritaxis/core/agents/agents"
+		},
+		{
+			"path": "../../../../dev/Veritaxis/core"
+		},
+		{
+			"path": "../../../../dev/Veritaxis/agents"
+		},
+		{
+			"path": "../../../../Knowledge_base"
+		},
+		{
+			"path": "../../../../dev/Veritaxis/scripts/culturaxis"
+		},
+		{
+			"path": "../../yes_chef/llm_framework/coding_agent"
+		},
+		{
+			"path": "MaySkull/codebase"
+		}
+	],
+	"settings": {}
+}

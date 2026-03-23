@@ -34,6 +34,7 @@ from .core.engine import GeopoliticalEngine, AnalysisPipeline
 from .core.entity_fingerprint import EntityFingerprint, EntityType
 from .models.entity import Entity, GeopoliticalEntity
 from .models.analysis_result import AnalysisResult, DimensionScore
+from .gls_engine import GLSEngine, GLSReport, GLSDomainScore, ScenarioPrediction
 
 __version__ = "1.0.0"
 __framework__ = "Veritaxis"
@@ -47,4 +48,9 @@ __all__ = [
     "GeopoliticalEntity",
     "AnalysisResult",
     "DimensionScore",
+    # GLS Engine (Nation Module.md)
+    "GLSEngine",
+    "GLSReport",
+    "GLSDomainScore",
+    "ScenarioPrediction",
 ]

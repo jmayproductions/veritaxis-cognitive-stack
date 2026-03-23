@@ -609,9 +609,11 @@ class AuthorityTransferBuilder:
             if trigger.trigger_type == EscalationTriggerType.HARD_DEADLOCK:
                 conditions.append("Deadlock resolved with valid path")
             elif trigger.trigger_type == EscalationTriggerType.CONFIDENCE_COLLAPSE:
-                conditions.append(f"Confidence restored above {trigger.threshold_value:.2f}")
+                tv = trigger.threshold_value
+                conditions.append(f"Confidence restored above {tv:.2f}" if tv is not None else "Confidence restored")
             elif trigger.trigger_type == EscalationTriggerType.SEVERITY_THRESHOLD_EXCEEDED:
-                conditions.append(f"Severity reduced below {trigger.threshold_value:.2f}")
+                tv = trigger.threshold_value
+                conditions.append(f"Severity reduced below {tv:.2f}" if tv is not None else "Severity reduced")
             elif trigger.trigger_type == EscalationTriggerType.POLICY_CONSTRAINT_VIOLATION:
                 conditions.append("Policy violation remediated")
         

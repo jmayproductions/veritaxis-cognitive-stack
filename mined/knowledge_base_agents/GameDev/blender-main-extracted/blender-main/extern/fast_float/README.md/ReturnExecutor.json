@@ -1,0 +1,22 @@
+{
+  "agent_name": "ReturnExecutor",
+  "domain": "execution",
+  "confidence": 0.97,
+  "inputs": [
+    "input"
+  ],
+  "output_type": "unknown_execution_result",
+  "rules": [
+    "Process: return"
+  ],
+  "source_entities": [
+    "17a4c6f4"
+  ],
+  "description": "Auto-synthesized code_block agent (domain: execution, confidence: 0.97)",
+  "fail_safes": [
+    "low_confidence_guard",
+    "input_validation",
+    "conflict_escalation"
+  ],
+  "log_destination": "agent_logs/returnexecutor.log"
+}

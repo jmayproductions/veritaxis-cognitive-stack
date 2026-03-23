@@ -6,7 +6,7 @@ following Weber's Protestant Ethic vs Confucian Ethics framework.
 """
 
 from typing import Dict, List
-from schemas import (
+from ..schemas import (
     ReligiousEthic, ReligiousOrientation, RationalizationLevel,
     ConfucianEthic, PuritanEthic, ComparativeReligiousAnalysis
 )

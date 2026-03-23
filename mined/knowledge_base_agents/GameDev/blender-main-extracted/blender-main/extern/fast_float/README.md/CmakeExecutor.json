@@ -1,0 +1,22 @@
+{
+  "agent_name": "CmakeExecutor",
+  "domain": "execution",
+  "confidence": 0.97,
+  "inputs": [
+    "input"
+  ],
+  "output_type": "cmake_execution_result",
+  "rules": [
+    "Process: cmake"
+  ],
+  "source_entities": [
+    "2e82fe5c"
+  ],
+  "description": "Auto-synthesized code_block agent (domain: execution, confidence: 0.97)",
+  "fail_safes": [
+    "low_confidence_guard",
+    "input_validation",
+    "conflict_escalation"
+  ],
+  "log_destination": "agent_logs/cmakeexecutor.log"
+}

@@ -1,0 +1,219 @@
+{
+  "package_id": "test_investigation_mvnre_20260323_165708",
+  "investigation_id": "test_investigation",
+  "timestamp": "2026-03-23T16:57:08.751896",
+  "legal_view": {
+    "view_id": "test_investigation_legal_20260323_165708",
+    "investigation_id": "test_investigation",
+    "timestamp": "2026-03-23T16:57:08.751896",
+    "claims": [
+      {
+        "claim_id": "claim_000",
+        "claim_text": "Primary narrative claim",
+        "confidence": 0.7,
+        "supporting_evidence": []
+      }
+    ],
+    "evidence_provenance": [
+      {
+        "source_type": "unknown",
+        "count": 0,
+        "credibility": 0.7
+      }
+    ],
+    "contradiction_justifications": [],
+    "causal_certainty_assessments": [],
+    "motive_consistency_analysis": {},
+    "confidence_bands": [
+      {
+        "timestamp_range": [
+          0.0,
+          10.0
+        ],
+        "confidence": 0.735
+      },
+      {
+        "timestamp_range": [
+          10.0,
+          20.0
+        ],
+        "confidence": 0.665
+      }
+    ],
+    "lens_weights": {
+      "weight_causality": 1.0,
+      "weight_emotion": 0.2,
+      "weight_deception": 0.9,
+      "weight_strategy": 0.3,
+      "weight_bias": 1.0,
+      "weight_arc": 0.5,
+      "weight_evidence": 0.8
+    },
+    "explanation": "Legal forensic analysis of investigation test_investigation. 1 claims assessed with 0 causal chains and 1 evidence modalities."
+  },
+  "osint_view": {
+    "view_id": "test_investigation_osint_20260323_165708",
+    "investigation_id": "test_investigation",
+    "timestamp": "2026-03-23T16:57:08.751896",
+    "source_credibility_scores": [
+      {
+        "source_type": "vision",
+        "count": 0,
+        "credibility": 0.9
+      },
+      {
+        "source_type": "audio",
+        "count": 0,
+        "credibility": 0.85
+      },
+      {
+        "source_type": "text",
+        "count": 0,
+        "credibility": 0.8
+      }
+    ],
+    "timestamp_verification": [],
+    "cross_sensor_consistency": {
+      "vision_audio": 0.82,
+      "audio_text": 0.78,
+      "vision_text": 0.75
+    },
+    "geographic_time_alignment": [
+      {
+        "event": "primary_event",
+        "geo_confidence": 0.75,
+        "time_confidence": 0.82
+      }
+    ],
+    "media_bias_signals": [],
+    "disinformation_likelihood": 0.15,
+    "lens_weights": {
+      "weight_causality": 0.8,
+      "weight_emotion": 0.3,
+      "weight_deception": 0.7,
+      "weight_strategy": 0.4,
+      "weight_bias": 0.9,
+      "weight_arc": 0.5,
+      "weight_evidence": 1.0
+    }
+  },
+  "emotional_view": {
+    "view_id": "test_investigation_emotional_20260323_165708",
+    "investigation_id": "test_investigation",
+    "timestamp": "2026-03-23T16:57:08.751896",
+    "emotional_trajectories": [],
+    "stress_peaks": [],
+    "emotional_inconsistencies": [],
+    "behavioral_emotive_contradictions": [],
+    "escalation_deescalation_curves": [
+      0.21,
+      0.385,
+      0.525,
+      0.7,
+      0.595,
+      0.42
+    ],
+    "lens_weights": {
+      "weight_causality": 0.3,
+      "weight_emotion": 1.0,
+      "weight_deception": 0.4,
+      "weight_strategy": 0.2,
+      "weight_bias": 0.6,
+      "weight_arc": 0.8,
+      "weight_evidence": 0.5
+    }
+  },
+  "strategic_view": {
+    "view_id": "test_investigation_strategic_20260323_165708",
+    "investigation_id": "test_investigation",
+    "timestamp": "2026-03-23T16:57:08.751896",
+    "agent_strategies": [],
+    "coalitions": [
+      {
+        "coalition_id": "coalition_000",
+        "members": [],
+        "stability": 0.6,
+        "type": "default"
+      }
+    ],
+    "incentive_structures": [],
+    "tipping_points": [],
+    "equilibrium_outcomes": [
+      {
+        "outcome_type": "Nash-stable",
+        "probability": 0.7,
+        "stability": 0.8
+      }
+    ],
+    "counterfactual_projections": [
+      {
+        "scenario": "no_deception",
+        "projected_conf": 0.805,
+        "description": "Narrative confidence if deception episodes removed"
+      }
+    ],
+    "lens_weights": {
+      "weight_causality": 0.7,
+      "weight_emotion": 0.4,
+      "weight_deception": 0.6,
+      "weight_strategy": 1.0,
+      "weight_bias": 0.5,
+      "weight_arc": 0.6,
+      "weight_evidence": 0.7
+    }
+  },
+  "deception_view": {
+    "view_id": "test_investigation_deception_20260323_165708",
+    "investigation_id": "test_investigation",
+    "timestamp": "2026-03-23T16:57:08.751896",
+    "deception_clusters": [
+      {
+        "timestamp": 0.0,
+        "agent": "unknown",
+        "deception_type": "unknown",
+        "confidence": 0.8
+      }
+    ],
+    "contradiction_signatures": [],
+    "omitted_information_zones": [],
+    "narrative_misdirection_patterns": [
+      {
+        "agent": "unknown",
+        "type": "unknown",
+        "timestamp": 0.0,
+        "pattern": "attention_diversion"
+      }
+    ],
+    "ideological_distortions": [],
+    "manipulation_trajectories": [
+      {
+        "agent": "unknown",
+        "timestamps": [
+          0.0
+        ],
+        "intensity": 0.8
+      }
+    ],
+    "lens_weights": {
+      "weight_causality": 0.6,
+      "weight_emotion": 0.5,
+      "weight_deception": 1.0,
+      "weight_strategy": 0.7,
+      "weight_bias": 0.8,
+      "weight_arc": 0.6,
+      "weight_evidence": 0.7
+    }
+  },
+  "views_generated": [
+    "legal",
+    "osint",
+    "emotional",
+    "strategic",
+    "deception"
+  ],
+  "alignment_verified": true,
+  "export_formats": [
+    "json",
+    "markdown"
+  ]
+}

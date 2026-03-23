@@ -1,0 +1,121 @@
+"""Narrative Intelligence module — NIL + ENS + CNE + MVNRE."""
+
+from .multi_view_narrative_rendering_engine import (
+    MultiViewNarrativeRenderingEngine,
+    create_multi_view_narrative_rendering_engine,
+    MVNREQueryInterface,
+    ViewWeights,
+    LegalView,
+    OSINTView,
+    EmotionalView,
+    StrategicView,
+    DeceptionView,
+    MultiViewPackage,
+)
+from .canonical_narrative_engine import (
+    CanonicalNarrativeEngine,
+    create_canonical_narrative_engine,
+    CNEQueryInterface,
+    NarrativeLayer,
+    EvidenceLink,
+    ClaimEvidenceMap,
+    CausalCertaintyIndex,
+    AgentProfile,
+    ConflictNarrativeSegment,
+    NarrativeConfidenceJustification,
+    CanonicalNarrativeBundle,
+)
+from .narrative_intelligence_layer import (
+    NarrativeIntelligenceLayer,
+    NarrativeBeat,
+    NarrativeArc,
+    TurningPoint,
+    NarrativeScene,
+    EmotionalStatePoint,
+)
+from .equilibrium_narrative_synthesizer import (
+    EquilibriumNarrativeSynthesizer,
+    create_equilibrium_narrative_synthesizer,
+    ENSQueryInterface,
+    HypothesisScore,
+    ContradictionResolution,
+    EquilibriumTest,
+    NarrativeStructure,
+    MultimodalConsistency,
+    BiasAdjustment,
+    EquilibriumNarrative,
+    NarrativeConfidenceReport,
+)
+
+from .gaslight_detector import GashlightDetector, GDFReport, GDFPillarScore, GDFTier
+from .wcds import (
+    WCDSEngine,
+    WCDSResult,
+    WCDSDetection,
+    WCDSFlag,
+    DictionaryEntry,
+    TropeCategory,
+    CooptationLabel,
+    WCDS_DICTIONARY,
+    detect_burst,
+)
+
+__all__ = [
+    # WCDS
+    "WCDSEngine",
+    "WCDSResult",
+    "WCDSDetection",
+    "WCDSFlag",
+    "DictionaryEntry",
+    "TropeCategory",
+    "CooptationLabel",
+    "WCDS_DICTIONARY",
+    "detect_burst",
+    # GDF
+    "GashlightDetector",
+    "GDFReport",
+    "GDFPillarScore",
+    "GDFTier",
+    # MVNRE
+    "MultiViewNarrativeRenderingEngine",
+    "create_multi_view_narrative_rendering_engine",
+    "MVNREQueryInterface",
+    "ViewWeights",
+    "LegalView",
+    "OSINTView",
+    "EmotionalView",
+    "StrategicView",
+    "DeceptionView",
+    "MultiViewPackage",
+    # CNE
+    "CanonicalNarrativeEngine",
+    "create_canonical_narrative_engine",
+    "CNEQueryInterface",
+    "NarrativeLayer",
+    "EvidenceLink",
+    "ClaimEvidenceMap",
+    "CausalCertaintyIndex",
+    "AgentProfile",
+    "ConflictNarrativeSegment",
+    "NarrativeConfidenceJustification",
+    "CanonicalNarrativeBundle",
+    # NIL
+    "NarrativeIntelligenceLayer",
+    "NarrativeBeat",
+    "NarrativeArc",
+    "TurningPoint",
+    "NarrativeScene",
+    "EmotionalStatePoint",
+    # ENS
+    "EquilibriumNarrativeSynthesizer",
+    "create_equilibrium_narrative_synthesizer",
+    "ENSQueryInterface",
+    "HypothesisScore",
+    "ContradictionResolution",
+    "EquilibriumTest",
+    "NarrativeStructure",
+    "MultimodalConsistency",
+    "BiasAdjustment",
+    "EquilibriumNarrative",
+    "NarrativeConfidenceReport",
+]

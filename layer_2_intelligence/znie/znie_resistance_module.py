@@ -25,19 +25,18 @@ from typing import Dict, Any, List, Optional
 from datetime import datetime
 from dataclasses import dataclass, field
 
-logger = logging.getLogger(__name__)
+from .znie_logging import get_logger
+from .znie_base import ZNIEModule, ZNIEResult
 
-# Import Israel algorithms module
+_logger = get_logger("resistance_module")
+
+# Import Israel algorithms module (relative, graceful fallback)
 try:
-    from services.znie_israel_algorithms import ZNIEIsraelAlgorithms
+    from .znie_israel_algorithms import ZNIEIsraelAlgorithms
     ISRAEL_ALGORITHMS_AVAILABLE = True
-except ImportError as e:
+except ImportError as _e:
     ISRAEL_ALGORITHMS_AVAILABLE = False
-    logger.warning(f"Israel algorithms not available: {e}")
-
-# ZNIE data paths
-ZNIE_LOGS_DIR = Path(__file__).parent.parent / "logs"
-ZNIE_RESILIENCE_DIR = Path(__file__).parent.parent / "resilience"
+    _logger.warning(f"Israel algorithms not available: {_e}")
 
 
 @dataclass
@@ -98,38 +97,60 @@ class ZNIEResistanceVector:
     visualization: str = ""
 
 
-class ZNIEResistanceModule:
+class ZNIEResistanceModule(ZNIEModule):
     """
-    ZNIE Resistance Analysis Module
-    
+    ZNIE Resistance Analysis Module v22.1
+
     Integrates all ZNIE predictive and forensic models:
     - Comparative resistance strategies (Hamas vs. Hezbollah)
     - Regional predictive models (West Bank, Gaza, IHRA)
     - Forensic case analyses (ICJ, ceasefire)
     - Resilience forecasts (BDS, Hamas resurgence)
     """
-    
-    def __init__(self):
-        self.logs_dir = ZNIE_LOGS_DIR
-        self.resilience_dir = ZNIE_RESILIENCE_DIR
-        
-        # Ensure directories exist
-        self.logs_dir.mkdir(parents=True, exist_ok=True)
-        self.resilience_dir.mkdir(parents=True, exist_ok=True)
-        
-        logger.info("ZNIE Resistance Module initialized")
-        
-        # Load all ZNIE models
+
+    module_id = "resistance_module"
+
+    def _init_module(self) -> None:
+        """Initialise resilience directories and load all models."""
+        self.logs_dir = self._load_resilience_data("logs_dir")
+        self.resilience_dir = self._load_resilience_data("resilience_dir")
+
+        self.logger.info("ZNIE Resistance Module initialised")
+
         self.models = self._load_all_models()
-        
-        # Initialize Israel algorithms module
+
+        # Initialise Israel algorithms module
         self.israel_algorithms = None
         if ISRAEL_ALGORITHMS_AVAILABLE:
             try:
-                self.israel_algorithms = ZNIEIsraelAlgorithms()
-                logger.info(f"Israel algorithms loaded: {len(self.israel_algorithms.israel_systems)} systems")
-            except Exception as e:
-                logger.error(f"Failed to load Israel algorithms: {e}")
+                self.israel_algorithms = ZNIEIsraelAlgorithms(config=self.config)
+                self.logger.info(
+                    f"Israel algorithms loaded: "
+                    f"{len(self.israel_algorithms.israel_systems)} systems"
+                )
+            except Exception as exc:
+                self.logger.error(f"Failed to load Israel algorithms: {exc}", exc_info=True)
+
+    def _load_resilience_data(self, key: str) -> Path:
+        """Return a resilience/logs directory Path, creating it if needed."""
+        if key == "logs_dir":
+            path = Path(self.config.logs_dir)
+        else:
+            path = Path(self.config.resilience_dir)
+        try:
+            path.mkdir(parents=True, exist_ok=True)
+        except Exception:
+            pass
+        return path
+
+    def analyze(self, text: str = "", entity: str = "", **kwargs) -> ZNIEResult:
+        """Run resistance-strategy analysis for *entity* and return a ZNIEResult."""
+        target = entity or text or "comparative"
+        try:
+            data = self.analyze_resistance_strategy(target)
+            return self._make_result(data=data, confidence=0.78)
+        except Exception as exc:
+            return self._make_error(str(exc))
     
     def _load_all_models(self) -> Dict[str, Any]:
         """Load all ZNIE JSON models"""
@@ -148,9 +169,9 @@ class ZNIEResistanceModule:
                 try:
                     with open(model_path, 'r', encoding='utf-8') as f:
                         models[model_file.replace('.json', '')] = json.load(f)
-                    logger.info(f"Loaded: {model_file}")
+                    self.logger.info(f"Loaded: {model_file}")
                 except Exception as e:
-                    logger.error(f"Error loading {model_file}: {e}")
+                    self.logger.error(f"Error loading {model_file}: {e}")
         
         # Forensic models (logs/)
         forensic_models = [
@@ -165,9 +186,9 @@ class ZNIEResistanceModule:
                 try:
                     with open(model_path, 'r', encoding='utf-8') as f:
                         models[model_file.replace('.json', '')] = json.load(f)
-                    logger.info(f"Loaded: {model_file}")
+                    self.logger.info(f"Loaded: {model_file}")
                 except Exception as e:
-                    logger.error(f"Error loading {model_file}: {e}")
+                    self.logger.error(f"Error loading {model_file}: {e}")
         
         # Resilience models (resilience/)
         resilience_models = [
@@ -181,11 +202,11 @@ class ZNIEResistanceModule:
                 try:
                     with open(model_path, 'r', encoding='utf-8') as f:
                         models[model_file.replace('.json', '')] = json.load(f)
-                    logger.info(f"Loaded: {model_file}")
+                    self.logger.info(f"Loaded: {model_file}")
                 except Exception as e:
-                    logger.error(f"Error loading {model_file}: {e}")
+                    self.logger.error(f"Error loading {model_file}: {e}")
         
-        logger.info(f"Total ZNIE models loaded: {len(models)}")
+        self.logger.info(f"Total ZNIE models loaded: {len(models)}")
         return models
     
     def analyze_resistance_strategy(self, entity: str, context: str = "") -> Dict[str, Any]:
@@ -199,7 +220,7 @@ class ZNIEResistanceModule:
         Returns:
             Comprehensive resistance analysis
         """
-        logger.info(f"Analyzing resistance strategy for: {entity}")
+        self.logger.info(f"Analyzing resistance strategy for: {entity}")
         
         result = {
             "entity": entity,
@@ -554,7 +575,7 @@ class ZNIEResistanceModule:
             analysis["metrics"]["avg_confidence"] = sum(s.avg_confidence for s in all_systems.values()) / len(all_systems)
             
         except Exception as e:
-            logger.error(f"Error analyzing Israel algorithms: {e}")
+            self.logger.error(f"Error analyzing Israel algorithms: {e}")
             analysis["insights"].append(f"Analysis error: {str(e)}")
         
         return analysis
@@ -666,7 +687,7 @@ class ZNIEResistanceModule:
             output_path.parent.mkdir(parents=True, exist_ok=True)
             with open(output_path, 'w', encoding='utf-8') as f:
                 json.dump(report, f, indent=2, ensure_ascii=False)
-            logger.info(f"Unified report exported to: {output_path}")
+            self.logger.info(f"Unified report exported to: {output_path}")
         
         return report
 

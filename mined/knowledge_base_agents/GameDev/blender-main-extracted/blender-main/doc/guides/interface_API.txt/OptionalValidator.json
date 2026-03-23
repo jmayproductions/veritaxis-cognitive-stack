@@ -1,0 +1,27 @@
+{
+  "agent_name": "OptionalValidator",
+  "domain": "validation",
+  "confidence": 0.9,
+  "inputs": [
+    "optional ",
+    "type:\t\tsee",
+    "fields "
+  ],
+  "output_type": "validated_record",
+  "rules": [
+    "Process: optional ",
+    "Process: type:\t\tsee",
+    "Process: fields ",
+    "Process: properties "
+  ],
+  "source_entities": [
+    "d362c8a6"
+  ],
+  "description": "Auto-synthesized schema agent (domain: validation, confidence: 0.90)",
+  "fail_safes": [
+    "low_confidence_guard",
+    "input_validation",
+    "conflict_escalation"
+  ],
+  "log_destination": "agent_logs/optionalvalidator.log"
+}

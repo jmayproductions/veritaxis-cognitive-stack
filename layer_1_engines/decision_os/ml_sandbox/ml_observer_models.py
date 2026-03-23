@@ -405,16 +405,16 @@ class MLReport:
     # Classification
     analysis_type: AnalysisType
     """Type of analysis performed."""
-    
-    trust_level: MLTrustLevel = MLTrustLevel.UNTRUSTED
-    """Current trust level (starts UNTRUSTED)."""
-    
-    status: OutputStatus = OutputStatus.GENERATED
-    """Current status in lifecycle."""
-    
-    # Scope
+
+    # Scope (required, placed before optional fields)
     data_scope: DataScope
     """What data was analyzed."""
+
+    trust_level: MLTrustLevel = MLTrustLevel.UNTRUSTED
+    """Current trust level (starts UNTRUSTED)."""
+
+    status: OutputStatus = OutputStatus.GENERATED
+    """Current status in lifecycle."""
     
     # Content (the actual findings)
     hypothesis_title: str = ""

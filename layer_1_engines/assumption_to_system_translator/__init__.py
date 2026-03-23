@@ -68,6 +68,9 @@ Usage:
     domains = telemetry_designer.design(logic, failures, strategies)
 """
 
+import sys as _sys, os as _os
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+
 from assumption import Assumption, AssumptionType, Clarity, Severity
 from extractor import AssumptionExtractor
 from ledger import AssumptionLedger
@@ -107,10 +110,17 @@ from contract import SystemContract, ContractMetadata, ContractAssumption, Contr
 from contract_compiler import ContractCompiler
 from contract_ledger import ContractLedger
 from contract_exporter import ContractExporter, JSONSchemaGenerator, PackageSpecGenerator
-from workflow import WorkflowOrchestrator, WorkflowMode, WorkflowStage, WorkflowState
-from workflow_cli import WorkflowCLI
-from logging_config import setup_logging, get_logger
-from config import ConfigManager, ASTConfig
+# workflow.py uses relative imports internally — skip at package level
+try:
+    from workflow import WorkflowOrchestrator, WorkflowMode, WorkflowStage, WorkflowState
+    from workflow_cli import WorkflowCLI
+except ImportError:
+    WorkflowOrchestrator = WorkflowMode = WorkflowStage = WorkflowState = WorkflowCLI = None
+try:
+    from logging_config import setup_logging, get_logger
+    from config import ConfigManager, ASTConfig
+except ImportError:
+    setup_logging = get_logger = ConfigManager = ASTConfig = None
 
 __version__ = "7.0.0"
 __author__ = "Stack Template"

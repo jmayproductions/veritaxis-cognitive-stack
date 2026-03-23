@@ -1,0 +1,110 @@
+{
+  "znie_master_version": "22.0-LOCKED",
+  "lock_date": "2025-10-30",
+  "manifest": {
+    "total_systems": 17,
+    "systems_available": [
+      "israel_algorithms",
+      "mossad_mindset",
+      "knesset_monitoring",
+      "palestinian_pomdp",
+      "resistance_module"
+    ],
+    "systems_unavailable": [
+      "khalidi_module",
+      "zionist_mindsets",
+      "netanyahu_ai",
+      "hasbara_ecosystem",
+      "adl_suppression",
+      "bds_suppression",
+      "aclu_vs_adl",
+      "zionist_shield",
+      "icc_war_crimes",
+      "benign_bloodbaths",
+      "israel_lobbying",
+      "geopolitical_ai"
+    ],
+    "availability_rate": "5/17",
+    "core_engine_status": "OPERATIONAL",
+    "integration_status": "PARTIAL ⚠️"
+  },
+  "system_details": {
+    "israel_algorithms": {
+      "status": "available",
+      "instance": "<class 'services.znie_israel_algorithms.ZNIEIsraelAlgorithms'>"
+    },
+    "khalidi_module": {
+      "status": "unavailable",
+      "instance": null
+    },
+    "zionist_mindsets": {
+      "status": "unavailable",
+      "instance": null
+    },
+    "mossad_mindset": {
+      "status": "available",
+      "instance": "<class 'services.znie_mossad_mindset_system.MossadMindsetAnalyzer'>"
+    },
+    "netanyahu_ai": {
+      "status": "unavailable",
+      "instance": null
+    },
+    "knesset_monitoring": {
+      "status": "available",
+      "instance": "<class 'services.znie_knesset_monitoring_system.KnessetMonitoringSystem'>"
+    },
+    "palestinian_pomdp": {
+      "status": "available",
+      "instance": "<class 'services.znie_palestinian_pomdp_system.PalestinianPOMDPSystem'>"
+    },
+    "hasbara_ecosystem": {
+      "status": "unavailable",
+      "instance": null
+    },
+    "adl_suppression": {
+      "status": "unavailable",
+      "instance": null
+    },
+    "bds_suppression": {
+      "status": "unavailable",
+      "instance": null
+    },
+    "aclu_vs_adl": {
+      "status": "unavailable",
+      "instance": null
+    },
+    "zionist_shield": {
+      "status": "unavailable",
+      "instance": null
+    },
+    "icc_war_crimes": {
+      "status": "unavailable",
+      "instance": null
+    },
+    "benign_bloodbaths": {
+      "status": "unavailable",
+      "instance": null
+    },
+    "israel_lobbying": {
+      "status": "unavailable",
+      "instance": null
+    },
+    "geopolitical_ai": {
+      "status": "unavailable",
+      "instance": null
+    },
+    "resistance_module": {
+      "status": "available",
+      "instance": "<class 'services.znie_resistance_module.ZNIEResistanceModule'>"
+    }
+  },
+  "capabilities": {
+    "narrative_analysis": true,
+    "historical_forensics": false,
+    "decision_modeling": true,
+    "suppression_detection": false,
+    "war_crimes_analysis": false,
+    "geopolitical_modeling": false,
+    "mindset_forensics": true
+  }
+}

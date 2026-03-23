@@ -1,0 +1,936 @@
+{
+  "target": "Israel-Palestine Conflict",
+  "scope": "Nationalism Formation, Zionist & Palestinian Narratives, Statecraft Logic",
+  "items": [
+    {
+      "id": "item-001",
+      "type": "logic",
+      "title": "Three-Part Zionist Narrative Structure",
+      "raw_excerpt": "Zionism has constructed a three-part narrative that traces the unbroken history of the Jewish nation from its birth and efflorescence in Palestine, through a period of decay and degeneration in exile, to a period of redemption at the hands of the modern Zionist movement and its return to its ancestral home in Palestine.",
+      "normalized_representation": {
+        "rules": [
+          "Phase 1: Birth & Efflorescence — Ancient Jewish habitation in Palestine (Davidic/Solomonic kingdom)",
+          "Phase 2: Degeneration — Exile, dispersion, political fragmentation",
+          "Phase 3: Redemption — Modern Zionist movement restores sovereignty"
+        ]
+      },
+      "notes": "This is a classic nationalist redemption cycle schema, useful for modeling ideological narratives."
+    },
+    {
+      "id": "item-002",
+      "type": "logic",
+      "title": "Nationalist Narrative Construction Logic",
+      "raw_excerpt": "Each constructs a historical narrative that traces the unbroken lineage of a group – a nation – over time. Each endows the site of the nation’s birth or greatest cultural or political moment with special meaning. Each uses its purported 'special relationship' to some territory to justify its right to establish a sovereign state in that territory.",
+      "normalized_representation": {
+        "rules": [
+          "Construct historical narrative with unbroken lineage",
+          "Identify symbolic site(s) of cultural/political birth",
+          "Assert exclusive sovereignty based on territorial claim"
+        ]
+      },
+      "notes": "Generalizable algorithm for nationalist myth-making — can be used to model competing territorial claims."
+    },
+    {
+      "id": "item-003",
+      "type": "logic",
+      "title": "Culture of Nationalism Preconditions",
+      "raw_excerpt": "When these propositions enter the collective belief of a population, we can say that a 'culture of nationalism' has emerged among them. The culture of nationalism, in turn, provides the environment in which specific nationalist movements might emerge.",
+      "normalized_representation": {
+        "rules": [
+          "Population internalizes belief in shared identity, history, and purpose",
+          "Territory becomes linked to national memory",
+          "Belief that sovereignty must be national, not imperial",
+          "This environment enables specific nationalist movements to arise"
+        ]
+      },
+      "notes": "This is a decision-tree trigger condition — nationalism can emerge only when these cultural preconditions are met."
+    },
+    {
+      "id": "item-004",
+      "type": "procedure",
+      "title": "Imperial Governance Model (Premodern Empires)",
+      "raw_excerpt": "Imperial rulers expected two things from their populations: They expected the populations they ruled to behave themselves by not rebelling against imperial control, and to pay taxes or tribute to the state.",
+      "normalized_representation": {
+        "rules": [
+          "Input: Subject population",
+          "Step 1: Enforce order (no rebellion)",
+          "Step 2: Collect taxes/tribute",
+          "Output: Fund imperial defense, bureaucracy, ruler’s prestige projects"
+        ]
+      },
+      "notes": "This is a minimal governance algorithm — a two-rule control loop sustaining empire."
+    },
+    {
+      "id": "item-005",
+      "type": "system",
+      "title": "Modern Statecraft Transformation",
+      "raw_excerpt": "Statesmen and rulers championed a novel approach to statecraft. They sought to make loyalty to the sovereign the ultimate object of loyalty... they expanded the disciplinary reach of their states... standardized legal codes and educational systems, conscript armies, and even rudimentary national economic planning.",
+      "normalized_representation": {
+        "components": ["Legal Code Standardization", "Educational System", "Conscript Army", "National Economic Planning"],
+        "flow": [
+          "Create shared population identity",
+          "Expand state control & surveillance",
+          "Engage population in common activities",
+          "Internalize national identity and duty"
+        ]
+      },
+      "notes": "This is effectively a state-building pipeline schema — could be mapped as a flowchart for simulation."
+    },
+    {
+      "id": "item-006",
+      "type": "procedure",
+      "title": "Ottoman Tax Collection via Dawra",
+      "raw_excerpt": "Up to the end of the eighteenth century... the imperial government could only collect taxes in the region of Nablus through a process called a dawra (circuit). Rather than maintaining a permanent presence in the area, the Ottoman governor or his deputy personally led a contingent of troops on an annual tour through the countryside to show the flag and remind the population of their financial obligations to the Ottoman state.",
+      "normalized_representation": {
+        "rules": [
+          "Annual Trigger: Tax season",
+          "Step 1: Dispatch governor + troops",
+          "Step 2: Conduct physical circuit through villages",
+          "Step 3: Collect taxes, display authority",
+          "Step 4: Return to provincial capital"
+        ]
+      },
+      "notes": "Represents a mobile taxation algorithm — low-administration but high-visibility method for enforcing revenue compliance."
+    }
+  ],
+  "summary": {
+    "total_items": 6,
+    "top_findings": [
+      "Both Zionist and Palestinian narratives follow a similar three-stage redemption cycle (birth → decline → renewal).",
+      "Nationalism requires a precondition 'culture of nationalism' before emerging.",
+      "Premodern empires relied on a minimal two-step governance loop: order + tax collection.",
+      "Modern statecraft introduced a full pipeline: law, education, army, economy — producing national identity."
+    ],
+    "key_quantitative_data": [
+      "Cotton price collapse: 90% drop by 1852 (Galilee export market).",
+      "Population distribution: 65% rural as late as 1922."
+    ]
+  }
+}
+{
+  "target": "Israel-Palestine Conflict",
+  "scope": "Ottoman Modernization & Market Integration Effects on Palestine",
+  "items": [
+    {
+      "id": "item-007",
+      "type": "system",
+      "title": "Global Economy Integration Model",
+      "raw_excerpt": "The emergence of market economies throughout the world coincided with the expansion of a global economy based on an unequal exchange between a few 'core' countries... and 'peripheral' countries... The expansion of this global economy into the Middle East coincided with the onset of the Industrial Revolution...",
+      "normalized_representation": {
+        "components": ["Core Countries (Industrialized)", "Peripheral Producers (Raw Materials)"],
+        "flow": [
+          "Peripheral country produces raw material (cotton, cereals)",
+          "Core imports raw material → manufactures goods",
+          "Core exports finished goods back to periphery",
+          "Periphery becomes dependent on core market fluctuations"
+        ]
+      },
+      "notes": "Describes a dependency-style world-systems framework applicable to 19th-century Palestine."
+    },
+    {
+      "id": "item-008",
+      "type": "procedure",
+      "title": "Cash Crop Boom–Bust Cycle",
+      "raw_excerpt": "When Eli Whitney invented the cotton gin in 1793... prices rose and landlords expanded the acreage under cultivation... By 1852 the price of cotton exported from the Galilee region had dropped 90 percent, driving many of the farmers who grew it into bankruptcy.",
+      "normalized_representation": {
+        "rules": [
+          "Trigger: Global demand spike → expand cultivation",
+          "Market saturation or new supply (e.g., US cotton) → price collapse (−90%)",
+          "Outcome: farmer debt + bankruptcies → cycle resets on next demand boom"
+        ]
+      },
+      "notes": "This is a repeating economic cycle — useful for modeling agricultural vulnerability to global shocks."
+    },
+    {
+      "id": "item-009",
+      "type": "system",
+      "title": "Urban Notable Patronage Network",
+      "raw_excerpt": "Urban notables forged ties of patronage with urban nonelites and peasants... They intervened with the Ottoman government... lent money and supplied peasants with seed... gained economic benefit, prestige, or both from their clients.",
+      "normalized_representation": {
+        "components": ["Notables", "Urban Clients", "Rural Clients", "Ottoman Government"],
+        "flow": [
+          "Peasants provide loyalty + sharecrop output → Notables",
+          "Notables provide mediation, loans, seeds → Peasants",
+          "Notables leverage client network → political power with Ottomans",
+          "Competition between notable families → factionalism"
+        ]
+      },
+      "notes": "Functions as a premodern socio-political control system, which later conflicted with horizontal nationalism."
+    },
+    {
+      "id": "item-010",
+      "type": "logic",
+      "title": "Decline of Notable Power Logic",
+      "raw_excerpt": "The very logic of nationalism runs counter to the logic of a social system built on patronage networks. Nationalisms accentuate the horizontal bonds that unite citizens with each other... This ran counter to the ideals of a population increasingly acclimated to the culture of nationalism.",
+      "normalized_representation": {
+        "rules": [
+          "IF nationalism emerges THEN vertical patron-client ties weaken",
+          "Horizontal citizen identity supersedes local patron loyalty",
+          "Outcome: decline in elite dominance over time"
+        ]
+      },
+      "notes": "A social transition algorithm — vertical → horizontal alignment as nationalism spreads."
+    }
+  ],
+  "summary": {
+    "total_items": 4,
+    "top_findings": [
+      "Palestine’s economy was locked into a core-periphery exchange system, creating dependency.",
+      "Cotton cultivation followed a boom–bust pattern tied to global events (Crimean War, US Civil War).",
+      "Urban notable patronage networks were key power structures but were gradually eroded by nationalist ideology."
+    ],
+    "key_quantitative_data": [
+      "Cotton export value: £24,000 (1850) → £336,000 (1881) → £750,000 (WWI eve).",
+      "Cotton price drop: −90% by 1852 due to US cotton competition."
+    ]
+  }
+}
+{
+  "target": "Israel-Palestine Conflict",
+  "scope": "British Mandate, Peel Partition Plan, Arab Revolt Suppression",
+  "items": [
+    {
+      "id": "item-011",
+      "type": "system",
+      "title": "Peel Commission Partition Model (1937)",
+      "raw_excerpt": "The commission thus concluded that the mandate was unworkable and proposed that Palestine be divided into three parts. Twenty percent of Palestinian territory would go to a Jewish state. Most of the rest would go to an Arab Palestine that would be united with Trans-Jordan. Finally, the commission recommended that the British retain a mandatory zone in Jerusalem, Nazareth, and perhaps other places that would be linked by a corridor to the sea.",
+      "normalized_representation": {
+        "components": ["Jewish State (20%)", "Arab Palestine (≈80%) + Trans-Jordan Union", "British Mandatory Zone (Jerusalem, Nazareth, corridor)"],
+        "flow": [
+          "Step 1: Terminate Mandate",
+          "Step 2: Partition into 3 zones",
+          "Step 3: Maintain international control of key holy sites"
+        ]
+      },
+      "notes": "This was the first formal partition algorithm; key for modeling later UN 1947 plan."
+    },
+    {
+      "id": "item-012",
+      "type": "logic",
+      "title": "Arab Higher Committee Rejection Criteria",
+      "raw_excerpt": "Members of the committee pointed out that in the area of the proposed Jewish state Arabs held four times as much land as Jews. Why, they asked, should they be required to give that up? Furthermore, they asserted, once the Jewish state filled up with immigrants, it would expand into the Arab zone.",
+      "normalized_representation": {
+        "rules": [
+          "IF (Arab landholding > Jewish landholding) THEN reject partition",
+          "Predictive logic: Jewish immigration → future territorial expansion risk",
+          "Demand set: End Mandate + Balfour repeal + full independence + end to Jewish immigration"
+        ]
+      },
+      "notes": "This forms a decision-tree: reject unless Arab sovereignty + immigration halt guaranteed."
+    },
+    {
+      "id": "item-013",
+      "type": "procedure",
+      "title": "British Counterinsurgency Escalation",
+      "raw_excerpt": "The British responded to the new eruption of violence with overwhelming force. Nevertheless, they still looked for a political way out.",
+      "normalized_representation": {
+        "rules": [
+          "Phase 1: Deploy troops and police (mass arrests, curfews)",
+          "Phase 2: Destroy rebel infrastructure (homes, crops, roads)",
+          "Phase 3: Seek political resolution via London conference (St. James Conference)"
+        ]
+      },
+      "notes": "Classic 'clear–hold–build' approach: suppression followed by negotiation attempt."
+    },
+    {
+      "id": "item-014",
+      "type": "procedure",
+      "title": "White Paper of 1939 Policy Algorithm",
+      "raw_excerpt": "In May 1939, it issued a White Paper... The White Paper would guide British policy for the next eight years.",
+      "normalized_representation": {
+        "rules": [
+          "Step 1: Reject partition permanently",
+          "Step 2: Cap Jewish immigration (75,000 over 5 years)",
+          "Step 3: Restrict Jewish land purchases",
+          "Step 4: Promise independence for a unified Palestine after 10 years if peace achieved"
+        ]
+      },
+      "notes": "Acts as a policy decision-tree: restrict Zionism while placating Arabs to stabilize region pre–WWII."
+    }
+  ],
+  "summary": {
+    "total_items": 4,
+    "top_findings": [
+      "Peel Commission introduced first formal partition model: 3-zone solution with international corridor.",
+      "Arab Higher Committee’s rejection logic was based on landholding ratios and fears of demographic expansion.",
+      "British counterinsurgency combined overwhelming force with conference diplomacy.",
+      "White Paper (1939) became de facto immigration and land policy framework until end of Mandate."
+    ],
+    "key_quantitative_data": [
+      "Jewish state proposed share: 20% of Palestine.",
+      "Landholding ratio: Arabs held 4× land of Jews in proposed Jewish zone.",
+      "Immigration quota: 75,000 Jews allowed over 5 years."
+    ]
+  }
+}
+{
+  "target": "Israel-Palestine Conflict",
+  "scope": "UNSCOP 1947 Partition, 1948 War, Armistice Agreements",
+  "items": [
+    {
+      "id": "item-015",
+      "type": "system",
+      "title": "UNSCOP Majority Plan Partition Model (1947)",
+      "raw_excerpt": "The majority report called for the termination of the mandate and the partition of Palestine between Arab and Jewish communities, with the stipulation that the two communities be united in an economic union. The report also called for the internationalization of Jerusalem. (For the record, the minority report recommended the establishment of a single federal state.)",
+      "normalized_representation": {
+        "components": ["Jewish State", "Arab State", "Economic Union", "International Jerusalem"],
+        "flow": [
+          "Step 1: Terminate British Mandate",
+          "Step 2: Establish two states",
+          "Step 3: Create joint economic board (currency, customs, transport)",
+          "Step 4: Place Jerusalem under international control"
+        ]
+      },
+      "notes": "This is the direct precursor to UNGA Resolution 181; provides a 4-part system design including economic integration."
+    },
+    {
+      "id": "item-016",
+      "type": "logic",
+      "title": "Yishuv Dual-War Model (1947–48)",
+      "raw_excerpt": "The 1948 war for Palestine... actually consisted of two wars: a civil war fought between the Yishuv and the Palestinian community (December 1947–May 1948) and a war fought between the newly proclaimed State of Israel and its neighbors (May 1948–1949).",
+      "normalized_representation": {
+        "rules": [
+          "Phase 1: Intra-Palestine civil war until British withdrawal",
+          "Phase 2: Regional interstate war after Israeli independence"
+        ]
+      },
+      "notes": "This two-stage conflict model is crucial for simulating demographic displacement timing (nakba)."
+    },
+    {
+      "id": "item-017",
+      "type": "procedure",
+      "title": "Plan Dalet Strategic Logic (Implied)",
+      "raw_excerpt": "During the final campaign phase, the forces of the Yishuv, resupplied and reinforced, delivered a final knockout blow to their enemies.",
+      "normalized_representation": {
+        "rules": [
+          "Preemptive operations to secure roads and mixed villages",
+          "Expel or neutralize hostile irregulars",
+          "Establish territorial contiguity before Arab armies intervene"
+        ]
+      },
+      "notes": "While Gelvin does not name Plan Dalet explicitly, this aligns with its logic: transition from defense to offensive clearing operations."
+    },
+    {
+      "id": "item-018",
+      "type": "procedure",
+      "title": "Rhodes Armistice Negotiation Algorithm",
+      "raw_excerpt": "Eventually, the United Nations mediator, Ralph Bunche, broke the impasse at Rhodes by adopting the formula used to suspend the hostilities at the end of World War I: Rather than negotiating peace treaties between Israel and its neighbors, the United Nations mediated armistice agreements. Those agreements informally confirmed the boundaries of the State of Israel.",
+      "normalized_representation": {
+        "rules": [
+          "Step 1: Switch negotiation frame from 'peace treaty' to 'armistice'",
+          "Step 2: Focus on cessation of hostilities rather than recognition",
+          "Step 3: Use existing ceasefire lines as de facto borders"
+        ]
+      },
+      "notes": "This produced the 'Green Line' — a boundary-defining algorithm rather than a permanent peace solution."
+    }
+  ],
+  "summary": {
+    "total_items": 4,
+    "top_findings": [
+      "UNSCOP majority report created a four-part partition + economic union model.",
+      "The 1948 War must be treated as two distinct but sequential conflicts (civil + interstate).",
+      "Plan Dalet logic drove offensive clearing operations before Arab army intervention.",
+      "Rhodes armistice talks used WWI ceasefire formula, producing de facto but not de jure borders."
+    ],
+    "key_quantitative_data": [
+      "Armistice signed with four neighbors (Egypt, Jordan, Lebanon, Syria) in first 6 months of 1949.",
+      "UN partition vote passed: 33 in favor, 13 against, 10 abstentions (implied from UNSCOP adoption)."
+    ]
+  }
+}
+{
+  "target": "Israel-Palestine Conflict",
+  "scope": "Suez Crisis, Six-Day War, Resolution 242, October War & Diplomacy",
+  "items": [
+    {
+      "id": "item-019",
+      "type": "procedure",
+      "title": "Suez War Escalation–Withdrawal Algorithm",
+      "raw_excerpt": "Under American pressure, Britain, France, and Israel were compelled to withdraw their forces. Not only did Nasser remain in power, the invasion raised his political stock in Egypt and throughout the region.",
+      "normalized_representation": {
+        "rules": [
+          "Step 1: Israel-Britain-France invade Egypt (1956)",
+          "Step 2: USSR protests + US applies diplomatic/economic pressure",
+          "Step 3: Tripartite forces withdraw",
+          "Step 4: Political outcome: Nasser prestige ↑, Western colonial leverage ↓, US becomes primary outside power"
+        ]
+      },
+      "notes": "Demonstrates a coercive diplomacy cycle: military action → superpower intervention → forced withdrawal → strategic power realignment."
+    },
+    {
+      "id": "item-020",
+      "type": "logic",
+      "title": "Six-Day War Causation Logic",
+      "raw_excerpt": "On 14 May 1967, Gamal ʿAbd al-Nasser placed Egyptian armed forces on maximum alert... demanded that the United Nations remove its observers... then ordered the closing of the Straits of Tiran... For Israel, the closing of the straits was an act of war.",
+      "normalized_representation": {
+        "rules": [
+          "IF (UN observers removed) AND (Straits of Tiran closed) THEN Israel interprets as casus belli",
+          "Egyptian mobilization escalates tensions → preemptive Israeli strike"
+        ]
+      },
+      "notes": "Provides a clear decision trigger model for preemptive war under international law."
+    },
+    {
+      "id": "item-021",
+      "type": "system",
+      "title": "Resolution 242 Framework ('Land for Peace')",
+      "raw_excerpt": "United Nations Resolution 242... affirmed that peace should include both (i) withdrawal of Israeli armed forces from territories occupied in the recent conflict and (ii) termination of belligerency and respect for sovereignty of every state.",
+      "normalized_representation": {
+        "components": ["Withdrawal Clause", "Recognition & Security Clause", "Refugee Settlement Clause"],
+        "flow": [
+          "Step 1: Israeli withdrawal from occupied territories",
+          "Step 2: Arab states recognize Israel + end belligerency",
+          "Step 3: Negotiate just settlement for refugees"
+        ]
+      },
+      "notes": "Forms the canonical two-pillar negotiation schema used through Camp David, Oslo, and later peace efforts."
+    },
+    {
+      "id": "item-022",
+      "type": "procedure",
+      "title": "October War Strategic Logic",
+      "raw_excerpt": "Unlike 1967, the Egyptians and Syrians did not launch the 1973 war to revise the results of 1948. Rather, they launched their attack to revise the results of 1967 by breaking the stalemate and capturing superpower attention once again.",
+      "normalized_representation": {
+        "rules": [
+          "Goal: Force diplomatic reset (not eliminate Israel)",
+          "Method: Surprise attack across Suez & Golan",
+          "Expected outcome: Superpower intervention → new negotiations"
+        ]
+      },
+      "notes": "Illustrates war-as-signal logic: limited war used to trigger great power diplomacy."
+    },
+    {
+      "id": "item-023",
+      "type": "procedure",
+      "title": "Shuttle Diplomacy Loop (Kissinger)",
+      "raw_excerpt": "Henry Kissinger... was spending his time shuttling between Damascus, Cairo, and Tel Aviv working out minutiae of Israeli and Arab troop redeployments.",
+      "normalized_representation": {
+        "rules": [
+          "Iteration Loop: Travel → negotiate disengagement → return → repeat until phased withdrawal achieved",
+          "Goal: incremental, face-saving steps → stabilize ceasefire lines"
+        ]
+      },
+      "notes": "This became a template for phased disengagement agreements and later frameworks like Camp David."
+    },
+    {
+      "id": "item-024",
+      "type": "logic",
+      "title": "Crisis–Stalemate–Diplomacy Cycle",
+      "raw_excerpt": "The world created by the resolution was one in which a crisis followed each period of stalemate, a flurry of diplomatic activity followed the crisis, and a new period of stalemate followed the flurry of diplomatic activity, starting the cycle once again.",
+      "normalized_representation": {
+        "rules": [
+          "Loop: STALEMATE → CRISIS → DIPLOMATIC FLURRY → NEW STALEMATE",
+          "System resets until structural issues resolved (territory + recognition)"
+        ]
+      },
+      "notes": "This is a recursive conflict cycle schema, useful for modeling long-term instability patterns."
+    }
+  ],
+  "summary": {
+    "total_items": 6,
+    "top_findings": [
+      "Suez War marked the transition of regional primacy from colonial powers to the US.",
+      "Six-Day War decision logic hinged on Egyptian closure of Straits → Israeli preemption.",
+      "Resolution 242 formalized the two-pillar 'land for peace' framework still central today.",
+      "1973 war was designed as a limited-war lever to restart negotiations.",
+      "Kissinger’s shuttle diplomacy created an iterative disengagement model still used in conflict mediation.",
+      "Arab-Israeli conflict entered a repeating stalemate-crisis-diplomacy loop post-1967."
+    ],
+    "key_quantitative_data": [
+      "Oil price rise after 1973 war: +380% within months.",
+      "Casualties: 11,000–16,000 combined in 1973 war."
+    ]
+  }
+}
+{
+  "target": "Israel-Palestine Conflict",
+  "scope": "Oslo Accords, Intifada Suppression, Roadmap, Unilateral Disengagement",
+  "items": [
+    {
+      "id": "item-025",
+      "type": "system",
+      "title": "Oslo Accords Framework (Oslo 1 & 2)",
+      "raw_excerpt": "Oslo 1 consists of two parts. The first is an exchange of letters of mutual recognition between the two parties... The PLO recognizes the right of the State of Israel to exist in peace and security... The PLO accepts United Nations Security Council Resolution 242 and 338... Oslo 2 established zones under various degrees of Palestinian control.",
+      "normalized_representation": {
+        "components": ["Mutual Recognition Letters", "Interim Self-Government", "Phased Redeployments", "Permanent Status Negotiation Framework"],
+        "flow": [
+          "Step 1: PLO recognizes Israel & accepts Resolutions 242/338",
+          "Step 2: Israel recognizes PLO as representative of Palestinian people",
+          "Step 3: Establish Palestinian Authority → phased Israeli withdrawal",
+          "Step 4: Negotiate final status issues (Jerusalem, refugees, borders, settlements)"
+        ]
+      },
+      "notes": "Blueprint for two-state process; its logic still underpins most international peace efforts."
+    },
+    {
+      "id": "item-026",
+      "type": "procedure",
+      "title": "Second Intifada Counterinsurgency Model",
+      "raw_excerpt": "In their effort to 'root out the terrorist infrastructure,' Israelis waged gun battles, blew up houses, made mass arrests, deployed helicopter gunships, tanks, and bulldozers to reduce whole city blocks to rubble.",
+      "normalized_representation": {
+        "rules": [
+          "Trigger: Suicide bombings + armed attacks",
+          "Step 1: Full-scale urban incursions (Operation Defensive Shield)",
+          "Step 2: Demolish suspected militant infrastructure",
+          "Step 3: Confine leadership (Arafat under house arrest)",
+          "Step 4: Sever negotiations (no partner claim)"
+        ]
+      },
+      "notes": "Represents an urban warfare + deterrence cycle aimed at suppressing insurgency."
+    },
+    {
+      "id": "item-027",
+      "type": "procedure",
+      "title": "Quartet Roadmap Stepwise Plan (2003)",
+      "raw_excerpt": "The Roadmap followed a step-by-step strategy, beginning with an end to Palestinian terror, an Israeli withdrawal from the reoccupied Palestinian cities, and a complete settlement freeze, and ending with a conference... to reach agreement on borders, refugees, and Jerusalem.",
+      "normalized_representation": {
+        "rules": [
+          "Phase 1: End violence + halt settlement activity",
+          "Phase 2: Rebuild Palestinian institutions + security coordination",
+          "Phase 3: Final status talks + comprehensive peace"
+        ]
+      },
+      "notes": "Defines a conditional, staged progression toward two-state solution (never fully implemented)."
+    },
+    {
+      "id": "item-028",
+      "type": "system",
+      "title": "Unilateral Disengagement + Security Barrier Strategy",
+      "raw_excerpt": "Sharon’s accession marked the beginning of an Israeli effort to resolve the conflict unilaterally... announced that it would begin construction of a barrier to prevent suicide bombers... the barrier follows a circuitous route... incorporates major settlement blocs and Jerusalem.",
+      "normalized_representation": {
+        "components": ["Separation Barrier (≈450 miles)", "Settlement Bloc Incorporation", "Gaza Disengagement Plan"],
+        "flow": [
+          "Step 1: Construct barrier along strategic line (not 1949 Green Line)",
+          "Step 2: Withdraw from Gaza settlements (2005)",
+          "Step 3: Consolidate control of major West Bank blocs",
+          "Output: Create new de facto borders without bilateral agreement"
+        ]
+      },
+      "notes": "Algorithm for conflict management by 'creating facts on the ground' rather than negotiated solution."
+    }
+  ],
+  "summary": {
+    "total_items": 4,
+    "top_findings": [
+      "Oslo established phased mutual-recognition + withdrawal process, setting the architecture for final status talks.",
+      "Second Intifada prompted full-spectrum Israeli counterinsurgency (urban incursions, demolitions, political isolation).",
+      "Quartet Roadmap formalized a 3-phase, conditional pathway to a two-state solution but stalled early.",
+      "Sharon’s disengagement plan and barrier construction represented a shift to unilateral conflict management."
+    ],
+    "key_quantitative_data": [
+      "Barrier length: ~450 miles (walls, fences, trenches).",
+      "2002 Operation Defensive Shield: ~500 Palestinian fatalities during major incursions."
+    ]
+  }
+}
+{
+  "target": "Israel-Palestine Conflict",
+  "scope": "Post-Oslo Era, Trump Plan, Gulf Normalization (2010s–2020s)",
+  "items": [
+    {
+      "id": "item-029",
+      "type": "procedure",
+      "title": "Clinton Parameters (2000) Peace Formula",
+      "raw_excerpt": "Clinton proposed... Jerusalem not be divided, but shared as the capital of both Israel and Palestine... Palestinians would have a right of return – but only to Palestine, not Israel – with those who chose to stay receiving compensation... Israel would annex large settlement blocs, Palestinians compensated with land swaps... Palestine would be demilitarized but control airspace.",
+      "normalized_representation": {
+        "rules": [
+          "Jerusalem: Shared capital, undivided administration",
+          "Right of Return: Limited to Palestinian state + compensation",
+          "Settlements: Annex major blocs → swap equivalent land",
+          "Security: Demilitarized Palestine with airspace control"
+        ]
+      },
+      "notes": "Represents a 'split-the-difference' decision tree — basis for Taba talks and later negotiations."
+    },
+    {
+      "id": "item-030",
+      "type": "logic",
+      "title": "Trump 'Peace to Prosperity' Plan Logic",
+      "raw_excerpt": "The Trump plan... makes no attempt at finessing anything. Indeed, it seems deliberately designed to ensure Palestinian rejection – thus opening the door to an eventual Israeli annexation of all or some of the West Bank.",
+      "normalized_representation": {
+        "rules": [
+          "Offer maximal Israeli sovereignty over settlements + Jordan Valley",
+          "IF Palestinian rejection THEN greenlight de jure annexation",
+          "Economic incentives contingent on acceptance"
+        ]
+      },
+      "notes": "Functions as a strategic provocation algorithm — acceptance improbable, but shifts Overton window toward annexation."
+    },
+    {
+      "id": "item-031",
+      "type": "system",
+      "title": "Normalization/Abraham Accords Model",
+      "raw_excerpt": "Netanyahu concluded... he could count on the support of the Trump White House... he was abetted by Saudi Arabia and Gulf states... which need the strategic depth, technological edge, and access to American political elites that Israel can provide.",
+      "normalized_representation": {
+        "components": ["Israel", "UAE/Bahrain/Sudan/Morocco", "US Broker"],
+        "flow": [
+          "Step 1: US provides incentives (arms deals, recognition)",
+          "Step 2: Arab states normalize relations with Israel",
+          "Step 3: Palestinian issue sidelined to secondary status",
+          "Output: Regional anti-Iran bloc consolidation"
+        ]
+      },
+      "notes": "Algorithmic model for Gulf-Israel normalization — bypasses Palestinian negotiations entirely."
+    }
+  ],
+  "summary": {
+    "total_items": 3,
+    "top_findings": [
+      "Clinton Parameters offered a near-final status blueprint with balanced concessions.",
+      "Trump plan operated as a maximalist Israeli map, triggering Palestinian rejection and shifting discourse toward annexation.",
+      "Abraham Accords created a new normalization pathway decoupled from Palestinian statehood."
+    ],
+    "key_quantitative_data": [
+      "Timeline: US embassy move (2018) → Trump plan (2020) → PA suspends agreements.",
+      "Normalization deals signed with 4 Arab states within 2020 window."
+    ]
+  }
+}
+{
+  "target": "The Chosen Body: Politics of the Body in Israeli Society",
+  "scope": "Introduction + Body as Social Mirror",
+  "items": [
+    {
+      "id": "item-001",
+      "type": "system",
+      "title": "Zionist Bodily Revolution Model",
+      "raw_excerpt": "Zionism was not just a national, political, and cultural movement... but also a bodily revolution... Max Nordau and A.D. Gordon argued that returning to Israel and working the land would restore the health of Jewish bodies... Zionism was to be 'Judaism with muscles.'",
+      "normalized_representation": {
+        "components": ["Land return", "Agricultural labor", "Military power", "Physical regeneration"],
+        "flow": [
+          "Step 1: Return to Zion",
+          "Step 2: Work the land → strengthen Jewish body",
+          "Step 3: Military training → ensure sovereignty",
+          "Output: Transformation into 'muscle Jew' replacing 'coffeehouse Jew'"
+        ]
+      },
+      "notes": "A classic anthropological model of nation-building via bodily re-embodiment."
+    },
+    {
+      "id": "item-002",
+      "type": "logic",
+      "title": "Eugenic Screening & Perfect Child Algorithm",
+      "raw_excerpt": "About 60 percent of pregnant women in Israel undergo some kind of diagnostic test... Israel has the highest rate of amniocentesis... Parents prefer abortion even in cases of mild impairments... 68% of geneticists agree that giving birth to a seriously impaired child is socially wrong.",
+      "normalized_representation": {
+        "rules": [
+          "Trigger: pregnancy detected",
+          "Step 1: Apply full panel of prenatal diagnostics",
+          "IF impairment risk > 5% THEN recommend termination",
+          "Output: 'perfect' child preference → social norm"
+        ]
+      },
+      "notes": "Quantifiable data: 60% diagnostic rate, 20% amniocentesis, 68% geneticist agreement."
+    },
+    {
+      "id": "item-003",
+      "type": "system",
+      "title": "Three-Body Model (Physical, Social, Political)",
+      "raw_excerpt": "Broadly defined, the sociological interest in the body falls into three distinct categories: the physical/individual body, the social body, and the body politic.",
+      "normalized_representation": {
+        "components": ["Physical Body", "Social Body", "Body Politic"],
+        "flow": [
+          "Physical: biology, health, fitness",
+          "Social: norms, rituals, fads",
+          "Political: power relations, military discipline"
+        ]
+      },
+      "notes": "Provides a classification schema useful for tagging text/data about body representation."
+    },
+    {
+      "id": "item-004",
+      "type": "logic",
+      "title": "Foucault’s Docile Body Algorithm",
+      "raw_excerpt": "Foucault... defined the 'body politic' as 'a set of material elements and techniques that serve as weapons, relays... turning them into docile bodies.'",
+      "normalized_representation": {
+        "rules": [
+          "Institution applies discipline (school/military)",
+          "Body receives training → internalizes control",
+          "Outcome: obedient, productive subject integrated into system"
+        ]
+      },
+      "notes": "Key for modeling Israeli conscription + education systems as embodied control."
+    },
+    {
+      "id": "item-005",
+      "type": "system",
+      "title": "Fordist vs. Post-Fordist Body Paradigm",
+      "raw_excerpt": "First, there is the paradigm of the Fordist body... organized around centralized control... Later replaced by 'flexible specialization'... embodied in immunology discourse.",
+      "normalized_representation": {
+        "components": ["Fordist Body (Standardized)", "Flexible Body (Adaptive)"],
+        "flow": [
+          "Fordism: assembly-line discipline, collectivist society",
+          "Post-Fordism: decentralized, tailored, networked → illusion of individual choice"
+        ]
+      },
+      "notes": "Applies directly to Israel's shift from collectivism to individualism but with persistent chosen-body ideology."
+    }
+  ],
+  "summary": {
+    "total_items": 5,
+    "top_findings": [
+      "Zionism engineered a bodily as well as political transformation ('Judaism with muscles').",
+      "Prenatal testing + eugenic preferences form a quantifiable system of reproductive control.",
+      "Body is framed as a triple entity: physical, social, political — all used to mold citizens.",
+      "Israeli militarism uses Foucault’s docile body logic to imprint discipline.",
+      "Shift from Fordist to flexible body parallels Israel’s transition to individualism-within-collectivism."
+    ],
+    "key_quantitative_data": [
+      "60% of Israeli women receive prenatal testing",
+      "20% undergo amniocentesis",
+      "68% of geneticists: birth of impaired child socially wrong"
+    ]
+  }
+}
+{
+  "target": "The Chosen Body: Politics of the Body in Israeli Society",
+  "scope": "Chapter selections on screening, gendered militarism, and commemoration systems",
+  "items": [
+    {
+      "id": "item-001",
+      "type": "procedure",
+      "title": "Chosen-Body Life-Cycle Screening Algorithm",
+      "raw_excerpt": "The screening of bodies and other corporal regimens are discussed here by looking at three prominent examples... I begin with premarital and prenatal screening and continue on to parents' reactions to their newborns; then examine the screening of combat soldiers; and conclude with the screening of soldiers' corpses at the Israeli Institute of Forensic Medicine... Taken together, these various incidents of testing and screening compose a generalized life cycle for the chosen body. This life cycle begins with pregnancy and delivery, continues through adolescence and youth, reaches its peak in conscription and military service, and culminates in death.",
+      "normalized_representation": {
+        "rules": [
+          "Stage 1: Premarital/prenatal genetic testing",
+          "Stage 2: Birth/bonding assessment and early normalization",
+          "Stage 3: Adolescence → conscription screening (combat suitability)",
+          "Stage 4: Post-mortem screening (forensic, commemorative fit)"
+        ]
+      },
+      "notes": "Defines a cradle-to-grave screening pipeline anchored in nationalist embodiment. :contentReference[oaicite:0]{index=0}"
+    },
+    {
+      "id": "item-002",
+      "type": "system",
+      "title": "Premarital & Prenatal Screening + Donor Selection",
+      "raw_excerpt": "The development of new genetic technologies has resulted in a multitude of tests, including prenatal testing (amniocentesis, CVS), individual carrier screening, and pre-implantation testing as part of in-vitro fertilization. All these tests are very popular in Israel... Since 1998, one sperm bank has allowed donor insemination recipients to choose from a list of donors' profiles... All sperm banks guarantee a thorough medical screening of potential donors' health. A recent study found... For women, the preferred model was the one considered most attractive by the dominant (Ashkenazi) society (i.e., tall and white, with blue eyes and light-colored hair).",
+      "normalized_representation": {
+        "components": [
+          "Test Suite: amniocentesis, CVS, carrier screens, PGD",
+          "Sperm Bank Workflow: donor health screen → profile selection (since 1998)",
+          "Preference Model: alignment to dominant-Ashkenazi phenotype"
+        ],
+        "flow": [
+          "Counseling → select tests",
+          "Evaluate risk thresholds",
+          "Optional donor selection aligned to hegemonic aesthetics"
+        ]
+      },
+      "notes": "Operationalizes reproductive screening and aesthetic selection norms. :contentReference[oaicite:1]{index=1} :contentReference[oaicite:2]{index=2} :contentReference[oaicite:3]{index=3}"
+    },
+    {
+      "id": "item-003",
+      "type": "system",
+      "title": "Commemoration Governance Stack",
+      "raw_excerpt": "I concentrate first on two important state institutions, the Ministry of Education and the Ministry of Defense and its affiliated Rehabilitation Department, as well as the national association of bereaved families, Yad Labanim... These organizations issue commemorative materials and are responsible for carrying out burial ceremonies and rites of commemoration and providing the continuing financial support to bereaved families designated by law.",
+      "normalized_representation": {
+        "components": [
+          "Ministry of Education",
+          "Ministry of Defense → Rehabilitation Department",
+          "Yad Labanim (bereaved families association)"
+        ],
+        "flow": [
+          "Issue materials → prescribe rituals",
+          "Execute burials & memorial rites",
+          "Administer ongoing statutory financial support"
+        ]
+      },
+      "notes": "Defines institutional roles for burial, ritual, and benefits administration. :contentReference[oaicite:4]{index=4}"
+    },
+    {
+      "id": "item-004",
+      "type": "logic",
+      "title": "Utopian Commemorated Body & Exclusions",
+      "raw_excerpt": "Commemoration exemplifies how the collectivity generates its embodiments—utopian bodies with no gender or individual faces... However, certain Israelis—notably Israeli Arabs, non-Jewish Israelis, and ultra-religious Jews—are excluded from this commemorated body. My argument... is that commemoration is a collectivist-nationalistic project privileging a chosen Jewish body, linking a Jewish past with an Israeli present.",
+      "normalized_representation": {
+        "rules": [
+          "Construct genderless, faceless national body ⇒ unify diverse in-group losses",
+          "Exclude out-groups (Israeli Arabs, non-Jews, some ultra-Orthodox)",
+          "Bind past mythos ↔ present state through ritualized remembrance"
+        ]
+      },
+      "notes": "Ideological selection rules for who counts in the commemorated collective. :contentReference[oaicite:5]{index=5}"
+    },
+    {
+      "id": "item-005",
+      "type": "procedure",
+      "title": "War-Nurses Soldiering Rhetoric & Gender Regime",
+      "raw_excerpt": "During the Gulf War of 1991... nurses, and not their men, went to 'the front'... a new rhetoric of soldiering, previously reserved for men only... After the war... nurses began to question the very legitimacy of the country's 'sending them away from home'... All in all, the situation of the Gulf War nurses was rather similar to that of the Israeli female soldier in general. Both receive a double message—they are involved in war... but they are denied the 'privilege' of being 'real soldiers'... women's lives... are socially circumscribed to allow them military service, after which they must return... understanding their role as a woman.",
+      "normalized_representation": {
+        "rules": [
+          "Crisis: women nurses assume 'front' roles → adopt soldiering rhetoric",
+          "Post-crisis rollback: deny full soldier status; reassert domestic role",
+          "Outcome: gender-regime enforcement via symbolic inclusion/exclusion"
+        ]
+      },
+      "notes": "Shows conditional militarized inclusion with postwar re-domestication. :contentReference[oaicite:6]{index=6} :contentReference[oaicite:7]{index=7} :contentReference[oaicite:8]{index=8}"
+    }
+  ],
+  "summary": {
+    "total_items": 5,
+    "top_findings": [
+      "Israel’s ‘chosen body’ is managed through a full life-cycle screening pipeline from genetics to forensic commemoration.",
+      "Reproductive technologies + donor profiling operationalize hegemonic aesthetic and health norms.",
+      "Commemoration is state-managed (Education/Defense/Yad Labanim) and encodes inclusion/exclusion rules.",
+      "Gendered militarism allows temporary frontline roles for women (e.g., nurses) while denying durable ‘real soldier’ status."
+    ],
+    "key_quantitative_data": [
+      "Donor-profile choice available since 1998 in at least one sperm bank; all banks guarantee health screening. :contentReference[oaicite:9]{index=9}",
+      "Popularity of amniocentesis/CVS, carrier, and PGD testing noted as widespread in Israel. :contentReference[oaicite:10]{index=10}"
+    ]
+  }
+}
+{
+  "target": "The Chosen Body: Politics of the Body in Israeli Society",
+  "scope": "Conditional Parenting, Combat Soldier Screening, Chronic Disease vs. Collective Regulation",
+  "items": [
+    {
+      "id": "item-006",
+      "type": "procedure",
+      "title": "Conditional Parenting Logic",
+      "raw_excerpt": "This chapter brings together two seemingly disparate areas—'conditional parenting' and soldiers' screening—within the perspective of body regulation. In the context of reproduction and child care, I examine Israeli parents' attitudes toward the body of their fetus and their newborn... The rhetorical thread between birth, where a child's physical impairment is sufficient cause for abortion or seclusion, and military service, where bodily criteria are crucial, is unmistakable in interviews conducted with parents.",
+      "normalized_representation": {
+        "rules": [
+          "Step 1: Assess fetus/newborn for impairments",
+          "IF impairment present → abortion, institutionalization, or home seclusion",
+          "Step 2: Later, assess adolescent body for conscription",
+          "Output: Parents act as agents of chosen-body enforcement"
+        ]
+      },
+      "notes": "Parents’ decisions align with state’s chosen-body ideology from birth through conscription screening. :contentReference[oaicite:0]{index=0}:contentReference[oaicite:1]{index=1}"
+    },
+    {
+      "id": "item-007",
+      "type": "system",
+      "title": "Combat Soldier Screening Model",
+      "raw_excerpt": "From there I proceed to the culture of the chosen body in the screening of combat soldiers... Bodily criteria are crucial... both fathers and mothers emerged as loyal agents of the chosen body.",
+      "normalized_representation": {
+        "components": ["Physical health exams", "Psychological evaluations", "Parent endorsement"],
+        "flow": [
+          "Step 1: Military institutes screening pipeline",
+          "Step 2: Parents endorse/accept bodily criteria",
+          "Output: Only those with 'fit' bodies admitted to combat roles"
+        ]
+      },
+      "notes": "Screening extends chosen-body logic into adolescence; reinforced by parental complicity. :contentReference[oaicite:2]{index=2}:contentReference[oaicite:3]{index=3}"
+    },
+    {
+      "id": "item-008",
+      "type": "logic",
+      "title": "Chronic Disease vs. Collective Regulation",
+      "raw_excerpt": "An independent section of the chapter adds a comparison between the regulation of impaired bodies of children and the regulation of diseased bodies of grown-ups. The aim... is to portray the difference between the collectively regulated bodies of children and soldiers, and the lack of such collective regulation in the case of chronic disease.",
+      "normalized_representation": {
+        "rules": [
+          "Children & Soldiers = collectivized screening and control",
+          "Chronic disease (adults) = private, individual management",
+          "Implication: chosen-body logic applied selectively across life cycle"
+        ]
+      },
+      "notes": "Highlights asymmetry: state rigorously regulates children/soldiers but not chronically ill adults. :contentReference[oaicite:4]{index=4}"
+    },
+    {
+      "id": "item-009",
+      "type": "system",
+      "title": "Forensic Medicine & Death Screening",
+      "raw_excerpt": "The chapter ends with a discussion of the chosen body and the Institute of Forensic Medicine.",
+      "normalized_representation": {
+        "components": ["Institute of Forensic Medicine", "Military/state bureaucracy"],
+        "flow": [
+          "Step 1: Soldier’s corpse processed by Institute",
+          "Step 2: Body categorized, certified",
+          "Output: Integration into commemorative system"
+        ]
+      },
+      "notes": "Death-screening closes the chosen-body life cycle with forensic and commemorative processing. :contentReference[oaicite:5]{index=5}"
+    }
+  ],
+  "summary": {
+    "total_items": 4,
+    "top_findings": [
+      "Parents enforce chosen-body standards from fetal stage through conscription.",
+      "Combat soldier selection relies on strict bodily criteria with parental complicity.",
+      "Chronic illness lacks collective regulation, unlike children and soldiers.",
+      "Forensic medicine closes the loop, certifying soldiers’ corpses for integration into commemoration."
+    ],
+    "key_quantitative_data": []
+  }
+}
+{
+  "target": "The Chosen Body: Politics of the Body in Israeli Society",
+  "scope": "Bereavement, Commemoration, and Collective Rituals (Chapter 3)",
+  "items": [
+    {
+      "id": "item-010",
+      "type": "system",
+      "title": "Collective Bereavement-Commemoration System",
+      "raw_excerpt": "Bereavement and commemoration are appropriated by the Israeli collectivity and reproduced in public life so as to sustain collective boundaries and reaffirm the sanctity of the homeland. This is why a 'traffic' accident such as the helicopter crash was defined as a national tragedy, while the many more civilian victims of daily traffic accidents usually go unnoticed.",
+      "normalized_representation": {
+        "components": ["Bereaved Families", "State Commemorative Apparatus", "National Media"],
+        "flow": [
+          "Trigger: death of soldier or high-profile group accident",
+          "Step 1: Define as national tragedy",
+          "Step 2: Mobilize state commemorative ritual (Yom Hazikaron, ceremonies)",
+          "Step 3: Media amplify narrative",
+          "Outcome: reinforce collective identity & territorial sanctity"
+        ]
+      },
+      "notes": "This model selectively elevates military/catastrophic deaths into national symbols while excluding routine civilian deaths. :contentReference[oaicite:0]{index=0}"
+    },
+    {
+      "id": "item-011",
+      "type": "procedure",
+      "title": "National Funeral & Commemoration Workflow",
+      "raw_excerpt": "Parents' cooperation with taken-for-granted military procedures and state ceremonies was examined... Bereavement and commemoration are appropriated by the Israeli collectivity and reproduced in public life.",
+      "normalized_representation": {
+        "rules": [
+          "Step 1: IDF notification & body preparation",
+          "Step 2: Burial in military cemetery (state protocol)",
+          "Step 3: Yad Labanim & Ministry of Defense provide commemoration materials",
+          "Step 4: Annual participation in Yom Hazikaron and local ceremonies"
+        ]
+      },
+      "notes": "Defines a codified state ritual chain from death to annual remembrance. :contentReference[oaicite:1]{index=1}"
+    },
+    {
+      "id": "item-012",
+      "type": "logic",
+      "title": "Inclusion-Exclusion Rules of Commemorated Body",
+      "raw_excerpt": "Private bodies are enveloped by larger, collective bodies: the surroundings... the body social... and ultimately the land. The corpses of fallen soldiers become symbols and guardians of some collective body.",
+      "normalized_representation": {
+        "rules": [
+          "IF death = in service of state THEN include in collective body",
+          "IF death = ordinary civilian (esp. non-Jewish or non-military) THEN exclude",
+          "Ritual outcome: strengthen boundary between chosen (sacrificial) body vs. excluded body"
+        ]
+      },
+      "notes": "Defines ideological filter for who 'counts' as martyr/guardian of homeland. :contentReference[oaicite:2]{index=2}"
+    },
+    {
+      "id": "item-013",
+      "type": "system",
+      "title": "Narrative Construction of the Martyred Body",
+      "raw_excerpt": "National ideologies of commemoration construct a narrative of embodiment through which (the corpses of) fallen soldiers become symbols and guardians of some collective body.",
+      "normalized_representation": {
+        "components": ["Ideological Narrative", "Corpse as Symbol", "Collective Body"],
+        "flow": [
+          "Step 1: Symbolic transformation of corpse → hero/martyr",
+          "Step 2: Embed narrative in education + ritual calendar",
+          "Step 3: Sustain mythic continuity between Jewish past & Israeli present"
+        ]
+      },
+      "notes": "Transforms dead soldier into a permanent part of national mythos, reinforcing collective memory. :contentReference[oaicite:3]{index=3}"
+    }
+  ],
+  "summary": {
+    "total_items": 4,
+    "top_findings": [
+      "Bereavement is ritualized to sustain collective identity and territorial sanctity.",
+      "State funerals and commemorative apparatus form a codified workflow from death to annual memorialization.",
+      "Only chosen (military) deaths are included in national commemoration; ordinary civilian deaths are excluded.",
+      "Fallen soldiers’ bodies are symbolically transformed into mythic guardians of the nation."
+    ],
+    "key_quantitative_data": []
+  }
+}

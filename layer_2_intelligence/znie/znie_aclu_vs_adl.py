@@ -20,6 +20,11 @@ from typing import Dict, List, Optional
 import json
 from datetime import datetime
 
+from .znie_logging import get_logger
+from .znie_base import ZNIEModule, ZNIEResult
+
+_logger = get_logger("aclu_vs_adl")
+
 
 @dataclass
 class ACLUOrganization:
@@ -321,20 +326,21 @@ class COLDLexicalAnalysis:
     })
 
 
-class ZNIEACLUvsADL:
+class ZNIEACLUvsADL(ZNIEModule):
     """
-    Unified ACLU vs ADL Critique System
-    
+    Unified ACLU vs ADL Critique System v22.1
+
     Four major suppression domains:
     1. Campus Investigations (SJP/pro-Palestine groups)
     2. Anti-BDS Laws (38 states, ACLU legal challenges)
     3. IHRA Expansions (conflating Israel critique with antisemitism)
     4. Platform Censorship (Meta, TikTok, YouTube, X)
-    
-    Total: 1 comprehensive anti-suppression framework
     """
-    
-    def __init__(self):
+
+    module_id = "aclu_vs_adl"
+
+    def _init_module(self) -> None:
+        """Initialise all sub-components."""
         self.aclu = ACLUOrganization()
         self.timeline = ADLCritiqueTimeline()
         self.campus_investigations = CampusInvestigationsCritique()
@@ -342,13 +348,20 @@ class ZNIEACLUvsADL:
         self.ihra_expansion = IHRAExpansionCritique()
         self.platform_censorship = PlatformCensorshipCritique()
         self.cold_analysis = COLDLexicalAnalysis()
-        
-        print("✅ ZNIE ACLU vs ADL Critique System Initialized")
-        print(f"   - ACLU Founded: {self.aclu.founded}, Budget: ${self.aclu.annual_budget:,.0f}, Members: {self.aclu.members:,}")
-        print(f"   - Timeline Events: {len(self.timeline.events)}")
-        print(f"   - Campus Investigation Examples: {len(self.campus_investigations.examples)}")
-        print(f"   - Anti-BDS State Cases: {len(self.anti_bds_laws.state_cases)} (ACLU wins: {self.anti_bds_laws.aclu_wins})")
-        print(f"   - Platform Censorship Cases: {len(self.platform_censorship.platform_impacts)}")
+        self.logger.info(
+            f"ZNIEACLUvsADL initialised | "
+            f"ACLU founded {self.aclu.founded} | "
+            f"timeline events: {len(self.timeline.events)} | "
+            f"anti-BDS ACLU wins: {self.anti_bds_laws.aclu_wins}"
+        )
+
+    def analyze(self, text: str = "", **kwargs) -> ZNIEResult:
+        """Return the unified suppression analysis report as a ZNIEResult."""
+        try:
+            report = self.export_unified_report()
+            return self._make_result(data=report, confidence=0.998)
+        except Exception as exc:
+            return self._make_error(str(exc))
     
     def calculate_suppression_score(self) -> Dict[str, float]:
         """Calculate ADL suppression across all domains"""

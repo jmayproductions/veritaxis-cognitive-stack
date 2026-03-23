@@ -8,28 +8,28 @@ from typing import Dict, List, Any, Optional, Union
 from dataclasses import dataclass, field
 import json
 
-from ..core.base import PsychModel, PsychOutput, AnalysisDomain, RiskLevel
-from ..core.schemas import (
+from .core.base import PsychModel, PsychOutput, AnalysisDomain, RiskLevel
+from .core.schemas import (
     BiasMatch, EmotionState, BehaviorPattern, IdentityMarker,
     RiskAssessment, NarrativeFrame, InfluenceVector
 )
-from ..core.metrics import PsychMetrics
+from .core.metrics import PsychMetrics
 
 # Import all analyzers
-from ..cognitive.biases import BiasDetector
-from ..cognitive.decision import DecisionAnalyzer
-from ..cognitive.reasoning import ReasoningAnalyzer
+from .cognitive.biases import BiasDetector
+from .cognitive.decision import DecisionAnalyzer
+from .cognitive.reasoning import ReasoningAnalyzer
 
-from ..behavioral.finance import FinancialBehaviorAnalyzer
-from ..behavioral.habits import HabitAnalyzer
-from ..behavioral.resilience import ResilienceAnalyzer
+from .behavioral.finance import FinancialBehaviorAnalyzer
+from .behavioral.habits import HabitAnalyzer
+from .behavioral.resilience import ResilienceAnalyzer
 
-from ..identity.narrative import NarrativeAnalyzer
-from ..identity.polarization import PolarizationAnalyzer
-from ..identity.mega_identity import MegaIdentityEngine
+from .identity.narrative import NarrativeAnalyzer
+from .identity.polarization import PolarizationAnalyzer
+from .identity.mega_identity import MegaIdentityEngine
 
-from ..emotional.emotion_detection import EmotionAnalyzer
-from ..social.influence import SocialInfluenceAnalyzer
+from .emotional.emotion_detection import EmotionAnalyzer
+from .social.influence import SocialInfluenceAnalyzer
 
 
 @dataclass

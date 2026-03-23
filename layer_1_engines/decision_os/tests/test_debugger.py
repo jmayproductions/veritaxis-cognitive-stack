@@ -505,22 +505,20 @@ class TestStateHashComputer(unittest.TestCase):
                 event_type=TimelineEventType.DECISION_START,
                 timestamp="2024-01-01T00:00:00Z",
                 sequence_number=1,
-                entity_id="dec-1",
-                entity_type="DECISION",
+                description="Decision started",
             ),
             TimelineEvent(
                 event_id="e2",
                 event_type=TimelineEventType.CONFLICT_DETECTED,
                 timestamp="2024-01-01T00:00:01Z",
                 sequence_number=2,
-                entity_id="conflict-1",
-                entity_type="CONFLICT",
+                description="Conflict detected",
             ),
         ]
-        
+
         computer = StateHashComputer()
         hashes = computer.compute_chain(events)
-        
+
         self.assertEqual(len(hashes), 2)
         self.assertNotEqual(hashes[0], hashes[1])
         self.assertEqual(len(hashes[0]), 64)  # SHA-256 hex
@@ -539,15 +537,14 @@ class TestStateHashComputer(unittest.TestCase):
                 event_type=TimelineEventType.DECISION_START,
                 timestamp="2024-01-01T00:00:00Z",
                 sequence_number=1,
-                entity_id="dec-1",
-                entity_type="DECISION",
+                description="Decision started",
             ),
         ]
-        
+
         computer = StateHashComputer()
         hashes1 = computer.compute_chain(events)
         hashes2 = computer.compute_chain(events)
-        
+
         self.assertEqual(hashes1, hashes2)
     
     def test_verify_chain(self):
@@ -564,14 +561,13 @@ class TestStateHashComputer(unittest.TestCase):
                 event_type=TimelineEventType.DECISION_START,
                 timestamp="2024-01-01T00:00:00Z",
                 sequence_number=1,
-                entity_id="dec-1",
-                entity_type="DECISION",
+                description="Decision started",
             ),
         ]
-        
+
         computer = StateHashComputer()
         hashes = computer.compute_chain(events)
-        
+
         is_valid, mismatches = computer.verify_chain(events, hashes)
         self.assertTrue(is_valid)
         self.assertEqual(len(mismatches), 0)
@@ -584,14 +580,15 @@ class TestTimelineBuilder(unittest.TestCase):
         """Test building timeline with no events."""
         from decisionos.debugger.graph_builder import MockAuditSource
         from decisionos.debugger.timeline_builder import TimelineBuilder
-        
+
         source = MockAuditSource()
         builder = TimelineBuilder(source)
-        
+
         timeline = builder.build("decision-1")
-        
+
         self.assertEqual(timeline.decision_id, "decision-1")
         self.assertEqual(len(timeline.events), 0)
+        # is_complete = True when event count < max_events (default 10000)
         self.assertTrue(timeline.is_complete)
     
     def test_build_timeline_with_events(self):
@@ -648,7 +645,7 @@ class TestReplaySessionBuilder(unittest.TestCase):
                 state_hash="def456",
             ),
         )
-        
+
         metadata = create_metadata(ViewType.DECISION_TIMELINE, ())
         timeline = DecisionTimelineView(
             metadata=metadata,
@@ -844,31 +841,36 @@ class TestReadOnlyEnforcement(unittest.TestCase):
     """Test that debugger is truly read-only."""
     
     def test_learning_suggestions_auto_apply_blocked(self):
-        """Test that learning suggestions always have auto_apply_blocked=True."""
+        """Test that LearningSuggestionView has auto_apply_blocked=True by default."""
         from decisionos.debugger.debugger_models import (
             LearningSuggestion,
-            OutcomeComparison,
+            LearningSuggestionView,
+            create_metadata,
+            ViewType,
         )
-        
+
         suggestion = LearningSuggestion(
             suggestion_id="sug-1",
             suggestion_type="WEIGHT_ADJUSTMENT",
-            target_entity_id="entity-1",
-            target_entity_type="RULE",
-            outcome_comparison=OutcomeComparison(
-                outcome_type="RESOLUTION",
-                expected_value="A",
-                observed_value="B",
-                deviation=0.5,
-                significance="HIGH",
-            ),
-            suggested_change="Increase weight",
+            description="Increase weight for entity-1",
+            target_entity="entity-1",
+            target_property="weight",
+            suggested_value=0.9,
             confidence=0.8,
         )
-        
+        metadata = create_metadata(ViewType.LEARNING_SUGGESTION, ())
+        view = LearningSuggestionView(
+            metadata=metadata,
+            decision_id="dec-1",
+            outcome_comparisons=(),
+            suggestions=(suggestion,),
+            total_suggestions=1,
+            safe_suggestions=1,
+            flagged_suggestions=0,
+            auto_apply_blocked=True,
+        )
         # Verify auto_apply_blocked is True by default
-        self.assertTrue(suggestion.auto_apply_blocked)
-        self.assertTrue(suggestion.requires_human_review)
+        self.assertTrue(view.auto_apply_blocked)
     
     def test_audit_source_interface_read_only(self):
         """Test that AuditSource has no write methods."""
@@ -888,8 +890,8 @@ class TestReadOnlyEnforcement(unittest.TestCase):
         """Test that DebuggerAPI has no mutation methods."""
         from decisionos.debugger import DebuggerAPI
         
-        # List of forbidden method prefixes
-        forbidden_prefixes = ["set_", "update_", "delete_", "create_", "modify_", "apply_", "fix_"]
+        # List of forbidden method prefixes (create_replay_session is read-only — building a view)
+        forbidden_prefixes = ["set_", "update_", "delete_", "modify_", "apply_", "fix_"]
         
         methods = [m for m in dir(DebuggerAPI) if not m.startswith("_")]
         

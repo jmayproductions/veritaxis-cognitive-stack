@@ -1,6 +1,6 @@
 # Veritaxis Agent Swarm — Deployment Manifest
 # Generated: 2026-03-17 | Updated: 2026-03-18 | Schema: AGENT_SCHEMA v1.0.0
-# Total Agents: 155 unique | Layers: 28 | Formats: 3 | MaySkull Gap Modules: 5 (Phase 2 COMPLETE)
+# Total Agents: 192 unique | Layers: 29 | Formats: 3 | MaySkull Gap Modules: 5 (Phase 2 COMPLETE)
 
 
 ---
@@ -9,7 +9,7 @@
 
 | Metric | Count |
 |--------|-------|
-| Total agent specifications | 155 |
+| Total agent specifications | 182 |
 | Infrastructure (root-level) | 9 |
 | Psychology layer | 8 |
 | Reasoning layer (thinking) | 22 |
@@ -27,6 +27,7 @@
 | Geopolitics layer | 3 |
 | OSINT layer | 2 |
 | Content layer | 1 |
+| **Journalism output layer** | **35** |
 | Persona layer | 2 |
 | **Memory + Learning layer** | **4** |
 | **Execution layer** | **3** |
@@ -202,7 +203,8 @@
 |----|------|------|----------|---------|
 | `agent_registry` | AgentRegistry | agent | critical | startup |
 | `planner_agent` | PlannerAgent | orchestrator | critical | always |
-| `capability_router` | CapabilityRouter | agent | critical | pipeline_stage |
+| `capability_router_agent` | CapabilityRouterAgent | orchestrator | critical | pipeline_stage |
+| `state_manager_agent` | StateManagerAgent | orchestrator | critical | pre_and_post_execution |
 | `belief_state_manager` | BeliefStateManager | agent | critical | pipeline_stage |
 | `confidence_calibration` | ConfidenceCalibrationAgent | agent | high | pipeline_stage |
 | `contradiction_resolver` | ContradictionResolver | agent | high | pipeline_stage |
@@ -325,6 +327,7 @@
 | `api_gateway_agent` | APIGatewayAgent | agent | high |
 | `event_bus_agent` | EventBusAgent | agent | high |
 | `plugin_broker_agent` | PluginBrokerAgent | agent | normal |
+| `adaptive_swarm_controller` | AdaptiveSwarmController | orchestrator | critical |
 
 ### Orchestrator Tier
 
@@ -383,6 +386,91 @@
 | ID | Name | Priority |
 |----|------|----------|
 | `content_generator_agent` | ContentGeneratorAgent | low |
+
+### Journalism Output Layer (35 agents)
+
+#### Orchestration & Routing
+
+| ID | Name | Type | Priority |
+|----|------|------|----------|
+| `narrative_orchestrator_agent` | NarrativeOrchestratorAgent | orchestrator | critical |
+| `distribution_strategy_agent` | DistributionStrategyAgent | agent | high |
+| `priority_scheduler_agent` | PrioritySchedulerAgent | agent | critical |
+| `account_orchestrator_agent` | AccountOrchestratorAgent | orchestrator | critical |
+| `cross_platform_orchestrator_agent` | CrossPlatformOrchestratorAgent | orchestrator | high |
+
+#### Content Generation
+
+| ID | Name | Format | Priority |
+|----|------|--------|----------|
+| `tweet_thread_agent` | TweetThreadAgent | X/Twitter threads | high |
+| `longform_expose_agent` | LongformExposeAgent | Investigative articles | high |
+| `social_post_agent` | SocialPostAgent | IG/LinkedIn/TikTok | normal |
+| `carousel_prompt_agent` | CarouselPromptAgent | Image carousels | normal |
+| `infographic_agent` | InfographicAgent | Data visualizations | normal |
+| `video_script_agent` | VideoScriptAgent | Video scripts | normal |
+| `headline_variation_agent` | HeadlineVariationAgent | A/B headlines | normal |
+
+#### Scoring & Signal
+
+| ID | Name | Layer | Priority |
+|----|------|-------|----------|
+| `signal_weighting_agent` | SignalWeightingAgent | scoring | critical |
+| `feedback_loop_agent` | FeedbackLoopAgent | scoring | high |
+
+#### Defense & Adaptation
+
+| ID | Name | Layer | Priority |
+|----|------|-------|----------|
+| `counter_narrative_agent` | CounterNarrativeAgent | reasoning | high |
+| `persona_targeting_agent` | PersonaTargetingAgent | content | high |
+
+#### Validation
+
+| ID | Name | Layer | Priority |
+|----|------|-------|----------|
+| `credibility_guard_agent` | CredibilityGuardAgent | validation | critical |
+| `narrative_style_agent` | NarrativeStyleAgent | content | normal |
+
+#### Real-Time Interaction
+
+| ID | Name | Layer | Priority |
+|----|------|-------|----------|
+| `engagement_decision_agent` | EngagementDecisionAgent | reasoning | critical |
+| `opponent_model_agent` | OpponentModelAgent | reasoning | high |
+| `thread_memory_agent` | ThreadMemoryAgent | memory | high |
+| `conversation_agent` | ConversationAgent | content | high |
+
+#### Governance & Safety
+
+| ID | Name | Layer | Priority |
+|----|------|-------|----------|
+| `publish_gatekeeper_agent` | PublishGatekeeperAgent | validation | critical |
+
+#### Memory
+
+| ID | Name | Layer | Priority |
+|----|------|-------|----------|
+| `user_memory_agent` | UserMemoryAgent | memory | high |
+| `memory_compaction_agent` | MemoryCompactionAgent | memory | high |
+
+#### Strategy & Awareness
+
+| ID | Name | Layer | Priority |
+|----|------|-------|----------|
+| `campaign_strategy_agent` | CampaignStrategyAgent | content | critical |
+| `trend_detection_agent` | TrendDetectionAgent | osint | high |
+| `engagement_tactics_agent` | EngagementTacticsAgent | reasoning | high |
+
+#### Infrastructure
+
+| ID | Name | Layer | Priority |
+|----|------|-------|----------|
+| `model_router_agent` | ModelRouterAgent | meta | critical |
+| `observability_agent` | ObservabilityAgent | system_health | normal |
+| `simulation_agent` | SimulationAgent | simulation | normal |
+| `battle_simulation_agent` | BattleSimulationAgent | simulation | high |
+| `world_state_agent` | WorldStateAgent | memory | critical |
 
 ### Persona Layer
 

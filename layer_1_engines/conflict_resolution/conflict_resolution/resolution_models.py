@@ -441,10 +441,10 @@ class ResolutionDecision:
     execution_authorized: bool
     authorization_reason: str
     audit_trail_hash: str  # Hash linking to audit trail
-    decision_timestamp: datetime = field(default_factory=datetime.utcnow)
-    
+
     # Input References (for replay)
     conflict_ids: List[str]
+    decision_timestamp: datetime = field(default_factory=datetime.utcnow)
     weight_breakdown_hash: Optional[str] = None
     deadlock_classification_hash: Optional[str] = None
     escalation_decision_hash: Optional[str] = None

@@ -1,0 +1,28 @@
+{
+  "agent_name": "ExtractedCodeBlockExecutor",
+  "domain": "execution",
+  "confidence": 0.97,
+  "inputs": [
+    "input"
+  ],
+  "output_type": "unknown_execution_result",
+  "rules": [
+    "Apply extracted logic"
+  ],
+  "source_entities": [
+    "29f15586",
+    "3c766487",
+    "11913ebb",
+    "9b7a9680",
+    "cd974127",
+    "f8dce47f",
+    "1e3fcfa8"
+  ],
+  "description": "Auto-synthesized code_block agent (domain: execution, confidence: 0.97)",
+  "fail_safes": [
+    "low_confidence_guard",
+    "input_validation",
+    "conflict_escalation"
+  ],
+  "log_destination": "agent_logs/extractedcodeblockexecutor.log"
+}

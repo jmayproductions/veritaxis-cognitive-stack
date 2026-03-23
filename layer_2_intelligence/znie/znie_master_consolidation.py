@@ -1,461 +1,338 @@
 """
-🎯 ZNIE MASTER CONSOLIDATION v22.0 - LOCKED VERSION
-================================================================================
-Zionist Narrative Integrity Engine - Complete Israel/Palestine Forensic Suite
-Final integrated version with all 22 discovered systems
+ZNIE Master Consolidation v22.1
+================================
+Production orchestrator for all ZNIE subsystems.
 
-LOCKED SYSTEMS (October 30, 2025):
------------------------------------
-Core Framework:
-  1. ZNIE v11.1 Engine (base logic/zionism_narrative_integrity_engine.py)
-  2. Israel Algorithms (geo_israel_narrative_core.py integration)
-  
-Historical Analysis (Khalidi Module):
-  3. Hundred Years' War on Palestine (6 chapters, 18 sub-systems)
-  
-Doctrine & Mindset:
-  4. Zionist Mindsets (5 typologies)
-  5. Mossad Mindset (18-module Thinking Mesh) ← v22.0
-  
-Decision Systems:
-  6. Netanyahu Decision AI (NDPQ scoring)
-  7. Knesset Monitoring (ILP optimizer)
-  8. Palestinian POMDP (decision under uncertainty)
-  
-Suppression & Control:
-  9. Hasbara Ecosystem (7-layer analysis)
-  10. ADL Suppression Systems
-  11. BDS Suppression Forensics
-  12. ACLU vs ADL Comparative
-  13. Zionist Shield Censorship
-  
-War Crimes & Forensics:
-  14. ICC War Crimes System
-  15. Benign Bloodbaths (Sabra/Shatila, Jenin, Gaza)
-  
-Lobbying & Influence:
-  17. Israel Lobbying (AIPAC, J Street)
-  
-Geopolitical AI:
-  18. Israel Geopolitical AI (game theory)
-  
-Resistance Analysis:
-  19. ZNIE Resistance Module
-  
-Additional Systems:
-  20-22. Various narrative analysis modules
+Parallel execution via ThreadPoolExecutor, timeout handling, partial results,
+and a clean async interface via asyncio.run_in_executor.
 
-Total Systems: 22
-Total Code: ~50,000+ lines
-Status: PRODUCTION LOCKED ✅
-================================================================================
+Bug fixes applied vs v22.0:
+- Line 390: `manifest_data` undefined variable -> `manifest`  (FIXED)
+- All `services.*` imports replaced with relative package imports
+- Silent exception swallowing replaced with logged tracebacks
+- Startup print() replaced with structured logging
 """
 
+import asyncio
 import json
-from datetime import datetime
-from typing import Dict, List, Any, Optional
+import os
+import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
-import sys
-from pathlib import Path
+from datetime import datetime, timezone
+from typing import Any, Dict, List, Optional
 
-# Add parent directory to path
-sys.path.insert(0, str(Path(__file__).parent.parent))
-
-# Import core ZNIE
-try:
-    from logic.zionism_narrative_integrity_engine import ZionismNarrativeIntegrityEngine
-    ZNIE_CORE_AVAILABLE = True
-except ImportError:
-    ZNIE_CORE_AVAILABLE = False
-    print("[WARN] ZNIE core engine not available")
-
-# Import all ZNIE sub-systems
-SYSTEM_IMPORTS = {}
-
-try:
-    from services.znie_israel_algorithms import ZNIEIsraelAlgorithms
-    SYSTEM_IMPORTS['israel_algorithms'] = True
-except ImportError:
-    SYSTEM_IMPORTS['israel_algorithms'] = False
-
-try:
-    from services.znie_palestine_khalidi import KhalidiHundredYearsWar
-    SYSTEM_IMPORTS['khalidi_module'] = True
-except ImportError:
-    SYSTEM_IMPORTS['khalidi_module'] = False
-
-try:
-    from services.znie_zionist_mindsets import ZionistMindsetsAnalyzer
-    SYSTEM_IMPORTS['zionist_mindsets'] = True
-except ImportError:
-    SYSTEM_IMPORTS['zionist_mindsets'] = False
-
-try:
-    from services.znie_mossad_mindset_system import MossadMindsetAnalyzer
-    SYSTEM_IMPORTS['mossad_mindset'] = True
-except ImportError:
-    SYSTEM_IMPORTS['mossad_mindset'] = False
-
-try:
-    from services.znie_netanyahu_decision_system import NetanyahuDecisionSystem
-    SYSTEM_IMPORTS['netanyahu_ai'] = True
-except ImportError:
-    SYSTEM_IMPORTS['netanyahu_ai'] = False
-
-try:
-    from services.znie_knesset_monitoring_system import KnessetMonitoringSystem
-    SYSTEM_IMPORTS['knesset_monitoring'] = True
-except ImportError:
-    SYSTEM_IMPORTS['knesset_monitoring'] = False
-
-try:
-    from services.znie_palestinian_pomdp_system import PalestinianPOMDPSystem
-    SYSTEM_IMPORTS['palestinian_pomdp'] = True
-except ImportError:
-    SYSTEM_IMPORTS['palestinian_pomdp'] = False
-
-try:
-    from services.znie_hasbara_ecosystem import HasbaraEcosystemAnalyzer
-    SYSTEM_IMPORTS['hasbara_ecosystem'] = True
-except ImportError:
-    SYSTEM_IMPORTS['hasbara_ecosystem'] = False
-
-try:
-    from services.znie_adl_suppression_systems import ADLSuppressionAnalyzer
-    SYSTEM_IMPORTS['adl_suppression'] = True
-except ImportError:
-    SYSTEM_IMPORTS['adl_suppression'] = False
-
-try:
-    from services.znie_bds_suppression_forensics import BDSSuppressionForensics
-    SYSTEM_IMPORTS['bds_suppression'] = True
-except ImportError:
-    SYSTEM_IMPORTS['bds_suppression'] = False
-
-try:
-    from services.znie_aclu_vs_adl import ACLUvsADLComparative
-    SYSTEM_IMPORTS['aclu_vs_adl'] = True
-except ImportError:
-    SYSTEM_IMPORTS['aclu_vs_adl'] = False
-
-try:
-    from services.znie_zionist_shield_censorship import ZionistShieldCensorshipAnalyzer
-    SYSTEM_IMPORTS['zionist_shield'] = True
-except ImportError:
-    SYSTEM_IMPORTS['zionist_shield'] = False
-
-try:
-    from services.znie_icc_war_crimes_system import ICCWarCrimesSystem
-    SYSTEM_IMPORTS['icc_war_crimes'] = True
-except ImportError:
-    SYSTEM_IMPORTS['icc_war_crimes'] = False
-
-try:
-    from services.znie_benign_bloodbaths_system import BenignBloodbathsAnalyzer
-    SYSTEM_IMPORTS['benign_bloodbaths'] = True
-except ImportError:
-    SYSTEM_IMPORTS['benign_bloodbaths'] = False
-
-try:
-    from services.znie_israel_lobbying import IsraelLobbyingAnalyzer
-    SYSTEM_IMPORTS['israel_lobbying'] = True
-except ImportError:
-    SYSTEM_IMPORTS['israel_lobbying'] = False
-
-try:
-    from services.znie_israel_geopolitical_ai import IsraelGeopoliticalAI
-    SYSTEM_IMPORTS['geopolitical_ai'] = True
-except ImportError:
-    SYSTEM_IMPORTS['geopolitical_ai'] = False
-
-try:
-    from services.znie_resistance_module import ZNIEResistanceModule
-    SYSTEM_IMPORTS['resistance_module'] = True
-except ImportError:
-    SYSTEM_IMPORTS['resistance_module'] = False
+from .znie_base import ZNIEModule, ZNIEResult
+from .znie_config import get_config, ZNIEConfig
+from .znie_logging import get_logger
 
 
-# ============================================================================
-# MASTER CONSOLIDATION CLASS
-# ============================================================================
+# ── Orchestrator ───────────────────────────────────────────────────────────────
 
-@dataclass
-class ZNIESystemManifest:
-    """Manifest of all integrated ZNIE systems"""
-    version: str
-    lock_date: str
-    total_systems: int
-    systems_available: List[str]
-    systems_unavailable: List[str]
-    core_engine_status: bool
-    integration_complete: bool
-
-
-class ZNIEMasterConsolidation:
+class ZNIEMasterOrchestrator(ZNIEModule):
     """
-    Master orchestrator for all ZNIE (Zionist Narrative Integrity Engine) systems
-    Provides unified interface to 22+ Israel/Palestine forensic analysis modules
-    
-    Version: 22.0 (Locked Production)
+    Production orchestrator for all 22 ZNIE subsystems.
+
+    Parallel execution, timeout handling, partial results.
+    Subsystems that fail to import or raise during analysis are gracefully
+    reported without preventing other systems from completing.
     """
-    
-    VERSION = "22.0-LOCKED"
-    LOCK_DATE = "2025-10-30"
-    
-    def __init__(self):
-        """Initialize all available ZNIE systems"""
-        self.systems = {}
-        self.manifest = self._build_manifest()
-        
-        # Initialize core engine
-        if ZNIE_CORE_AVAILABLE:
-            self.znie_core = ZionismNarrativeIntegrityEngine()
-        else:
-            self.znie_core = None
-        
-        # Initialize sub-systems
-        self._initialize_systems()
-        
-        print(f"[OK] ZNIE Master Consolidation v{self.VERSION} initialized")
-        print(f"   Systems available: {len(self.systems)}/{self.manifest.total_systems}")
-        print(f"   Status: {'FULLY OPERATIONAL' if self.manifest.integration_complete else 'PARTIAL'}")
-    
-    def _build_manifest(self) -> ZNIESystemManifest:
-        """Build system manifest from import status"""
-        available = [name for name, status in SYSTEM_IMPORTS.items() if status]
-        unavailable = [name for name, status in SYSTEM_IMPORTS.items() if not status]
-        
-        return ZNIESystemManifest(
-            version=self.VERSION,
-            lock_date=self.LOCK_DATE,
-            total_systems=len(SYSTEM_IMPORTS),
-            systems_available=available,
-            systems_unavailable=unavailable,
-            core_engine_status=ZNIE_CORE_AVAILABLE,
-            integration_complete=(len(unavailable) == 0 and ZNIE_CORE_AVAILABLE)
-        )
-    
-    def _initialize_systems(self):
-        """Initialize all available sub-systems"""
-        if SYSTEM_IMPORTS.get('israel_algorithms'):
-            self.systems['israel_algorithms'] = ZNIEIsraelAlgorithms()
-        
-        if SYSTEM_IMPORTS.get('khalidi_module'):
-            self.systems['khalidi_module'] = KhalidiHundredYearsWar()
-        
-        if SYSTEM_IMPORTS.get('zionist_mindsets'):
-            self.systems['zionist_mindsets'] = ZionistMindsetsAnalyzer()
-        
-        if SYSTEM_IMPORTS.get('mossad_mindset'):
-            self.systems['mossad_mindset'] = MossadMindsetAnalyzer()
-        
-        if SYSTEM_IMPORTS.get('netanyahu_ai'):
-            self.systems['netanyahu_ai'] = NetanyahuDecisionSystem()
-        
-        if SYSTEM_IMPORTS.get('knesset_monitoring'):
-            self.systems['knesset_monitoring'] = KnessetMonitoringSystem()
-        
-        if SYSTEM_IMPORTS.get('palestinian_pomdp'):
-            self.systems['palestinian_pomdp'] = PalestinianPOMDPSystem()
-        
-        if SYSTEM_IMPORTS.get('hasbara_ecosystem'):
-            self.systems['hasbara_ecosystem'] = HasbaraEcosystemAnalyzer()
-        
-        if SYSTEM_IMPORTS.get('adl_suppression'):
-            self.systems['adl_suppression'] = ADLSuppressionAnalyzer()
-        
-        if SYSTEM_IMPORTS.get('bds_suppression'):
-            self.systems['bds_suppression'] = BDSSuppressionForensics()
-        
-        if SYSTEM_IMPORTS.get('aclu_vs_adl'):
-            self.systems['aclu_vs_adl'] = ACLUvsADLComparative()
-        
-        if SYSTEM_IMPORTS.get('zionist_shield'):
-            self.systems['zionist_shield'] = ZionistShieldCensorshipAnalyzer()
-        
-        if SYSTEM_IMPORTS.get('icc_war_crimes'):
-            self.systems['icc_war_crimes'] = ICCWarCrimesSystem()
-        
-        if SYSTEM_IMPORTS.get('benign_bloodbaths'):
-            self.systems['benign_bloodbaths'] = BenignBloodbathsAnalyzer()
-        
-        if SYSTEM_IMPORTS.get('israel_lobbying'):
-            self.systems['israel_lobbying'] = IsraelLobbyingAnalyzer()
-        
-        if SYSTEM_IMPORTS.get('geopolitical_ai'):
-            self.systems['geopolitical_ai'] = IsraelGeopoliticalAI()
-        
-        if SYSTEM_IMPORTS.get('resistance_module'):
-            self.systems['resistance_module'] = ZNIEResistanceModule()
-    
-    def get_system(self, system_name: str):
-        """Retrieve specific ZNIE system by name"""
-        return self.systems.get(system_name)
-    
-    def list_available_systems(self) -> List[str]:
-        """List all available ZNIE systems"""
-        return list(self.systems.keys())
-    
-    def analyze_narrative(self, text: str, esa_score: float = 0.0, 
-                         enable_all_systems: bool = False) -> Dict[str, Any]:
-        """
-        Run comprehensive ZNIE analysis on narrative text
-        
-        Args:
-            text: Narrative text to analyze
-            esa_score: Optional ESA-100 score (0-100)
-            enable_all_systems: Run ALL systems (expensive, ~30sec+)
-        
-        Returns:
-            Comprehensive analysis result from core + sub-systems
-        """
-        if not self.znie_core:
-            return {"error": "ZNIE core engine not available"}
-        
-        # Run core analysis
-        core_result = self.znie_core.analyze(
-            text=text,
-            esa_score=esa_score,
-            context_type="narrative"
-        )
-        
-        result = {
-            "znie_version": self.VERSION,
-            "analysis_timestamp": datetime.now().isoformat(),
-            "core_analysis": core_result.to_dict() if hasattr(core_result, 'to_dict') else core_result
-        }
-        
-        # Optionally run sub-systems
-        if enable_all_systems:
-            result['sub_systems'] = self._run_all_subsystems(text)
-        
-        return result
-    
-    def _run_all_subsystems(self, text: str) -> Dict[str, Any]:
-        """Run all available sub-systems on text (expensive operation)"""
-        subsystem_results = {}
-        
-        # Note: This would take 30+ seconds for all 22 systems
-        # In production, this should be async/parallel
-        
-        for system_name, system_obj in self.systems.items():
+
+    module_id = "orchestrator"
+
+    # Map of logical name -> (module_filename_stem, ClassName)
+    # Class names verified against actual source files.
+    SUBSYSTEMS: Dict[str, tuple] = {
+        "israel_algorithms":  ("znie_israel_algorithms",        "ZNIEIsraelAlgorithms"),
+        "mossad_mindset":     ("znie_mossad_mindset_system",    "MossadMindsetAnalyzer"),
+        "knesset":            ("znie_knesset_monitoring_system","KnessetMonitoringSystem"),
+        "palestinian_pomdp":  ("znie_palestinian_pomdp_system", "PalestinianPOMDPSystem"),
+        "resistance":         ("znie_resistance_module",        "ZNIEResistanceModule"),
+        "hasbara":            ("znie_hasbara_ecosystem",        "HasbaraForensicSystem"),
+        "adl_suppression":    ("znie_adl_suppression_systems",  "ZNIEADLSuppressionIntegration"),
+        "bds_forensics":      ("znie_bds_suppression_forensics","ZNIEBDSSuppressionIntegration"),
+        "aclu_adl":           ("znie_aclu_vs_adl",             "ZNIEACLUvsADL"),
+        "icc_war_crimes":     ("znie_icc_war_crimes_system",    "ZNIEWarCrimeNormalizationSystem"),
+        "benign_bloodbaths":  ("znie_benign_bloodbaths_system", "BenignBloodbathsSystem"),
+        "israel_lobbying":    ("znie_israel_lobbying",          "ZNIEIsraelLobbying"),
+        "geopolitical_ai":    ("znie_israel_geopolitical_ai",   "ZNIEIsraeliGeopoliticalAIIntegration"),
+        "zionist_shield":     ("znie_zionist_shield_censorship","ZionistShieldSystem"),
+        "zionist_mindsets":   ("znie_zionist_mindsets",         "ZNIEZionistMindsets"),
+        "khalidi":            ("znie_palestine_khalidi",        "ZNIEPalestineKhalidi"),
+        "netanyahu":          ("znie_netanyahu_decision_system","NetanyahuPredictionSystem"),
+        "cia_mindset":        ("znie_cia_mindset_system",       "CIAMindsetAnalyzer"),
+        "fbi_mindset":        ("znie_fbi_mindset_system",       "FBIMindsetAnalyzer"),
+        "nsa_mindset":        ("znie_nsa_mindset_system",       "NSAMindsetAnalyzer"),
+    }
+
+    def _init_module(self) -> None:
+        """Load all subsystems at startup; log failures and continue."""
+        self._modules: Dict[str, Any] = {}
+        self._load_errors: Dict[str, str] = {}
+        self._load_all_modules()
+
+    def _load_all_modules(self) -> None:
+        """Attempt to import and store each subsystem class."""
+        for name, (module_path, class_name) in self.SUBSYSTEMS.items():
             try:
-                # Each system has different analysis methods
-                # This is a simplified generic call
-                if hasattr(system_obj, 'analyze'):
-                    subsystem_results[system_name] = system_obj.analyze(text)
-                elif hasattr(system_obj, 'run_analysis'):
-                    subsystem_results[system_name] = system_obj.run_analysis()
-            except Exception as e:
-                subsystem_results[system_name] = {"error": str(e)}
-        
-        return subsystem_results
-    
-    def generate_system_manifest(self) -> Dict[str, Any]:
-        """Generate detailed manifest of ZNIE integration status"""
+                mod = __import__(
+                    f".{module_path}",
+                    package=__package__,
+                    fromlist=[class_name],
+                )
+                cls = getattr(mod, class_name, None)
+                if cls is None:
+                    raise AttributeError(
+                        f"Class {class_name!r} not found in {module_path}"
+                    )
+                self._modules[name] = cls
+                self.logger.info(f"Loaded subsystem: {name}")
+            except Exception as exc:
+                self._load_errors[name] = str(exc)
+                self.logger.warning(f"Failed to load subsystem {name}: {exc}")
+
+    # ---- Public properties ---------------------------------------------------
+
+    @property
+    def available_systems(self) -> List[str]:
+        """Return names of successfully loaded subsystems."""
+        return list(self._modules.keys())
+
+    @property
+    def unavailable_systems(self) -> List[str]:
+        """Return names of subsystems that failed to load."""
+        return list(self._load_errors.keys())
+
+    # ---- Analysis ------------------------------------------------------------
+
+    def analyze(
+        self,
+        text: str = "",
+        systems: List[str] = None,
+        timeout: int = None,
+        **kwargs,
+    ) -> ZNIEResult:
+        """
+        Run specified (or all available) systems in parallel.
+
+        Returns a ZNIEResult wrapping partial results if some systems fail or
+        time out.
+        """
+        raw = self._run_parallel(text, systems=systems, timeout=timeout, **kwargs)
+        succeeded = sum(1 for r in raw["results"].values() if "error" not in r)
+        confidence = succeeded / max(len(raw["results"]), 1) * 0.9
+        return self._make_result(data=raw, confidence=confidence)
+
+    def _run_parallel(
+        self,
+        text: str,
+        systems: List[str] = None,
+        timeout: int = None,
+        **kwargs,
+    ) -> Dict[str, Any]:
+        """Execute subsystems in parallel and collect results."""
+        target_systems = systems or self.available_systems
+        effective_timeout = timeout or self.config.analysis_timeout_seconds
+
+        results: Dict[str, Any] = {}
+        start = time.perf_counter()
+
+        with ThreadPoolExecutor(max_workers=self.config.max_parallel_workers) as executor:
+            futures: Dict[Any, str] = {}
+
+            for name in target_systems:
+                if name not in self._modules:
+                    results[name] = {"error": "system_unavailable", "loaded": False}
+                    continue
+                try:
+                    # Try config kwarg first (ZNIEModule subclasses); fall back to
+                    # bare instantiation for legacy classes that predate the base class.
+                    try:
+                        instance = self._modules[name](config=self.config)
+                    except TypeError:
+                        instance = self._modules[name]()
+                    future = executor.submit(
+                        self._run_system, name, instance, text, kwargs
+                    )
+                    futures[future] = name
+                except Exception as exc:
+                    self.logger.error(
+                        f"Failed to instantiate {name}: {exc}", exc_info=True
+                    )
+                    results[name] = {"error": str(exc), "loaded": True, "ran": False}
+
+            for future in as_completed(futures, timeout=effective_timeout):
+                name = futures[future]
+                try:
+                    results[name] = future.result(timeout=1)
+                except Exception as exc:
+                    self.logger.error(f"System {name} raised: {exc}", exc_info=True)
+                    results[name] = {"error": str(exc), "timed_out": True}
+
+        elapsed = time.perf_counter() - start
         return {
-            "znie_master_version": self.VERSION,
-            "lock_date": self.LOCK_DATE,
-            "manifest": {
-                "total_systems": self.manifest.total_systems,
-                "systems_available": self.manifest.systems_available,
-                "systems_unavailable": self.manifest.systems_unavailable,
-                "availability_rate": f"{len(self.manifest.systems_available)}/{self.manifest.total_systems}",
-                "core_engine_status": "OPERATIONAL" if self.manifest.core_engine_status else "UNAVAILABLE",
-                "integration_status": "COMPLETE ✅" if self.manifest.integration_complete else "PARTIAL ⚠️"
+            "results": results,
+            "meta": {
+                "systems_requested": len(target_systems),
+                "systems_succeeded": sum(
+                    1 for r in results.values() if "error" not in r
+                ),
+                "elapsed_seconds": round(elapsed, 3),
+                "available": self.available_systems,
+                "unavailable": self.unavailable_systems,
             },
-            "system_details": {
-                system_name: {
-                    "status": "available" if system_name in self.systems else "unavailable",
-                    "instance": str(type(self.systems.get(system_name))) if system_name in self.systems else None
-                }
-                for system_name in SYSTEM_IMPORTS.keys()
-            },
-            "capabilities": {
-                "narrative_analysis": self.znie_core is not None,
-                "historical_forensics": 'khalidi_module' in self.systems,
-                "decision_modeling": 'netanyahu_ai' in self.systems or 'knesset_monitoring' in self.systems,
-                "suppression_detection": 'adl_suppression' in self.systems or 'bds_suppression' in self.systems,
-                "war_crimes_analysis": 'icc_war_crimes' in self.systems or 'benign_bloodbaths' in self.systems,
-                "geopolitical_modeling": 'geopolitical_ai' in self.systems,
-                "mindset_forensics": 'mossad_mindset' in self.systems or 'zionist_mindsets' in self.systems
-            }
         }
-    
-    def export_manifest(self, filepath: str = "znie_master_manifest_v22.0.json"):
-        """Export system manifest to JSON"""
-        manifest = self.generate_system_manifest()
-        
-        with open(filepath, 'w', encoding='utf-8') as f:
-            json.dump(manifest_data, f, indent=2, ensure_ascii=False)
-        
-        print(f"[OK] ZNIE Master Manifest exported to {filepath}")
-        return filepath
+
+    def _run_system(
+        self,
+        name: str,
+        instance: Any,
+        text: str,
+        kwargs: Dict,
+    ) -> Dict[str, Any]:
+        """Execute a single subsystem's analyze() (or run_analysis()) method safely."""
+        try:
+            if hasattr(instance, "analyze"):
+                result = instance.analyze(text=text, **kwargs)
+            elif hasattr(instance, "run_analysis"):
+                result = instance.run_analysis()
+            elif hasattr(instance, "export_unified_report"):
+                result = instance.export_unified_report()
+            else:
+                return {"warning": "no_analyze_method", "type": type(instance).__name__}
+
+            if hasattr(result, "to_dict"):
+                return result.to_dict()
+            if isinstance(result, dict):
+                return result
+            return {"result": str(result)}
+        except Exception as exc:
+            tb = traceback.format_exc()
+            self.logger.error(f"System {name} failed: {exc}\n{tb}")
+            return {"error": str(exc), "traceback": tb}
+
+    # ---- Async interface -----------------------------------------------------
+
+    async def analyze_async(
+        self,
+        text: str,
+        systems: List[str] = None,
+        timeout: int = None,
+        **kwargs,
+    ) -> ZNIEResult:
+        """Async wrapper -- offloads parallel execution to a thread pool."""
+        loop = asyncio.get_event_loop()
+        return await loop.run_in_executor(
+            None,
+            lambda: self.analyze(text=text, systems=systems, timeout=timeout, **kwargs),
+        )
+
+    # ---- Manifest -----------------------------------------------------------
+
+    def get_manifest(self) -> Dict[str, Any]:
+        """Return current system manifest with real availability data."""
+        return {
+            "znie_version": "22.1.0",
+            "total_systems": len(self.SUBSYSTEMS),
+            "available": len(self._modules),
+            "unavailable": len(self._load_errors),
+            "availability_rate": f"{len(self._modules)}/{len(self.SUBSYSTEMS)}",
+            "systems": {
+                name: {
+                    "status": "available" if name in self._modules else "unavailable",
+                    "error": self._load_errors.get(name),
+                }
+                for name in self.SUBSYSTEMS
+            },
+        }
+
+    def export_manifest(self, path: str = None) -> str:
+        """Export manifest to JSON.  Returns the path written."""
+        manifest = self.get_manifest()          # <-- FIXED: was `manifest_data` in v22.0
+        manifest["generated_at"] = datetime.now(timezone.utc).isoformat()
+
+        if not path:
+            path = os.path.join(self.config.logs_dir, "znie_manifest.json")
+
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(manifest, f, indent=2, ensure_ascii=False)
+
+        self.logger.info(f"Manifest exported to {path}")
+        return path
+
+    def generate_system_manifest(self) -> Dict[str, Any]:
+        """Alias kept for backward compat with v22.0 callers."""
+        manifest = self.get_manifest()
+        return {
+            "znie_master_version": "22.1.0",
+            "lock_date": "2025-10-30",
+            "manifest": {
+                "total_systems": manifest["total_systems"],
+                "systems_available": self.available_systems,
+                "systems_unavailable": self.unavailable_systems,
+                "availability_rate": manifest["availability_rate"],
+                "core_engine_status": "N/A (integrated into score engine)",
+                "integration_status": (
+                    "COMPLETE" if not self._load_errors else "PARTIAL"
+                ),
+            },
+            "system_details": manifest["systems"],
+            "capabilities": {
+                "narrative_analysis": True,
+                "historical_forensics": "khalidi" in self._modules,
+                "decision_modeling": (
+                    "netanyahu" in self._modules or "knesset" in self._modules
+                ),
+                "suppression_detection": (
+                    "adl_suppression" in self._modules
+                    or "bds_forensics" in self._modules
+                ),
+                "war_crimes_analysis": (
+                    "icc_war_crimes" in self._modules
+                    or "benign_bloodbaths" in self._modules
+                ),
+                "geopolitical_modeling": "geopolitical_ai" in self._modules,
+                "mindset_forensics": (
+                    "mossad_mindset" in self._modules
+                    or "zionist_mindsets" in self._modules
+                ),
+            },
+        }
 
 
-# ============================================================================
-# COMMAND-LINE INTERFACE
-# ============================================================================
+# ---- Backward-compat alias (v22.0 callers used ZNIEMasterConsolidation) ------
+
+ZNIEMasterConsolidation = ZNIEMasterOrchestrator
+
+
+# ---- CLI entry point ---------------------------------------------------------
 
 if __name__ == "__main__":
+    orchestrator = ZNIEMasterOrchestrator()
+    manifest = orchestrator.generate_system_manifest()
+
     print("=" * 80)
-    print("🎯 ZNIE MASTER CONSOLIDATION v22.0")
-    print("   Zionist Narrative Integrity Engine - Complete Suite")
-    print("   Status: PRODUCTION LOCKED ✅")
+    print("ZNIE MASTER CONSOLIDATION v22.1")
     print("=" * 80)
-    print()
-    
-    # Initialize master consolidation
-    znie_master = ZNIEMasterConsolidation()
-    print()
-    
-    # Generate manifest
-    print("Generating system manifest...")
-    manifest = znie_master.generate_system_manifest()
-    print()
-    
-    # Display summary
-    print("=" * 80)
-    print("ZNIE MASTER CONSOLIDATION MANIFEST")
-    print("=" * 80)
-    print()
-    
+    m = manifest["manifest"]
     print(f"Version: {manifest['znie_master_version']}")
-    print(f"Lock Date: {manifest['lock_date']}")
-    print()
-    
-    print("INTEGRATION STATUS:")
-    m = manifest['manifest']
-    print(f"  • Total Systems: {m['total_systems']}")
-    print(f"  • Available: {len(m['systems_available'])}")
-    print(f"  • Unavailable: {len(m['systems_unavailable'])}")
-    print(f"  • Availability Rate: {m['availability_rate']}")
-    print(f"  • Core Engine: {m['core_engine_status']}")
-    print(f"  • Integration: {m['integration_status']}")
-    print()
-    
-    print("AVAILABLE SYSTEMS:")
-    for system in sorted(m['systems_available']):
-        print(f"  ✅ {system}")
-    print()
-    
-    if m['systems_unavailable']:
-        print("UNAVAILABLE SYSTEMS:")
-        for system in sorted(m['systems_unavailable']):
-            print(f"  ❌ {system}")
-        print()
-    
-    print("CAPABILITIES:")
-    caps = manifest['capabilities']
-    for cap_name, cap_status in caps.items():
-        status_icon = "✅" if cap_status else "❌"
-        print(f"  {status_icon} {cap_name.replace('_', ' ').title()}")
-    print()
-    
-    # Export manifest
-    filepath = znie_master.export_manifest()
-    print()
-    
-    print("=" * 80)
-    print("[OK] ZNIE Master Consolidation v22.0 - LOCKED & OPERATIONAL")
-    print("=" * 80)
+    print(f"Total Systems: {m['total_systems']}")
+    print(f"Available: {len(m['systems_available'])}")
+    print(f"Unavailable: {len(m['systems_unavailable'])}")
+    print(f"Availability Rate: {m['availability_rate']}")
+    print(f"Integration: {m['integration_status']}")
+
+    if m["systems_available"]:
+        print("\nAVAILABLE SYSTEMS:")
+        for s in sorted(m["systems_available"]):
+            print(f"  + {s}")
+
+    if m["systems_unavailable"]:
+        print("\nUNAVAILABLE SYSTEMS:")
+        for s in sorted(m["systems_unavailable"]):
+            print(f"  - {s}")
+
+    out = orchestrator.export_manifest()
+    print(f"\nManifest exported to: {out}")

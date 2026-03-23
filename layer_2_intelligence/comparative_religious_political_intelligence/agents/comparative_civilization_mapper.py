@@ -5,7 +5,7 @@ Maps structural differences across civilizations using Weberian frameworks.
 """
 
 from typing import Dict, List
-from schemas import CityStructure, CivicComparison
+from ..schemas import CityStructure, CivicComparison
 
 
 class ComparativeCivilizationMapper:

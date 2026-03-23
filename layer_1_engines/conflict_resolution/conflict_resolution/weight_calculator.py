@@ -28,7 +28,7 @@ from collections import Counter
 from datetime import datetime, timezone
 from typing import Dict, List, Optional, Set, Tuple
 
-from weight_models import (
+from .weight_models import (
     BiasType,
     ComponentScore,
     EntityInputData,

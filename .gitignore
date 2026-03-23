@@ -59,3 +59,36 @@ layer_6_domains/culinary_ai/data/
 *_rag_system/
 rag_system/
 rag_store/
+
+# === Large OSINT Data Caches (JS build artifacts / scraped web data) ===
+layer_2_intelligence/mindforge_osint/
+mindforge_osint/
+layer_2_intelligence/geo_pol/intel_miner/
+layer_2_intelligence/geo_pol/intel_reports/
+layer_2_intelligence/geo_pol/mined_agents/
+
+# === Epstein / Sensitive Investigation Raw Data ===
+._epstein_data/
+epstein_extract/
+extracted_texts/
+
+# === Session / Progress Tracking Files ===
+geo_pol_intel_*.json
+geo_pol_mine_*.json
+*_progress.json
+*_batch_*.txt
+
+# === Archived Dev Sessions (local only) ===
+_archived_dev_scripts/
+_archived_sessions/
+
+# === Temp / Stub Directories ===
+_stubs/
+
+# === MaySkull Codebase Source (too large, reference material) ===
+MaySkull/codebase/
+
+# === Pixel Art / Game / Audio Assets (not part of cognitive stack) ===
+MaySkull/codebase/modules/
+MaySkull/codebase/pixel_art*/
+MaySkull/codebase/MOD912/

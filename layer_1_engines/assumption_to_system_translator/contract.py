@@ -91,10 +91,10 @@ class ContractDegradedMode:
     disabled_capabilities: List[str]
     user_facing_behavior: str
     data_handling_rules: str
+    fallback_priority: str  # Degrade | Freeze | Rollback | Shut Down
     time_limit_minutes: Optional[int] = None
     exit_criteria_signals: List[str] = field(default_factory=list)
     manual_approval_required: bool = False
-    fallback_priority: str  # Degrade | Freeze | Rollback | Shut Down
 
 
 @dataclass

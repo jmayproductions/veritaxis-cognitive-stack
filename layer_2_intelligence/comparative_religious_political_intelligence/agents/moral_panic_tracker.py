@@ -6,7 +6,7 @@ Based on analysis of Satanic Panic, Islamophobia, anti-polygamy persecution.
 """
 
 from typing import List, Dict
-from schemas import (
+from ..schemas import (
     MoralPanicCascade, MoralPanicTrigger, FolkDevilConstruction, NarrativeFrame
 )
 

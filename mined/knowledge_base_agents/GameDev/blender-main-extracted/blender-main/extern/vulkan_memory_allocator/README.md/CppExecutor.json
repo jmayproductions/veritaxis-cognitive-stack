@@ -1,0 +1,22 @@
+{
+  "agent_name": "CppExecutor",
+  "domain": "execution",
+  "confidence": 0.97,
+  "inputs": [
+    "input"
+  ],
+  "output_type": "cpp_execution_result",
+  "rules": [
+    "Process: cpp"
+  ],
+  "source_entities": [
+    "c996c1e3"
+  ],
+  "description": "Auto-synthesized code_block agent (domain: execution, confidence: 0.97)",
+  "fail_safes": [
+    "low_confidence_guard",
+    "input_validation",
+    "conflict_escalation"
+  ],
+  "log_destination": "agent_logs/cppexecutor.log"
+}

@@ -468,8 +468,7 @@ from .approval_models import (
     ApprovalAction,
     RiskLevel,
     VersionStatus,
-    ChangeDirection,
-    
+
     # Approval structures
     ReviewerIdentity,
     ApprovalRequest,
@@ -858,8 +857,7 @@ __all__ = [
     "ApprovalAction",
     "RiskLevel",
     "VersionStatus",
-    "ChangeDirection",
-    
+
     # Approval structures
     "ReviewerIdentity",
     "ApprovalRequest",

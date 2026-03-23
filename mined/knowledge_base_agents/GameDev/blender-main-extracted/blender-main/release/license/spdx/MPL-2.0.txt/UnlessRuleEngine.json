@@ -1,0 +1,25 @@
+{
+  "agent_name": "UnlessRuleEngine",
+  "domain": "decision",
+  "confidence": 0.8,
+  "inputs": [
+    "trigger_event",
+    "context"
+  ],
+  "output_type": "decision_or_action",
+  "rules": [
+    "Process: unless",
+    "Process: otherwise",
+    "Process: Should"
+  ],
+  "source_entities": [
+    "7cb028ed"
+  ],
+  "description": "Auto-synthesized logic_rule agent (domain: decision, confidence: 0.80)",
+  "fail_safes": [
+    "low_confidence_guard",
+    "input_validation",
+    "conflict_escalation"
+  ],
+  "log_destination": "agent_logs/unlessruleengine.log"
+}

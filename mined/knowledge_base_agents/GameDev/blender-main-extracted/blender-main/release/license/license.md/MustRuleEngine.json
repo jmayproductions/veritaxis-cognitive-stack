@@ -1,0 +1,43 @@
+{
+  "agent_name": "MustRuleEngine",
+  "domain": "decision",
+  "confidence": 1.0,
+  "inputs": [
+    "trigger_event",
+    "context"
+  ],
+  "output_type": "decision_or_action",
+  "rules": [
+    "Process: must",
+    "Process: unless",
+    "Process: otherwise",
+    "Process: if you cease all violation of this Licen",
+    "Process: SHOULD",
+    "Process: should",
+    "Process: OTHERWISE",
+    "Process: If You distribute Covered Software in Ex",
+    "Process: Unless"
+  ],
+  "source_entities": [
+    "ed708e3e",
+    "720eb429",
+    "87f956b4",
+    "a7791951",
+    "28bace9b",
+    "ad0d90fc",
+    "c71c8d44",
+    "0e64977c",
+    "c9eaff91",
+    "88acb204",
+    "5885c2a9",
+    "6be7e034",
+    "fb3c3bda"
+  ],
+  "description": "Auto-synthesized logic_rule agent (domain: decision, confidence: 1.00)",
+  "fail_safes": [
+    "low_confidence_guard",
+    "input_validation",
+    "conflict_escalation"
+  ],
+  "log_destination": "agent_logs/mustruleengine.log"
+}

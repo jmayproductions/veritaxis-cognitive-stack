@@ -10,7 +10,7 @@ from typing import List, Dict, Optional, Any
 from datetime import datetime
 
 # Import schemas
-from schemas import (
+from .schemas import (
     ReligiousPoliticalAnalysis, BureaucraticSystem, ReligiousEthic,
     TaxationSystem, OrthodoxyConsolidation, HeresyControl, SectarianMovement,
     MoralPanicCascade, ComparativeReligiousAnalysis, BureaucracyResilienceScore,
@@ -18,23 +18,23 @@ from schemas import (
 )
 
 # Import agents
-from agents.confucian_bureaucracy_analyzer import ConfucianBureaucracyAnalyzer
-from agents.religious_rationalization_engine import ReligiousRationalizationEngine
-from agents.heresy_control_simulator import HeresyControlSimulator
-from agents.socioreligious_reform_modeler import SocioreligiousReformModeler
-from agents.moral_panic_tracker import MoralPanicTracker
-from agents.taxation_state_evolver import TaxationStateEvolver
-from agents.cultural_canon_engine import CulturalCanonEngine
-from agents.comparative_civilization_mapper import ComparativeCivilizationMapper
+from .agents.confucian_bureaucracy_analyzer import ConfucianBureaucracyAnalyzer
+from .agents.religious_rationalization_engine import ReligiousRationalizationEngine
+from .agents.heresy_control_simulator import HeresyControlSimulator
+from .agents.socioreligious_reform_modeler import SocioreligiousReformModeler
+from .agents.moral_panic_tracker import MoralPanicTracker
+from .agents.taxation_state_evolver import TaxationStateEvolver
+from .agents.cultural_canon_engine import CulturalCanonEngine
+from .agents.comparative_civilization_mapper import ComparativeCivilizationMapper
 
 # Import processors
-from processors.weberian_logic_processor import WeberianLogicProcessor
-from processors.historical_phase_transitioner import HistoricalPhaseTransitioner
-from processors.narrative_frame_detector import NarrativeFrameDetector
-from processors.policy_cascade_simulator import PolicyCascadeSimulator
+from .processors.weberian_logic_processor import WeberianLogicProcessor
+from .processors.historical_phase_transitioner import HistoricalPhaseTransitioner
+from .processors.narrative_frame_detector import NarrativeFrameDetector
+from .processors.policy_cascade_simulator import PolicyCascadeSimulator
 
 # Import knowledge base
-from knowledge_base.knowledge_base import ReligiousPoliticalKnowledgeBase
+from .knowledge_base.knowledge_base import ReligiousPoliticalKnowledgeBase
 
 
 class ComparativeReligiousPoliticalEngine:

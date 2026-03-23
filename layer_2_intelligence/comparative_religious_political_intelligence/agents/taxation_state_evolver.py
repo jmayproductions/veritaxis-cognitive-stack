@@ -5,7 +5,7 @@ Models transitions between corvée and tax-based state systems.
 """
 
 from typing import Dict, Optional
-from schemas import TaxationSystem, CorveeSystem, TaxState, TaxSystemType
+from ..schemas import TaxationSystem, CorveeSystem, TaxState, TaxSystemType
 
 
 class TaxationStateEvolver:

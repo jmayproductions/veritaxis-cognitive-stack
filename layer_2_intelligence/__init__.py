@@ -1,0 +1,182 @@
+"""
+Layer 2 Intelligence — Cognitive Forensic Stack
+================================================
+103 modules spanning HUMINT, OSINT, forensic science, geopolitics,
+behavioral analysis, mathematical reasoning, and AI/ML pipelines.
+
+Bootstrap:
+    from layer_2_intelligence import REGISTRY, get_module, list_modules
+
+    # Dynamic import
+    gwsg = get_module("gwsg")
+
+    # List all modules in a category
+    forensic_mods = list_modules("forensic")
+
+Module Categories
+-----------------
+FORENSIC    — forensic_science, behavioral_forensics, deniability_scoring,
+              false_flag_detection, atrocity_prediction
+INTELLIGENCE — humint, osint_archive, cyber_warfare, military_strategy,
+               gwsg, geo_pol, intelligence_agencies
+NARRATIVE   — narrative_intelligence, veritaxis_core, psych_module,
+              politigon, culturaxis, blockchain_narrative
+FINANCIAL   — financial_systems, geofin, western_finance_lineage
+MATH/LOGIC  — llm_logic, math_engines, statistical_analysis,
+              reinforcement_learning, optimization, decision_engines
+GOVERNANCE  — police_legitimacy, ethics_engine, validation, research
+SYSTEMS     — integration_hub, pipelines, temporal_analysis, classifiers
+
+Legacy integration:
+    >>> from layer_2_intelligence.orchestrator import IntelligenceOrchestrator
+    >>> orch = IntelligenceOrchestrator()
+"""
+
+# ── Module Registry ──────────────────────────────────────────────────────────
+
+REGISTRY: dict[str, str] = {
+
+    # ── Forensic Science ──────────────────────────────────────────────────
+    "forensic_science":         "layer_2_intelligence.forensic_science",
+    "behavioral_forensics":     "layer_2_intelligence.behavioral_forensics",
+    "deniability_scoring":      "layer_2_intelligence.deniability_scoring",
+    "false_flag_detection":     "layer_2_intelligence.false_flag_detection",
+    "atrocity_prediction":      "layer_2_intelligence.atrocity_prediction",
+
+    # ── Intelligence & OSINT ──────────────────────────────────────────────
+    "humint":                   "layer_2_intelligence.humint",
+    "osint_archive":            "layer_2_intelligence.osint_archive",
+    "cyber_warfare":            "layer_2_intelligence.cyber_warfare",
+    "cyber_domain":             "layer_2_intelligence.cyber_domain",
+    "military_strategy":        "layer_2_intelligence.military_strategy",
+    "intelligence_agencies":    "layer_2_intelligence.intelligence_agencies",
+    "web_recon":                "layer_2_intelligence.web_recon",
+
+    # ── Geopolitics & Conflict ────────────────────────────────────────────
+    "gwsg":                     "layer_2_intelligence.gwsg",
+    "geo_pol":                  "layer_2_intelligence.geo_pol",
+    "geopolitics_engine":       "layer_2_intelligence.geopolitics_engine",
+    "geopolitical_prediction":  "layer_2_intelligence.geopolitical_prediction",
+    "geofin":                   "layer_2_intelligence.geofin",
+    "drone_warfare":            "layer_2_intelligence.drone_warfare",
+    "wartrad":                  "layer_2_intelligence.wartrad",
+    "wcr":                      "layer_2_intelligence.wcr",
+
+    # ── Narrative & Psychological Analysis ────────────────────────────────
+    "narrative_intelligence":   "layer_2_intelligence.narrative_intelligence",
+    "narrative_truth":          "layer_2_intelligence.narrative_truth",
+    "veritaxis_core":           "layer_2_intelligence.veritaxis_core",
+    "psych_module":             "layer_2_intelligence.psych_module",
+    "politigon":                "layer_2_intelligence.politigon",
+    "culturaxis":               "layer_2_intelligence.culturaxis",
+    "blockchain_narrative":     "layer_2_intelligence.blockchain_narrative",
+    "soft_authoritarianism":    "layer_2_intelligence.soft_authoritarianism",
+    "actor_cognition":          "layer_2_intelligence.actor_cognition",
+    "institutional_drift":      "layer_2_intelligence.institutional_drift",
+    "election_simulation":      "layer_2_intelligence.election_simulation",
+
+    # ── Financial & Corporate Intelligence ────────────────────────────────
+    "financial_systems":        "layer_2_intelligence.financial_systems",
+    "western_finance_lineage":  "layer_2_intelligence.western_finance_lineage",
+    "corporate_power":          "layer_2_intelligence.corporate_power",
+    "elite_oversight":          "layer_2_intelligence.elite_oversight",
+
+    # ── Cognitive Reasoning (LLM Logic Library) ───────────────────────────
+    "llm_logic":                "layer_2_intelligence.llm_logic",
+    "decision_engines":         "layer_2_intelligence.decision_engines",
+    "classifiers":              "layer_2_intelligence.classifiers",
+    "reinforcement_learning":   "layer_2_intelligence.reinforcement_learning",
+    "optimization":             "layer_2_intelligence.optimization",
+    "temporal_analysis":        "layer_2_intelligence.temporal_analysis",
+    "statistical_analysis":     "layer_2_intelligence.statistical_analysis",
+    "math_engines":             "layer_2_intelligence.math_engines",
+    "structured_analytic_techniques": "layer_2_intelligence.structured_analytic_techniques",
+    "physics_math_intelligence":"layer_2_intelligence.physics_math_intelligence",
+    "comparative_religious_political_intelligence":
+        "layer_2_intelligence.comparative_religious_political_intelligence",
+
+    # ── Governance & Ethics ───────────────────────────────────────────────
+    "police_legitimacy":        "layer_2_intelligence.police_legitimacy",
+    "ethics_engine":            "layer_2_intelligence.ethics_engine",
+    "ethical_scoring":          "layer_2_intelligence.ethical_scoring",
+    "content_authenticity":     "layer_2_intelligence.content_authenticity",
+    "social_network":           "layer_2_intelligence.social_network",
+    "nation_fingerprint":       "layer_2_intelligence.nation_fingerprint",
+    "historical_myth_database": "layer_2_intelligence.historical_myth_database",
+
+    # ── Integration & Pipelines ───────────────────────────────────────────
+    "integration_hub":          "layer_2_intelligence.integration_hub",
+    "pipelines":                "layer_2_intelligence.pipelines",
+    "validation":               "layer_2_intelligence.validation",
+    "research":                 "layer_2_intelligence.research",
+    "pdf_tools":                "layer_2_intelligence.pdf_tools",
+    "shared":                   "layer_2_intelligence.shared",
+
+    # ── System-level Intelligence Modules (acronym systems) ───────────────
+    "aapbs":  "layer_2_intelligence.aapbs",
+    "aidds":  "layer_2_intelligence.aidds",
+    "anocs":  "layer_2_intelligence.anocs",
+    "bsews":  "layer_2_intelligence.bsews",
+    "cdes":   "layer_2_intelligence.cdes",
+    "cdnas":  "layer_2_intelligence.cdnas",
+    "ceks":   "layer_2_intelligence.ceks",
+    "cibfs":  "layer_2_intelligence.cibfs",
+    "ciss":   "layer_2_intelligence.ciss",
+    "civws":  "layer_2_intelligence.civws",
+    "cmes":   "layer_2_intelligence.cmes",
+    "cndfis": "layer_2_intelligence.cndfis",
+    "cnds":   "layer_2_intelligence.cnds",
+    "csiads": "layer_2_intelligence.csiads",
+    "dcds":   "layer_2_intelligence.dcds",
+    "eslins": "layer_2_intelligence.eslins",
+    "gecsp":  "layer_2_intelligence.gecsp",
+    "gtrvs":  "layer_2_intelligence.gtrvs",
+    "iocss":  "layer_2_intelligence.iocss",
+    "ipmsis": "layer_2_intelligence.ipmsis",
+    "mpcoes": "layer_2_intelligence.mpcoes",
+    "mpss":   "layer_2_intelligence.mpss",
+    "mrss":   "layer_2_intelligence.mrss",
+    "msc":    "layer_2_intelligence.msc",
+    "msis":   "layer_2_intelligence.msis",
+    "mtcds":  "layer_2_intelligence.mtcds",
+    "mwvps":  "layer_2_intelligence.mwvps",
+    "ngids":  "layer_2_intelligence.ngids",
+    "nlds":   "layer_2_intelligence.nlds",
+    "onis":   "layer_2_intelligence.onis",
+    "pcpps":  "layer_2_intelligence.pcpps",
+    "pfeme":  "layer_2_intelligence.pfeme",
+    "rcces":  "layer_2_intelligence.rcces",
+    "rfpws":  "layer_2_intelligence.rfpws",
+    "sibnd":  "layer_2_intelligence.sibnd",
+    "slpps":  "layer_2_intelligence.slpps",
+    "smcms":  "layer_2_intelligence.smcms",
+    "smim":   "layer_2_intelligence.smim",
+    "tpins":  "layer_2_intelligence.tpins",
+    "upaccs": "layer_2_intelligence.upaccs",
+    "visual_design_intelligence": "layer_2_intelligence.visual_design_intelligence",
+    "znie":   "layer_2_intelligence.znie",
+}
+
+
+def get_module(name: str):
+    """Dynamically import a layer_2_intelligence module by name."""
+    import importlib
+    path = REGISTRY.get(name)
+    if not path:
+        available = ", ".join(sorted(REGISTRY.keys()))
+        raise KeyError(f"Unknown module: '{name}'. Available: {available}")
+    return importlib.import_module(path)
+
+
+def list_modules(category: str | None = None) -> list[str]:
+    """List all registered module names, optionally filtered by keyword."""
+    if category:
+        return [k for k in REGISTRY if category in k]
+    return sorted(REGISTRY.keys())
+
+
+__module_count__ = len(REGISTRY)
+__version__ = "2.0.0"
+__description__ = "Veritaxis Cognitive Forensic Stack — Layer 2 Intelligence"
+
+__all__ = ["geo_pol", "ciss", "cdes", "orchestrator"]

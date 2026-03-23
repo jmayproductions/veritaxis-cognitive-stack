@@ -77,7 +77,8 @@ class GeopoliticalEngine:
         include_blockchain: bool = False,
         include_social_media: bool = False,
         include_financial: bool = False,
-        use_cache: bool = True
+        use_cache: bool = True,
+        entity: Optional[Any] = None,  # pre-built GeopoliticalEntity from nations_registry
     ) -> AnalysisResult:
         """
         Perform comprehensive analysis on an entity.
@@ -107,11 +108,12 @@ class GeopoliticalEngine:
         
         start_time = time.time()
         
-        # Create entity
-        entity = GeopoliticalEntity(
-            name=name,
-            entity_type=entity_type
-        )
+        # Use pre-built entity if provided; otherwise create a blank shell
+        if entity is None:
+            entity = GeopoliticalEntity(
+                name=name,
+                entity_type=entity_type
+            )
         
         # Initialize result
         result = AnalysisResult(

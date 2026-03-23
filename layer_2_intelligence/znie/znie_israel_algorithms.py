@@ -25,7 +25,37 @@ from typing import Dict, Any, List, Optional
 from dataclasses import dataclass, field
 from datetime import datetime
 
-logger = logging.getLogger(__name__)
+from .znie_logging import get_logger
+from .znie_base import ZNIEModule, ZNIEResult
+
+logger = get_logger("israel_algorithms")
+
+# Fallback data used when nations.json is not present
+_FALLBACK_SYSTEMS: Dict[str, Any] = {
+    "GeoIsraelNarrativeCore": {
+        "system_name": "GeoIsraelNarrativeCore",
+        "domain": "geopolitical_culture",
+        "inputs": ["diaspora_history", "military_threat_level", "global_media_tone",
+                   "internal_identity_split", "palestinian_claim_intensity"],
+        "rules": [
+            {"rule_id": "GIN-001", "description": "Jewish Homeland narrative activation",
+             "confidence_threshold": 0.88},
+            {"rule_id": "GIN-002", "description": "Survival and Security framing",
+             "confidence_threshold": 0.85},
+            {"rule_id": "GIN-003", "description": "Democratic Beacon positioning",
+             "confidence_threshold": 0.78},
+            {"rule_id": "GIN-004", "description": "Siege Mentality amplification",
+             "confidence_threshold": 0.82},
+            {"rule_id": "GIN-005", "description": "Diaspora solidarity trigger",
+             "confidence_threshold": 0.80},
+        ],
+        "fail_safes": ["fallback_data"],
+        "log_destination": "znie_logs",
+    }
+}
+
+# Module-level cache: loaded once, reused on subsequent instantiations
+_nations_cache: Optional[Dict[str, Any]] = None
 
 
 @dataclass
@@ -56,43 +86,66 @@ class IsraelNarrativeProfile:
     log_destination: str = ""
 
 
-class ZNIEIsraelAlgorithms:
+class ZNIEIsraelAlgorithms(ZNIEModule):
     """
-    ZNIE Israel Algorithms Integration
-    
-    Loads and analyzes 9 Israeli narrative/strategic systems from nations.json (62 total rules):
-    - GeoIsraelNarrativeCore: Cultural/geopolitical narratives
-    - IsraelDoctrineCore: Strategic doctrines (Harta'ah/Hatra'ah/Hachra'ah)
-    - IsraeliGeoMemoryMatrix: Historical trajectory & memory systems
-    - IsraelCulturalIdentityNarratives: Cultural politics & identity
-    - IsraelPoliticalStrategicDoctrine: Political-military strategy
-    - IsraelEconomicStrategy: Economic policy & financial systems
-    - IsraelMediaPropagandaSystem: Information influence operations
-    - IsraelMilitaryStrategy: Defense posture & military policy
-    - IsraelHybridWarfareToolkit: Asymmetric conflict strategies
-    
-    Integrates with existing ZNIE resistance models for comprehensive analysis.
+    ZNIE Israel Algorithms Integration v22.1
+
+    Loads and analyses 9 Israeli narrative/strategic systems from nations.json
+    (62 total rules).  Falls back to embedded data when the JSON file is absent.
     """
-    
-    def __init__(self, nations_json_path: Optional[Path] = None):
-        if nations_json_path is None:
-            nations_json_path = Path(__file__).parent.parent / "logic" / "taxist" / "nations.json"
-        
-        self.nations_json_path = nations_json_path
-        self.israel_systems = {}
-        
-        # Load Israel algorithms
+
+    module_id = "israel_algorithms"
+
+    def __init__(self, nations_json_path: Optional[Path] = None, config=None):
+        """Initialise and load Israel algorithm systems."""
+        super().__init__(config=config)
+        from .znie_config import get_config as _gc
+        cfg = config or _gc()
+
+        # Resolve path: explicit arg > config > default relative path
+        if nations_json_path is not None:
+            self.nations_json_path = Path(nations_json_path)
+        elif cfg.nations_json_path:
+            self.nations_json_path = Path(cfg.nations_json_path)
+        else:
+            self.nations_json_path = (
+                Path(__file__).parent.parent / "logic" / "taxist" / "nations.json"
+            )
+
+        self.israel_systems: Dict[str, Any] = {}
         self._load_israel_systems()
-        
-        logger.info(f"ZNIE Israel Algorithms initialized with {len(self.israel_systems)} systems")
+        self.logger.info(
+            f"ZNIEIsraelAlgorithms initialised with {len(self.israel_systems)} systems"
+        )
+
+    def analyze(self, text: str = "", **kwargs) -> ZNIEResult:
+        """Run full Israel-algorithm analysis and return a ZNIEResult."""
+        try:
+            report = self.generate_znie_israel_report()
+            return self._make_result(
+                data=report,
+                confidence=0.80,
+            )
+        except Exception as exc:
+            return self._make_error(str(exc))
     
-    def _load_israel_systems(self):
-        """Load all 9 Israel-related systems from nations.json (62 total rules across 13 instances)"""
-        
+    def _load_israel_systems(self) -> None:
+        """Load all 9 Israel-related systems from nations.json with fallback on missing file."""
+        global _nations_cache
+
         if not self.nations_json_path.exists():
-            logger.warning(f"nations.json not found at {self.nations_json_path}")
+            self.logger.warning(
+                f"nations.json not found at {self.nations_json_path}; using fallback data"
+            )
+            self.israel_systems = dict(_FALLBACK_SYSTEMS)
             return
-        
+
+        # Use cached parse if available
+        if _nations_cache is not None:
+            self.israel_systems = _nations_cache
+            self.logger.info("Israel systems loaded from cache")
+            return
+
         try:
             with open(self.nations_json_path, 'r', encoding='utf-8') as f:
                 content = f.read()
@@ -137,17 +190,22 @@ class ZNIEIsraelAlgorithms:
                         new_rules = len(system.get("rules", []))
                         if new_rules > existing_rules:
                             self.israel_systems[system_name] = system
-                            logger.info(f"Updated: {system_name} ({new_rules} rules, replaces {existing_rules})")
+                            self.logger.info(f"Updated: {system_name} ({new_rules} rules, replaces {existing_rules})")
                         else:
-                            logger.info(f"Skipped: {system_name} ({new_rules} rules, keeping {existing_rules})")
+                            self.logger.info(f"Skipped: {system_name} ({new_rules} rules, keeping {existing_rules})")
                     else:
                         self.israel_systems[system_name] = system
-                        logger.info(f"Loaded: {system_name} ({len(system.get('rules', []))} rules)")
+                        self.logger.info(f"Loaded: {system_name} ({len(system.get('rules', []))} rules)")
             
-            logger.info(f"Total Israel systems loaded: {len(self.israel_systems)} unique systems")
-            
-        except Exception as e:
-            logger.error(f"Error loading nations.json: {e}")
+            self.logger.info(
+                f"Total Israel systems loaded: {len(self.israel_systems)} unique systems"
+            )
+            _nations_cache = dict(self.israel_systems)
+
+        except Exception as exc:
+            self.logger.error(f"Error loading nations.json: {exc}", exc_info=True)
+            if not self.israel_systems:
+                self.israel_systems = dict(_FALLBACK_SYSTEMS)
     
     def analyze_narrative_core(self, context: Dict[str, Any] = None) -> IsraelNarrativeProfile:
         """
@@ -454,7 +512,7 @@ class ZNIEIsraelAlgorithms:
             output_path.parent.mkdir(parents=True, exist_ok=True)
             with open(output_path, 'w', encoding='utf-8') as f:
                 json.dump(report, f, indent=2, ensure_ascii=False)
-            logger.info(f"ZNIE-Israel report exported to: {output_path}")
+            self.logger.info(f"ZNIE-Israel report exported to: {output_path}")
         
         return report
     

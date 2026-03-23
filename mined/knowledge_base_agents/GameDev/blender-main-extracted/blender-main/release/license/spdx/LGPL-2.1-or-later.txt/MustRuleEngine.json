@@ -1,0 +1,27 @@
+{
+  "agent_name": "MustRuleEngine",
+  "domain": "decision",
+  "confidence": 0.9,
+  "inputs": [
+    "trigger_event",
+    "context"
+  ],
+  "output_type": "decision_or_action",
+  "rules": [
+    "Process: must",
+    "Process: SHOULD",
+    "Process: Otherwise",
+    "Process: unless"
+  ],
+  "source_entities": [
+    "9580ecda",
+    "06bc644d"
+  ],
+  "description": "Auto-synthesized logic_rule agent (domain: decision, confidence: 0.90)",
+  "fail_safes": [
+    "low_confidence_guard",
+    "input_validation",
+    "conflict_escalation"
+  ],
+  "log_destination": "agent_logs/mustruleengine.log"
+}

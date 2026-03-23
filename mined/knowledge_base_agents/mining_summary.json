@@ -1,0 +1,4916 @@
+{
+  "timestamp_utc": "2026-03-21T07:43:25.000232+00:00",
+  "source_root": "S:\\Knowledge_base",
+  "output_root": "mined\\knowledge_base_agents",
+  "include_pdf": false,
+  "max_files": 0,
+  "processed_files": 700,
+  "failed_files": 0,
+  "total_input_files": 700,
+  "total_agents": 41,
+  "total_entities": 73,
+  "total_exported_files": 82,
+  "failures": [],
+  "per_file": [
+    {
+      "source": "S:\\Knowledge_base\\Education\\Torrent downloaded from Demonoid.com.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\blender_for_unrealengine\\addon_debug\\preview_eu_splines.html",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 48
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 23
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_1.3.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_1.5.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_1.7.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_1.8.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_1.9.1.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.0.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 15
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.1.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.2.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.2.1.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.2.2.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.2.3.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.3.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.3.1.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.3.2.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.3.3.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.4.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.4.1.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.4.2.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.5.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.6.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.6.1.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.6.2.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.7.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.7.1.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.7.2.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.7.3.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.7.4.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.7.5.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.8.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 14
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_2.9.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_3.0.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_3.1.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.0.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.1.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.2.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.3.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.3.1.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.3.10.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.3.11.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.3.12.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.3.2.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.3.3.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.3.4.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.3.5.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.3.6.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.3.7.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.3.8.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.3.9.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.4.0.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.4.1.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\Blender-For-UnrealEngine-extracted\\Blender-For-UnrealEngine-Addons-release\\ReleaseLogs\\Version_4.4.2.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\.gitea\\default_merge_message\\REBASE_TEMPLATE.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\.gitea\\default_merge_message\\SQUASH_TEMPLATE.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\.github\\pull_request_template.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\.github\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\assets\\blender_assets.cats.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\build_files\\build_environment\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\build_files\\build_environment\\patches\\cmakelists_gmpxx.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\build_files\\build_environment\\patches\\cmakelists_lcms.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\build_files\\build_environment\\patches\\cmakelists_potrace.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\build_files\\build_environment\\patches\\cmakelists_pystring.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\build_files\\build_environment\\patches\\cmakelists_theora.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\build_files\\build_environment\\patches\\semi.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\build_files\\build_environment\\windows\\vmbuild.cmd.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\build_files\\build_environment\\windows\\vmprep.cmd.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 24
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\build_files\\buildbot\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\build_files\\config\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\build_files\\utils\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 90
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\blender_file_format\\mystery_of_the_blend.html",
+      "agents": 1,
+      "entities": 3,
+      "written_files": 2,
+      "duration_ms": 34
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\doxygen\\footer.html",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 14
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\guides\\blender-guardedalloc.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\guides\\interface_API.txt",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 26
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\license\\Apache2-license.txt",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 18
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\license\\bf-members.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 24
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\license\\BL-license.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\license\\Boost-license.txt",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\license\\BSD-2-Clause-license.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\license\\BSD-3-Clause-license.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\license\\GPL-license.txt",
+      "agents": 2,
+      "entities": 3,
+      "written_files": 4,
+      "duration_ms": 22
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\license\\GPL3-license.txt",
+      "agents": 1,
+      "entities": 3,
+      "written_files": 2,
+      "duration_ms": 36
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\license\\LGPL2.1-license.txt",
+      "agents": 2,
+      "entities": 3,
+      "written_files": 4,
+      "duration_ms": 29
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\license\\MIT-license.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\license\\MPL2-license.txt",
+      "agents": 2,
+      "entities": 2,
+      "written_files": 4,
+      "duration_ms": 22
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\license\\SPDX-license-identifiers.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\license\\Zlib-license.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\python_api\\requirements.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\python_api\\templates\\base.html",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\python_api\\templates\\components\\footer_contribute.html",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 14
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\python_api\\templates\\page.html",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\doc\\python_api\\templates\\sidebar\\variant-selector.html",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\audaspace\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 35
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\audaspace\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\binreloc\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\bullet2\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 21
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\bullet2\\readme.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\ceres\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 20
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\ceres\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\cuew\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\curve_fit_nd\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\draco\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\draco\\draco\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 19
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\fast_float\\README.md",
+      "agents": 3,
+      "entities": 3,
+      "written_files": 6,
+      "duration_ms": 25
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\fmtlib\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\gflags\\AUTHORS.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\gflags\\ChangeLog.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\gflags\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\gflags\\COPYING.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\gflags\\NEWS.txt",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 19
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\gflags\\README.md",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 25
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\glog\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\gmock\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\gmock\\include\\gmock\\internal\\custom\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\gmock\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\gtest\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\gtest\\include\\gtest\\internal\\custom\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\gtest\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 18
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\hipew\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\lzma\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\lzo\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\mantaflow\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\mantaflow\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\nanosvg\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\quadriflow\\3rd\\lemon-1.3.1\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 17
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\quadriflow\\3rd\\lemon-1.3.1\\contrib\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\quadriflow\\3rd\\lemon-1.3.1\\demo\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\quadriflow\\3rd\\lemon-1.3.1\\lemon\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\quadriflow\\3rd\\lemon-1.3.1\\test\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\quadriflow\\3rd\\lemon-1.3.1\\tools\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\quadriflow\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\quadriflow\\LICENSE.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\quadriflow\\README.md",
+      "agents": 1,
+      "entities": 7,
+      "written_files": 2,
+      "duration_ms": 15
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\rangetree\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\ufbx\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\vulkan_memory_allocator\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\vulkan_memory_allocator\\LICENSE.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\vulkan_memory_allocator\\README.md",
+      "agents": 2,
+      "entities": 2,
+      "written_files": 4,
+      "duration_ms": 25
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\wcwidth\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\xdnd\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\extern\\xxhash\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\atomic\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\audaspace\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\clog\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\app\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\blender\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\bvh\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 18
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\device\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\doc\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\doc\\license\\Apache2-license.txt",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 18
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\doc\\license\\BSD-3-Clause-license.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\doc\\license\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\doc\\license\\MIT-license.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\doc\\license\\readme.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\doc\\license\\SPDX-license-identifiers.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\doc\\license\\Zlib-license.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\graph\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\hydra\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\integrator\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\kernel\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 39
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\kernel\\osl\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\kernel\\osl\\shaders\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\scene\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\session\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\subd\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\test\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\cycles\\util\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\dualcon\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\dualcon\\intern\\readme.txt",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\eigen\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\ghost\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 23
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\ghost\\test\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\guardedalloc\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\iksolver\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\itasc\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\libc_compat\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\libmv\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\libmv\\files.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\mantaflow\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\memutil\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\mikktspace\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\mikktspace\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\opensubdiv\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\openvdb\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\quadriflow\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\renderdoc_dynload\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\rigidbody\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\sky\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\slim\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\uriconvert\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\utfconv\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\intern\\wayland_dynload\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\darwin\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\datafiles\\colormanagement\\icc\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\datafiles\\studiolights\\matcap\\license.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\datafiles\\studiolights\\world\\license.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\extensions\\system\\readme.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\freedesktop\\snap\\README.md",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\license.md",
+      "agents": 4,
+      "entities": 20,
+      "written_files": 8,
+      "duration_ms": 174
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\others\\Arev-Fonts.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\others\\ICS.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\others\\LLVM-exception.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\others\\TOST-1.0.txt",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\Apache-2.0.txt",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 19
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\Bitstream-Vera.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\BSD-2-Clause.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\BSD-3-Clause.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\BSL-1.0.txt",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 2
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\bzip2-1.0.6.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\FTL.txt",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 17
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\GPL-2.0-or-later.txt",
+      "agents": 2,
+      "entities": 3,
+      "written_files": 4,
+      "duration_ms": 23
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\GPL-3.0-or-later.txt",
+      "agents": 1,
+      "entities": 3,
+      "written_files": 2,
+      "duration_ms": 36
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\LGPL-2.1-or-later.txt",
+      "agents": 2,
+      "entities": 3,
+      "written_files": 4,
+      "duration_ms": 29
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\libpng-2.0.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\libtiff.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\MIT-Khronos-old.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\MIT.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\MPL-2.0.txt",
+      "agents": 2,
+      "entities": 2,
+      "written_files": 4,
+      "duration_ms": 22
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\NCSA.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\OFL-1.1.txt",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\Python-2.0.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\SGI-B-2.0.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\license\\spdx\\Zlib.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\lts\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\lts\\requirements.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 5
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\pypi\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\text\\copyright.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\text\\readme.html",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 19
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\release\\windows\\msix\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\scripts\\addons_core\\node_wrangler\\README.md",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 5
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\animrig\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\asset_system\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\blendthumb\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\blenfont\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\blenkernel\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 25
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\blenlib\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 20
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\blenlib\\tests\\performance\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 5
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\blenloader\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\blenloader_core\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\blentranslation\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\blentranslation\\msgfmt\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\bmesh\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 15
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\compositor\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 17
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\cpucheck\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\datatoc\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\depsgraph\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\draw\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 32
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\draw\\engines\\eevee\\shaders\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\draw\\engines\\gpencil\\shaders\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\draw\\engines\\overlay\\shaders\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 14
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\draw\\engines\\workbench\\shaders\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\draw\\intern\\shaders\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\animation\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\armature\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\asset\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\curve\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 5
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\curves\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\datafiles\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 29
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\geometry\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\gizmo_library\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\gpencil_legacy\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\grease_pencil\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\id_management\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\interface\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\io\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\lattice\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\mask\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\mesh\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\metaball\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\object\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\physics\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\pointcloud\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\render\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\scene\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\screen\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\sculpt_paint\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\sound\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_action\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_api\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_buttons\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_clip\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_console\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_file\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_graph\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_image\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_info\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_nla\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_node\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_outliner\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_script\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_sequencer\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_spreadsheet\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_statusbar\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_text\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_topbar\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_userpref\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\space_view3d\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\transform\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\undo\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\util\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\editors\\uvedit\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\freestyle\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 25
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\functions\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\geometry\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\gpu\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 26
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\gpu\\glsl_preprocess\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\gpu\\shaders\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\ikplugin\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\imbuf\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\imbuf\\intern\\cineon\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\imbuf\\intern\\oiio\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\imbuf\\intern\\openexr\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\imbuf\\movie\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\imbuf\\opencolorio\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 15
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\io\\alembic\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\io\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\io\\common\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\io\\csv\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\io\\fbx\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\io\\grease_pencil\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\io\\ply\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\io\\stl\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\io\\usd\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\io\\wavefront_obj\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\makesdna\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\makesdna\\intern\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\makesrna\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\makesrna\\intern\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 17
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\makesrna\\rna_cleanup\\rna_properties.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\modifiers\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\nodes\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 14
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\nodes\\composite\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\nodes\\function\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\nodes\\geometry\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\nodes\\shader\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\nodes\\texture\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\python\\bmesh\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\python\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\python\\generic\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\python\\gpu\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\python\\intern\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 14
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\python\\mathutils\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\render\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\render\\hydra\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\sequencer\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\shader_fx\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\simulation\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\blender\\windowmanager\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\source\\creator\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 60
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\blender_as_python_module\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\coverage\\coverage_report\\index_template.html",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 55
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\coverage\\coverage_report\\single_file_template.html",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 51
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\asset_library\\blender_assets.cats.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\asset_library\\catalog_reload_test.cats.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\asset_library\\empty_catalog_definition_file.cats.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\asset_library\\modified_assets.cats.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\asset_library\\\u043d\u043e\u0432\u044b\u0439\\blender_assets.cats.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\broken_images\\readme.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\bmp-bw__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\bmp-bw__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\bmp-rgb__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\bmp-rgb__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\cineon-rgb__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\cineon-rgb__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\dpx-rgb-08-false__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\dpx-rgb-08-false__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\dpx-rgb-12-false__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\dpx-rgb-12-false__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\dpx-rgb-16-false__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\dpx-rgb-16-false__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\dpx-rgba-10-true__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\dpx-rgba-10-true__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\dpx-rgba-12-true__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\dpx-rgba-12-true__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\dpx-rgba-16-true__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\dpx-rgba-16-true__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\hdr-bw__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\hdr-bw__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\hdr-rgb__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\hdr-rgb__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg-bw-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg-bw-90__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg-rgb-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg-rgb-90__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-bw-08-jp2-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-bw-08-jp2-90__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-bw-12-jp2-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-bw-12-jp2-90__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-bw-16-j2k-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-bw-16-j2k-90__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgb-08-jp2-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgb-08-jp2-90__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgb-12-jp2-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgb-12-jp2-90__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgb-16-j2k-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgb-16-j2k-90__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgba-08-jp2-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgba-08-jp2-90__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgba-12-jp2-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgba-12-jp2-90__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgba-12-jp2-false-true-false-70__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgba-12-jp2-false-true-false-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgba-16-j2k-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgba-16-j2k-90__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgba-16-jp2-false-false-true-70__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\jpeg2000-rgba-16-jp2-false-false-true-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-bw-16-zip__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-bw-16-zip__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-bw-32-dwab__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-bw-32-dwab__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-lowercase-rgba-16-zip.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-rgb-16-dwaa__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-rgb-16-dwaa__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-rgb-32-dwaa__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-rgb-32-dwaa__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-rgba-16-dwab__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-rgba-16-dwab__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-rgba-32-zip__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-rgba-32-zip__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\open_exr-v-16-zip.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\png-bw-08-15__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\png-bw-08-15__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\png-bw-16-25__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\png-bw-16-25__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\png-rgb-08-15__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\png-rgb-08-15__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\png-rgb-16-25__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\png-rgb-16-25__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\png-rgba-08-15__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\png-rgba-08-15__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\png-rgba-16-25__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\png-rgba-16-25__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\psd-bw-16.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\targa-bw__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\targa-bw__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\targa-rgb__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\targa-rgb__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\targa-rgba__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\targa-rgba__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\targa_raw-bw__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\targa_raw-bw__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\targa_raw-rgb__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\targa_raw-rgb__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\targa_raw-rgba__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\targa_raw-rgba__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\tiff-bw-08-deflate__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\tiff-bw-08-deflate__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\tiff-bw-16-packbits__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\tiff-bw-16-packbits__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\tiff-rgb-08-lzw__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\tiff-rgb-08-lzw__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\tiff-rgb-16-lzw__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\tiff-rgb-16-lzw__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\tiff-rgba-08-packbits__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\tiff-rgba-08-packbits__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\tiff-rgba-16-deflate__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\tiff-rgba-16-deflate__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\webp-rgb-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\webp-rgb-90__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\webp-rgba-70__from__rgba32.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\imbuf_io\\reference_load\\webp-rgba-90__from__rgba08.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\invalid_blendfiles\\README.md",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\bl42_material_shaders.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 28
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\bl42_various_objects.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 154
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\bl43_all_animations.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 52
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\bl43_rig_simple.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 20
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\bl43_robot_expressive_from_gltf_tests.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 55
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\bl43_robot_expressive_from_gltf_tests_noanim.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 40
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\bl43_single_posed_bone.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\bl43_skinned_cylinder.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 20
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\bl_cube.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\bl_cube_skinned.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\bl_cube_skinned_ignore_leaf_bones.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue104561_road_signs_geom_rotation.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 79
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue104669_dupli_obj_diff_mats.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue127388_imported_bones_too_large.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 47
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue131172_child_geom_rotation.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue135879_cam_fov_anim.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue138834_pivots.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue41374_cam_orientation.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue43141_skinned_rabbit.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 30
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue45171_double_armature.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue45176_cam_rot_anim.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue47400_cam_light_orientation.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 18
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue53620_skeleton_bone_orientations.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 40
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue54050_cam_focal_length_anim.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 15
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue54074_geom_scaling.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue69554_custom_bone_props.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue75277_fbx75_bone_error.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue76800_bone_orientation.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 36
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue81444_cam_orientation.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue81647_maya_light_cam_rot.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue_pr104928_merge_weights.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue_pr104928_merge_weights_ignore_leaf_bones.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 3
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue_pr104954_dup_shape_key_conn.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue_pr105019_fbx_ktime_off.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\issue_pr105019_fbx_ktime_on.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\max2025-customprops-2014b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\max2025-customprops-2020b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 2
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\max2025-light_camera_anim.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 23
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\max2025-longnames.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 27
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\max2025-materials-b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\max2025-skinposes-anim.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 18
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\max2025-skinposes.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\synthetic_mesh_between_bone_nodes.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\synthetic_mesh_between_bone_nodes_animated.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_blender440_shape_weight_anim_74b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_blender_279_bone_radius_74b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_blender_279_internal_textures_74b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_blender_279_nested_meshes_74b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_blender_279_shape_weights_74b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 14
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_blender_293_embedded_textures_74b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_blender_293_material_mapping_74b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_blender_293_textures_74b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_blender_293x_nonmanifold_subsurf_74b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_blender_312x_vertex_crease_74b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_blender_402_material_chart_74b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 18
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_blender_suzanne_multimaterial_74b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 15
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_blender_suzanne_multimaterial_reorder_74b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 14
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_max_edge_visibility_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_max_geometry_transform_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_max_geometry_transform_instances_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_max_geometry_transform_types_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_max_gltf_material_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_max_instanced_material_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_max_physical_material_properties_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 14
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_max_physical_material_textures_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 14
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_max_texture_mapping_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_max_transformed_skin_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 19
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_anim_interpolation_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 17
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_anim_light_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_arnold_textures_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_blend_shape_cube_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_camera_light_axes_y_up_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_dq_weights_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 17
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_game_sausage_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 54
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_interpolation_modes_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_kenney_character_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 37
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_long_keyframes_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 17
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_material_anim_2013b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_material_chart_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 23
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_osl_properties_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_post_rotate_order_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_resampled_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 15
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_rotation_order_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 14
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_shaderfx_pbs_material_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_shared_textures_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_texture_layers_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_textured_cube_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_transform_animation_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 14
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_maya_vertex_crease_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_motionbuilder_pivot_7700a.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_motionbuilder_sausage_rrss_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\ufbx_zbrush_d20_75b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\unity_basic_blendshapes_test.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 16
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\unity_basic_skinning_test.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 25
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\fbx\\reference\\unity_exported_77b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 31
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\all_curves.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\all_curves_as_nurbs.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\all_objects.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 28
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\all_objects_mat_groups.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 27
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\all_quads.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\all_tris.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cube.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cube4m_clamp_05.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cube4m_clamp_2.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cube_all_data_triangulated.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cube_loose_edges_verts.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cube_normal_edit.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cube_o_after_verts.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cube_vertex_groups.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cubes_clamp_15.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cubes_positioned.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cubes_vertex_colors.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 15
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cubes_vertex_colors_mrgb.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cubes_with_textures.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 15
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\cubes_with_textures_rel.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 15
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\edges.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\faces_invalid_or_with_holes.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\fgons.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\invalid_faces.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\invalid_indices.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\invalid_syntax.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\makehuman.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\materials.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\materials_pbr.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\materials_without_pbr.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 13
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\non_uniform_scale.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 15
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\nurbs.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\nurbs_curves.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\nurbs_cyclic.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\nurbs_endpoint.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\nurbs_manual.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\nurbs_mesh.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\polylines.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\rhino_curve_arc_bezier_deg2.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\rhino_curve_bezier_deg3_cyclic.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\rhino_curve_bezier_deg4_rat.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\rhino_curve_circle_bezier_deg2_cyclic.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\rhino_curve_uniform_cyclic_deg3.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\rhino_curve_uniform_cyclic_deg7.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\split_options.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\split_options_by_group.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\split_options_by_object_and_group.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\split_options_none.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\suzanne_all_data.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\vertex_colors_non_contiguous.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\obj\\reference\\vertices.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\ASCII_wireframe_cube.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\bin_data_starts_with_lf.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\bin_data_starts_with_lf_header_crlf.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\bunny2.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\color_not_full_a.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\color_not_full_b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\cube_ascii.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\custom_data_elements.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\double_xyz_a.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\double_xyz_b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\face_indices_not_first_prop_a.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\face_indices_not_first_prop_b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\face_indices_preceded_by_list_a.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\face_indices_preceded_by_list_b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\face_uvs_colors_a.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\face_uvs_colors_b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\faces_first_a.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\faces_first_b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\float_formats_a.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\float_formats_b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\many_small_holes.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\position_not_full_a.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\position_not_full_b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 1
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\tristrips_a.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\tristrips_b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\type_aliases_a.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\type_aliases_b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\type_aliases_be_b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\vertex_comp_order_a.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\vertex_comp_order_b.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\ply\\reference\\wireframe_cube.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\readme.txt",
+      "agents": 1,
+      "entities": 1,
+      "written_files": 2,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\stl\\reference\\all_quads.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\stl\\reference\\all_tris.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\stl\\reference\\cubes_positioned.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\io_tests\\stl\\reference\\non_uniform_scale.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\overlay\\modes-gen_permutations.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 51
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\overlay\\README.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\paint\\lockingTestResults.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\paint\\multipaint_test_results.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\paint\\smooth_test_results.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\render\\readme.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\sequence_editing\\ffmpeg\\media\\generate\\README.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\usd\\compare\\reference\\nurbs-custom.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\usd\\compare\\reference\\nurbs-gen-multiple.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\usd\\compare\\reference\\nurbs-gen-single.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 64
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\usd\\compare\\reference\\unused_pointinstancer_crash.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\usd\\compare\\reference\\unused_prototypes_crash_139162.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\files\\usd\\compare\\reference\\usd_anim_camera_props.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 21
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\gtests\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\gtests\\runner\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\gtests\\testing\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\performance\\api\\graph.template.html",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 35
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\python\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 40
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tests\\python\\view_layer\\CMakeLists.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 14
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\blender-main-extracted\\blender-main\\tools\\debug\\gdb\\gdb\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGIS-extracted\\BlenderGIS-master\\core\\lib\\imageio\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGIS-extracted\\BlenderGIS-master\\issue_template.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGIS-extracted\\BlenderGIS-master\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 12
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\aiohttp-3.8.4.dist-info\\LICENSE.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 8
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\aiohttp-3.8.4.dist-info\\top_level.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\aiosignal-1.3.1.dist-info\\top_level.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 5
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\async_timeout-4.0.2.dist-info\\top_level.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 5
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\attrs-22.2.0.dist-info\\top_level.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\certifi-2022.12.7.dist-info\\top_level.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 5
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\charset_normalizer-3.1.0.dist-info\\entry_points.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\charset_normalizer-3.1.0.dist-info\\top_level.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\colorama-0.4.6.dist-info\\licenses\\LICENSE.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\frozenlist-1.3.3.dist-info\\top_level.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 5
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\idna-3.4.dist-info\\LICENSE.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\multidict-6.0.4.dist-info\\top_level.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\openai-0.27.2.dist-info\\entry_points.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\openai-0.27.2.dist-info\\top_level.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 5
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\requests-2.28.2.dist-info\\top_level.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 0
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\tqdm-4.65.0.dist-info\\entry_points.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\tqdm-4.65.0.dist-info\\top_level.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 7
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\urllib3-1.26.15.dist-info\\LICENSE.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 10
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\urllib3-1.26.15.dist-info\\top_level.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\lib\\yarl-1.8.2.dist-info\\top_level.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 6
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\LICENSE.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 9
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\README.md",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 11
+    },
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\BlenderGPT-extracted\\BlenderGPT-main\\requirements.txt",
+      "agents": 0,
+      "entities": 0,
+      "written_files": 0,
+      "duration_ms": 5
+    }
+  ]
+}

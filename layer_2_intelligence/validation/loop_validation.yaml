@@ -1,0 +1,8 @@
+loop_validation:
+  start_frame: 1
+  end_frame: 8
+  loop_diff_pct: 1.2
+  palette_consistency: true
+  outline_stability: pass
+  animation_tags: [idle, sway_loop]
+  drift_flags: []

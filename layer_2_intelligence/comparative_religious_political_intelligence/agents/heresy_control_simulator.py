@@ -5,7 +5,7 @@ Models state orthodoxy enforcement and sectarian suppression dynamics.
 """
 
 from typing import List, Dict
-from schemas import (
+from ..schemas import (
     HeresyControl, HeresyThreatLevel, OrthodoxyConsolidation,
     PhilosophicalSchool, SectarianMovement
 )

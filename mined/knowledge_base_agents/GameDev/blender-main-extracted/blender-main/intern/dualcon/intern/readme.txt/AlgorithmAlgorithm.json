@@ -1,0 +1,24 @@
+{
+  "agent_name": "AlgorithmAlgorithm",
+  "domain": "computation",
+  "confidence": 0.8,
+  "inputs": [
+    "input_data"
+  ],
+  "output_type": "signed octree with geometry",
+  "rules": [
+    "Process: algorithm",
+    "Process: input ",
+    "Process: Output "
+  ],
+  "source_entities": [
+    "3e2b8712"
+  ],
+  "description": "Auto-synthesized algorithm agent (domain: computation, confidence: 0.80)",
+  "fail_safes": [
+    "low_confidence_guard",
+    "input_validation",
+    "conflict_escalation"
+  ],
+  "log_destination": "agent_logs/algorithmalgorithm.log"
+}

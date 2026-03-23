@@ -942,4 +942,4 @@ def analyze_system_deadlocks(
             )
             engine.record_transition(transition)
     
-    return engine.analyze_system_deadlocks(system_state, conflict_histories)
+    return engine.analyze_system(system_state, conflict_histories)

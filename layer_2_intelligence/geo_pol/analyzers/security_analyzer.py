@@ -46,14 +46,18 @@ class SecurityAnalyzer:
         score_value = entity._calculate_security_posture() if hasattr(entity, '_calculate_security_posture') else 60.0
         confidence = 0.80
         
+        _milexp  = f"${entity.military_expenditure:,.0f} USD" if entity.military_expenditure else "Not available"
+        _mil_pct = f"{entity.military_expenditure_pct_gdp}%" if entity.military_expenditure_pct_gdp is not None else "Not available"
+        _pers    = f"{entity.active_military_personnel:,}" if entity.active_military_personnel else "Not available"
+
         narrative = f"""
         Security & Military Analysis for {entity.name}:
-        
-        Military Expenditure: ${entity.military_expenditure:,.0f} USD" if entity.military_expenditure else "Not available"
-        % of GDP: {entity.military_expenditure_pct_gdp}%" if entity.military_expenditure_pct_gdp else "Not available"
-        Active Personnel: {entity.active_military_personnel:,}" if entity.active_military_personnel else "Not available"
+
+        Military Expenditure: {_milexp}
+        % of GDP: {_mil_pct}
+        Active Personnel: {_pers}
         Nuclear Capability: {"Yes" if entity.nuclear_capability else "No"}
-        
+
         Military capabilities include conventional forces, strategic weapons,
         and power projection assets.
         """

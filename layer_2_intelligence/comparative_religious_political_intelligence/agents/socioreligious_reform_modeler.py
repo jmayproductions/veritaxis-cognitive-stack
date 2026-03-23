@@ -5,7 +5,7 @@ Analyzes syncretic movements, revolutionary theocracies, and reform attempts.
 """
 
 from typing import Dict, List, Optional
-from schemas import SectarianMovement
+from ..schemas import SectarianMovement
 
 
 class SocioreligiousReformModeler:

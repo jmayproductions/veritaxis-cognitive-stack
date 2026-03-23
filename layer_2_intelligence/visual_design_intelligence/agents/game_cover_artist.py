@@ -155,7 +155,7 @@ class GameCoverArtistAgent:
                         parameters={"gradients": "smooth", "detail_level": "high"}
                     )
                 ],
-                color_limit=256,  # Fantasy art can use more colors
+                color_limit=32,
                 aspect_ratio="3:4",
                 rendering_mode="smooth_gradient",
                 fail_safes=[

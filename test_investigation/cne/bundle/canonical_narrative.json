@@ -1,0 +1,126 @@
+{
+  "investigation_id": "test_investigation",
+  "narrative_layers": [
+    {
+      "layer_type": "structural",
+      "content": {
+        "beats": [],
+        "turning_points": [],
+        "timeline_events": [],
+        "beat_count": 0
+      },
+      "confidence": 0.7,
+      "source_refs": []
+    },
+    {
+      "layer_type": "causal",
+      "content": {
+        "causal_edges": [],
+        "chain_count": 0
+      },
+      "confidence": 0.0,
+      "source_refs": []
+    },
+    {
+      "layer_type": "agent",
+      "content": {
+        "roles": {},
+        "intentions": {},
+        "agent_motives": {}
+      },
+      "confidence": 0.75,
+      "source_refs": []
+    },
+    {
+      "layer_type": "evidence",
+      "content": {
+        "multimodal_anchors": [],
+        "anchor_count": 0,
+        "evidence_references": []
+      },
+      "confidence": 0.6,
+      "source_refs": []
+    },
+    {
+      "layer_type": "emotional",
+      "content": {
+        "emotional_arcs": [],
+        "tension_curve": [],
+        "deception_episodes": []
+      },
+      "confidence": 0.7,
+      "source_refs": []
+    },
+    {
+      "layer_type": "strategic",
+      "content": {
+        "conflict_fields": [
+          {
+            "domain": "information",
+            "intensity": 0.75
+          }
+        ],
+        "conflict_escalation": [],
+        "conflict_resolution": [],
+        "equilibrium_state": {}
+      },
+      "confidence": 0.68,
+      "source_refs": []
+    }
+  ],
+  "evidence_links": [],
+  "agent_profiles": [],
+  "narrative_summary": "NARRATIVE SUMMARY \u2014 Investigation: test_investigation\nConfidence: 0.700 | Stability: 1.000\n\nCore narrative: no beats\nThis canonical narrative represents the highest-confidence reconciliation of all available evidence and competing hypotheses.",
+  "chronological_reconstruction": "CHRONOLOGICAL RECONSTRUCTION\n",
+  "confidence_justification": {
+    "confidence_total": 0.7,
+    "causal_support": 0.7,
+    "emotional_consistency": 0.7,
+    "evidence_density": 0.6,
+    "coherence_index": 0.75,
+    "reasons": [
+      "Highest meta-score: 0.700 \u2014 outscores all alternative hypotheses",
+      "Equilibrium type: Nash-stable with stability 1.000",
+      "Overall confidence: 0.700 \u2014 above acceptance threshold",
+      "Causal certainty: 0.700 across 1 causal chains",
+      "Evidence density: 0.600 \u2014 sufficient multimodal support"
+    ]
+  },
+  "chronozoom_compatible": true,
+  "export_formats": [
+    "json",
+    "markdown",
+    "chronozoom"
+  ],
+  "legal_components": {
+    "claim_evidence_maps": [
+      {
+        "claim_id": "claim_000",
+        "claim_text": "Primary narrative claim",
+        "confidence_level": 0.7,
+        "supporting_evidence": [],
+        "contradicting_evidence": []
+      }
+    ],
+    "causal_certainty_indices": [
+      {
+        "causal_chain_id": "chain_000",
+        "overall_certainty": 0.7,
+        "events": [],
+        "certainty_breakdown": {}
+      }
+    ],
+    "witness_reliability": {},
+    "contradiction_explanations": [],
+    "timeline_certainty": 0.7
+  },
+  "storyplane": {
+    "narrative_summary": "NARRATIVE SUMMARY \u2014 Investigation: test_investigation\nConfidence: 0.700 | Stability: 1.000\n\nCore narrative: no beats\nThis canonical narrative represents the highest-confidence reconciliation of all available evidence and competing hypotheses.",
+    "chronological_reconstruction": "CHRONOLOGICAL RECONSTRUCTION\n",
+    "turning_points": "TURNING POINTS\n",
+    "motive_explanations": "AGENT MOTIVATIONS\n",
+    "emotional_arc_narrative": "EMOTIONAL ARCS\n",
+    "deception_revelations": "DECEPTION REVELATIONS\nNo deception episodes detected.",
+    "conflict_resolution_sequence": "CONFLICT RESOLUTION SEQUENCE\n\nConflict field (actors: , intensity: 0.75)"
+  }
+}

@@ -6,7 +6,7 @@ based on Weber's analysis of Imperial China.
 """
 
 from typing import List, Dict, Optional
-from schemas import (
+from ..schemas import (
     BureaucraticSystem, BureaucraticOffice, PrebendSystem,
     BureaucracyResilienceScore, SystemType
 )
@@ -275,3 +275,197 @@ class ConfucianBureaucracyAnalyzer:
                 'western': 'Civic deities, communal rites, ecclesiastical independence'
             }
         }
+
+
+# ── CityPrinceGodLogic — religion.md § CityPrinceGod_Logic_01 ─────────────────
+
+from dataclasses import dataclass, field
+
+
+@dataclass
+class CityAutonomyProfile:
+    city_id: str
+    city_type: str          # "episcopal" | "commune" | "imperial" | "guild_city"
+    guild_power: float      # 0-1
+    religious_role: float   # 0-1 (1 = major cult centre)
+    imperial_garrison: bool = False
+    charter_granted: bool = False
+
+
+@dataclass
+class DeityEvolutionStage:
+    era: str
+    deity_type: str         # "tribal_war_god" | "city_patron" | "state_deity" | "confucian_heaven"
+    personhood: float       # 0-1 (1 = fully anthropomorphic, 0 = impersonal cosmic force)
+    political_function: str
+
+
+@dataclass
+class PowerFactionMatrix:
+    feudal_lords: float     # 0-1 influence
+    bureaucrats: float
+    literati: float
+    eunuchs: float
+    dominant_faction: str
+    conflict_tension: float  # 0-1
+
+
+@dataclass
+class DynastyTransitionResult:
+    from_dynasty: str
+    to_dynasty: str
+    prebendal_shift: float   # change in prebendalism score
+    centralization_delta: float
+    mechanism: str
+    stability_forecast: float  # 0-1
+
+
+class CityPrinceGodLogic:
+    """
+    religion.md § CityPrinceGod_Logic_01
+
+    Models:
+    - City autonomy scoring (guild power + religious role + charter status)
+    - Deity evolution: tribal war god → state deity → impersonal Confucian Heaven
+    - Dynasty transition algorithm (Zhou → Ch'in → Han prebendal logic)
+    - Power faction conflict matrix (Feudal Lords / Bureaucrats / Literati / Eunuchs)
+    """
+
+    # Deity evolution chain (ordered by political centralisation)
+    DEITY_EVOLUTION_CHAIN: List[DeityEvolutionStage] = [
+        DeityEvolutionStage("Neolithic/Early Bronze", "tribal_war_god",   0.9, "Warband legitimation, clan identity"),
+        DeityEvolutionStage("Spring & Autumn",         "city_patron",      0.8, "City-state ritual, civic cohesion"),
+        DeityEvolutionStage("Warring States",          "state_deity",      0.6, "Dynastic mandate, territorial control"),
+        DeityEvolutionStage("Han Empire",              "confucian_heaven", 0.1, "Impersonal moral order, bureaucratic legitimacy"),
+    ]
+
+    # Dynasty prebendalism scores (0=salary bureaucracy, 1=pure prebend)
+    DYNASTY_PREBENDAL: Dict[str, float] = {
+        "zhou":  0.90,   # feudal fiefdoms — high prebendalism
+        "qin":   0.30,   # legalist centralisation — salaried officials
+        "han":   0.50,   # hybrid — exam + prebend, eunuch court
+        "tang":  0.55,
+        "song":  0.35,   # peak civil service exam merit
+        "ming":  0.60,   # eunuch power surges
+        "qing":  0.65,
+    }
+
+    def city_autonomy_score(self, profile: CityAutonomyProfile) -> Dict[str, float]:
+        """
+        Score: 0-100 (100 = fully autonomous commune, 0 = imperial administrative node)
+
+        Formula:
+          base   = guild_power*35 + religious_role*25 + charter_granted*20
+          penalty= imperial_garrison*25
+          type   = episcopal/commune +15, imperial -10
+        """
+        base = profile.guild_power * 35.0 + profile.religious_role * 25.0
+        if profile.charter_granted:
+            base += 20.0
+        if profile.imperial_garrison:
+            base -= 25.0
+        type_bonus = {
+            "episcopal": 15.0,
+            "commune":   15.0,
+            "guild_city": 10.0,
+            "imperial": -10.0,
+        }.get(profile.city_type, 0.0)
+        score = max(0.0, min(100.0, base + type_bonus))
+
+        autonomy_tier = (
+            "Free Commune" if score >= 70
+            else "Semi-Autonomous" if score >= 40
+            else "Administrative Node"
+        )
+        return {
+            "autonomy_score": round(score, 2),
+            "autonomy_tier": autonomy_tier,
+            "guild_contribution": round(profile.guild_power * 35.0, 2),
+            "religious_contribution": round(profile.religious_role * 25.0, 2),
+            "charter_bonus": 20.0 if profile.charter_granted else 0.0,
+            "garrison_penalty": -25.0 if profile.imperial_garrison else 0.0,
+        }
+
+    def deity_evolution(self, era: str) -> DeityEvolutionStage:
+        """
+        Return deity archetype for a given era.
+        Fuzzy match: returns the closest era stage or last stage if unknown.
+        """
+        era_lower = era.lower()
+        for stage in self.DEITY_EVOLUTION_CHAIN:
+            if any(kw in era_lower for kw in stage.era.lower().split("/")):
+                return stage
+        # Era-keyword fallback
+        if any(k in era_lower for k in ["han", "tang", "song", "ming", "qing", "imperial"]):
+            return self.DEITY_EVOLUTION_CHAIN[-1]
+        if any(k in era_lower for k in ["warring", "qin"]):
+            return self.DEITY_EVOLUTION_CHAIN[2]
+        return self.DEITY_EVOLUTION_CHAIN[0]
+
+    def dynasty_transition(
+        self,
+        from_dynasty: str,
+        to_dynasty: str,
+    ) -> DynastyTransitionResult:
+        """
+        Compute prebendal shift and centralisation delta for a dynasty change.
+        Mechanism is inferred from direction of change.
+        """
+        from_d = from_dynasty.lower()
+        to_d   = to_dynasty.lower()
+        pre_from = self.DYNASTY_PREBENDAL.get(from_d, 0.5)
+        pre_to   = self.DYNASTY_PREBENDAL.get(to_d,   0.5)
+        delta_pre  = round(pre_to - pre_from, 3)
+        delta_cent = round(-delta_pre * 40.0, 2)  # less prebendalism ≈ more centralisation
+
+        if delta_pre < -0.2:
+            mechanism = "Legalist bureaucratisation — salaried officials replace fiefdoms"
+        elif delta_pre > 0.2:
+            mechanism = "Patrimonial fragmentation — court factions/eunuchs expand prebends"
+        elif abs(delta_pre) < 0.05:
+            mechanism = "Institutional continuity — prebendal equilibrium maintained"
+        else:
+            mechanism = "Gradual prebendal adjustment"
+
+        stability = max(0.1, 1.0 - abs(delta_pre) * 1.5)
+
+        return DynastyTransitionResult(
+            from_dynasty=from_d,
+            to_dynasty=to_d,
+            prebendal_shift=delta_pre,
+            centralization_delta=delta_cent,
+            mechanism=mechanism,
+            stability_forecast=round(stability, 3),
+        )
+
+    def power_faction_matrix(
+        self,
+        feudal_lords: float = 0.25,
+        bureaucrats: float  = 0.25,
+        literati: float     = 0.25,
+        eunuchs: float      = 0.25,
+    ) -> PowerFactionMatrix:
+        """
+        Normalise faction weights, identify dominant faction, score conflict tension.
+        Tension = 1 - (max_share / sum) — highest when power is equally distributed.
+        """
+        total = feudal_lords + bureaucrats + literati + eunuchs
+        if total == 0:
+            total = 1.0
+        fl = feudal_lords / total
+        bc = bureaucrats  / total
+        lt = literati     / total
+        eu = eunuchs      / total
+
+        factions = {"Feudal Lords": fl, "Bureaucrats": bc, "Literati": lt, "Eunuchs": eu}
+        dominant = max(factions, key=factions.__getitem__)
+        tension  = round(1.0 - factions[dominant], 3)
+
+        return PowerFactionMatrix(
+            feudal_lords=round(fl, 3),
+            bureaucrats=round(bc, 3),
+            literati=round(lt, 3),
+            eunuchs=round(eu, 3),
+            dominant_faction=dominant,
+            conflict_tension=tension,
+        )

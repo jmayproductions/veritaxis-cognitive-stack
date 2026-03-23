@@ -5,7 +5,7 @@ Models textual authority, canonical power, and orthodoxy consolidation.
 """
 
 from typing import List, Dict
-from schemas import CanonicalAuthority, CanonicalText, OrthodoxyConsolidation
+from ..schemas import CanonicalAuthority, CanonicalText, OrthodoxyConsolidation
 
 
 class CulturalCanonEngine:

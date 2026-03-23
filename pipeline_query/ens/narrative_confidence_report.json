@@ -1,0 +1,18 @@
+{
+  "investigation_id": "pipeline_query",
+  "overall_confidence": 0.648,
+  "causal_confidence": 0.6,
+  "emotional_consistency_score": 0.6,
+  "narrative_coherence_index": 0.661,
+  "conflict_equilibrium_fit": 0.6,
+  "hypothesis_count": 1,
+  "contradictions_resolved": 0,
+  "equilibrium_tests_passed": 1,
+  "evidence_density": 0.6,
+  "modality_confidence": {
+    "vision": 0.6,
+    "audio": 0.6,
+    "text": 0.6
+  },
+  "bias_score": 0.0
+}

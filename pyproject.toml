@@ -34,7 +34,29 @@ where = ["."]
 exclude = ["MaySkull*", "_assets*", "_boot*", "tests*"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = [
+    "layer_1_engines",
+    "layer_2_intelligence",
+    "layer_3_orchestration",
+]
+norecursedirs = [
+    "MaySkull",
+    "*.egg-info",
+    ".git",
+    ".venv",
+    "venv",
+    "__pycache__",
+    "layer_5_platforms",
+    "layer_4_core",
+    "epstein_extract",
+    "extracted_texts",
+    "znie_extract",
+    "conflict_resolution",
+    "decision_os",
+    "comparative_religious_political_intelligence",
+    "mindforge_osint",
+    "visual_design_intelligence",
+]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]

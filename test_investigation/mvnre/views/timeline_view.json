@@ -1,0 +1,13 @@
+{
+  "investigation_id": "test_investigation",
+  "timestamp": "2026-03-23T16:57:08.751896",
+  "turning_points": [],
+  "deception_timeline": [
+    {
+      "timestamp": 0.0,
+      "agent": "unknown",
+      "type": "unknown"
+    }
+  ],
+  "stress_peaks": []
+}

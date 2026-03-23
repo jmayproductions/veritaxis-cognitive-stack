@@ -59,7 +59,7 @@ class HabitLoop:
     routine_difficulty: float = 0.5  # 0-1
     
     # Reward
-    reward_type: str  # intrinsic, extrinsic, social, emotional
+    reward_type: str = "intrinsic"  # intrinsic, extrinsic, social, emotional
     reward_strength: float = 0.5  # 0-1
     
     # Habit properties

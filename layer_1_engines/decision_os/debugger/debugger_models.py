@@ -389,6 +389,27 @@ class TimelineEventType(Enum):
     STATE_SNAPSHOT = auto()
     """State snapshot taken."""
 
+    STATE_CHANGE = auto()
+    """State change occurred."""
+
+    CONFLICT_RESOLVED = auto()
+    """Conflict was resolved."""
+
+    RESOLUTION_APPLIED = auto()
+    """Resolution was applied."""
+
+    DECISION_END = auto()
+    """Decision process ended."""
+
+    WEIGHT_UPDATED = auto()
+    """Weights were updated."""
+
+    POLICY_ACTIVATED = auto()
+    """Policy was activated."""
+
+    ROLLBACK_TRIGGERED = auto()
+    """Rollback was triggered."""
+
 
 @dataclass(frozen=True)
 class TimelineEvent:
@@ -409,31 +430,51 @@ class TimelineEvent:
     # Source tracing
     source_audit_id: str = ""
     """Audit record this event derives from."""
-    
+
     # State at this point
     state_hash: str = ""
     """Hash of system state at this event."""
-    
+
     # Event details
     description: str = ""
     """Human-readable description."""
-    
+
     entities_involved: Tuple[str, ...] = ()
     """Entity IDs involved in this event."""
-    
+
+    # Entity linkage (used by timeline builder)
+    entity_id: str = ""
+    """Primary entity this event concerns."""
+
+    entity_type: str = ""
+    """Type of the primary entity."""
+
+    parent_event_id: str = ""
+    """Parent event for hierarchical timelines."""
+
+    decision_phase: str = ""
+    """Phase of the decision process."""
+
+    # Milestone flag
+    is_milestone: bool = False
+    """Whether this event is a significant milestone."""
+
     # Markers
     is_deadlock_marker: bool = False
     """Whether this marks a deadlock."""
-    
+
     is_escalation_marker: bool = False
     """Whether this marks an escalation."""
-    
+
     is_resolution_marker: bool = False
     """Whether this marks a resolution."""
-    
+
     # Additional data
     data: Dict[str, Any] = field(default_factory=dict)
     """Additional event data."""
+
+    event_data: Dict[str, Any] = field(default_factory=dict)
+    """Alias for data (used by timeline builder)."""
     
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -467,23 +508,53 @@ class DecisionTimelineView:
     events: Tuple[TimelineEvent, ...]
     """All events in chronological order."""
     
+    # Time range
+    start_time: str = ""
+    """ISO 8601 timestamp of first event."""
+
+    end_time: str = ""
+    """ISO 8601 timestamp of last event."""
+
     # Summary
     total_duration_ms: int = 0
     """Total decision duration in milliseconds."""
-    
-    event_count: int = 0
+
+    total_events: int = 0
     """Total number of events."""
-    
+
+    event_count: int = 0
+    """Alias for total_events."""
+
     deadlock_count: int = 0
     """Number of deadlocks encountered."""
-    
+
     escalation_count: int = 0
     """Number of escalations."""
-    
+
+    # Markers (event IDs)
+    milestones: Tuple = ()
+    """Milestone events."""
+
+    deadlock_markers: Tuple[str, ...] = ()
+    """Event IDs of deadlock markers."""
+
+    escalation_markers: Tuple[str, ...] = ()
+    """Event IDs of escalation markers."""
+
+    resolution_markers: Tuple[str, ...] = ()
+    """Event IDs of resolution markers."""
+
+    # State hashes
+    state_hashes: Tuple[str, ...] = ()
+    """State hash chain (one per event)."""
+
+    is_complete: bool = True
+    """Whether the timeline is complete (not truncated)."""
+
     # Final state
     final_state_hash: str = ""
     """Hash of final state."""
-    
+
     final_outcome: str = ""
     """Final outcome description."""
     
@@ -1221,29 +1292,54 @@ class PolicyVersionGraphView:
 @dataclass(frozen=True)
 class ReplayState:
     """State at a point in time for replay."""
-    
-    state_id: str
+
+    state_id: str = ""
     """Unique state identifier."""
-    
-    timestamp: str
+
+    timestamp: str = ""
     """Timestamp of this state."""
-    
-    sequence_number: int
+
+    sequence_number: int = 0
     """Deterministic sequence number."""
-    
-    state_hash: str
+
+    state_hash: str = ""
     """Hash of complete state."""
     
     # Partial state (for display)
     summary: Dict[str, Any] = field(default_factory=dict)
     """Summary of state for display."""
-    
+
     # Navigation
     previous_state_id: Optional[str] = None
     """Previous state in sequence."""
-    
+
     next_state_id: Optional[str] = None
     """Next state in sequence."""
+
+    # Extended fields used by ReplaySessionBuilder
+    step_index: int = 0
+    """0-based index of this step in the replay session."""
+
+    event_at_step: Optional[Any] = None
+    """The TimelineEvent that caused this state."""
+
+    cumulative_state_hash: str = ""
+    """Cumulative hash of all events up to this point."""
+
+    active_conflicts: Tuple[str, ...] = ()
+    """Active (unresolved) conflict IDs at this state."""
+
+    pending_resolutions: Tuple[str, ...] = ()
+    """Pending resolution IDs at this state."""
+
+    current_weights: Dict[str, float] = field(default_factory=dict)
+    """Entity weight map at this state."""
+
+    is_deadlocked: bool = False
+    """Whether the decision is deadlocked at this state."""
+
+    is_escalated: bool = False
+    """Whether the decision is escalated at this state."""
     
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -1270,21 +1366,43 @@ class ReplaySession:
     """Decision being replayed."""
     
     # States
-    states: Tuple[ReplayState, ...]
+    states: Tuple[ReplayState, ...] = ()
     """All states in order."""
-    
+
     current_position: int = 0
     """Current position in replay."""
-    
+
     # Bounds
     total_states: int = 0
     """Total number of states."""
-    
+
     start_timestamp: str = ""
     """Start of replay range."""
-    
+
     end_timestamp: str = ""
     """End of replay range."""
+
+    # Extended fields used by ReplaySessionBuilder
+    total_steps: int = 0
+    """Total number of steps in the session."""
+
+    current_step: int = 0
+    """Current step index (0-based)."""
+
+    current_state: Optional[Any] = None
+    """ReplayState at the current step."""
+
+    first_event_time: str = ""
+    """Timestamp of the first event."""
+
+    last_event_time: str = ""
+    """Timestamp of the last event."""
+
+    can_step_forward: bool = False
+    """Whether stepping forward is possible."""
+
+    can_step_backward: bool = False
+    """Whether stepping backward is possible."""
     
     def to_dict(self) -> Dict[str, Any]:
         return {

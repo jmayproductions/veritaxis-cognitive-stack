@@ -1,0 +1,23 @@
+{
+  "narrative_id": "pipeline_query_ens_H0_default",
+  "investigation_id": "pipeline_query",
+  "overall_confidence": 0.648,
+  "stability_score": 0.617,
+  "equilibrium_state": {
+    "meta_score": 0.6614,
+    "equilibrium_type": "Nash-stable",
+    "stability_score": 0.617
+  },
+  "event_timeline": [],
+  "causal_chains": [],
+  "narrative_beats": [],
+  "emotional_arcs": [],
+  "deception_episodes": [],
+  "conflict_escalation": [],
+  "conflict_resolution": [],
+  "evidence_references": [],
+  "contradiction_explanations": [],
+  "counter_hypotheses": [],
+  "turning_points": [],
+  "agent_motives": {}
+}

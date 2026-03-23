@@ -18,6 +18,8 @@ collaborators:
   - unified_orchestrator
   - enhanced_rag_service
   - orchestration_content_generator
+  - signal_weighting_agent
+  - narrative_orchestrator_agent
 invocation:
   trigger: event_driven
   layer_position: null
@@ -63,6 +65,7 @@ Automatically receives `SensorItem` batches from `FeedScheduler.on_items()` call
 | **Deep Analysis** | GodTierOrchestrator (optional) |
 | **Persistence** | AnalysisStore (optional) |
 | **Delivery** | WebhookDispatcher (optional), ContentGenerator (optional) |
+| **Journalism** | SignalWeightingAgent → NarrativeOrchestratorAgent → Output Agents (19 agents in `journalism/`) |
 
 ### Pipeline Execution: process_documents(documents)
 
@@ -127,6 +130,33 @@ for classification in classifications:
 **Stage 8: Alert Evaluation**
 ```
 new_alerts = NarrativeAlerts.evaluate(NarrativeTracker.get_active())
+```
+
+**Stage 9: Journalism Output Pipeline (optional)**
+```
+# Feed intelligence results into journalism agents for structured output
+for narrative in classifications:
+    weighted = SignalWeightingAgent.score(
+        findings=narrative.evidence,
+        entity_graph=graph_data,
+        event_context=canonical_events,
+        bias_scores=bias_data,
+        credibility_scores=cred_scores
+    )
+    if weighted.priority_tier in ("high", "critical"):
+        # Counter-narrative defense before publishing
+        resilience = CounterNarrativeAgent.analyze(narrative, graph_data)
+        if resilience.score >= 70:
+            # Generate multi-format outputs
+            formats = NarrativeOrchestratorAgent.route(
+                investigation_summary=weighted,
+                audience_type=target_audience,
+                urgency_level=weighted.priority_tier
+            )
+            # Outputs dispatched to: tweet_thread, longform_expose,
+            # carousel, video_script, social_post, infographic
+            # All validated by CredibilityGuardAgent before release
+            # Distribution sequenced by DistributionStrategyAgent
 ```
 
 ### Continuous Mode: _on_sensor_items(items)

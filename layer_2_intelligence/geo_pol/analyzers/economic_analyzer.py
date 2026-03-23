@@ -50,14 +50,19 @@ class EconomicAnalyzer:
         score_value = entity._calculate_economic_health() if hasattr(entity, '_calculate_economic_health') else 60.0
         confidence = 0.85
         
+        _gdp       = f"${entity.gdp:,.0f} USD" if entity.gdp else "Not available"
+        _gdp_pc    = f"${entity.gdp_per_capita:,.0f}" if entity.gdp_per_capita else "Not available"
+        _growth    = f"{entity.gdp_growth_rate}%" if entity.gdp_growth_rate is not None else "Not available"
+        _industries = ', '.join(entity.major_industries[:3]) if entity.major_industries else 'diversified sectors'
+
         narrative = f"""
         Economic Strategy Analysis for {entity.name}:
-        
-        GDP: ${entity.gdp:,.0f} USD" if entity.gdp else "Not available"
-        GDP per capita: ${entity.gdp_per_capita:,.0f}" if entity.gdp_per_capita else "Not available"
-        Growth rate: {entity.gdp_growth_rate}%" if entity.gdp_growth_rate else "Not available"
-        
-        Economic strategy focuses on {', '.join(entity.major_industries[:3]) if entity.major_industries else 'diversified sectors'}.
+
+        GDP: {_gdp}
+        GDP per capita: {_gdp_pc}
+        Growth rate: {_growth}
+
+        Economic strategy focuses on {_industries}.
         """
         
         score = DimensionScore(

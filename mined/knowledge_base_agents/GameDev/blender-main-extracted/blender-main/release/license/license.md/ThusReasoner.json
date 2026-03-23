@@ -1,0 +1,26 @@
+{
+  "agent_name": "ThusReasoner",
+  "domain": "analysis",
+  "confidence": 0.9,
+  "inputs": [
+    "claims",
+    "evidence"
+  ],
+  "output_type": "reasoned_conclusion",
+  "rules": [
+    "Apply general reasoning",
+    "Apply deductive reasoning"
+  ],
+  "source_entities": [
+    "f5b0a91e",
+    "f117b550",
+    "c97845f9"
+  ],
+  "description": "Auto-synthesized reasoning_pattern agent (domain: analysis, confidence: 0.90)",
+  "fail_safes": [
+    "low_confidence_guard",
+    "input_validation",
+    "conflict_escalation"
+  ],
+  "log_destination": "agent_logs/thusreasoner.log"
+}

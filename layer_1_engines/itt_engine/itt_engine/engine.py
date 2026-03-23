@@ -119,7 +119,7 @@ class ITTPlusPlus:
         return self._build_output(
             decisions=resolved_decisions,
             conflicts=conflicts,
-            activated=[r.id for r in activated_rules],
+            activated=[r.id for r, _, _ in activated_rules],
             suppressed=suppressed,
             context=context,
             elapsed=elapsed,

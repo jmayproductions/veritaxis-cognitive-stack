@@ -1,0 +1,22 @@
+{
+  "narrative_beats": [],
+  "arc_map": {
+    "arcs": [],
+    "total_arcs": 0
+  },
+  "turning_points": [],
+  "tension_curve": [
+    0.0
+  ],
+  "scenes": [],
+  "emotional_state_map": {},
+  "summary": {
+    "beat_count": 0,
+    "arc_count": 0,
+    "turning_point_count": 0,
+    "scene_count": 0,
+    "entity_count": 0,
+    "peak_tension": 0.0,
+    "avg_tension": 0.0
+  }
+}

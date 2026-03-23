@@ -829,7 +829,7 @@ class WeightedDominanceResolver(StrategyResolver):
             selected_value=winner.entity_id,  # Simplified
             unanimous=False,
             margin_of_victory=margin,
-            contested=any(l.weight > winner.composite_weight * 0.8 for l in losers)
+            contested=any(l.composite_weight > winner.composite_weight * 0.8 for l in losers)
         )
 
 

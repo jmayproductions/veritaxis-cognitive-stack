@@ -29,6 +29,8 @@ class EmotionCategory(Enum):
     HOPE = "hope"
     FRUSTRATION = "frustration"
     RESENTMENT = "resentment"
+    CONTEMPT = "contempt"
+    NEUTRAL = "neutral"
 
 
 class BiasCategory(Enum):

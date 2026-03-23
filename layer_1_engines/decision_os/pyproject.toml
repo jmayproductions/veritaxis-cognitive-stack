@@ -68,9 +68,27 @@ Issues = "https://github.com/decisionos/decisionos/issues"
 Changelog = "https://github.com/decisionos/decisionos/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
-where = ["."]
-include = ["decisionos*"]
+where = [".."]
+include = ["decision_os*"]
 exclude = ["tests*", "docs*"]
+
+[tool.setuptools.package-dir]
+"decisionos" = "decision_os"
+"decisionos.adversarial" = "decision_os/adversarial"
+"decisionos.audit" = "decision_os/audit"
+"decisionos.conflict_detection" = "decision_os/conflict_detection"
+"decisionos.core" = "decision_os/core"
+"decisionos.deadlock" = "decision_os/deadlock"
+"decisionos.debugger" = "decision_os/debugger"
+"decisionos.escalation" = "decision_os/escalation"
+"decisionos.formal" = "decision_os/formal"
+"decisionos.governance" = "decision_os/governance"
+"decisionos.learning" = "decision_os/learning"
+"decisionos.ml_sandbox" = "decision_os/ml_sandbox"
+"decisionos.resolution" = "decision_os/resolution"
+"decisionos.types" = "decision_os/types"
+"decisionos.utils" = "decision_os/utils"
+"decisionos.weighting" = "decision_os/weighting"
 
 [tool.setuptools.package-data]
 decisionos = ["py.typed"]

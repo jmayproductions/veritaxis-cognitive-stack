@@ -100,7 +100,7 @@ class TruthSandwich(PsychModel):
                 evidence=evidence,
                 fallacy=fallacy,
             )
-            if filled and not any(f"{{{" in filled for f in ["truth", "myth", "explanation"]):
+            if filled and not any(("{" + f + "}") in filled for f in ["truth", "myth", "explanation"]):
                 sandwich.append(filled)
         
         result = {

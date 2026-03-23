@@ -1,0 +1,26 @@
+{
+  "agent_name": "AlwaysRuleEngine",
+  "domain": "decision",
+  "confidence": 0.9,
+  "inputs": [
+    "trigger_event",
+    "context"
+  ],
+  "output_type": "decision_or_action",
+  "rules": [
+    "Process: ->",
+    "Process: always",
+    "Process: never",
+    "Process: should"
+  ],
+  "source_entities": [
+    "f2404bb2"
+  ],
+  "description": "Auto-synthesized logic_rule agent (domain: decision, confidence: 0.90)",
+  "fail_safes": [
+    "low_confidence_guard",
+    "input_validation",
+    "conflict_escalation"
+  ],
+  "log_destination": "agent_logs/alwaysruleengine.log"
+}

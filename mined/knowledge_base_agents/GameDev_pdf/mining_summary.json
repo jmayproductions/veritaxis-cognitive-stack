@@ -1,0 +1,24 @@
+{
+  "timestamp_utc": "2026-03-21T07:45:13.521319+00:00",
+  "source_root": "S:\\Knowledge_base\\GameDev",
+  "output_root": "mined\\knowledge_base_agents\\GameDev_pdf",
+  "include_pdf": true,
+  "pdf_only": true,
+  "max_files": 1,
+  "processed_files": 1,
+  "failed_files": 0,
+  "total_input_files": 1,
+  "total_agents": 10,
+  "total_entities": 29,
+  "total_exported_files": 20,
+  "failures": [],
+  "per_file": [
+    {
+      "source": "S:\\Knowledge_base\\GameDev\\3D Printing Third Edition.pdf",
+      "agents": 10,
+      "entities": 29,
+      "written_files": 20,
+      "duration_ms": 23298
+    }
+  ]
+}

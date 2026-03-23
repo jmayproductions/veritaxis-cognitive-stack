@@ -44,9 +44,14 @@ from enum import Enum
 import json
 
 # Use same base classes
-from znie_cia_mindset_system import (
-    ThinkingModule, MindsetScore, Operation, ManipulationRisk
-)
+try:
+    from .znie_cia_mindset_system import (
+        ThinkingModule, MindsetScore, Operation, ManipulationRisk
+    )
+except ImportError:
+    from znie_cia_mindset_system import (  # type: ignore[no-redef]
+        ThinkingModule, MindsetScore, Operation, ManipulationRisk
+    )
 
 
 @dataclass

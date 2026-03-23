@@ -8,7 +8,7 @@ import json
 import re
 from pathlib import Path
 from typing import List, Dict, Optional
-from schemas import KnowledgeEntry
+from ..schemas import KnowledgeEntry
 
 
 class ReligiousPoliticalKnowledgeBase:
