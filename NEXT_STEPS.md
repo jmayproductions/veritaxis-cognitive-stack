@@ -1,23 +1,64 @@
-# Next Steps & Mining Opportunities
-<!-- Generated: 2026-03-20 | Veritaxis Cognitive Stack v3.23.0 | Phase 22 COMPLETE -->
+# Next Steps & Mining Opportunities — v2.0.0
+<!-- Updated: 2026-03-23 | Phase 26 COMPLETE | Veritaxis Cognitive Stack v2.0.0 -->
 
 ---
 
-## Current State (v3.23.0)
+## Current State (v2.0.0)
 
 | Metric | Value |
 |--------|-------|
-| **Catalog entries** | 298 |
-| **Documented modules** | 296 (M-001..M-296) |
-| **Integration stacks** | 69 (A–BQ) |
-| **Dry-run status** | 69/69 PASS ✅ |
-| **Phase 22 groups** | 7/7 scanned (A, B, C, D, E, F, G) |
+| **Layer 2 Modules** | 114 |
+| **Total files (layer_2_intelligence)** | 36,000+ |
+| **Tests passing** | 315+ |
+| **GitHub commit** | 5fe5b7f (pushed 2026-03-23) |
+| **Phase 26 output** | 11 new modules from codebase mining round 2 |
 
-**Phase 22 Output:**
-- Added 16 modules: M-281..M-296 (split across groups A, B, C, E)
-- Added 12 stacks: BJ, BK, BL, BM, BN, BO, BP, BQ
-- Deferred: 3 large libraries (llm_framework, langchain, haystack)
-- Already-registered: All D, F, G subdirs
+**Phase 26 Output:**
+- 11 new modules: kinematic_intelligence (6f), influence_ops (8f), rag_infrastructure (6f), social_media_intel (5f), risk_audit_engine (7f), logic_forge (4f), llm_dev_toolkit (3f), religious_media_analysis (2f), data_visualization_engine (14f), production_ops (16f), neural_puppet_system (6f)
+- Cross-integration housekeeping: `.gitignore`, `__init__.py` REGISTRY, `STACK_INDEX.md`, commit + push
+
+---
+
+## Immediate Opportunities (Phase 27)
+
+### 1. **Write Smoke Tests for 11 New Phase 26 Modules**
+Pattern exists (`smoke_*.py`). Each module needs 3-5 assertions:
+```python
+# Template: 
+from layer_2_intelligence.kinematic_intelligence.kinematic_analysis_core import *
+# assert class exists, instantiate, call method
+```
+
+### 2. **Mine ai/generation/ and ai/integration/ from MaySkull codebase**
+Still unexplored in `MaySkull/codebase/ai/`:
+- `generation/` — AI content generation
+- `integration/` — AI integration layer
+Effort: LOW | Expected: 2 modules
+
+### 3. **Deep Mine S:\dev\Veritaxis\core**
+The Veritaxis core engine — may contain rich reasoning patterns:
+- `advanced_reasoning_core.py`
+- `api_enhanced_rag.py`
+- `culturaxis.py`
+- `data_ingest_engine.py`
+Effort: MEDIUM | Risk: potential overlap with existing modules
+
+### 4. **Phase 25-B Group 5 — Nations (173 profiles)**
+173 nation profiles pending from nations integration:
+- Data source: `layer_2_intelligence/gwsg/nation_adapter.py`
+- Action: Expand NATION_PROFILES dict with 173 entries
+
+### 5. **Register Extracted Libs**
+Pre-scanned in `mined/p22e_classes.py`:
+- `extracted_langgraph` (247py / 3.6MB)
+- `extracted_chroma` (chromadb bindings)
+- `extracted_sentence_transformers` (367py / 2.7MB)
+- `extracted_llm_reasoners` (275py / 1.3MB)
+
+### 6. **Mine S:\MaySkull\mayskull/ (Core OS)**
+81MB / 6,946 py files — cherry-pick only top-level modules:
+- `core/`, `agents/`, `memory/`, `providers/`
+Effort: HIGH | Value: HIGH
 
 ---
 

@@ -1,8 +1,9 @@
 """
 Layer 2 Intelligence — Cognitive Forensic Stack
 ================================================
-103 modules spanning HUMINT, OSINT, forensic science, geopolitics,
-behavioral analysis, mathematical reasoning, and AI/ML pipelines.
+114 modules spanning HUMINT, OSINT, forensic science, geopolitics,
+behavioral analysis, mathematical reasoning, AI/ML pipelines,
+kinematic intelligence, influence operations, and RAG infrastructure.
 
 Bootstrap:
     from layer_2_intelligence import REGISTRY, get_module, list_modules
@@ -15,21 +16,26 @@ Bootstrap:
 
 Module Categories
 -----------------
-FORENSIC    — forensic_science, behavioral_forensics, deniability_scoring,
-              false_flag_detection, atrocity_prediction
+FORENSIC    — forensic_science, behavioral_forensics, kinematic_intelligence,
+              deniability_scoring, false_flag_detection, atrocity_prediction
 INTELLIGENCE — humint, osint_archive, cyber_warfare, military_strategy,
-               gwsg, geo_pol, intelligence_agencies
+               gwsg, geo_pol, intelligence_agencies, influence_ops
 NARRATIVE   — narrative_intelligence, veritaxis_core, psych_module,
               politigon, culturaxis, blockchain_narrative
 FINANCIAL   — financial_systems, geofin, western_finance_lineage
 MATH/LOGIC  — llm_logic, math_engines, statistical_analysis,
-              reinforcement_learning, optimization, decision_engines
-GOVERNANCE  — police_legitimacy, ethics_engine, validation, research
-SYSTEMS     — integration_hub, pipelines, temporal_analysis, classifiers
+              reinforcement_learning, optimization, decision_engines, logic_forge
+GOVERNANCE  — police_legitimacy, ethics_engine, risk_audit_engine, validation, research
+SOCIAL      — social_media_intel, religious_media_analysis
+SYSTEMS     — integration_hub, pipelines, temporal_analysis, classifiers,
+              rag_infrastructure, llm_dev_toolkit, data_visualization_engine,
+              production_ops, neural_puppet_system
 
-Legacy integration:
-    >>> from layer_2_intelligence.orchestrator import IntelligenceOrchestrator
-    >>> orch = IntelligenceOrchestrator()
+v2.0 Phase 26 additions (2026-03-23):
+    kinematic_intelligence, influence_ops, rag_infrastructure,
+    social_media_intel, risk_audit_engine, logic_forge, llm_dev_toolkit,
+    religious_media_analysis, data_visualization_engine, production_ops,
+    neural_puppet_system
 """
 
 # ── Module Registry ──────────────────────────────────────────────────────────
@@ -155,6 +161,40 @@ REGISTRY: dict[str, str] = {
     "upaccs": "layer_2_intelligence.upaccs",
     "visual_design_intelligence": "layer_2_intelligence.visual_design_intelligence",
     "znie":   "layer_2_intelligence.znie",
+
+    # ── Phase 26 New Modules (2026-03-23) ─────────────────────────────────
+    # Codebase Mining Round 2 — MaySkull/codebase root + ai/ subdir
+
+    # Kinematic & Behavioral Intelligence
+    "kinematic_intelligence":   "layer_2_intelligence.kinematic_intelligence",
+
+    # Influence Operations
+    "influence_ops":            "layer_2_intelligence.influence_ops",
+
+    # RAG & LLM Infrastructure
+    "rag_infrastructure":       "layer_2_intelligence.rag_infrastructure",
+    "llm_dev_toolkit":          "layer_2_intelligence.llm_dev_toolkit",
+
+    # Social Media Intelligence
+    "social_media_intel":       "layer_2_intelligence.social_media_intel",
+
+    # Risk, Audit & Drift Detection
+    "risk_audit_engine":        "layer_2_intelligence.risk_audit_engine",
+
+    # Formal Logic & Reasoning
+    "logic_forge":              "layer_2_intelligence.logic_forge",
+
+    # Religious Media Analysis
+    "religious_media_analysis": "layer_2_intelligence.religious_media_analysis",
+
+    # Data Visualization Engine
+    "data_visualization_engine":"layer_2_intelligence.data_visualization_engine",
+
+    # Production Operations
+    "production_ops":           "layer_2_intelligence.production_ops",
+
+    # Neural Puppet (AI Animation System)
+    "neural_puppet_system":     "layer_2_intelligence.neural_puppet_system",
 }
 
 
@@ -177,6 +217,6 @@ def list_modules(category: str | None = None) -> list[str]:
 
 __module_count__ = len(REGISTRY)
 __version__ = "2.0.0"
-__description__ = "Veritaxis Cognitive Forensic Stack — Layer 2 Intelligence"
+__description__ = "Veritaxis Cognitive Forensic Stack — Layer 2 Intelligence (114 modules)"
 
 __all__ = ["geo_pol", "ciss", "cdes", "orchestrator"]

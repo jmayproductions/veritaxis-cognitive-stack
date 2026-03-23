@@ -1,16 +1,71 @@
-# Next Mining & Documentation Roadmap
-<!-- v3.23.0 | Phase 22 Complete | 2026-03-20 -->
+# Veritaxis Mining Roadmap
+<!-- v2.0.0 | Phase 26 Complete | 2026-03-23 -->
 
 ---
 
-## Phase 23+ Mining Opportunities (Prioritized)
+## Mining History
+
+| Phase | Date | Modules Added | Source |
+|-------|------|--------------|--------|
+| 1–22 | Pre-2026-03-20 | 103 modules | Various workspace sources |
+| 23–25 | 2026-03-20 | 13 modules | `_archive/` (forensic_science, osint_archive, humint, military_strategy, + 9 more) |
+| 25 (codebase R1) | 2026-03-21 | 16 modules | `MaySkull/codebase/` (llm_logic 1137f, reinforcement_learning, behavioral_forensics, + 13) |
+| 26 (codebase R2) | 2026-03-23 | 11 modules | `MaySkull/codebase/` (kinematic_intelligence, influence_ops, rag_infrastructure, + 8) |
+
+**Total: 114 modules | 36,000+ files | Committed to GitHub (5fe5b7f)**
+
+---
+
+## Phase 27+ Mining Opportunities (Prioritized)
 
 ### 🔴 **IMMEDIATE (High Value, Lower Effort)**
 
-#### **Opportunity 1: MaySkull Codebase — Phase 23-A**
-**Physical:** `S:\MaySkull\codebase/` (2458py / 34.3MB)
-**Effort:** High | **Complexity:** Medium (cherry-pick needed)
-**Recommendation:** Break into 2–3 modules (top-level packages only)
+#### **Opportunity 1: ai/ subdirs — Phase 27-A**
+**Physical:** `MaySkull/codebase/ai/generation/`, `MaySkull/codebase/ai/integration/`
+**Effort:** LOW | **Risk:** Low
+**Strategy:** Copy entire subdirs as `ai_generation/` and `ai_integration/` modules
+
+#### **Opportunity 2: Smoke Tests for Phase 26 Modules**
+**Physical:** Root `thinking_types/` — create smoke_kinematic.py, smoke_influence_ops.py, etc.
+**Effort:** LOW | **Pattern:** Copy existing smoke_gwsg.py as template
+
+---
+
+### 🟡 **MEDIUM PRIORITY**
+
+#### **Opportunity 3: S:\dev\Veritaxis\core — Phase 27-B**
+**Physical:** `S:\dev\Veritaxis\core/` (advanced_reasoning_core, culturaxis, api_enhanced_rag, etc.)
+**Effort:** MEDIUM | **Complexity:** MEDIUM
+**Strategy:** Investigate overlap first, then cherry-pick 3–5 modules
+
+#### **Opportunity 4: Phase 25-B Group 5 — Nations**
+**Physical:** 173 nation profiles from NATIONS_GEOPOLITICAL_INTELLIGENCE_COMPLETE.md
+**Effort:** MEDIUM | **Action:** Expand nation_adapter.py NATION_PROFILES dict
+
+#### **Opportunity 5: Extracted Libs MEDIUM Tier — Phase 27-C**
+**Physical:** `S:\Parmenion\extracted/`
+```
+Candidates:
+  - extracted_langgraph              (247py / 3.6MB)
+  - extracted_chroma                 (chromadb bindings)
+  - extracted_sentence_transformers  (367py / 2.7MB)
+  - extracted_llm_reasoners          (275py / 1.3MB)
+```
+**Status:** Pre-scanned (class data in `mined/p22e_classes.py`)
+
+---
+
+### 🔵 **LARGE-SCALE (Plan Carefully)**
+
+#### **Opportunity 6: MaySkull Core OS — Phase 28**
+**Physical:** `S:\MaySkull\mayskull/` (81MB / 6,946py)
+**Strategy:** Cherry-pick ONLY: `core/`, `agents/`, `memory/`, `providers/`
+**Do NOT copy wholesale** — too large, too much overlap
+
+#### **Opportunity 7: MaySkull Agents — Phase 28-B**
+**Physical:** `S:\MaySkull\agents/` (8.9MB / 1,327py)
+**Risk:** May overlap with `layer_3_agents/` content
+**Strategy:** Verify overlap first, then cherry-pick unique agents only
 ```
 Suggested modules:
   - M-297: mayskull_codebase_core

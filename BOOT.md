@@ -1,9 +1,9 @@
-# COGNITIVE STACK BOOTSTRAP — v1.0.0
+# COGNITIVE STACK BOOTSTRAP — v2.0.0
 # ════════════════════════════════════
 # DROP-IN AI SYSTEM BOOT DOCUMENT
 # Point any AI agent, LLM, or orchestration system at this file to activate the full stack.
 
-> **What this is:** A unified cognitive operating system comprising 27 modules, 155 agent specifications, 32 thinking paradigms, and 12 specialized intelligence engines — all wired into a single bootable system.
+> **What this is:** A unified cognitive operating system comprising 114 modules, 164 agent specifications, 32 thinking paradigms, and 103 specialized intelligence engines — all wired into a single bootable system.
 >
 > **How to use it:** Point your AI system at this file. Read it first. Follow the activation sequence below.
 
@@ -35,14 +35,18 @@ STEP 6 → Load modules by domain as needed (see Module Map below)
 | Property | Value |
 |---|---|
 | **System Name** | Veritaxis Cognitive Stack |
-| **Version** | 1.0.0 |
-| **Total Modules** | 30 |
-| **Agent Specifications** | 155 |
+| **Version** | 2.0.0 |
+| **Total Modules** | 114 (103 Layer 2 + 6 Layer 1 + 5 other) |
+| **Layer 2 Intelligence Modules** | 103 (forensic, osint, geo-pol, cognitive reasoning, behavioral, LLM logic) |
+| **New in v2.0** | 11 new modules mined: kinematic_intelligence, influence_ops, rag_infrastructure, social_media_intel, risk_audit_engine, logic_forge, llm_dev_toolkit, data_visualization_engine, production_ops, neural_puppet_system, religious_media_analysis |
+| **Agent Specifications** | 164 |
 | **Thinking Paradigms** | 32 (4 Python engines) |
-| **Intelligence Engines** | 12 domain-specific |
+| **Intelligence Engines** | 103 domain-specific |
 | **Core AI OS** | MaySkull_Core (33 production modules) |
 | **Supported LLMs** | GPT-4o, Claude, Ollama (qwen2.5), any OpenAI-compatible |
 | **Architecture** | 8-Layer Pipeline (L0 Reality → L7 Simulation) |
+| **Total Files** | 36,000+ across all layer_2_intelligence modules |
+| **Test Coverage** | 315+ passing tests (GWSG 41/41, Nations 30/30, WCR 45/45, WARTRAD 30/30) |
 
 ---
 
@@ -83,7 +87,34 @@ STEP 6 → Load modules by domain as needed (see Module Map below)
 | **Physics & Math** | `layer_2_intelligence/physics_math_intelligence/` | Game-ready physics: vectors, kinematics, dynamics, collision |
 | **Visual Design** | `layer_2_intelligence/visual_design_intelligence/` | Retro visual design: apparel, covers, typography, palettes |
 | **Narrative Intel** | `layer_2_intelligence/znie/` | Narrative integrity, transparency tracking, social monitoring, courtroom evidence |
-| **OSINT Platform** | `layer_2_intelligence/mindforge_osint/` | Visual intelligence analysis: React Flow graphs, FastAPI, 20-channel forensic FX |
+| **Forensic Science** | `layer_2_intelligence/forensic_science/` | 214 files: CSI, cybercrime, homicide, fire investigation, forensic accounting |
+| **OSINT Archive** | `layer_2_intelligence/osint_archive/` | 140 files: OSINT, twitter forensics, exploitation techniques |
+| **HUMINT** | `layer_2_intelligence/humint/` | 77 files: intelligence operations, HUMINT tradecraft, social engineering |
+| **Military Strategy** | `layer_2_intelligence/military_strategy/` | 72 files: AI decision, blockchain, logistics, UAV doctrine, strategy |
+| **LLM Logic** | `layer_2_intelligence/llm_logic/` | 1,137 files: bayesian, causal, game theory, forensic evidence, temporal, neuro-symbolic |
+| **Deniability Scoring** | `layer_2_intelligence/deniability_scoring/` | Plausible deniability scoring (0.45E+0.25N+0.15S+0.15(100-DSS)) |
+| **Narrative Intelligence** | `layer_2_intelligence/narrative_intelligence/` | Conspiracy psychology, narrative framing, propaganda detection |
+| **Behavioral Forensics** | `layer_2_intelligence/behavioral_forensics/` | Gaslighting detection, kinematic body language, deception analysis |
+| **Ethics Engine** | `layer_2_intelligence/ethics_engine/` | ESA-100 entity scoring, audit trails, policy compliance |
+| **Police Legitimacy** | `layer_2_intelligence/police_legitimacy/` | Tyler procedural justice model, CT policing, legitimacy scoring |
+| **Reinforcement Learning** | `layer_2_intelligence/reinforcement_learning/` | Q-learning, policy optimization, RL ethics, real-world domains |
+| **Classifiers** | `layer_2_intelligence/classifiers/` | Auto-classification (DBSCAN, CLIP, MediaPipe) |
+| **Statistical Analysis** | `layer_2_intelligence/statistical_analysis/` | Hypothesis testing, probability distributions, regression |
+| **Decision Engines** | `layer_2_intelligence/decision_engines/` | Decision trees, bandits, forecasting, symbolic logic |
+| **Veritaxis Core** | `layer_2_intelligence/veritaxis_core/` | Intelligence router, FEC engine, feed scanner, contradiction engine |
+| **Cyber Warfare** | `layer_2_intelligence/cyber_warfare/` | CyberWarfareAssessment, attack lifecycle |
+| **Kinematic Intelligence** | `layer_2_intelligence/kinematic_intelligence/` | Advanced body language analysis, NPRS scoring, social engineering detection |
+| **Influence Ops** | `layer_2_intelligence/influence_ops/` | Strategic campaigns, strongman threats, ESA logic, friction analysis, Politigon |
+| **RAG Infrastructure** | `layer_2_intelligence/rag_infrastructure/` | FAISS builder, RAG chunker, JSONL builder, inference runner, LangGraph templates |
+| **Social Media Intel** | `layer_2_intelligence/social_media_intel/` | TikTok recommendation engine, personalization, growth loop analysis |
+| **Risk Audit Engine** | `layer_2_intelligence/risk_audit_engine/` | Risk scoring, reputation engine, audit trails, drift detection, UX prediction |
+| **Logic Forge** | `layer_2_intelligence/logic_forge/` | Symbolic logic, formal reasoning, fact pipeline |
+| **LLM Dev Toolkit** | `layer_2_intelligence/llm_dev_toolkit/` | LLM coding toolkit, FastChat hooks |
+| **Data Visualization** | `layer_2_intelligence/data_visualization_engine/` | D3 visualization, dynamic visualizer, SVG maps, world map integration |
+| **Production Ops** | `layer_2_intelligence/production_ops/` | Production APIs, model management, deployment pipeline |
+| **Neural Puppet System** | `layer_2_intelligence/neural_puppet_system/` | AI-driven animation: neural puppet core, animator, trainer |
+| **Religious Media Analysis** | `layer_2_intelligence/religious_media_analysis/` | Religious media content analysis framework |
+| *(+70 more acronym systems)* | `layer_2_intelligence/[AAPBS, AIDDS, ANOCS...]` | Production intelligence systems with smoke tests |
 
 ### Layer 3: Agent Infrastructure
 *155 agent specifications organized in 8-layer pipeline*

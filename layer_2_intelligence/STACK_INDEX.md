@@ -1,5 +1,5 @@
 # Layer 2 Intelligence — Stack Index
-> Veritaxis Cognitive Forensic Stack | v2.0.0 | 103 modules
+> Veritaxis Cognitive Forensic Stack | v2.0.0 | 114 modules | 36,000+ files | 2026-03-23
 
 ---
 
@@ -11,16 +11,37 @@ from layer_2_intelligence import get_module, list_modules, REGISTRY
 # Dynamic import
 gwsg = get_module("gwsg")
 forensic = get_module("forensic_science")
+kinematic = get_module("kinematic_intelligence")
+influence = get_module("influence_ops")
+rag = get_module("rag_infrastructure")
 
 # List all modules
-print(list_modules())                      # all 103
+print(list_modules())                      # all 114
 print(list_modules("forensic"))            # forensic_* modules
-print(f"Total: {len(REGISTRY)} modules")
+print(f"Total: {len(REGISTRY)} modules")  # 114
 ```
 
 ---
 
 ## Module Catalog
+
+### 🆕 Phase 26 New Modules — v2.0 (11 modules, 2026-03-23)
+
+| Module | Files | Description |
+|--------|------:|-------------|
+| `kinematic_intelligence` | 6 | Kinematic body language analysis, NPRS scoring enhancement, social engineering detection, unified kinematic intelligence hub |
+| `influence_ops` | 8 | Strategic campaign correlation, strongman threat integration, ESA logic, political friction analysis, Politigon logic, NPRS, fact pipeline |
+| `rag_infrastructure` | 6 | FAISS vector builder, RAG chunker, JSONL builder, inference runner, LangGraph templates |
+| `social_media_intel` | 5 | TikTok recommendation engine, social systems analysis, personalization engine, growth loop modeling |
+| `risk_audit_engine` | 7 | Risk scoring engine, reputation engine, audit trail, drift check, coverage QA, UX prediction engine |
+| `logic_forge` | 4 | Logic forge (production-grade symbolic reasoning), symbolic logic engine, fact pipeline |
+| `llm_dev_toolkit` | 3 | LLM coding toolkit, FastChat hook integration |
+| `religious_media_analysis` | 2 | Religious media content analysis framework |
+| `data_visualization_engine` | 14 | D3 visualization, dynamic visualizer, plot engine, seaborn plots, SVG maps, world map integration |
+| `production_ops` | 16 | Production API service, SaaS backend, model inventory/quality/progress systems, deployment manager, production pipeline |
+| `neural_puppet_system` | 6 | Neural puppet: core engine, animator, trainer, template creator, system integration |
+
+---
 
 ### 🔬 Forensic Science (5 modules)
 
@@ -197,14 +218,20 @@ layer_2_intelligence/
 ├── INTEGRATION_GUIDE.md     ← Cross-module wiring guide
 ├── orchestrator.py          ← Unified intelligence pipeline coordinator
 │
-├── [forensic]   forensic_science/, behavioral_forensics/, deniability_scoring/
-├── [intel]      humint/, osint_archive/, cyber_warfare/, military_strategy/
+├── [forensic]   forensic_science/, behavioral_forensics/, kinematic_intelligence/,
+│              deniability_scoring/, false_flag_detection/, atrocity_prediction/
+├── [intel]      humint/, osint_archive/, cyber_warfare/, military_strategy/,
+│              influence_ops/, social_media_intel/
 ├── [geo]        gwsg/, geo_pol/, geopolitics_engine/, wcr/, wartrad/
-├── [narrative]  narrative_intelligence/, veritaxis_core/, psych_module/, politigon/
+├── [narrative]  narrative_intelligence/, veritaxis_core/, psych_module/, politigon/,
+│              religious_media_analysis/
 ├── [financial]  financial_systems/, western_finance_lineage/, geofin/
-├── [math]       llm_logic/ (1,137 files), decision_engines/, math_engines/
-├── [gov]        police_legitimacy/, ethics_engine/, validation/
-├── [sys]        integration_hub/, pipelines/, shared/
+├── [math]       llm_logic/ (1,137 files), decision_engines/, math_engines/,
+│              logic_forge/, statistical_analysis/
+├── [gov]        police_legitimacy/, ethics_engine/, risk_audit_engine/, validation/
+├── [sys]        integration_hub/, pipelines/, shared/, rag_infrastructure/,
+│              llm_dev_toolkit/, data_visualization_engine/, production_ops/,
+│              neural_puppet_system/
 └── [acronym]    aapbs/, aidds/, ..., znie/ (43 discrete cognitive systems)
 ```
 
@@ -225,4 +252,5 @@ layer_2_intelligence/
 
 ---
 
-*Source: MaySkull codebase + _archive mining — March 2026*
+*Source: MaySkull codebase + _archive mining — March 2026 | GitHub: https://github.com/jmayproductions/veritaxis-cognitive-stack | commit: 5fe5b7f*
+*v2.0.0 | 114 modules | 36,000+ files | Phase 26 complete 2026-03-23*

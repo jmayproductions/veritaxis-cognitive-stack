@@ -2265,6 +2265,65 @@ class DomainIntelligenceStage(PipelineStage):
         "national security apparatus", "spy agency", "counterespionage",
         "double agent", "triple agent", "sleeper cell", "covert network",
     ])
+    _AZ_KEYWORDS = frozenset([
+        # NTI — Narrative Truth System
+        "nprs", "nprs score", "propaganda risk score", "narrative risk composite",
+        "narrative truth", "narrative truth system", "truth axis", "truth consensus",
+        "truth confidence", "source reliability", "multi source validation",
+        "adversarial resilience", "platform bias", "algorithmic bias",
+        "ideology drift", "narrative drift", "drift velocity", "drift tracker",
+        "gaslight score", "gaslight index", "gaslight band", "gaslighting confirmed",
+        # NFP — Nation Fingerprint Profiling
+        "nation fingerprint", "national fingerprint", "nation profile", "nft system",
+        "fragility index", "governance score", "nation profiler", "iw threat score",
+        "information warfare score", "financial opacity", "energy security score",
+        "health security score", "environmental risk", "stability probability",
+        "pomdp belief", "aggression probability", "nation comparison",
+        "cosine similarity nation", "rank similar nations", "rank by fragility",
+        # Combined narrative + national context
+        "narrative context", "national context intelligence", "nci score",
+        "country risk narrative", "propaganda national context",
+    ])
+    _BA_KEYWORDS = frozenset([
+        # ICS / SCADA / OT threat matrix
+        "ics", "scada", "ot security", "ot network", "industrial control system",
+        "plc", "hmi", "cps threat", "critical infrastructure attack",
+        "power grid cyber", "grid attack", "it ot convergence",
+        "cyberwar", "cyber warfare", "infrastructure attack", "ics security",
+        "scada security", "attack surface", "infrastructure profile",
+        # Known incidents
+        "triton", "sandworm", "blackenergy", "industroyer", "colonial pipeline",
+        "ukraine grid", "oldsmar", "trisis", "dragos", "claroty",
+        # Narrative simulation
+        "simchain", "narrative propagation", "disinfo propagation", "narrative network",
+        "counter narrative injection", "truthchain", "belief propagation",
+        "narrative simulation", "misinformation spread", "narrative conflict",
+        "edge narrative mesh", "narrative adoption", "narrative node",
+        # Cyber domain aggregate
+        "cyber domain", "cdi score", "threat matrix score",
+    ])
+
+    _BB_KEYWORDS = frozenset([
+        # MVNRE — Multi-View Narrative Rendering
+        "multi-view narrative", "multi view narrative", "narrative rendering", "mvnre",
+        "legal lens", "osint lens", "emotional lens", "strategic lens", "deception lens",
+        "narrative lens", "multi-lens", "narrative alignment", "narrative bundle",
+        "canonical narrative", "equilibrium narrative", "disinformation likelihood",
+        "narrative views", "5 lens", "five lens", "view package", "alignment verified",
+        # WCDS — Word Co-optation Detection
+        "word co-optation", "co-optation", "cooptation", "dogwhistle", "dog whistle",
+        "coded language", "semantic drift", "semantic shift", "covert language",
+        "trope detection", "trope strength", "extremist language", "ideological language",
+        "dehumanization", "hate speech code", "narrative cooptation",
+        "irony veil", "spread burst", "hate signal", "wcds",
+        # Narrative intelligence general
+        "narrative intelligence", "narrative analysis", "narrative forensics",
+        "narrative manipulation", "narrative arc", "narrative beat",
+        "nil stage", "equilibrium synthesizer",
+        # NII aggregate
+        "narrative intelligence index", "nii score", "narrative signal",
+        "narrative quality", "narrative trustworthiness", "narrative risk index",
+    ])
 
     def _classify_domain(self, query: str) -> str:
         """Return 'AA'–'AP' or 'general' based on query keywords."""
@@ -2295,11 +2354,14 @@ class DomainIntelligenceStage(PipelineStage):
             "AW": sum(1 for kw in self._AW_KEYWORDS if kw in q),
             "AX": sum(1 for kw in self._AX_KEYWORDS if kw in q),
             "AY": sum(1 for kw in self._AY_KEYWORDS if kw in q),
+            "AZ": sum(1 for kw in self._AZ_KEYWORDS if kw in q),
+            "BA": sum(1 for kw in self._BA_KEYWORDS if kw in q),
+            "BB": sum(1 for kw in self._BB_KEYWORDS if kw in q),
         }
         best_score = max(scores.values())
         if best_score == 0:
             return "general"
-        for stack in ("AY", "AX", "AW", "AV", "AU", "AT", "AS", "AR", "AQ", "AP", "AO", "AN", "AM", "AL", "AK", "AJ", "AI", "AH", "AA", "AG", "AF", "AB", "AE", "AD", "AC"):
+        for stack in ("BB", "BA", "AZ", "AY", "AX", "AW", "AV", "AU", "AT", "AS", "AR", "AQ", "AP", "AO", "AN", "AM", "AL", "AK", "AJ", "AI", "AH", "AA", "AG", "AF", "AB", "AE", "AD", "AC"):
             if scores[stack] == best_score:
                 return stack
         return "general"
@@ -6097,6 +6159,389 @@ class DomainIntelligenceStage(PipelineStage):
 
         return results
 
+    def _run_stack_az(self, query: str) -> Dict[str, Any]:
+        """NTI → NFP  (Narrative Truth + Nation Context domain)"""
+        results: Dict[str, Any] = {"stack": "AZ", "stages": []}
+        q_lo = query.lower()
+
+        _composite_risk = 0.0
+        _fragility      = 0.0
+        _iw_threat      = 0.0
+
+        # ── Stage 1: NTI — Narrative Truth Intelligence ──────────────────────
+        try:
+            from layer_2_intelligence.narrative_truth import (
+                NarrativeTruthSystem, NPRSInput, SourceTier,
+                GaslightIndicator,
+            )
+            nts = NarrativeTruthSystem()
+
+            # Derive NPRSInput heuristics from query vocabulary
+            _emot = 0.7 if any(w in q_lo for w in ("war", "crisis", "attack", "kill", "death", "threat")) else 0.4
+            _manip = sum(1 for w in ("propaganda", "lie", "fake", "cover", "hide", "suppress", "censor") if w in q_lo)
+            _cont  = sum(1 for w in ("contradict", "inconsistent", "flip", "reversal", "denial") if w in q_lo)
+
+            nti_result = nts.analyze(
+                entity_id="az_query",
+                nprs_input=NPRSInput(
+                    text=query,
+                    source_tier=SourceTier.SECONDARY,
+                    emotional_intensity=_emot,
+                    manipulation_cues=_manip,
+                    contradiction_count=_cont,
+                    source_diversity=0.4,
+                    attribution_clarity=0.4,
+                ),
+                gaslight_indicators=[
+                    GaslightIndicator(
+                        category="perception_distortion",
+                        intensity=5.0,
+                        corroboration_count=2,
+                    )
+                ] if any(w in q_lo for w in ("gaslight", "reality", "distort", "denial", "manipulation")) else [],
+                media_trust=0.45,
+                source_diversity=0.4,
+            )
+            _composite_risk = nti_result.composite_risk
+            results["nti"] = {
+                "composite_risk":   round(nti_result.composite_risk, 3),
+                "risk_label":       nti_result.risk_label.value,
+                "nprs_score":       round(nti_result.nprs.nprs_score, 3),
+                "gaslight_score":   round(nti_result.gaslight.gaslight_score, 3),
+                "gaslight_band":    nti_result.gaslight.gaslight_band,
+                "truth_consensus":  round(nti_result.truth_consensus, 3),
+                "resilience_score": round(nti_result.resilience.resilience_score, 3),
+                "active_flags":     nti_result.nprs.active_flags[:5],
+                "znie_entropy_boost": round(nti_result.nprs.znie_entropy_boost, 3),
+            }
+            results["stages"].append("NTI")
+        except Exception as exc:
+            results["nti_error"] = str(exc)
+
+        # ── Stage 2: NFP — Nation Fingerprint Profiling ──────────────────────
+        try:
+            from layer_2_intelligence.nation_fingerprint import (
+                NationProfiler, NATION_PROFILES,
+            )
+            nfp = NationProfiler()
+
+            # NER — detect nation from query
+            _NATION_MAP = {
+                "usa": "USA", "america": "USA", "american": "USA", "united states": "USA",
+                "china": "CHINA", "chinese": "CHINA", "beijing": "CHINA",
+                "russia": "RUSSIA", "russian": "RUSSIA", "moscow": "RUSSIA", "kremlin": "RUSSIA",
+                "israel": "ISRAEL", "israeli": "ISRAEL", "tel aviv": "ISRAEL",
+                "uk": "UK", "britain": "UK", "british": "UK", "england": "UK",
+                "france": "FRANCE", "french": "FRANCE", "paris": "FRANCE",
+                "india": "INDIA", "indian": "INDIA", "modi": "INDIA",
+                "brazil": "BRAZIL", "brazilian": "BRAZIL",
+                "egypt": "EGYPT", "egyptian": "EGYPT", "cairo": "EGYPT",
+                "ethiopia": "ETHIOPIA", "ethiopian": "ETHIOPIA",
+                "iran": "IRAN", "iranian": "IRAN", "tehran": "IRAN", "irgc": "IRAN",
+                "saudi": "SAUDI", "saudi arabia": "SAUDI", "riyadh": "SAUDI",
+            }
+            _detected_nation = next(
+                (nid for kw, nid in _NATION_MAP.items() if kw in q_lo), "USA"
+            )
+
+            fp = nfp.profile(_detected_nation)
+            _fragility  = fp.fragility_index
+            _iw_threat  = fp.iw_threat_score
+
+            # Fragility ranking — all 12 nations
+            _frag_rank = nfp.rank_by_fragility()
+
+            results["nfp"] = {
+                "nation_id":              fp.nation_id,
+                "nation_name":            fp.name,
+                "region":                 fp.region,
+                # Core scores
+                "governance_score":       round(fp.governance_score, 3),
+                "fragility_index":        round(fp.fragility_index, 3),
+                "iw_threat_score":        round(fp.iw_threat_score, 3),
+                # Wave 27 extended scores
+                "energy_security_score":  round(fp.energy_security_score, 3),
+                "environmental_risk":     round(fp.environmental_risk_score, 3),
+                "health_security_score":  round(fp.health_security_score, 3),
+                "financial_opacity":      round(fp.financial_opacity_score, 3),
+                # POMDP belief
+                "stability_probability":  round(fp.stability_probability, 3),
+                "aggression_probability": round(fp.aggression_probability, 3),
+                # Global fragility ranking (top 3 most fragile)
+                "top_fragile_nations": [n for n, _ in _frag_rank[:3]],
+            }
+            results["stages"].append("NFP")
+        except Exception as exc:
+            results["nfp_error"] = str(exc)
+
+        # ── NCI — Narrative-National Context Index ───────────────────────────
+        _nci_score = round(
+            (_composite_risk / 10.0) * 0.5 + _fragility * 0.3 + _iw_threat * 0.2,
+            3,
+        )
+        results["narrative_national_context_index"] = {
+            "composite_risk_norm": round(_composite_risk / 10.0, 3),
+            "fragility_index":     round(_fragility, 3),
+            "iw_threat_score":     round(_iw_threat, 3),
+            "nci_score":           _nci_score,
+        }
+
+        return results
+
+    def _run_stack_ba(self, query: str) -> Dict[str, Any]:
+        """CPS → NSIM  (Cyber Domain Intelligence domain)"""
+        results: Dict[str, Any] = {"stack": "BA", "stages": []}
+        q_lo = query.lower()
+
+        _threat_score  = 0.0
+        _adoption_rate = 0.0
+
+        # ── Stage 1: CPS — ICS/SCADA/OT Threat Matrix ───────────────────────
+        try:
+            from layer_2_intelligence.cyber_domain import ThreatMatrix, InfrastructureProfile
+
+            # Sector detection
+            _SECTOR_MAP = {
+                "power_grid":        ["grid", "power grid", "electricity", "substation"],
+                "water_treatment":   ["water", "water treatment", "reservoir"],
+                "oil_gas":           ["oil", "gas", "pipeline", "refinery"],
+                "financial_rail":    ["banking", "financial rail", "swift", "payment"],
+                "nuclear":           ["nuclear", "reactor", "npp"],
+                "transportation":    ["transport", "railway", "aviation", "logistics"],
+                "telecommunications":["telecom", "telco", "fiber", "satellite comms"],
+                "healthcare":        ["hospital", "health system", "medical device"],
+            }
+            _sectors = [s for s, kws in _SECTOR_MAP.items() if any(kw in q_lo for kw in kws)]
+            if not _sectors:
+                _sectors = ["power_grid", "telecommunications"]
+
+            # Incident history detection
+            _INC_MAP = {
+                "ukraine_2015":        ["ukraine 2015", "sandworm", "blackenergy"],
+                "ukraine_2016":        ["ukraine 2016", "industroyer"],
+                "triton_2017":         ["triton", "trisis", "xenotime"],
+                "colonial_pipeline_2021": ["colonial pipeline", "darkside"],
+                "oldsmar_water_2021":  ["oldsmar", "water treatment attack"],
+            }
+            _incidents = [inc for inc, kws in _INC_MAP.items() if any(kw in q_lo for kw in kws)]
+
+            _nation_state = 0.8 if any(w in q_lo for w in ("sandworm", "apt", "nation state", "triton", "xenotime")) else 0.4
+            _air_gap = any(w in q_lo for w in ("air gap", "airgap", "isolated network"))
+
+            profile = InfrastructureProfile(
+                entity_name="az_target",
+                nation="generic",
+                sectors=_sectors,
+                internet_facing_scada=0.6,
+                legacy_serial_protocols=0.7,
+                it_ot_convergence=0.65,
+                supply_chain=0.5,
+                remote_access=0.7,
+                credential_theft=0.6,
+                insider_threat=0.4,
+                physical_access=0.3,
+                satellite_comms=0.4,
+                safety_system_tampering=0.3,
+                patch_cadence_months=18.0,
+                incident_history=_incidents,
+                nation_state_targeting=_nation_state,
+                air_gap_present=_air_gap,
+            )
+            ts = ThreatMatrix().score(profile)
+            _threat_score = ts.overall
+            results["cps"] = {
+                "overall_threat_score": round(ts.overall, 3),
+                "top_vectors":          ts.top_vectors[:3],
+                "sector_risk":          {k: round(v, 3) for k, v in ts.sector_risk.items()},
+                "incident_amplification": round(ts.incident_amplification, 3),
+                "sectors_assessed":     _sectors,
+            }
+            results["stages"].append("CPS")
+        except Exception as exc:
+            results["cps_error"] = str(exc)
+
+        # ── Stage 2: NSIM — Narrative Simulation ─────────────────────────────
+        try:
+            from layer_2_intelligence.cyber_domain import NarrativeSim, NarrativeNode, PropagationResult
+            from layer_2_intelligence.cyber_domain.narrative_sim import NarrativeClaim
+
+            nsim = NarrativeSim()
+
+            # Build 5-node network
+            _nodes_list = [
+                NarrativeNode("state_media",    name="State Media",     trust_score=0.7, reach=0.8, susceptibility=0.3),
+                NarrativeNode("alt_media",      name="Alt Media",       trust_score=0.4, reach=0.5, susceptibility=0.7),
+                NarrativeNode("social_bot",     name="Bot Network",     trust_score=0.2, reach=0.6, susceptibility=0.9, is_bot=True),
+                NarrativeNode("expert_node",    name="Expert",          trust_score=0.9, reach=0.4, susceptibility=0.2),
+                NarrativeNode("public",         name="General Public",  trust_score=0.5, reach=0.7, susceptibility=0.6),
+            ]
+            _nodes = {n.node_id: n for n in _nodes_list}
+            _adj = {
+                "state_media":  ["expert_node", "public"],
+                "alt_media":    ["social_bot", "public"],
+                "social_bot":   ["public", "alt_media"],
+                "expert_node":  ["state_media", "public"],
+                "public":       ["social_bot", "alt_media"],
+            }
+
+            # Claim virality/veracity from query vocabulary
+            _viral = 0.8 if any(w in q_lo for w in ("viral", "spread", "bot", "amplif")) else 0.6
+            _veracity = 0.2 if any(w in q_lo for w in ("disinfo", "false", "fake", "lie", "propaganda")) else 0.5
+
+            disinfo_claim = NarrativeClaim(
+                claim_id="disinfo_claim",
+                content=query[:100],
+                veracity=_veracity,
+                virality_coefficient=_viral,
+                origin_node="social_bot",
+                claim_type="narrative",
+            )
+
+            sim_result = nsim.propagate(_nodes, _adj, disinfo_claim, steps=15)
+            _adoption_rate = sim_result.adoption_rate
+
+            # TruthChain counter-narrative
+            counter_claim = NarrativeClaim(
+                claim_id="counter_claim",
+                content="counter narrative correction",
+                veracity=0.9,
+                virality_coefficient=0.5,
+                origin_node="expert_node",
+                claim_type="counter",
+            )
+            counter_result = nsim.counter(
+                _nodes, _adj, counter_claim,
+                prior_belief_map=sim_result.final_belief_map,
+                steps=10,
+                authority_nodes=["expert_node", "state_media"],
+            )
+
+            results["nsim"] = {
+                "disinfo_adoption_rate":        round(sim_result.adoption_rate, 3),
+                "disinfo_nodes_reached":        sim_result.nodes_reached,
+                "disinfo_suppression_events":   sim_result.suppression_events,
+                "counter_narrative_impact":     round(counter_result.counter_narrative_impact, 3),
+                "counter_nodes_reached":        counter_result.nodes_reached,
+                "sim_steps":                    sim_result.steps,
+            }
+            results["stages"].append("NSIM")
+        except Exception as exc:
+            results["nsim_error"] = str(exc)
+
+        # ── CDI — Cyber Domain Intelligence Index ────────────────────────────
+        _cdi_score = round(
+            (_threat_score / 10.0) * 0.6 + _adoption_rate * 0.4,
+            3,
+        )
+        results["cyber_domain_intelligence_index"] = {
+            "threat_score_norm":  round(_threat_score / 10.0, 3),
+            "disinfo_adoption":   round(_adoption_rate, 3),
+            "cdi_score":          _cdi_score,
+        }
+
+        return results
+
+    def _run_stack_bb(self, query: str) -> Dict[str, Any]:
+        """MVNRE → WCDS  (Narrative Intelligence domain)"""
+        results: Dict[str, Any] = {"stack": "BB", "stages": []}
+        q_lo = query.lower()
+
+        _disinfo_likelihood = 0.15   # MVNRE OSINT default
+        _wcds_severity      = 0.0    # WCDS overall_severity (0–10)
+        _znie_boost         = 0.0
+
+        # ── Stage 1: MVNRE — Multi-View Narrative Rendering ──────────────────
+        try:
+            from layer_2_intelligence.narrative_intelligence import (
+                MultiViewNarrativeRenderingEngine,
+            )
+            mvnre = MultiViewNarrativeRenderingEngine("bb_pipeline")
+
+            # Derive heuristic narrative signals from query text
+            _has_deception = any(w in q_lo for w in (
+                "lie", "fake", "cover", "suppress", "censor", "propaganda",
+                "disinformation", "misinformation", "deception", "false",
+            ))
+            _has_conflict = any(w in q_lo for w in (
+                "war", "conflict", "crisis", "attack", "threat", "escalat",
+            ))
+
+            cn = {
+                "investigation_id": "bb_query",
+                "canonical_claim": query[:150],
+                "coherence_score": 0.6 if not _has_deception else 0.3,
+                "causal_certainty_indices": [],
+            }
+            eq = {
+                "overall_confidence": 0.5 if _has_conflict else 0.7,
+                "causal_chains": [],
+                "agent_motives": {},
+            }
+            ds = [{"signal_type": "suppression", "intensity": 0.7}] if _has_deception else []
+
+            mvnre_result = mvnre.process_investigation(
+                canonical_narrative=cn,
+                equilibrium_narrative=eq,
+                deception_signals=ds,
+            )
+            pkg = mvnre_result["multi_view_package"]
+            _disinfo_likelihood = (
+                pkg.osint_view.disinformation_likelihood if pkg.osint_view else 0.15
+            )
+
+            results["mvnre"] = {
+                "package_id":               pkg.package_id,
+                "views_generated":          pkg.views_generated,
+                "alignment_verified":       pkg.alignment_verified,
+                "disinformation_likelihood": round(_disinfo_likelihood, 4),
+                "legal_claims_count":       len(pkg.legal_view.claims) if pkg.legal_view else 0,
+                "deception_clusters_count": len(pkg.deception_view.deception_clusters) if pkg.deception_view else 0,
+            }
+            results["stages"].append("MVNRE")
+        except Exception as exc:
+            results["mvnre_error"] = str(exc)
+
+        # ── Stage 2: WCDS — Word Co-optation Detection ───────────────────────
+        try:
+            from layer_2_intelligence.narrative_intelligence import WCDSEngine
+
+            wcds = WCDSEngine()
+            # spread_intensity heuristic: if viral/bot/amplif cues present → 0.6
+            _spread = 0.6 if any(w in q_lo for w in (
+                "viral", "amplif", "bot", "coordinated", "spread", "burst",
+            )) else 0.2
+
+            wcds_result = wcds.analyze(query, spread_intensity=_spread)
+            _wcds_severity = wcds_result.overall_severity
+            _znie_boost    = wcds_result.znie_nprs_boost
+
+            results["wcds"] = {
+                "detections_count":  len(wcds_result.detections),
+                "overall_severity":  round(_wcds_severity, 3),
+                "severity_label":    wcds_result.detections[0].label.value if wcds_result.detections else "Unco-opted",
+                "flags":             wcds_result.flags[:5],
+                "trope_categories":  [t.value for t in wcds_result.trope_categories[:4]],
+                "znie_nprs_boost":   round(_znie_boost, 3),
+                "summary":           wcds_result.summary,
+            }
+            results["stages"].append("WCDS")
+        except Exception as exc:
+            results["wcds_error"] = str(exc)
+
+        # ── NII — Narrative Intelligence Index ───────────────────────────────
+        _nii_score = round(
+            _disinfo_likelihood * 0.5 + (_wcds_severity / 10.0) * 0.5,
+            3,
+        )
+        results["narrative_intelligence_index"] = {
+            "disinfo_likelihood":  round(_disinfo_likelihood, 4),
+            "wcds_severity_norm":  round(_wcds_severity / 10.0, 3),
+            "nii_score":           _nii_score,
+            "znie_nprs_boost":     round(_znie_boost, 3),
+        }
+
+        return results
+
     def _run_stack_ar(self, query: str) -> Dict[str, Any]:
         """FCD → SSIAS → VIAS  (Financial Coup / Institutional Capture domain)"""
         results: Dict[str, Any] = {"stack": "AR", "stages": []}
@@ -6263,6 +6708,12 @@ class DomainIntelligenceStage(PipelineStage):
             di_result = self._run_stack_ax(ctx.query)
         elif domain == "AY":
             di_result = self._run_stack_ay(ctx.query)
+        elif domain == "AZ":
+            di_result = self._run_stack_az(ctx.query)
+        elif domain == "BA":
+            di_result = self._run_stack_ba(ctx.query)
+        elif domain == "BB":
+            di_result = self._run_stack_bb(ctx.query)
         else:
             di_result = {"stack": "general", "stages": [], "note": "No domain match; skipped specialist stacks"}
 

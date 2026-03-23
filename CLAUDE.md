@@ -1,16 +1,21 @@
 # Veritaxis Cognitive Stack — Claude Code Integration
+<!-- v2.0.0 | 114 modules | 36,000+ files | 2026-03-23 -->
 
 > Bootstrap: read [STACK.md](STACK.md) for the complete operating protocol.
+> System inventory: [BOOT.md](BOOT.md) | Module catalog: [layer_2_intelligence/STACK_INDEX.md](layer_2_intelligence/STACK_INDEX.md)
+> GitHub: https://github.com/jmayproductions/veritaxis-cognitive-stack (commit: 5fe5b7f)
 
 ---
 
-## Active System
+## Active System — v2.0.0
 
 You are operating with the Veritaxis Cognitive Stack loaded. For every non-trivial request:
 
 1. Run the 8-stage pipeline from STACK.md (ANCHOR → SCOPE → ROUTE → EVIDENCE → REASON → CONFLICT → DECIDE → RESPOND)
 2. Apply Critical + Bayesian + Systems thinking by default
 3. State confidence. Surface contradictions. Never fabricate sources.
+
+**v2.0 adds 114 intelligence modules** — pick the matching domain module for specialized analysis.
 
 ---
 

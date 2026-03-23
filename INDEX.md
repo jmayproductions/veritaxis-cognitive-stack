@@ -1,25 +1,58 @@
-# 📋 Housekeeping & Next Steps — Final Index
-<!-- v3.23.0 | Phase 22 COMPLETE | 2026-03-20 -->
+# 📋 Phase 26 Complete — v2.0.0 Index
+<!-- v2.0.0 | Phase 26 COMPLETE | 2026-03-23 -->
 
 ---
 
-## ✅ Housekeeping Completed
+## ✅ Phase 26 Completed (2026-03-23)
 
-### **Organization**
-- ✅ 15 Phase 22 mining scripts moved → `mined/` folder
-- ✅ Archive indexed with `mined/README.md`
-- ✅ Reusable template created: `mined/MINING_TEMPLATE.py`
+### **Cross-Integration & Repo Housekeeping**
+- ✅ `.gitignore` updated (mindforge_osint 187MB excluded, codebase/ excluded)
+- ✅ `layer_2_intelligence/__init__.py` — full REGISTRY (103→114 modules)
+- ✅ `layer_2_intelligence/STACK_INDEX.md` — comprehensive module catalog
+- ✅ 2,383 files committed (`5fe5b7f`) and pushed to GitHub
+- ✅ 11 new modules mined from MaySkull codebase round 2
 
-### **Documentation Created**
-1. **[NEXT_STEPS.md](NEXT_STEPS.md)** — Phase 23+ opportunities (8 detailed)
-2. **[HOUSEKEEPING_COMPLETE.md](HOUSEKEEPING_COMPLETE.md)** — Phase 22 wrap-up
-3. **[MINING_ROADMAP.md](MINING_ROADMAP.md)** — Full roadmap with timelines & checklists
+### **New Modules (Phase 26)**
+| Module | Files | Content |
+|--------|------:|---------|
+| `kinematic_intelligence/` | 6 | Body language, NPRS scoring, SE analysis, kinematic hub |
+| `influence_ops/` | 8 | Strategic campaigns, strongman threats, ESA, friction, Politigon, fact pipeline |
+| `rag_infrastructure/` | 6 | FAISS builder, RAG chunker, JSONL builder, inference runner, LangGraph |
+| `social_media_intel/` | 5 | TikTok rec engine, personalization, growth loops |
+| `risk_audit_engine/` | 7 | Risk scoring, reputation, audit trail, drift check, UX prediction |
+| `logic_forge/` | 4 | Logic forge, symbolic logic, fact pipeline |
+| `llm_dev_toolkit/` | 3 | LLM coding toolkit, FastChat hooks |
+| `religious_media_analysis/` | 2 | Religious media analysis framework |
+| `data_visualization_engine/` | 14 | D3, dynamic viz, SVG maps, world map, seaborn |
+| `production_ops/` | 16 | Production API, SaaS, model management, deployment |
+| `neural_puppet_system/` | 6 | Neural puppet: core, animator, trainer, template creator |
 
-### **System State (v3.23.0)**
-- ✅ 298 MODULE_CATALOG entries
-- ✅ 69 integration stacks (A–BQ)
-- ✅ 296 documented modules (M-001..M-296)
-- ✅ 69/69 dry-run PASS
+### **System State (v2.0.0)**
+- ✅ 114 layer_2_intelligence modules
+- ✅ 36,000+ files across all modules
+- ✅ 315+ tests passing
+- ✅ GitHub: https://github.com/jmayproductions/veritaxis-cognitive-stack (commit: 5fe5b7f)
+
+---
+
+## 🚀 Next Opportunities (Phase 27)
+
+### **🔴 IMMEDIATE**
+
+| # | Opportunity | Effort | Notes |
+|---|---|---|---|
+| 1 | Write smoke tests for 11 new Phase 26 modules | LOW | Pattern from existing smoke_*.py files |
+| 2 | Mine `S:\dev\Veritaxis\core` | MEDIUM | Unknown richness, investigate first |
+| 3 | Mine `ai/generation/` and `ai/integration/` from codebase | LOW | 2 subdirs, small |
+| 4 | Phase 25-B Group 5 — Nations (173 profiles) | MEDIUM | Data exists, needs integration |
+
+### **🟡 MEDIUM PRIORITY**
+
+| # | Opportunity | Effort | Notes |
+|---|---|---|---|
+| 5 | `S:\Parmenion\extracted/` libs (langgraph, chroma, etc.) | LOW | Pre-scanned |
+| 6 | `S:\MaySkull\mayskull/` (81MB) | HIGH | Core OS, cherry-pick 3-5 modules |
+| 7 | `S:\MaySkull\agents/` (8.9MB) | MEDIUM | 1,327 py files, verify overlap first |
 
 ---
 

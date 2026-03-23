@@ -1,0 +1,11 @@
+kinematic_intelligence : 6
+influence_ops : 8
+rag_infrastructure : 6
+social_media_intel : 5
+risk_audit_engine : 7
+logic_forge : 4
+llm_dev_toolkit : 3
+religious_media_analysis : 2
+data_visualization_engine : 14
+production_ops : 16
+neural_puppet_system : 6
