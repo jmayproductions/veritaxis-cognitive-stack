@@ -2325,6 +2325,35 @@ class DomainIntelligenceStage(PipelineStage):
         "narrative quality", "narrative trustworthiness", "narrative risk index",
     ])
 
+    _BC_KEYWORDS = frozenset([
+        # DEMOCIDE — atrocity prediction & early warning
+        "democide", "genocide", "politicide", "atrocity", "mass murder",
+        "government killing", "government mass murder", "death by government",
+        "rummel", "democide prediction", "atrocity prediction",
+        "ethnic cleansing", "ethnic extermination", "religious extermination",
+        "forced labor death", "gulag", "holodomor", "famine induced",
+        "reprisal killing", "terror killing", "collective punishment",
+        # Regime risk
+        "power concentration", "totalitarian regime", "authoritarian regime",
+        "executive constraints", "judicial independence", "civil society suppressed",
+        "revolutionary regime", "secret police", "systematic torture",
+        "political prisoner", "dehumanization warning", "scapegoating",
+        "ethnic nationalism warning", "minority persecution",
+        # Early warning indicators
+        "atrocity early warning", "escalation timeline", "democide risk",
+        "killing risk", "regime risk assessment", "intervention strategy",
+        "targeted group", "at-risk population", "mass atrocity",
+        # Military strategy — Sun Tzu domain
+        "sun tzu", "art of war", "force ratio", "strategic position",
+        "force multiplier", "terrain advantage", "morale advantage",
+        "strategic principle", "victory condition", "should engage",
+        "military strategy", "tactical deception", "strategic deception",
+        "overwhelm", "force balance", "theater risk",
+        # ATR aggregate
+        "atrocity theater risk", "atr score", "strategic risk assessment",
+        "conflict escalation", "regime violence risk",
+    ])
+
     def _classify_domain(self, query: str) -> str:
         """Return 'AA'–'AP' or 'general' based on query keywords."""
         q = query.lower()
@@ -2357,11 +2386,12 @@ class DomainIntelligenceStage(PipelineStage):
             "AZ": sum(1 for kw in self._AZ_KEYWORDS if kw in q),
             "BA": sum(1 for kw in self._BA_KEYWORDS if kw in q),
             "BB": sum(1 for kw in self._BB_KEYWORDS if kw in q),
+            "BC": sum(1 for kw in self._BC_KEYWORDS if kw in q),
         }
         best_score = max(scores.values())
         if best_score == 0:
             return "general"
-        for stack in ("BB", "BA", "AZ", "AY", "AX", "AW", "AV", "AU", "AT", "AS", "AR", "AQ", "AP", "AO", "AN", "AM", "AL", "AK", "AJ", "AI", "AH", "AA", "AG", "AF", "AB", "AE", "AD", "AC"):
+        for stack in ("BC", "BB", "BA", "AZ", "AY", "AX", "AW", "AV", "AU", "AT", "AS", "AR", "AQ", "AP", "AO", "AN", "AM", "AL", "AK", "AJ", "AI", "AH", "AA", "AG", "AF", "AB", "AE", "AD", "AC"):
             if scores[stack] == best_score:
                 return stack
         return "general"
@@ -6542,6 +6572,168 @@ class DomainIntelligenceStage(PipelineStage):
 
         return results
 
+    def _run_stack_bc(self, query: str) -> Dict[str, Any]:
+        """DEMOCIDE → STRATENG  (Atrocity & Strategic Risk domain)"""
+        results: Dict[str, Any] = {"stack": "BC", "stages": []}
+        q_lo = query.lower()
+
+        _democide_risk_score = 0.0
+        _indicator_count     = 0
+        _force_ratio         = 1.0   # default parity
+        _should_engage       = False
+
+        # ── Stage 1: DEMOCIDE — Democide Prediction System ───────────────────
+        try:
+            from layer_2_intelligence.atrocity_prediction.atrocity_prediction.democide_prediction import (
+                DemocidePredictionSystem, RegimeProfile, GovernmentType,
+            )
+
+            # Regime type from query vocabulary
+            _REGIME_MAP = {
+                GovernmentType.TOTALITARIAN:    ["totalitarian", "communist", "fascist", "north korea", "kim jong"],
+                GovernmentType.AUTHORITARIAN:   ["authoritarian", "dictatorship", "junta", "military rule",
+                                                  "iran", "syria", "myanmar", "venezuela"],
+                GovernmentType.SEMI_DEMOCRATIC: ["semi-democratic", "hybrid regime", "competitive authoritarian"],
+                GovernmentType.DEMOCRATIC:      ["democracy", "democratic", "constitutional"],
+                GovernmentType.FAILED_STATE:    ["failed state", "collapse", "lawless", "somalia", "libya"],
+            }
+            _gov_type = GovernmentType.AUTHORITARIAN  # default
+            for gt, kws in _REGIME_MAP.items():
+                if any(kw in q_lo for kw in kws):
+                    _gov_type = gt
+                    break
+
+            # Power concentration heuristics
+            _power = 0.8 if any(w in q_lo for w in ("total control", "absolute power", "totalitarian", "dictator")) else 0.6
+            _media = 0.1 if any(w in q_lo for w in ("state media", "censorship", "no free press")) else 0.3
+            _exec  = 0.2 if any(w in q_lo for w in ("no checks", "unchecked", "no opposition")) else 0.4
+            _ethn  = any(w in q_lo for w in ("ethnic", "ethnic nationalism", "racial", "minority"))
+            _relig = any(w in q_lo for w in ("religious extremism", "islamist", "theocracy"))
+            _econ  = any(w in q_lo for w in ("economic crisis", "famine", "collapse", "sanctions"))
+            _war   = any(w in q_lo for w in ("war", "conflict", "civil war", "invasion"))
+
+            _pop = (
+                100_000_000 if any(w in q_lo for w in ("china", "india")) else
+                50_000_000  if any(w in q_lo for w in ("iran", "myanmar", "ethiopia")) else
+                20_000_000
+            )
+
+            regime = RegimeProfile(
+                regime_id="bc_query",
+                country="query_target",
+                regime_name="query_regime",
+                government_type=_gov_type,
+                leader="unknown",
+                time_period="2024",
+                power_concentration=_power,
+                executive_constraints=_exec,
+                legislative_independence=0.3,
+                judicial_independence=0.3,
+                media_freedom=_media,
+                civil_society_strength=0.2,
+                political_prisoners=500 if _war else 100,
+                torture_systematic=_power > 0.7,
+                secret_police_active=_power > 0.6,
+                censorship_level=1.0 - _media,
+                totalitarian_ideology=(_gov_type == GovernmentType.TOTALITARIAN),
+                ethnic_nationalism=_ethn,
+                religious_extremism=_relig,
+                revolutionary_regime=any(w in q_lo for w in ("revolution", "coup", "seizure")),
+                economic_crisis=_econ,
+                war_ongoing=_war,
+                international_sanctions=any(w in q_lo for w in ("sanction", "embargo", "isolated")),
+                population_size=_pop,
+            )
+
+            dps = DemocidePredictionSystem()
+            da  = dps.assess_democide_risk(regime)
+            _democide_risk_score = da.risk_score
+            _indicator_count     = da.indicator_count
+
+            results["democide"] = {
+                "democide_risk":             da.democide_risk.value,
+                "risk_score":                round(da.risk_score, 3),
+                "power_risk_score":          round(da.power_risk_score, 3),
+                "ideology_risk_score":       round(da.ideology_risk_score, 3),
+                "context_risk_score":        round(da.context_risk_score, 3),
+                "warning_indicator_count":   da.indicator_count,
+                "warning_indicators":        [wi.value for wi in da.warning_indicators[:5]],
+                "predicted_democide_types":  [dt.value for dt in da.predicted_democide_type[:3]],
+                "predicted_death_toll_range": da.predicted_death_toll_range,
+                "targeted_groups":           da.targeted_groups[:4],
+                "monitoring_priority":       da.monitoring_priority,
+                "time_to_escalation_months": da.time_to_escalation_months,
+            }
+            results["stages"].append("DEMOCIDE")
+        except Exception as exc:
+            results["democide_error"] = str(exc)
+
+        # ── Stage 2: STRATENG — Strategic Engine (Sun Tzu) ───────────────────
+        try:
+            from layer_2_intelligence.military_strategy.strategy import (
+                StrategyEngine, StrategicPosition,
+            )
+
+            # Force balance from query heuristics
+            _base = 100  # normalized
+            _enemy_mult = (
+                10  if any(w in q_lo for w in ("overwhelming", "vastly outnumbered", "10:1")) else
+                5   if any(w in q_lo for w in ("outgunned", "outmatched", "severely outnumbered")) else
+                2   if any(w in q_lo for w in ("outnumbered", "inferior force", "weaker")) else
+                1   if any(w in q_lo for w in ("parity", "equal force", "matched")) else
+                0.5 if any(w in q_lo for w in ("superior force", "dominant", "overwhelming force")) else
+                2   # default: slight inferiority
+            )
+            _enemy = int(_base * _enemy_mult)
+
+            _terrain  = -0.3 if any(w in q_lo for w in ("unfavorable terrain", "urban combat")) else 0.1
+            _morale   = 0.4  if any(w in q_lo for w in ("low morale", "demoralized")) else 0.7
+            _timing   = 0.3  if any(w in q_lo for w in ("poor timing", "rushed")) else 0.6
+            _intel    = 0.3  if any(w in q_lo for w in ("blind", "no intelligence", "poor intel")) else 0.5
+
+            se = StrategyEngine()
+            sa = se.assess_situation(
+                base_strength=_base,
+                enemy_strength=_enemy,
+                terrain_advantage=_terrain,
+                morale=_morale,
+                timing=_timing,
+                intelligence=_intel,
+            )
+            _force_ratio    = sa.force_ratio
+            _should_engage  = sa.should_engage
+
+            results["strateng"] = {
+                "force_ratio":         round(sa.force_ratio, 3),
+                "strategic_position":  sa.strategic_position.value,
+                "victory_conditions":  sa.victory_conditions.value,
+                "should_engage":       sa.should_engage,
+                "confidence":          round(sa.confidence, 3),
+                "terrain_advantage":   round(sa.terrain_advantage, 3),
+                "morale_advantage":    round(sa.morale_advantage, 3),
+                "recommended_principle": sa.recommended_principle.value,
+            }
+            results["stages"].append("STRATENG")
+        except Exception as exc:
+            results["strateng_error"] = str(exc)
+
+        # ── ATR — Atrocity & Theater Risk Index ──────────────────────────────
+        # Strategic risk: higher when force_ratio < 1 (outgunned)
+        _strategic_risk_norm = round(max(0.0, 1.0 - min(1.0, _force_ratio)), 3)
+        _atr_score = round(
+            _democide_risk_score * 0.6 + _strategic_risk_norm * 0.4,
+            3,
+        )
+        results["atrocity_theater_risk_index"] = {
+            "democide_risk_score":    round(_democide_risk_score, 3),
+            "warning_indicator_count": _indicator_count,
+            "strategic_risk_norm":    _strategic_risk_norm,
+            "force_ratio":            round(_force_ratio, 3),
+            "atr_score":              _atr_score,
+        }
+
+        return results
+
     def _run_stack_ar(self, query: str) -> Dict[str, Any]:
         """FCD → SSIAS → VIAS  (Financial Coup / Institutional Capture domain)"""
         results: Dict[str, Any] = {"stack": "AR", "stages": []}
@@ -6714,6 +6906,8 @@ class DomainIntelligenceStage(PipelineStage):
             di_result = self._run_stack_ba(ctx.query)
         elif domain == "BB":
             di_result = self._run_stack_bb(ctx.query)
+        elif domain == "BC":
+            di_result = self._run_stack_bc(ctx.query)
         else:
             di_result = {"stack": "general", "stages": [], "note": "No domain match; skipped specialist stacks"}
 

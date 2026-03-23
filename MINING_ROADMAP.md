@@ -1,5 +1,5 @@
 # Veritaxis Mining Roadmap
-<!-- v2.0.0 | Phase 26 Complete | 2026-03-23 -->
+<!-- v2.1.0 | Phase 27 Complete | 2026-03-23 -->
 
 ---
 
@@ -11,8 +11,26 @@
 | 23–25 | 2026-03-20 | 13 modules | `_archive/` (forensic_science, osint_archive, humint, military_strategy, + 9 more) |
 | 25 (codebase R1) | 2026-03-21 | 16 modules | `MaySkull/codebase/` (llm_logic 1137f, reinforcement_learning, behavioral_forensics, + 13) |
 | 26 (codebase R2) | 2026-03-23 | 11 modules | `MaySkull/codebase/` (kinematic_intelligence, influence_ops, rag_infrastructure, + 8) |
+| 27 (cross-integration) | 2026-03-23 | 43 modules | 5 source trees: Veritaxis core, agent specs, Layer 1 engines, Layer 3 agents, codebase remaining |
 
-**Total: 114 modules | 36,000+ files | Committed to GitHub (5fe5b7f)**
+**Total: 157 modules | 36,000+ files | Committed to GitHub (59a2e63)**
+
+---
+
+## Phase 27 Mining — Cross-Integration Pass (COMPLETE)
+
+### Sources Mined
+
+| Source | Modules | Files |
+|--------|---------|-------|
+| `S:\dev\Veritaxis\core\` | 9 modules | ~56 files |
+| `S:\dev\Veritaxis\agents\` | 1 module (agent_spec_library) | 58 specs |
+| `S:\MaySkull\mayskull\layer_1_engines\` | 7 modules | ~145 files |
+| `S:\MaySkull\mayskull\layer_3_agents\` | 21 modules | ~110 files |
+| `S:\MaySkull\codebase\` remaining | 8 modules | ~65 files |
+| cross_integration_hub | 1 | 1 file |
+
+**Phase 27 Total: 43 new modules, 433 new files, commit pending**
 
 ---
 

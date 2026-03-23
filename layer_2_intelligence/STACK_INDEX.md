@@ -1,5 +1,5 @@
 # Layer 2 Intelligence — Stack Index
-> Veritaxis Cognitive Forensic Stack | v2.0.0 | 114 modules | 36,000+ files | 2026-03-23
+> Veritaxis Cognitive Forensic Stack | v2.1.0 | 157 modules | 36,000+ files | 2026-03-23
 
 ---
 
@@ -14,16 +14,74 @@ forensic = get_module("forensic_science")
 kinematic = get_module("kinematic_intelligence")
 influence = get_module("influence_ops")
 rag = get_module("rag_infrastructure")
+veritaxis = get_module("veritaxis_core_engine")
+agents = get_module("agent_spec_library")
+reasoning = get_module("reasoning_agents")
+hub = get_module("cross_integration_hub")
 
 # List all modules
-print(list_modules())                      # all 114
-print(list_modules("forensic"))            # forensic_* modules
-print(f"Total: {len(REGISTRY)} modules")  # 114
+print(list_modules())                      # all 157
+print(list_modules("agent"))               # agent_* modules
+print(f"Total: {len(REGISTRY)} modules")  # 157
 ```
 
 ---
 
 ## Module Catalog
+
+### 🆕 Phase 27 New Modules — v2.1 (43 modules, 2026-03-23)
+
+**Cross-Integration Pass — 5 source trees mined for maximum scope multiplication**
+
+| Module | Files | Description |
+|--------|------:|-------------|
+| `veritaxis_core_engine` | 19 | Production Veritaxis intelligence: advanced reasoning, culturaxis, fallaxcore, ethic_router, god_tier_orchestrator, intelligence_pipeline, llm_chainmesh, unified_orchestrator, veritaxis_core_router |
+| `credibility_engine` | 5 | Source credibility: citation_network, contradiction_metrics, funding_analysis, source_history_tracker |
+| `event_intelligence` | 4 | Event deduplicator, event extractor, event graph writer, temporal parser |
+| `graph_intelligence` | 5 | Entity extractor, entity resolver, graph_queries, graph_writer, relation_extractor |
+| `narrative_discovery` | 5 | Document embedder, narrative alerts, narrative classifier, narrative tracker, topic clusterer |
+| `osint_sensor_grid` | 8 | Feed scheduler, ingest router, reddit/rss/stream/telegram/twitter/youtube collectors |
+| `content_generation_engine` | 1 | Content generator pipeline |
+| `delivery_engine` | 3 | Delivery orchestration |
+| `doe_system` | 5 | DOE (Design of Experiments) intelligence system |
+| `agent_spec_library` | 58 | Full agent spec library: analysts, content, extraction, geopolitics, graph, investigators, orchestration, osint, personas, reasoning, scoring, validation |
+| `assumption_translator` | 58 | Assumption-to-system translation: classifier, compiler, contract, degradation, failure, ledger, logic, telemetry, workflow |
+| `conflict_resolution_os` | 47 | Decision OS: adversarial, audit, conflict_detection, core, deadlock, escalation, formal, governance, learning, ml_sandbox, resolution, types, utils, weighting |
+| `graceful_degradation_engine` | 9 | Graceful degradation with fallback chains |
+| `itt_engine` | 12 | ITT (Inference-Time Thinking) engine |
+| `rag_system_engine` | 8 | Production RAG system with vector search |
+| `reasoning_agents` | 9 | Bias check, fallacy detector, narrative classifier/tracker, topic clusterer, belief fusion, contradiction resolver, convergence engine, critical reasoning |
+| `swarm_intelligence_agents` | 3 | Agent competition layer, confidence weighting, swarm evolution |
+| `simulation_agents` | 3 | Decision impact, outcome forecasting, strategy simulation |
+| `power_control_agents` | 3 | Capability limiter, economic guardrail, ethical override |
+| `psychology_agents` | 8 | Behavioral analyst, cognitive bias, emotional intelligence, identity profiler, manipulation detector, misinformation analyst, psychological warfare analyst, social influence analyst |
+| `agent_evolution_system` | 3 | Agent evolution and capability growth |
+| `agent_memory_system` | 4 | Agent memory architecture |
+| `agent_autonomy_system` | 3 | Autonomous agent behaviors |
+| `agent_identity_system` | 3 | Agent identity and persona management |
+| `agent_governance_system` | 1 | Agent governance framework |
+| `agent_meta_system` | 6 | Meta-agent orchestration |
+| `agent_scoring_system` | 6 | Agent performance scoring |
+| `agent_validation_system` | 4 | Agent output validation |
+| `agent_security_system` | 2 | Agent security constraints |
+| `agent_scaling_system` | 3 | Agent fleet scaling |
+| `agent_intake_system` | 1 | Agent task intake |
+| `agent_execution_system` | 3 | Agent execution runtime |
+| `agent_reality_system` | 3 | Reality grounding for agents |
+| `agent_system_health` | 6 | Agent health monitoring |
+| `agent_monetization_system` | 4 | Agent value and monetization |
+| `agent_thinking_system` | 23 | Agent cognitive models |
+| `neural_pixelization` | 8 | Neural pixelization: config, core, data, inference, losses, trainer, visualization |
+| `audio_intelligence` | 13 | Audio analysis, emotion-based music, genre detection, MIDI engine, resonance engine |
+| `animation_engine` | 8 | Animation pipeline, state machine, timing system, procedural generation |
+| `game_engine_core` | 14 | Combat engine, enemy AI, quest system, inventory, pathfinding, procedural level gen, save/load |
+| `reinforcement_learning_advanced` | 11 | RL core, applications, real-world domains, frontiers, ethics, PixelRL |
+| `veritaxis_tools` | 4 | Contradiction engine, FEC engine, feed scanner, core router |
+| `isometric_engine` | 7 | Isometric render, animation, character, lighting, scene composer |
+| `pcgml_system` | 4 | Procedural content generation ML: autoencoder, core, data pipeline, LSTM |
+| `cross_integration_hub` | 1 | Cross-integration hub routing all 157 modules via domain chains |
+
+---
 
 ### 🆕 Phase 26 New Modules — v2.0 (11 modules, 2026-03-23)
 

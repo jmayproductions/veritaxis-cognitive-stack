@@ -1,5 +1,5 @@
 # Veritaxis Cognitive Stack — Claude Code Integration
-<!-- v2.0.0 | 114 modules | 36,000+ files | 2026-03-23 -->
+<!-- v2.1.0 | 157 modules | 36,000+ files | 2026-03-23 -->
 
 > Bootstrap: read [STACK.md](STACK.md) for the complete operating protocol.
 > System inventory: [BOOT.md](BOOT.md) | Module catalog: [layer_2_intelligence/STACK_INDEX.md](layer_2_intelligence/STACK_INDEX.md)

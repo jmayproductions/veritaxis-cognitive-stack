@@ -3,31 +3,24 @@ smoke_bb.py — Smoke tests for Stack BB (Narrative Intelligence: MVNRE + WCDS)
 22 tests covering keyword routing, MVNRE stage, WCDS stage, NII aggregate,
 cross-stack boundary, and graceful error handling.
 """
-import sys
-import types
-import importlib
-
 import pytest
 
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
 
-def _pipeline():
-    """Return a fresh CognitivePipeline instance."""
-    import importlib
-    mod = importlib.import_module("pipeline")
-    return mod.CognitivePipeline()
+def _stage():
+    """Return a fresh DomainIntelligenceStage instance."""
+    from pipeline import DomainIntelligenceStage
+    return DomainIntelligenceStage()
 
 
 def _run_bb(query: str) -> dict:
-    p = _pipeline()
-    return p._run_stack_bb(query)
+    return _stage()._run_stack_bb(query)
 
 
 def _classify(query: str) -> str:
-    p = _pipeline()
-    return p._classify_domain(query)
+    return _stage()._classify_domain(query)
 
 
 # ---------------------------------------------------------------------------

@@ -1,9 +1,10 @@
 """
 Layer 2 Intelligence — Cognitive Forensic Stack
 ================================================
-114 modules spanning HUMINT, OSINT, forensic science, geopolitics,
+157 modules spanning HUMINT, OSINT, forensic science, geopolitics,
 behavioral analysis, mathematical reasoning, AI/ML pipelines,
-kinematic intelligence, influence operations, and RAG infrastructure.
+kinematic intelligence, influence operations, RAG infrastructure,
+production intelligence engines, agent systems, and creative/generative systems.
 
 Bootstrap:
     from layer_2_intelligence import REGISTRY, get_module, list_modules
@@ -18,24 +19,53 @@ Module Categories
 -----------------
 FORENSIC    — forensic_science, behavioral_forensics, kinematic_intelligence,
               deniability_scoring, false_flag_detection, atrocity_prediction
-INTELLIGENCE — humint, osint_archive, cyber_warfare, military_strategy,
-               gwsg, geo_pol, intelligence_agencies, influence_ops
-NARRATIVE   — narrative_intelligence, veritaxis_core, psych_module,
-              politigon, culturaxis, blockchain_narrative
+INTELLIGENCE — humint, osint_archive, osint_sensor_grid, cyber_warfare,
+               military_strategy, gwsg, geo_pol, intelligence_agencies,
+               influence_ops, event_intelligence, graph_intelligence
+NARRATIVE   — narrative_intelligence, veritaxis_core, narrative_discovery,
+              psych_module, politigon, culturaxis, blockchain_narrative
 FINANCIAL   — financial_systems, geofin, western_finance_lineage
 MATH/LOGIC  — llm_logic, math_engines, statistical_analysis,
-              reinforcement_learning, optimization, decision_engines, logic_forge
-GOVERNANCE  — police_legitimacy, ethics_engine, risk_audit_engine, validation, research
-SOCIAL      — social_media_intel, religious_media_analysis
-SYSTEMS     — integration_hub, pipelines, temporal_analysis, classifiers,
-              rag_infrastructure, llm_dev_toolkit, data_visualization_engine,
-              production_ops, neural_puppet_system
+              reinforcement_learning, reinforcement_learning_advanced,
+              optimization, decision_engines, logic_forge,
+              reasoning_benchmark_engine, assumption_translator,
+              conflict_resolution_os
+GOVERNANCE  — police_legitimacy, ethics_engine, risk_audit_engine,
+              validation, research, power_control_agents, agent_governance_system
+SOCIAL      — social_media_intel, religious_media_analysis, psychology_agents
+SYSTEMS     — integration_hub, cross_integration_hub, pipelines, temporal_analysis,
+              classifiers, rag_infrastructure, rag_system_engine, llm_dev_toolkit,
+              data_visualization_engine, production_ops, neural_puppet_system,
+              veritaxis_core_engine, graceful_degradation_engine, itt_engine
+AGENTS      — agent_spec_library, reasoning_agents, swarm_intelligence_agents,
+              simulation_agents, agent_evolution_system, agent_memory_system,
+              agent_autonomy_system, agent_identity_system, agent_meta_system,
+              agent_scoring_system, agent_validation_system, agent_security_system,
+              agent_scaling_system, agent_thinking_system, agent_system_health
+CREATIVE    — neural_pixelization, audio_intelligence, animation_engine,
+              isometric_engine, pcgml_system, game_engine_core, visual_design_intelligence
+CREDIBILITY — credibility_engine, source_credibility_engine,
+              content_generation_engine, delivery_engine, doe_system, veritaxis_tools
 
 v2.0 Phase 26 additions (2026-03-23):
     kinematic_intelligence, influence_ops, rag_infrastructure,
     social_media_intel, risk_audit_engine, logic_forge, llm_dev_toolkit,
     religious_media_analysis, data_visualization_engine, production_ops,
     neural_puppet_system
+
+v2.1 Phase 27 additions (2026-03-23) — Cross-Integration Pass:
+    veritaxis_core_engine, credibility_engine, event_intelligence, graph_intelligence,
+    narrative_discovery, osint_sensor_grid, content_generation_engine, delivery_engine,
+    doe_system, agent_spec_library, assumption_translator, conflict_resolution_os,
+    graceful_degradation_engine, itt_engine, rag_system_engine, reasoning_agents,
+    swarm_intelligence_agents, simulation_agents, power_control_agents, psychology_agents,
+    agent_evolution_system, agent_memory_system, agent_autonomy_system, agent_identity_system,
+    agent_governance_system, agent_meta_system, agent_scoring_system, agent_validation_system,
+    agent_security_system, agent_scaling_system, agent_intake_system, agent_execution_system,
+    agent_reality_system, agent_system_health, agent_monetization_system, agent_thinking_system,
+    neural_pixelization, audio_intelligence, animation_engine, game_engine_core,
+    reinforcement_learning_advanced, veritaxis_tools, isometric_engine, pcgml_system,
+    cross_integration_hub
 """
 
 # ── Module Registry ──────────────────────────────────────────────────────────
@@ -195,6 +225,65 @@ REGISTRY: dict[str, str] = {
 
     # Neural Puppet (AI Animation System)
     "neural_puppet_system":     "layer_2_intelligence.neural_puppet_system",
+
+    # ── Phase 27 Cross-Integration Pass (2026-03-23) ───────────────────────
+    # Source: S:\dev\Veritaxis\core\ — Production Intelligence Engine
+
+    "veritaxis_core_engine":    "layer_2_intelligence.veritaxis_core_engine",
+    "credibility_engine":       "layer_2_intelligence.credibility_engine",
+    "event_intelligence":       "layer_2_intelligence.event_intelligence",
+    "graph_intelligence":       "layer_2_intelligence.graph_intelligence",
+    "narrative_discovery":      "layer_2_intelligence.narrative_discovery",
+    "osint_sensor_grid":        "layer_2_intelligence.osint_sensor_grid",
+    "content_generation_engine":"layer_2_intelligence.content_generation_engine",
+    "delivery_engine":          "layer_2_intelligence.delivery_engine",
+    "doe_system":               "layer_2_intelligence.doe_system",
+
+    # Source: S:\dev\Veritaxis\agents\ — Agent Spec Library
+    "agent_spec_library":       "layer_2_intelligence.agent_spec_library",
+
+    # Source: S:\MaySkull\mayskull\layer_1_engines\ — Reasoning Engines
+    "assumption_translator":    "layer_2_intelligence.assumption_translator",
+    "conflict_resolution_os":   "layer_2_intelligence.conflict_resolution_os",
+    "graceful_degradation_engine": "layer_2_intelligence.graceful_degradation_engine",
+    "itt_engine":               "layer_2_intelligence.itt_engine",
+    "rag_system_engine":        "layer_2_intelligence.rag_system_engine",
+
+    # Source: S:\MaySkull\mayskull\layer_3_agents\ — Agent Systems
+    "reasoning_agents":         "layer_2_intelligence.reasoning_agents",
+    "swarm_intelligence_agents":"layer_2_intelligence.swarm_intelligence_agents",
+    "simulation_agents":        "layer_2_intelligence.simulation_agents",
+    "power_control_agents":     "layer_2_intelligence.power_control_agents",
+    "psychology_agents":        "layer_2_intelligence.psychology_agents",
+    "agent_evolution_system":   "layer_2_intelligence.agent_evolution_system",
+    "agent_memory_system":      "layer_2_intelligence.agent_memory_system",
+    "agent_autonomy_system":    "layer_2_intelligence.agent_autonomy_system",
+    "agent_identity_system":    "layer_2_intelligence.agent_identity_system",
+    "agent_governance_system":  "layer_2_intelligence.agent_governance_system",
+    "agent_meta_system":        "layer_2_intelligence.agent_meta_system",
+    "agent_scoring_system":     "layer_2_intelligence.agent_scoring_system",
+    "agent_validation_system":  "layer_2_intelligence.agent_validation_system",
+    "agent_security_system":    "layer_2_intelligence.agent_security_system",
+    "agent_scaling_system":     "layer_2_intelligence.agent_scaling_system",
+    "agent_intake_system":      "layer_2_intelligence.agent_intake_system",
+    "agent_execution_system":   "layer_2_intelligence.agent_execution_system",
+    "agent_reality_system":     "layer_2_intelligence.agent_reality_system",
+    "agent_system_health":      "layer_2_intelligence.agent_system_health",
+    "agent_monetization_system":"layer_2_intelligence.agent_monetization_system",
+    "agent_thinking_system":    "layer_2_intelligence.agent_thinking_system",
+
+    # Source: S:\MaySkull\codebase\ — Remaining Generative Systems
+    "neural_pixelization":      "layer_2_intelligence.neural_pixelization",
+    "audio_intelligence":       "layer_2_intelligence.audio_intelligence",
+    "animation_engine":         "layer_2_intelligence.animation_engine",
+    "game_engine_core":         "layer_2_intelligence.game_engine_core",
+    "reinforcement_learning_advanced": "layer_2_intelligence.reinforcement_learning_advanced",
+    "veritaxis_tools":          "layer_2_intelligence.veritaxis_tools",
+    "isometric_engine":         "layer_2_intelligence.isometric_engine",
+    "pcgml_system":             "layer_2_intelligence.pcgml_system",
+
+    # Cross-Integration Hub
+    "cross_integration_hub":    "layer_2_intelligence.cross_integration_hub",
 }
 
 
@@ -216,7 +305,7 @@ def list_modules(category: str | None = None) -> list[str]:
 
 
 __module_count__ = len(REGISTRY)
-__version__ = "2.0.0"
-__description__ = "Veritaxis Cognitive Forensic Stack — Layer 2 Intelligence (114 modules)"
+__version__ = "2.1.0"
+__description__ = "Veritaxis Cognitive Forensic Stack — Layer 2 Intelligence (157 modules)"
 
 __all__ = ["geo_pol", "ciss", "cdes", "orchestrator"]

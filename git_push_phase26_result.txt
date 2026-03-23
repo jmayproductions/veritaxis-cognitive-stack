@@ -1,0 +1,221 @@
+CMD: git log --oneline -3
+RC:  0
+5fe5b7f feat: Cognitive Forensic Stack v2.0 - 103 modules, 2383 files
+cc240b8 Veritaxis Cognitive Stack v1.0 - 8-stage pipeline, 32 thinking modes, 155+ agents
+---
+HEAD LOG: 5fe5b7f feat: Cognitive Forensic Stack v2.0 - 103 modules, 2383 files
+cc240b8 Veritaxis Cognitive Stack v1.0 - 8-stage pipeline, 32 thinking modes, 155+ agents
+---
+CMD: git ls-files layer_2_intelligence
+RC:  0
+layer_2_intelligence/INTEGRATION_GUIDE.md
+layer_2_intelligence/README.md
+layer_2_intelligence/STACK_INDEX.md
+layer_2_intelligence/__init__.py
+layer_2_intelligence/aapbs/__init__.py
+layer_2_intelligence/aapbs/agents/__init__.py
+layer_2_intelligence/aapbs/data_loader.py
+layer_2_intelligence/aapbs/models.py
+layer_2_intelligence/aapbs/scoring_engine.py
+layer_2_intelligence/actor_cognition/__init__.py
+layer_2_intelligence/actor_cognition/agenda_influence_engine.py
+layer_2_intelligence/actor_cognition/causality_engine.py
+layer_2_intelligence/actor_cognition/deception_manipulation_engine.py
+layer_2_intelligence/actor_cognition/intention_motivation_engine.py
+layer_2_intelligence/actor_cognition/investigation_pipeline.py
+layer_2_intelligence/actor_cognition/role_reasoning_engine.py
+layer_2_intelligence/actor_cognition/tests/__init__.py
+layer_2_intelligence/actor_cognition/tests/test_actor_cognition.py
+layer_2_intelligence/aidds/__init__.py
+layer_2_intelligence/aidds/agents/__init__.py
+layer_2_intelligence/aidds/data_loader.py
+layer_2_intelligence/aidds/models.py
+layer_2_intelligence/aidds/scoring_engine.py
+layer_2_intelligence/anocs/__init__.py
+layer_2_intelligence/anocs/agents/__init__.py
+layer_2_intelligence/anocs/data_loader.py
+layer_2_intelligence/anocs/models.py
+layer_2_intelligence/anocs/scoring_engine.py
+layer_2_intelligence/atrocity_prediction/atrocity_prediction/democide_prediction.py
+layer_2_intelligence/atrocity_prediction/democide_prediction.py
+layer_2_intelligence/behavioral_forensics/gaslight_logic.py
+layer_2_intelligence/behavioral_forensics/kinematic_analysis_core.py
+layer_2_intelligence/behavioral_forensics/kinematic_enhanced_body_language.py
+layer_2_intelligence/behavioral_forensics/kinematic_enhanced_nprs.py
+layer_2_intelligence/behavioral_forensics/kinematic_enhanced_social_engineering.py
+layer_2_intelligence/behavioral_forensics/unified_kinematic_intelligence_hub.py
+layer_2_intelligence/blockchain_narrative/__init__.py
+layer_2_intelligence/blockchain_nar
+---
+TRACKED in layer_2_intelligence: 2166 files
+---
+CMD: git add -f layer_2_intelligence/
+RC:  128
+warning: in the working copy of 'layer_2_intelligence/geo_pol/intel_miner/__init__.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/geo_pol/intel_miner/actor_extractor.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/geo_pol/intel_miner/epstein_bridge.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/geo_pol/intel_miner/finance_extractor.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/geo_pol/intel_miner/models.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/geo_pol/intel_miner/narrative_decoder.py', LF will be replaced by CRLF the next time Git touches it
+error: open("layer_2_intelligence/geo_pol/mined_agents/Aldrovandi__Carlo_-_Apocalyptic_Movements_in_Contemporary_Politics__Christian_and_Jewish_Zionism_-_Palgrave_Macmillan_UK__ExtractedQuantitativeDataScorer.json"): Filename too long
+error: unable to index file 'layer_2_intelligence/geo_pol/mined_agents/Aldrovandi__Carlo_-_Apocalyptic_Movements_in_Contemporary_Politics__Christian_and_Jewish_Zionism_-_Palgrave_Macmillan_UK__ExtractedQuantitativeDataScorer.json'
+fatal: adding files failed
+---
+git add layer_2_intelligence: RC=128
+---
+CMD: git add -A
+RC:  0
+warning: in the working copy of 'CLAUDE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pipeline.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/influence_ops/esa_logic.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/influence_ops/fact_pipeline.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/influence_ops/friction_analysis_engine.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/influence_ops/nprs_logic.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/influence_ops/politigon_logic.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/llm_dev_toolkit/fastchat_hook.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/llm_dev_toolkit/llm_coding_toolkit.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/logic_forge/logic_forge.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/logic_forge/logic_forge_FINAL.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/logic_forge/symbolic_logic.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/rag_infrastructure/faiss_builder.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_intelligence/rag_infrastructure/inference_runner.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'layer_2_
+---
+git add -A: RC=0
+---
+CMD: git diff --cached --stat
+RC:  0
+BOOT.md                                            |  45 +-
+ CLAUDE.md                                          |   7 +-
+ INDEX.md                                           |  65 +-
+ MEMORY.md                                          |  29 +-
+ MINING_ROADMAP.md                                  |  69 +-
+ NEXT_STEPS.md                                      |  69 +-
+ README.md                                          |   3 +-
+ START_HERE.md                                      |  60 +-
+ commit_result.txt                                  | Bin 0 -> 374022 bytes
+ dir_counts.txt                                     |   8 +
+ git_add_result.txt                                 | Bin 0 -> 88 bytes
+ git_push_phase26.py                                |  79 ++
+ gitcheck_script.py                                 |  37 +
+ layer_2_intelligence/STACK_INDEX.md                |  48 +-
+ layer_2_intelligence/__init__.py                   |  66 +-
+ .../data_visualization_engine/__init__.py          |  98 +++
+ .../data_visualization_engine/d3_visualization.py  | 790 ++++++++++++++++++
+ .../dynamic_visualizer.py                          | 427 ++++++++++
+ .../data_visualization_engine/plot_engine.py       | 430 ++++++++++
+ .../data_visualization_engine/seaborn_plots.py     | 540 ++++++++++++
+ .../data_visualization_engine/svg_maps.py          | 613 ++++++++++++++
+ .../worldmap_integration.py                        | 737 ++++++++++++++++
+ layer_2_intelligence/influence_ops/__init__.py     |   1 +
+ layer_2_intelligence/influence_ops/esa_logic.py    |  56 ++
+ .../influence_ops/fact_pipeline.py                 |  30 +
+ .../influence_ops/friction_analysis_engine.py      |  30 +
+ layer_2_intelligence/influence_ops/nprs_logic.py   |  36 +
+ .../influence_ops/politigon_logic.py               |  57 ++
+ .../strategic_campaign_correlation_engine.py       | 639 ++++++++++++++
+ .../strongman_threat_integration_engine.py         | 859 +++++++++++++++++++
+ .../kinematic_intelligence/__init__.py             |
+---
+STAGED STAT:  93 files changed, 20002 insertions(+), 97 deletions(-)
+---
+CMD: git commit -m feat: Phase 26 - 11 new modules + v2.0 doc refresh (114 modules)
+
+New modules: kinematic_intelligence (6f), influence_ops (8f), rag_infrastructure (6f),
+social_media_intel (5f), risk_audit_engine (7f), logic_forge (4f), llm_dev_toolkit (3f),
+religious_media_analysis (2f), data_visualization_engine (14f), production_ops (16f),
+neural_puppet_system (6f) -- 77 files total
+
+Doc refresh: BOOT.md README.md MEMORY.md START_HERE.md INDEX.md NEXT_STEPS.md
+MINING_ROADMAP.md CLAUDE.md STACK_INDEX.md updated to v2.0.0 (114 modules)
+Registry expanded: 103 -> 114 modules
+RC:  0
+[master 4eec299] feat: Phase 26 - 11 new modules + v2.0 doc refresh (114 modules)
+ 93 files changed, 20002 insertions(+), 97 deletions(-)
+ create mode 100644 commit_result.txt
+ create mode 100644 dir_counts.txt
+ create mode 100644 git_add_result.txt
+ create mode 100644 git_push_phase26.py
+ create mode 100644 gitcheck_script.py
+ create mode 100644 layer_2_intelligence/data_visualization_engine/__init__.py
+ create mode 100644 layer_2_intelligence/data_visualization_engine/d3_visualization.py
+ create mode 100644 layer_2_intelligence/data_visualization_engine/dynamic_visualizer.py
+ create mode 100644 layer_2_intelligence/data_visualization_engine/plot_engine.py
+ create mode 100644 layer_2_intelligence/data_visualization_engine/seaborn_plots.py
+ create mode 100644 layer_2_intelligence/data_visualization_engine/svg_maps.py
+ create mode 100644 layer_2_intelligence/data_visualization_engine/worldmap_integration.py
+ create mode 100644 layer_2_intelligence/influence_ops/__init__.py
+ create mode 100644 layer_2_intelligence/influence_ops/esa_logic.py
+ create mode 100644 layer_2_intelligence/influence_ops/fact_pipeline.py
+ create mode 100644 layer_2_intelligence/influence_ops/friction_analysis_engine.py
+ create mode 100644 layer_2_intelligence/influence_ops/nprs_logic.py
+ create mode 100644 layer_2_intelligence/influence_ops/politigon_logic.py
+ create mode 100644 layer_2_intelligence/influence_ops/strategic_campaign_correlation_engine.py
+ create mode 100644 layer_2_intelligence/influence_ops/strongman_threat_integration_engine.py
+ create mode 100644 layer_2_intelligence/kinematic_intelligence/__init__.py
+ create mode 100644 layer_2_intelligence/kinematic_intelligence/kinematic_analysis_core.py
+ create mode 100644 layer_2_intelligence/kinematic_intelligence/kinematic_enhanced_body_language.py
+ create mode 100644 layer_2_intelligence/kinematic_intelligence/kinematic_enhanced_nprs.py
+ create mode 100644 layer_2_intelligence/kinematic_intelligence/kinematic_enhanced_social_engineeri
+---
+COMMIT RC=0: [master 4eec299] feat: Phase 26 - 11 new modules + v2.0 doc refresh (114 modules)
+ 93 files changed, 20002 insertions(+), 97 deletions(-)
+ create mode 100644 commit_result.txt
+ create mode 100644 dir_counts.txt
+ create mode 100644 git_add_result.txt
+ create mode 100644 git_push_phase26.py
+ create mode 100644 gitcheck_script.py
+ create mode 100644 layer_2_intelligence/data_visualization_engine/__init__.py
+ create mode 100644 layer_2_intelligence/data_visualization_engine/d3_visualization.py
+ crea
+---
+CMD: git push origin master
+RC:  1
+remote: error: GH013: Repository rule violations found for refs/heads/master.        
+remote: 
+remote: - GITHUB PUSH PROTECTION        
+remote:   â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”        
+remote:     Resolve the following violations before pushing again        
+remote: 
+remote:     - Push cannot contain secrets        
+remote: 
+remote:             
+remote:      (?) Learn how to resolve a blocked push        
+remote:      https://docs.github.com/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line#resolving-a-blocked-push        
+remote:             
+remote:             
+remote:       â€”â€” OpenAI API Key â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”        
+remote:        locations:        
+remote:          - commit: 4eec2998faf0677f805c1efc23e27b28e3433a94        
+remote:            path: layer_2_intelligence/logic_forge/logic_forge_FINAL.py:11        
+remote:             
+remote:        (?) To push, remove secret from commit(s) or follow this URL to allow the secret.        
+remote:        https://github.com/jmayproductions/veritaxis-cognitive-stack/security/secret-scanning/unblock-secret/3BMmp6lLvmQQMpr4hRpyVwUXTyY        
+remote:             
+remote: 
+remote: 
+To https://github.com/jmayproductions/veritaxis-cognitive-stack.git
+ ! [remote rejected] master -> master (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/jmayproductions/veritaxis-cognitive-stack.git'
+---
+PUSH RC=1: remote: error: GH013: Repository rule violations found for refs/heads/master.        
+remote: 
+remote: - GITHUB PUSH PROTECTION        
+remote:   â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”        
+remote:     Resolve the following violations before pushing again        
+remote: 
+remote:     - Push cannot contain secrets        
+remote: 
+remote:             
+remote:      (?) Learn how to resolve a blocked push       
+---
+CMD: git log --oneline -3
+RC:  0
+4eec299 feat: Phase 26 - 11 new modules + v2.0 doc refresh (114 modules)
+5fe5b7f feat: Cognitive Forensic Stack v2.0 - 103 modules, 2383 files
+cc240b8 Veritaxis Cognitive Stack v1.0 - 8-stage pipeline, 32 thinking modes, 155+ agents
+---
+FINAL HEAD: 4eec299 feat: Phase 26 - 11 new modules + v2.0 doc refresh (114 modules)
+5fe5b7f feat: Cognitive Forensic Stack v2.0 - 103 modules, 2383 files
+cc240b8 Veritaxis Cognitive Stack v1.0 - 8-stage pipeline, 32 thinking modes, 155+ agents
+---

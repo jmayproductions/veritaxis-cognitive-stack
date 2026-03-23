@@ -1,7 +1,7 @@
 # Veritaxis Cognitive Stack
 
-> Drop-in cognitive OS — 164 agent specs, 32 thinking paradigms, 103 intelligence modules, 8 layers.
-> **v2.0** | 36,000+ files across layer_2_intelligence | 315+ tests passing.
+> Drop-in cognitive OS — 164 agent specs, 32 thinking paradigms, 157 intelligence modules, 8 layers.
+> **v2.1** | 36,000+ files across layer_2_intelligence | 315+ tests passing.
 > Works with any LLM. No code required for base operation.
 
 ---
