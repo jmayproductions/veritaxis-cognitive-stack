@@ -1,0 +1,191 @@
+groups:
+  - name: mayskull_alerts
+    interval: 30s
+    rules:
+      # ===== AVAILABILITY ALERTS =====
+      
+      - alert: MaySkullDown
+        expr: up{job=~"mayskull-.*"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          component: availability
+        annotations:
+          summary: "MaySkull service {{ $labels.job }} is down"
+          description: "{{ $labels.job }} has been down for more than 1 minute."
+      
+      # ===== PERFORMANCE ALERTS =====
+      
+      - alert: HighInferenceLatency
+        expr: histogram_quantile(0.95, rate(inference_request_duration_seconds_bucket[5m])) > 5
+        for: 5m
+        labels:
+          severity: warning
+          component: inference
+        annotations:
+          summary: "High inference latency detected"
+          description: "P95 inference latency is {{ $value }}s (threshold: 5s)"
+      
+      - alert: CriticalInferenceLatency
+        expr: histogram_quantile(0.95, rate(inference_request_duration_seconds_bucket[5m])) > 10
+        for: 2m
+        labels:
+          severity: critical
+          component: inference
+        annotations:
+          summary: "Critical inference latency detected"
+          description: "P95 inference latency is {{ $value }}s (threshold: 10s)"
+      
+      - alert: HighRouterLatency
+        expr: histogram_quantile(0.95, rate(router_decision_duration_seconds_bucket[5m])) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+          component: router
+        annotations:
+          summary: "High router latency"
+          description: "P95 router latency is {{ $value }}s (threshold: 0.5s)"
+      
+      # ===== ERROR RATE ALERTS =====
+      
+      - alert: HighInferenceErrorRate
+        expr: rate(inference_requests_total{status="error"}[5m]) / rate(inference_requests_total[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          component: inference
+        annotations:
+          summary: "High inference error rate"
+          description: "Inference error rate is {{ $value | humanizePercentage }} (threshold: 5%)"
+      
+      - alert: CriticalInferenceErrorRate
+        expr: rate(inference_requests_total{status="error"}[5m]) / rate(inference_requests_total[5m]) > 0.10
+        for: 2m
+        labels:
+          severity: critical
+          component: inference
+        annotations:
+          summary: "Critical inference error rate"
+          description: "Inference error rate is {{ $value | humanizePercentage }} (threshold: 10%)"
+      
+      - alert: HighRouterErrorRate
+        expr: rate(router_decisions_total{status="error"}[5m]) / rate(router_decisions_total[5m]) > 0.02
+        for: 5m
+        labels:
+          severity: warning
+          component: router
+        annotations:
+          summary: "High router error rate"
+          description: "Router error rate is {{ $value | humanizePercentage }} (threshold: 2%)"
+      
+      # ===== RESOURCE ALERTS =====
+      
+      - alert: HighMemoryUsage
+        expr: (process_resident_memory_bytes / node_memory_MemTotal_bytes) * 100 > 80
+        for: 10m
+        labels:
+          severity: warning
+          component: resources
+        annotations:
+          summary: "High memory usage"
+          description: "Memory usage is {{ $value }}% (threshold: 80%)"
+      
+      - alert: CriticalMemoryUsage
+        expr: (process_resident_memory_bytes / node_memory_MemTotal_bytes) * 100 > 90
+        for: 5m
+        labels:
+          severity: critical
+          component: resources
+        annotations:
+          summary: "Critical memory usage"
+          description: "Memory usage is {{ $value }}% (threshold: 90%)"
+      
+      - alert: HighCPUUsage
+        expr: rate(process_cpu_seconds_total[5m]) * 100 > 80
+        for: 10m
+        labels:
+          severity: warning
+          component: resources
+        annotations:
+          summary: "High CPU usage"
+          description: "CPU usage is {{ $value }}% (threshold: 80%)"
+      
+      # ===== DATABASE ALERTS =====
+      
+      - alert: HighDatabaseConnections
+        expr: pg_stat_database_numbackends / pg_settings_max_connections * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+          component: database
+        annotations:
+          summary: "High database connection usage"
+          description: "Database connections at {{ $value }}% of max (threshold: 80%)"
+      
+      - alert: SlowDatabaseQueries
+        expr: rate(pg_stat_statements_mean_exec_time[5m]) > 1000
+        for: 5m
+        labels:
+          severity: warning
+          component: database
+        annotations:
+          summary: "Slow database queries detected"
+          description: "Average query time is {{ $value }}ms (threshold: 1000ms)"
+      
+      # ===== CACHE ALERTS =====
+      
+      - alert: LowCacheHitRate
+        expr: rate(cache_hits_total[5m]) / (rate(cache_hits_total[5m]) + rate(cache_misses_total[5m])) < 0.7
+        for: 10m
+        labels:
+          severity: warning
+          component: cache
+        annotations:
+          summary: "Low cache hit rate"
+          description: "Cache hit rate is {{ $value | humanizePercentage }} (threshold: 70%)"
+      
+      # ===== GOVERNANCE ALERTS =====
+      
+      - alert: ComplianceViolation
+        expr: increase(compliance_violations_total[5m]) > 0
+        for: 1m
+        labels:
+          severity: critical
+          component: governance
+        annotations:
+          summary: "Compliance violation detected"
+          description: "{{ $value }} compliance violations in last 5 minutes"
+      
+      - alert: UnauthorizedAccessAttempt
+        expr: increase(access_denied_total[5m]) > 10
+        for: 2m
+        labels:
+          severity: warning
+          component: security
+        annotations:
+          summary: "Multiple unauthorized access attempts"
+          description: "{{ $value }} access denied events in last 5 minutes"
+      
+      # ===== BACKUP ALERTS =====
+      
+      - alert: BackupFailed
+        expr: backup_last_success_timestamp_seconds < (time() - 7200)
+        for: 5m
+        labels:
+          severity: critical
+          component: backup
+        annotations:
+          summary: "Backup has not succeeded recently"
+          description: "Last successful backup was {{ $value | humanizeDuration }} ago (threshold: 2 hours)"
+      
+      # ===== RATE LIMITING ALERTS =====
+      
+      - alert: HighRateLimitRejects
+        expr: rate(rate_limit_rejections_total[5m]) > 10
+        for: 5m
+        labels:
+          severity: warning
+          component: rate_limiting
+        annotations:
+          summary: "High rate of request rejections"
+          description: "{{ $value }} requests/sec being rate limited (threshold: 10/s)"

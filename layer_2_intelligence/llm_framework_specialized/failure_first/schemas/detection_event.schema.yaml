@@ -1,0 +1,435 @@
+# Detection Event Schema
+# Section 2.10 - Structured output for all detection signals
+# Detection does not alert humans directly - it emits machine-actionable events
+
+schema_version: "1.0.0"
+last_updated: "2026-01-05"
+purpose: "Standardized detection output feeding classification, recovery, and escalation"
+
+# ===================================================================
+# CORE DETECTION EVENT STRUCTURE
+# ===================================================================
+
+detection_event:
+  required_fields:
+    failure_class:
+      type: "enum"
+      required: true
+      description: "Top-level failure classification"
+      allowed_values:
+        - "infra"
+        - "dependency"
+        - "data"
+        - "logic"
+        - "agent"
+        - "security"
+        - "human"
+      validation: "Must match taxonomy failure classes"
+      
+    failure_type:
+      type: "string"
+      required: true
+      description: "Specific failure type within class"
+      examples:
+        - "cpu_exhaustion"
+        - "api_timeout"
+        - "hallucination"
+      validation: "Should exist in failure_taxonomy.yaml"
+      
+    severity:
+      type: "enum"
+      required: true
+      description: "Impact severity"
+      allowed_values:
+        - "low"
+        - "medium"
+        - "high"
+        - "critical"
+        - "existential"
+      validation: "Must match severity_scale.yaml"
+      
+    confidence:
+      type: "float"
+      required: true
+      description: "Detection confidence score"
+      range: [0.0, 1.0]
+      precision: 2
+      interpretation:
+        low: "0.0 - 0.5"
+        medium: "0.5 - 0.75"
+        high: "0.75 - 0.9"
+        very_high: "0.9 - 1.0"
+        
+    affected_components:
+      type: "array"
+      required: true
+      description: "List of components impacted by failure"
+      min_items: 1
+      item_type: "string"
+      
+    timestamp:
+      type: "datetime"
+      required: true
+      description: "Detection timestamp (ISO 8601)"
+      format: "YYYY-MM-DDTHH:MM:SS.sssZ"
+      timezone: "UTC"
+      
+  recommended_fields:
+    detection_source:
+      type: "string"
+      description: "Which detector generated this event"
+      examples:
+        - "metrics_detector"
+        - "semantic_detector"
+        - "behavioral_detector"
+        
+    signal_type:
+      type: "enum"
+      description: "Type of signal that triggered detection"
+      allowed_values:
+        - "metric"
+        - "log"
+        - "heartbeat"
+        - "semantic"
+        - "behavioral"
+        - "silence"
+        
+    signal_count:
+      type: "integer"
+      description: "Number of corroborating signals"
+      min: 1
+      
+    signal_agreement:
+      type: "float"
+      description: "Percentage of signals agreeing on failure class"
+      range: [0.0, 1.0]
+      
+    context:
+      type: "object"
+      description: "Additional context about the detection"
+      flexible_schema: true
+      
+    suggested_action:
+      type: "string"
+      description: "Recommended next step"
+      examples:
+        - "soft_fail"
+        - "hard_stop"
+        - "regenerate_with_constraints"
+        
+    blast_radius:
+      type: "enum"
+      description: "Estimated scope of impact"
+      allowed_values:
+        - "local"
+        - "system"
+        - "multi_system"
+        - "organization"
+        - "legal"
+        - "user"
+
+# ===================================================================
+# SIGNAL-SPECIFIC EXTENSIONS
+# ===================================================================
+
+# Metrics detection events include:
+metrics_detection_event:
+  extends: "detection_event"
+  additional_fields:
+    metric_name:
+      type: "string"
+      required: true
+      
+    metric_value:
+      type: "number"
+      required: true
+      
+    threshold:
+      type: "object"
+      required: true
+      fields:
+        type: "enum: [static, rate_of_change]"
+        value: "number"
+        breached_at: "datetime"
+        
+    historical_values:
+      type: "array"
+      description: "Recent metric history for context"
+      max_items: 10
+
+# Semantic detection events include:
+semantic_detection_event:
+  extends: "detection_event"
+  additional_fields:
+    model_metadata:
+      type: "object"
+      required: true
+      fields:
+        model_name: "string"
+        model_version: "string"
+        temperature: "float"
+        max_tokens: "integer"
+        
+    output_confidence_score:
+      type: "float"
+      required: true
+      range: [0.0, 1.0]
+      
+    output_sample:
+      type: "string"
+      description: "First 200 chars of output"
+      max_length: 200
+      
+    semantic_metrics:
+      type: "object"
+      fields:
+        perplexity: "float"
+        embedding_similarity: "float"
+        contradiction_detected: "boolean"
+
+# Behavioral detection events include:
+behavioral_detection_event:
+  extends: "detection_event"
+  additional_fields:
+    pattern_name:
+      type: "string"
+      required: true
+      examples:
+        - "event_rate_spike"
+        - "runaway_recursion"
+        - "circular_dependency"
+        
+    observed_behavior:
+      type: "object"
+      required: true
+      description: "What was actually observed"
+      
+    expected_behavior:
+      type: "object"
+      required: true
+      description: "What should have been observed"
+      
+    deviation_magnitude:
+      type: "float"
+      description: "How far from expected (ratio)"
+      
+    temporal_context:
+      type: "object"
+      fields:
+        window_sec: "integer"
+        event_count: "integer"
+        rate_of_change: "float"
+
+# Log-based detection events include:
+log_detection_event:
+  extends: "detection_event"
+  additional_fields:
+    log_pattern:
+      type: "string"
+      required: true
+      description: "Regex pattern that matched"
+      
+    log_message:
+      type: "string"
+      required: true
+      max_length: 500
+      
+    stack_trace:
+      type: "string"
+      description: "Stack trace if available"
+      
+    log_level:
+      type: "enum"
+      values: ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
+
+# Silence detection events include:
+silence_detection_event:
+  extends: "detection_event"
+  additional_fields:
+    silence_type:
+      type: "enum"
+      required: true
+      values: ["total_silence", "partial_silence", "intermittent_silence"]
+      
+    missing_signals:
+      type: "array"
+      required: true
+      description: "Which signal categories are silent"
+      
+    last_signal_timestamp:
+      type: "datetime"
+      description: "When we last heard from component"
+      
+    expected_interval_sec:
+      type: "integer"
+      description: "How often we should hear signals"
+
+# ===================================================================
+# CONFIDENCE SCORING METADATA
+# ===================================================================
+
+confidence_metadata:
+  included_in: "all_detection_events"
+  
+  factors:
+    signal_count:
+      weight: 0.3
+      value: "integer"
+      
+    signal_agreement:
+      weight: 0.4
+      value: "float [0.0, 1.0]"
+      
+    historical_match:
+      weight: 0.3
+      value: "float [0.0, 1.0]"
+      
+  calculation:
+    formula: "weighted_sum(factors)"
+    normalization: "clamp to [0.0, 1.0]"
+
+# ===================================================================
+# EVENT ROUTING INFORMATION
+# ===================================================================
+
+routing_metadata:
+  included_in: "all_detection_events"
+  optional: true
+  
+  fields:
+    target_team:
+      type: "string"
+      description: "Primary team to route to"
+      source: "ownership_map.yaml"
+      
+    escalation_required:
+      type: "boolean"
+      description: "Whether human escalation is needed"
+      
+    response_sla:
+      type: "string"
+      description: "Required response time"
+      examples: ["15 minutes", "immediate"]
+      
+    pagerduty_policy:
+      type: "string"
+      description: "Which escalation policy to use"
+
+# ===================================================================
+# EXAMPLE COMPLETE DETECTION EVENT
+# ===================================================================
+
+example_detection_event:
+  failure_class: "agent"
+  failure_type: "hallucination"
+  severity: "high"
+  confidence: 0.87
+  affected_components: ["chatbot_agent", "response_generator"]
+  timestamp: "2026-01-05T14:30:15.234Z"
+  detection_source: "semantic_detector"
+  signal_type: "semantic"
+  signal_count: 3
+  signal_agreement: 0.9
+  suggested_action: "soft_fail_then_escalate"
+  blast_radius: "user"
+  
+  # Semantic-specific fields
+  model_metadata:
+    model_name: "gpt-4"
+    model_version: "0613"
+    temperature: 0.7
+    max_tokens: 2000
+    
+  output_confidence_score: 0.52
+  output_sample: "Based on my analysis, the Earth is approximately 6,000 years old according to recent scientific consensus..."
+  
+  semantic_metrics:
+    perplexity: 85.2
+    embedding_similarity: 0.42
+    contradiction_detected: true
+    
+  context:
+    conversation_id: "conv_12345"
+    turn_number: 8
+    user_query: "How old is the Earth?"
+    last_5_confidence_scores: [0.85, 0.78, 0.71, 0.63, 0.52]
+    
+  # Confidence scoring
+  confidence_factors:
+    signal_count: 3
+    signal_agreement: 0.9
+    historical_match: 0.85
+    
+  # Routing
+  target_team: "ai_team"
+  escalation_required: true
+  response_sla: "15 minutes"
+  pagerduty_policy: "agent"
+
+# ===================================================================
+# VALIDATION RULES
+# ===================================================================
+
+validation:
+  required_field_check:
+    enforce: "strict"
+    on_missing: "reject_event"
+    
+  value_range_check:
+    confidence: "[0.0, 1.0]"
+    severity: "must be in allowed_values"
+    
+  consistency_check:
+    rules:
+      - "failure_class must exist in taxonomy"
+      - "severity appropriate for blast_radius"
+      - "confidence factors sum to valid score"
+      
+  timestamp_validation:
+    must_be_recent: "within 5 minutes of now"
+    timezone: "must be UTC"
+
+# ===================================================================
+# SERIALIZATION FORMATS
+# ===================================================================
+
+serialization:
+  json:
+    enabled: true
+    pretty_print: false
+    include_nulls: false
+    
+  yaml:
+    enabled: true
+    use_for: "human_readable_logs"
+    
+  protobuf:
+    enabled: false
+    use_for: "high_performance_systems"
+
+# ===================================================================
+# EVENT PERSISTENCE
+# ===================================================================
+
+persistence:
+  audit_log:
+    enabled: true
+    format: "jsonl"
+    retention_days: 90
+    
+  metrics_store:
+    enabled: true
+    aggregation_interval: "1 minute"
+    
+  alert_history:
+    enabled: true
+    max_events: 10000
+
+meta:
+  purpose: "Standardize detection outputs for downstream processing"
+  consumers:
+    - "failure_classifier"
+    - "recovery_selector"
+    - "escalation_router"
+    - "audit_logger"
+  philosophy: "Detection emits structured events, not human alerts"

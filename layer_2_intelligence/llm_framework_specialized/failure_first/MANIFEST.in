@@ -1,0 +1,9 @@
+include README.md
+include LICENSE
+include ARCHITECTURE.md
+include INTEGRATION.md
+recursive-include ffap *.py
+recursive-include schemas *.yaml *.json
+recursive-include examples *.py *.yaml *.md
+recursive-include tests *.py
+recursive-include docs *.rst *.md

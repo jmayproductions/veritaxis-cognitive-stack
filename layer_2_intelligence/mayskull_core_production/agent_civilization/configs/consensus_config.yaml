@@ -1,0 +1,222 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_AGENT_CIVILIZATION - Consensus Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+# Configuration for voting, quorum, and consensus mechanisms
+
+consensus_model:
+  name: "Institutional Consensus"
+  version: "1.0.0"
+  
+# Voting Configuration
+voting:
+  # Default voting method
+  default_method: "simple_majority"
+  
+  # Available voting methods
+  methods:
+    - name: "simple_majority"
+      description: "More than 50% required"
+      threshold: 0.5
+      tie_breaker: "chair_vote"
+      
+    - name: "supermajority"
+      description: "Two-thirds required"
+      threshold: 0.667
+      tie_breaker: "reject"
+      
+    - name: "unanimity"
+      description: "100% agreement required"
+      threshold: 1.0
+      tie_breaker: "reject"
+      
+    - name: "plurality"
+      description: "Most votes wins"
+      threshold: 0.0
+      tie_breaker: "random"
+      
+    - name: "ranked_choice"
+      description: "Ranked preference voting"
+      threshold: 0.5
+      rounds: "unlimited"
+      
+    - name: "weighted"
+      description: "Votes weighted by authority"
+      threshold: 0.5
+      weight_source: "authority_level"
+      
+  # Voting options
+  options:
+    allow_abstention: true
+    allow_proxy_voting: false
+    allow_vote_change: true
+    vote_change_deadline_minutes: 30
+    anonymous_voting: false
+    
+  # Voting timeouts
+  timeouts:
+    default_duration_minutes: 60
+    reminder_before_minutes: 15
+    extension_allowed: true
+    max_extension_minutes: 30
+
+# Quorum Configuration
+quorum:
+  # Default quorum type
+  default_type: "percentage"
+  
+  # Quorum types
+  types:
+    - name: "absolute"
+      description: "Fixed number required"
+      default_count: 3
+      
+    - name: "percentage"
+      description: "Percentage of eligible voters"
+      default_percentage: 50
+      
+    - name: "weighted"
+      description: "Based on authority weights"
+      default_weight: 0.5
+      
+    - name: "hierarchical"
+      description: "Required representatives per level"
+      levels_required: 2
+      
+  # Quorum rules
+  rules:
+    check_at_start: true
+    check_at_end: true
+    allow_proceed_without_quorum: false
+    quorum_loss_action: "suspend"
+
+# Consensus Rules
+consensus:
+  # Consensus thresholds
+  thresholds:
+    - name: "simple_majority"
+      value: 0.5
+      use_cases: ["routine_decisions"]
+      
+    - name: "strong_majority"
+      value: 0.6
+      use_cases: ["policy_changes"]
+      
+    - name: "supermajority"
+      value: 0.667
+      use_cases: ["governance_changes"]
+      
+    - name: "qualified_majority"
+      value: 0.75
+      use_cases: ["structural_changes"]
+      
+    - name: "consensus"
+      value: 0.9
+      use_cases: ["critical_decisions"]
+      
+    - name: "unanimous"
+      value: 1.0
+      use_cases: ["existential_decisions"]
+      
+  # Decision types and required thresholds
+  decision_types:
+    - type: "routine"
+      threshold: "simple_majority"
+      quorum: "percentage"
+      quorum_value: 30
+      
+    - type: "policy"
+      threshold: "strong_majority"
+      quorum: "percentage"
+      quorum_value: 50
+      
+    - type: "governance"
+      threshold: "supermajority"
+      quorum: "percentage"
+      quorum_value: 60
+      
+    - type: "structural"
+      threshold: "qualified_majority"
+      quorum: "percentage"
+      quorum_value: 70
+      
+    - type: "critical"
+      threshold: "consensus"
+      quorum: "percentage"
+      quorum_value: 80
+      
+    - type: "existential"
+      threshold: "unanimous"
+      quorum: "percentage"
+      quorum_value: 100
+
+# Veto Configuration
+veto:
+  enabled: false
+  
+  # Veto types
+  types:
+    - name: "absolute"
+      description: "Blocks decision completely"
+      override_threshold: null
+      
+    - name: "suspensive"
+      description: "Delays decision for review"
+      delay_hours: 24
+      override_threshold: 0.75
+      
+    - name: "advisory"
+      description: "Recorded objection"
+      override_threshold: 0.5
+      
+  # Veto rights
+  rights:
+    - authority_level: 90
+      veto_type: "absolute"
+      max_uses_per_period: 1
+      period_days: 30
+      
+    - authority_level: 80
+      veto_type: "suspensive"
+      max_uses_per_period: 2
+      period_days: 30
+      
+    - authority_level: 70
+      veto_type: "advisory"
+      max_uses_per_period: 5
+      period_days: 30
+
+# Agreement Configuration
+agreements:
+  # Agreement types
+  types:
+    - name: "binding"
+      enforceable: true
+      breach_penalties: true
+      
+    - name: "non_binding"
+      enforceable: false
+      breach_penalties: false
+      
+    - name: "conditional"
+      enforceable: true
+      requires_conditions_met: true
+      
+    - name: "provisional"
+      enforceable: true
+      review_period_days: 30
+      
+  # Agreement lifecycle
+  lifecycle:
+    require_ratification: true
+    ratification_threshold: 0.6
+    allow_amendments: true
+    amendment_threshold: 0.5
+    termination_allowed: true
+    termination_notice_days: 7
+    
+  # Breach handling
+  breach:
+    detection_enabled: true
+    auto_notification: true
+    grace_period_hours: 24
+    escalation_on_breach: true

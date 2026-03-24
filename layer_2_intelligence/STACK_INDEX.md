@@ -1,5 +1,5 @@
 # Layer 2 Intelligence — Stack Index
-> Veritaxis Cognitive Forensic Stack | v2.2.0 | 197 modules | 36,000+ files | 2026-03-23
+> Veritaxis Cognitive Forensic Stack | v2.3.0 | 278 modules | 53,000+ files | 2026-03-23
 > **Architecture**: Model-agnostic inference layer — runs on top of any LLM or inference engine
 
 ---

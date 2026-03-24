@@ -1,0 +1,80 @@
+{
+  "module_name": "ConditionalChains",
+  "version": "3.0",
+  "type": "multistate_reactivity",
+  "description": "If-Then-That chains with escalation stacking and breadcrumb tracing",
+  
+  "chain_template": {
+    "logic_type": "itt_chain",
+    "itt_rule_id": "custom_rule_id",
+    
+    "if_condition": {
+      "condition_type": "multi_state",
+      "expression": "DEFINE YOUR CONDITION",
+      "examples": [
+        "input_delay > 5s AND retries = 2 AND user_type != 'system_bot'",
+        "engagement_score < 0.4",
+        "last_trigger < 15s AND user_role = 'tester'"
+      ]
+    },
+    
+    "then_action": {
+      "action_type": "DEFINE ACTION TYPE",
+      "output": "DEFINE OUTPUT",
+      "examples": [
+        "alert_and_degrade_logic",
+        "trigger_event",
+        "rate_limit_override"
+      ]
+    },
+    
+    "that_modifier": {
+      "modifier_type": "escalation_stack",
+      "condition": "DEFINE ESCALATION CONDITION",
+      "action": "DEFINE ESCALATED ACTION",
+      "examples": [
+        "confidence_drop_rate > 0.3 over last 10 attempts",
+        "flag_count > 3"
+      ]
+    },
+    
+    "stack_tracing": {
+      "enabled": true,
+      "breadcrumb_trail": true,
+      "visual_debug_tags": ["path_A", "path_B", "fallback_invoked"]
+    }
+  },
+  
+  "preset_chains": [
+    {
+      "name": "engagement_monitor",
+      "if_condition": "engagement_score < 0.4",
+      "then_action": "send_feedback_prompt",
+      "that_modifier": {
+        "condition": "user_type == 'VIP'",
+        "action": "escalate_to_admin"
+      }
+    },
+    {
+      "name": "performance_degradation",
+      "if_condition": "response_time > 500ms AND error_rate > 0.05",
+      "then_action": "switch_to_lite_mode",
+      "that_modifier": {
+        "condition": "degradation_count > 3",
+        "action": "trigger_alert_and_log"
+      }
+    }
+  ],
+  
+  "audit_hooks": {
+    "log_itt_trigger": true,
+    "rate": "per_event",
+    "destination": "conditional_logic_log"
+  },
+  
+  "integration_points": [
+    "workflow_engines",
+    "event_processors",
+    "decision_trees"
+  ]
+}

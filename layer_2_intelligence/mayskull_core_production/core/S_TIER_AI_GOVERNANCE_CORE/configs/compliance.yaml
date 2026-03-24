@@ -1,0 +1,206 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_AI_GOVERNANCE_CORE - Compliance Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+# Regulatory compliance configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Compliance Frameworks
+# ─────────────────────────────────────────────────────────────────────────────
+frameworks:
+  GDPR:
+    enabled: true
+    priority: 1
+    requirements:
+      - consent_management
+      - data_minimization
+      - purpose_limitation
+      - storage_limitation
+      - security
+      - breach_notification
+      - data_subject_rights
+    
+    breach_notification:
+      deadline_hours: 72
+      authority: "supervisory_authority"
+  
+  CCPA:
+    enabled: true
+    priority: 2
+    requirements:
+      - right_to_know
+      - right_to_delete
+      - right_to_opt_out
+      - non_discrimination
+  
+  SOC2:
+    enabled: true
+    priority: 2
+    trust_principles:
+      - security
+      - availability
+      - confidentiality
+      - processing_integrity
+      - privacy
+  
+  ISO_27001:
+    enabled: true
+    priority: 3
+    domains:
+      - information_security_policies
+      - organization
+      - human_resources
+      - asset_management
+      - access_control
+      - cryptography
+      - physical_security
+      - operations_security
+      - communications_security
+      - system_acquisition
+      - supplier_relationships
+      - incident_management
+      - business_continuity
+      - compliance
+  
+  AI_ACT:
+    enabled: true
+    priority: 1
+    risk_levels:
+      - unacceptable
+      - high
+      - limited
+      - minimal
+    
+    high_risk_requirements:
+      - risk_management
+      - data_governance
+      - documentation
+      - transparency
+      - human_oversight
+      - accuracy_robustness
+      - cybersecurity
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Compliance Monitoring
+# ─────────────────────────────────────────────────────────────────────────────
+monitoring:
+  enabled: true
+  
+  continuous:
+    enabled: true
+    check_interval_seconds: 300
+    
+  scheduled:
+    enabled: true
+    daily_check: "02:00"
+    weekly_report: "monday"
+    
+  alerts:
+    enabled: true
+    channels:
+      - email
+      - slack
+      - dashboard
+    
+    severity_thresholds:
+      critical: immediate
+      high: 1_hour
+      medium: 24_hours
+      low: weekly_digest
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Compliance Reporting
+# ─────────────────────────────────────────────────────────────────────────────
+reporting:
+  enabled: true
+  
+  formats:
+    - markdown
+    - json
+    - pdf
+    - csv
+  
+  schedules:
+    daily_summary:
+      enabled: true
+      time: "06:00"
+      
+    weekly_report:
+      enabled: true
+      day: "friday"
+      
+    monthly_audit:
+      enabled: true
+      day: 1
+      
+    quarterly_review:
+      enabled: true
+      months: [3, 6, 9, 12]
+  
+  distribution:
+    internal:
+      - compliance_team
+      - legal
+      - executive
+    
+    external:
+      - auditors
+      - regulators  # on request
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Violation Handling
+# ─────────────────────────────────────────────────────────────────────────────
+violations:
+  severity_levels:
+    - minor
+    - moderate
+    - major
+    - critical
+  
+  response_times:
+    minor: 168_hours      # 7 days
+    moderate: 72_hours    # 3 days
+    major: 24_hours       # 1 day
+    critical: 4_hours     # 4 hours
+  
+  escalation:
+    minor: [compliance_analyst]
+    moderate: [compliance_manager, legal]
+    major: [compliance_officer, general_counsel, ciso]
+    critical: [ceo, board, external_counsel]
+  
+  remediation:
+    documentation_required: true
+    root_cause_analysis: true
+    preventive_measures: true
+    follow_up_audit: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Data Protection
+# ─────────────────────────────────────────────────────────────────────────────
+data_protection:
+  classification:
+    levels:
+      - public
+      - internal
+      - confidential
+      - restricted
+      - top_secret
+    
+    default: internal
+  
+  retention:
+    default_days: 365
+    
+    by_type:
+      user_data: 730
+      audit_logs: 2555      # 7 years
+      financial: 2555
+      legal_holds: indefinite
+  
+  encryption:
+    at_rest: true
+    in_transit: true
+    key_rotation_days: 90

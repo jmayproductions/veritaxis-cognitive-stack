@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0.0",
+    "FriendlyName": "LandscapeSystem",
+    "Description": "Terrain and landscape tools",
+    "Category": "Gameplay",
+    "CreatedBy": "Unreal Agent System",
+    "CanContainContent": true,
+    "Modules": [
+        {
+            "Name": "LandscapeSystem",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

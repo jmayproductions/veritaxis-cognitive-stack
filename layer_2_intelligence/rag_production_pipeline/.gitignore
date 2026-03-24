@@ -1,0 +1,42 @@
+# Veritaxis RAG System - Ignore Files
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Processing artifacts (keep these local, don't share)
+# Uncomment if you want to exclude vectorstore and logs from version control:
+# veritaxis_vectorstore/
+# processing_log.json
+
+# Temporary files
+*.tmp
+*.bak

@@ -1,0 +1,86 @@
+{
+  "module_name": "FXSystems",
+  "version": "2.0",
+  "type": "visual_effects",
+  "description": "FX layers, lighting logic, and particle systems with safety constraints",
+  
+  "fx_overlay_logic": {
+    "fx_layers": [
+      {
+        "fx_id": "custom_fx_001",
+        "linked_motion_tag": "MOTION_TAG",
+        "render_phase": "post_pose",
+        "style": "DEFINE_STYLE",
+        "frame_range": [0, 5],
+        "layer_mode": "additive",
+        "opacity_cycle": [1.0, 0.6, 0.3]
+      }
+    ],
+    "global_constraints": {
+      "no_overlap_on_skin": true,
+      "alpha_channel_safe": true,
+      "lighting_respect_mode": "linked_environment",
+      "failsafe_if_missing_motion_tag": "suppress_fx"
+    }
+  },
+  
+  "lighting_logic_module": {
+    "enabled": true,
+    "base_light_profile": "CUSTOMIZE",
+    "flicker_guard": true,
+    "strobe_safety_analysis": {
+      "enabled": true,
+      "frame_flash_threshold": 3,
+      "min_interval_ms": 85,
+      "spectrum_check": true,
+      "fail_safe_action": "downgrade_strobe_to_pulse"
+    },
+    "volumetric_pass": {
+      "enabled": false,
+      "linked_to_motion_axis": "CUSTOMIZE",
+      "glow_color_sync": "CUSTOMIZE"
+    }
+  },
+  
+  "particle_attachment_layer": {
+    "enabled": false,
+    "attachment_points": [
+      {
+        "id": "attachment_001",
+        "fx_type": "glow_streak",
+        "motion_trigger": "MOTION_TAG"
+      }
+    ],
+    "layer_order": "above_body",
+    "sync_to_motion_bias": true,
+    "safety_check": {
+      "max_particle_density": 6,
+      "clipping_tolerance": 0.01
+    }
+  },
+  
+  "fx_macro_compiler": {
+    "enabled": true,
+    "macro_definitions": {
+      "custom_macro_1": {
+        "fx_components": ["COMPONENT_1", "COMPONENT_2"],
+        "linked_emotion": "EMOTION_TAG",
+        "trigger_frame": "motion_peak"
+      }
+    },
+    "apply_macro_on": ["timeline", "mixer_cue", "emotion_trigger"]
+  },
+  
+  "validation": {
+    "module": "FXSuiteValidatorCore",
+    "mode": "sandboxed_loop_simulation",
+    "validation_checks": [
+      "loop_integrity",
+      "alpha_channel_fidelity",
+      "fx_overflow"
+    ],
+    "recovery_action": {
+      "on_failure": "drop_outer_fx_ring_and_reroute_to_minimal_fx_fallback"
+    }
+  }
+}

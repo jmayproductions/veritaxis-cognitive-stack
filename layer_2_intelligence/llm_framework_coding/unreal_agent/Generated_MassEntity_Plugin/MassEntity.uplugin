@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0.0",
+    "FriendlyName": "MassEntity",
+    "Description": "Mass entity framework",
+    "Category": "Gameplay",
+    "CreatedBy": "Unreal Agent System",
+    "CanContainContent": true,
+    "Modules": [
+        {
+            "Name": "MassEntity",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

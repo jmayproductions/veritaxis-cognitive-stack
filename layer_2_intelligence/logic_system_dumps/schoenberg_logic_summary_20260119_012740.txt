@@ -1,0 +1,101 @@
+================================================================================
+SCHOENBERG LOGIC SYSTEM SUMMARY
+================================================================================
+
+Generated: 2026-01-19 01:27:40
+Source: 124 pages, 346,764 characters
+
+CHAPTERS:
+  XI: , ‘Progressions for Various Compositional Purposes’. As a
+  II: ,
+  XIV: .
+  VII: ; Exs, 52-61 at end of Chapter VIII,
+  VIII: , pp. 63-81
+  VII: , pp. 32-57.
+  XV: ). Observe
+  V: ) already includes repetition; hence, the
+  V: ).
+  XX: ). The harmony of a theme is often
+  XI: U, p. 126.
+  XVIII: .
+  XVII: .
+  XX: .
+  XI: ) and the internal organization tends to be flexible and irregular, fore-
+  XVIII: .
+  XVII: , The most important single factor is CONTRAST with the principal group: a
+  XVI: ). It consists of a number of segments, passing systematically through a number
+  XVIIL: . Its application to the sonata~allegro form does not differ from its use in the
+
+TOP CONCEPTS:
+  CONSTRUCTION: 93 occurrences
+  THEMES: 92 occurrences
+  FORMS: 68 occurrences
+  SMALL: 42 occurrences
+  SIMPLE: 38 occurrences
+  THEME: 28 occurrences
+  FORM: 19 occurrences
+  LARGE: 19 occurrences
+  MOTIVE: 17 occurrences
+  MELODY: 14 occurrences
+  VARIATIONS: 13 occurrences
+  TERNARY: 12 occurrences
+  SCHERZO: 12 occurrences
+  ACCOMPANIMENT: 11 occurrences
+  SONATA: 11 occurrences
+
+SAMPLE RULES (first 10):
+  1. COMPLETION OF THE SENTENCE
+
+Comment on Examples 54-56
+Illustrations from the literature
+Examples 52-61
+
+IX, THE ACCOMPANIMENT
+Omissibility of the Accompaniment
+‘The Motive of the Accompaniment
+‘Types of Accompaniment
+Voice Leading
+Treatment of the Bass Line
+‘Treatment of the Motive of the Accompaniment
+Requirements of Instruments
+Examples 62-67
+
+X.
+  2. In Fundamentals of Musical Composition, as in all of his manuals of musical
+practice dating back to his Harmonielehre (Universal Edition, 1911; abridged English
+translation, Theory of Harmony, Philosophical Library, 1948), Schoenberg's main
+pedagogical approach is not just one of theoretical speculation—although one will
+always find a basic theoretical foundation underlying his practical advice—but of
+exposing fundamental technical problems in composition and of showing how they
+might be solved in a number of ways.
+  3. The final chapter was incomplete and required re-
+organization because much of its content had been anticipated in the earlier chapter
+on ‘The Parts of Larger Forms’,
+
+From the very beginning the book was conceived in English, rather than in Schoen-
+berg’s native German, This created many problems of terminology and language
+structure.
+  4. Schoenberg was convinced that the student of composition must master thoroughly
+the traditional techniques and organizational methods, and possess a wide and inti-
+mate knowledge of musical literature if he wishes to solve the more difficult problems
+of contemporary music.
+  5. In this basic text there is little reference to music since 1900,
+though the student is encouraged to make full use of the resources available up to
+that time, Nevertheless, the principles stated here can be readily applied to a variety
+of styles and to contemporary musical materials.
+  6. Certain aesthetic essentials, such as
+clarity of statement, contrast, repetition, balance, variation, elaboration, proportion,
+connexion, transition—these and many others are applicable regardless of style or
+idiom.
+  7. The first volume of the sonatas, at least, must be considered
+a required supplement.
+  8. The distinction between a transient modulation and chromatic harmony is always
+tenuous.
+  9. The chief requirements for the creation of a comprehensible form are logic and
+coherence.
+  10. The presentation, development and interconnexion of ideas must be based
+on relationship, Ideas must be differentiated according to their importance and
+function.
+
+
+Full details in: schoenberg_logic_system_20260119_012740.json

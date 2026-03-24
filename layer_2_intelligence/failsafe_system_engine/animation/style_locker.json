@@ -1,0 +1,66 @@
+{
+  "module_name": "StyleLocker",
+  "version": "2.0",
+  "type": "visual_consistency",
+  "description": "Lock character appearance, style, and motion across all frames with drift protection",
+  
+  "locked_attributes": {
+    "character": {
+      "skin_tone": "CUSTOMIZE",
+      "hair_style": "CUSTOMIZE",
+      "hair_color": "CUSTOMIZE",
+      "body_type": "CUSTOMIZE",
+      "face_structure": "CUSTOMIZE",
+      "eye_color": "CUSTOMIZE",
+      "expression_lock": false
+    },
+    "wardrobe": {
+      "top": "CUSTOMIZE",
+      "bottom": "CUSTOMIZE",
+      "shoes": "CUSTOMIZE",
+      "accessories": [],
+      "fabric_type": "CUSTOMIZE"
+    }
+  },
+  
+  "constraints": {
+    "no_skin_tone_shift": true,
+    "no_hair_style_change": true,
+    "no_outfit_regeneration": true,
+    "pose_continuity": "strict",
+    "expression_drift": "only_for_emotional_transitions"
+  },
+  
+  "failsafe_actions": {
+    "on_style_drift": "inject_last_locked_frame",
+    "on_outfit_hallucination": "rollback_to_style_profile_id",
+    "on_motion_clip": "resample_intermediate_keyframe"
+  },
+  
+  "frame_guardrail": {
+    "pose_deviation_tolerance": 2.0,
+    "outfit_color_shift_tolerance": 0.01,
+    "skin_tone_hue_drift_limit": 0.005,
+    "makeup_dissolve_block": true
+  },
+  
+  "visual_id_embedding": {
+    "enabled": true,
+    "frame_token_fingerprint": true,
+    "hash_match_on_render": true,
+    "style_integrity_score_threshold": 0.98
+  },
+  
+  "logging": {
+    "enabled": true,
+    "log_style_changes": true,
+    "visual_diff_heatmap": true,
+    "frame_drifts_logged_to": "style_lock_audit_log"
+  },
+  
+  "integration_hooks": {
+    "image_model_compat": ["SDXL", "DALLE-3", "MJ-v6"],
+    "prompt_wrapper_enabled": true,
+    "style_reference_injection": "auto_on_seed_plus_ID_match"
+  }
+}

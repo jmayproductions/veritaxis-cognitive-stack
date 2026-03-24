@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meta-framework"
+version = "1.0.0"
+description = "Brutally honest system readiness audit framework"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "System Architecture Team", email = "arch@example.com"}
+]
+keywords = [
+    "audit",
+    "readiness",
+    "architecture",
+    "assessment",
+    "system-health",
+    "production-readiness"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: System :: Monitoring",
+]
+
+dependencies = [
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=3.0",
+    "black>=22.0",
+    "flake8>=4.0",
+    "mypy>=0.950",
+]
+
+[project.scripts]
+meta-audit = "meta_framework.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/meta-framework"
+Documentation = "https://github.com/yourusername/meta-framework/blob/main/README.md"
+Repository = "https://github.com/yourusername/meta-framework"
+"Bug Tracker" = "https://github.com/yourusername/meta-framework/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["meta_framework*"]
+exclude = ["tests*", "audit_reports*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py38']
+include = '\.pyi?$'
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --cov=meta_framework --cov-report=term-missing"
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false

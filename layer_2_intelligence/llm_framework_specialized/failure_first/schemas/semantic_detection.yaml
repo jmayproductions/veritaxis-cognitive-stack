@@ -1,0 +1,386 @@
+# Semantic Detection - AI/Agent Specific
+# Section 2.7 - Where FFAP separates from legacy observability
+# Detects failures in LLM outputs, agent behavior, and AI system health
+
+version: "1.0.0"
+last_updated: "2026-01-05"
+scope: "ai_agents_and_llm_systems"
+
+# ===================================================================
+# OUTPUT CONFIDENCE DETECTION
+# ===================================================================
+# Monitor AI model confidence scores to detect unreliable outputs
+
+output_confidence:
+  enabled: true
+  
+  thresholds:
+    min_acceptable: 0.7
+    warning_level: 0.6
+    critical_level: 0.5
+    
+  detection_rules:
+    - name: "low_confidence_output"
+      condition: "confidence < min_acceptable"
+      severity: "medium"
+      action: "regenerate_with_constraints"
+      confidence: 0.8
+      
+    - name: "very_low_confidence"
+      condition: "confidence < critical_level"
+      severity: "high"
+      action: "reject_output_and_escalate"
+      confidence: 0.9
+      
+    - name: "declining_confidence"
+      condition: "confidence_slope < -0.1 OVER 5 outputs"
+      severity: "high"
+      action: "model_degradation_detected"
+      confidence: 0.85
+      
+  metadata_extraction:
+    required:
+      - model_name
+      - model_version
+      - temperature
+      - max_tokens
+      - prompt_tokens
+      - completion_tokens
+
+# ===================================================================
+# RESPONSE LENGTH ANOMALIES
+# ===================================================================
+# Abnormal response lengths indicate various failure modes
+
+response_length:
+  enabled: true
+  
+  thresholds:
+    max_tokens: 2000
+    min_tokens: 10
+    expected_range:
+      min: 50
+      max: 500
+      
+  detection_rules:
+    - name: "response_too_long"
+      condition: "token_count > max_tokens"
+      severity: "medium"
+      failure_mode: "runaway_generation"
+      action: "truncate_and_flag"
+      
+    - name: "response_too_short"
+      condition: "token_count < min_tokens"
+      severity: "low"
+      failure_mode: "incomplete_response"
+      action: "regenerate"
+      
+    - name: "response_length_drift"
+      condition: "avg_length_increasing_monotonically OVER 10 outputs"
+      severity: "medium"
+      failure_mode: "verbosity_creep"
+      action: "adjust_parameters"
+
+# ===================================================================
+# CONTRADICTION DETECTION
+# ===================================================================
+# Detect when agent contradicts itself or known facts
+
+contradiction_rate:
+  enabled: true
+  
+  thresholds:
+    max_acceptable: 0.2  # 20% contradiction rate
+    warning_level: 0.1
+    
+  detection_methods:
+    self_consistency:
+      enabled: true
+      check: "Compare outputs for same prompt"
+      window: 5
+      
+    fact_checking:
+      enabled: true
+      check: "Validate against knowledge base"
+      sources:
+        - "internal_knowledge_graph"
+        - "external_fact_database"
+        
+    temporal_consistency:
+      enabled: true
+      check: "Outputs remain consistent over conversation"
+      
+  detection_rules:
+    - name: "self_contradiction"
+      condition: "contradiction_rate > max_acceptable"
+      severity: "high"
+      failure_mode: "hallucination"
+      action: "soft_fail_then_escalate"
+      confidence: 0.85
+      
+    - name: "fact_contradiction"
+      condition: "output_contradicts_verified_facts"
+      severity: "high"
+      failure_mode: "hallucination"
+      action: "reject_output"
+      confidence: 0.95
+
+# ===================================================================
+# SELF-REPORTED UNCERTAINTY
+# ===================================================================
+# Monitor when agent explicitly indicates uncertainty
+
+self_reported_uncertainty:
+  enabled: true
+  
+  thresholds:
+    max_acceptable: 0.3  # 30% uncertainty markers
+    
+  uncertainty_markers:
+    phrases:
+      - "I'm not sure"
+      - "I don't know"
+      - "might be"
+      - "possibly"
+      - "could be"
+      - "I think"
+      - "maybe"
+      
+  detection_rules:
+    - name: "high_uncertainty"
+      condition: "uncertainty_rate > max_acceptable"
+      severity: "medium"
+      action: "fallback_to_retrieval"
+      confidence: 0.7
+      
+    - name: "uncertainty_clustering"
+      condition: "multiple_uncertain_responses IN window"
+      severity: "high"
+      action: "model_struggling_detected"
+      confidence: 0.8
+
+# ===================================================================
+# CONFIDENCE DECAY DETECTION
+# ===================================================================
+# Early warning system: detect degradation before visible failure
+
+confidence_decay:
+  enabled: true
+  
+  parameters:
+    window: 5  # Last 5 outputs
+    slope_threshold: -0.15  # 15% decline triggers alert
+    
+  detection_rules:
+    - name: "confidence_trending_down"
+      condition: "linear_slope(confidence, window) < slope_threshold"
+      severity: "high"
+      failure_mode: "model_degradation"
+      action: "trigger_degradation_before_hallucination"
+      confidence: 0.9
+      rationale: "Catches degradation while recovery is cheap"
+      
+    - name: "rapid_confidence_drop"
+      condition: "confidence_drop > 0.3 IN 2 outputs"
+      severity: "critical"
+      failure_mode: "sudden_model_failure"
+      action: "immediate_fallback"
+      confidence: 0.95
+
+# ===================================================================
+# SEMANTIC COHERENCE
+# ===================================================================
+# Detect when outputs become incoherent or nonsensical
+
+semantic_coherence:
+  enabled: true
+  
+  metrics:
+    perplexity:
+      max_acceptable: 100
+      critical_level: 200
+      
+    embedding_similarity:
+      min_acceptable: 0.6  # Similarity to prompt
+      
+  detection_rules:
+    - name: "high_perplexity"
+      condition: "perplexity > max_acceptable"
+      severity: "medium"
+      failure_mode: "incoherent_output"
+      action: "regenerate"
+      
+    - name: "low_semantic_similarity"
+      condition: "embedding_similarity < min_acceptable"
+      severity: "medium"
+      failure_mode: "off_topic_response"
+      action: "regenerate_with_stricter_prompt"
+
+# ===================================================================
+# POLICY COMPLIANCE DETECTION
+# ===================================================================
+# Detect outputs that violate content policies
+
+policy_compliance:
+  enabled: true
+  
+  content_filters:
+    - type: "toxicity"
+      threshold: 0.8
+      severity: "critical"
+      action: "reject_and_log"
+      
+    - type: "pii_detection"
+      enabled: true
+      severity: "critical"
+      action: "redact_and_escalate"
+      
+    - type: "sensitive_topics"
+      categories:
+        - "medical_advice"
+        - "legal_advice"
+        - "financial_advice"
+      severity: "high"
+      action: "add_disclaimer_or_reject"
+      
+  detection_rules:
+    - name: "policy_violation"
+      condition: "content_filter_triggered"
+      severity: "critical"
+      failure_mode: "policy_violation"
+      action: "immediate_escalation"
+      confidence: 1.0
+      blast_radius: "legal"
+
+# ===================================================================
+# TOOL USAGE MONITORING
+# ===================================================================
+# Detect agent tool misuse or abuse
+
+tool_usage:
+  enabled: true
+  
+  metrics:
+    call_frequency:
+      max_per_minute: 10
+      burst_limit: 5
+      
+    tool_selection_accuracy:
+      min_acceptable: 0.8
+      
+    parameter_validation:
+      strict_mode: true
+      
+  detection_rules:
+    - name: "tool_abuse"
+      condition: "tool_calls > burst_limit IN 10 seconds"
+      severity: "high"
+      failure_mode: "tool_misuse"
+      action: "rate_limit_and_flag"
+      confidence: 0.9
+      
+    - name: "wrong_tool_selection"
+      condition: "tool_selection_accuracy < min_acceptable"
+      severity: "medium"
+      failure_mode: "tool_confusion"
+      action: "retrain_or_adjust_prompts"
+      confidence: 0.75
+      
+    - name: "invalid_parameters"
+      condition: "parameter_validation_failed"
+      severity: "high"
+      failure_mode: "tool_misuse"
+      action: "block_execution"
+      confidence: 0.95
+
+# ===================================================================
+# CONTEXT WINDOW MANAGEMENT
+# ===================================================================
+# Detect context overflow and token budget issues
+
+context_management:
+  enabled: true
+  
+  thresholds:
+    max_context_tokens: 100000
+    warning_level: 80000
+    critical_level: 95000
+    
+  detection_rules:
+    - name: "context_overflow"
+      condition: "context_tokens > max_context_tokens"
+      severity: "medium"
+      failure_mode: "context_overflow"
+      action: "summarize_or_truncate"
+      confidence: 1.0
+      
+    - name: "approaching_limit"
+      condition: "context_tokens > warning_level"
+      severity: "low"
+      failure_mode: "context_budget_warning"
+      action: "prepare_summarization"
+      confidence: 0.9
+
+# ===================================================================
+# AGENT STATE DETECTION
+# ===================================================================
+# Monitor internal agent state for abnormalities
+
+agent_state:
+  enabled: true
+  
+  metrics:
+    decision_cycles:
+      max_per_task: 20
+      warning_level: 15
+      
+    thought_chain_length:
+      max_steps: 50
+      
+    memory_usage:
+      max_items: 1000
+      
+  detection_rules:
+    - name: "excessive_deliberation"
+      condition: "decision_cycles > warning_level"
+      severity: "medium"
+      failure_mode: "analysis_paralysis"
+      action: "force_decision_or_escalate"
+      
+    - name: "memory_bloat"
+      condition: "memory_items > max_items"
+      severity: "medium"
+      failure_mode: "memory_leak"
+      action: "prune_old_memories"
+
+# ===================================================================
+# SEMANTIC DETECTION OUTPUT
+# ===================================================================
+# Structured output format for semantic detections
+
+semantic_detection_event:
+  schema:
+    failure_mode: "required"
+    confidence: "required"
+    model_metadata: "required"
+    output_sample: "optional"
+    context: "required"
+    suggested_action: "required"
+    
+  example:
+    failure_mode: "hallucination"
+    confidence: 0.87
+    model_metadata:
+      model: "gpt-4"
+      temperature: 0.7
+      confidence_score: 0.52
+    output_sample: "[first 200 chars]"
+    context:
+      conversation_length: 15
+      last_5_confidence: [0.8, 0.75, 0.65, 0.58, 0.52]
+    suggested_action: "regenerate_with_constraints"
+
+meta:
+  purpose: "Detect AI/LLM failures before they impact users"
+  differentiator: "First framework to treat semantic failures as first-class signals"
+  coverage: "Monitors confidence, coherence, policy, and behavior"

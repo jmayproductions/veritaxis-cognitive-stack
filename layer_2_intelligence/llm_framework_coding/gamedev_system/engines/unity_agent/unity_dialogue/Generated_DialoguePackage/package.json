@@ -1,0 +1,8 @@
+{
+    "name": "com.stacktemplate.dialogue",
+    "version": "1.0.0",
+    "displayName": "Dialogue",
+    "description": "Dialogue and conversation",
+    "unity": "2021.3",
+    "dependencies": {}
+}

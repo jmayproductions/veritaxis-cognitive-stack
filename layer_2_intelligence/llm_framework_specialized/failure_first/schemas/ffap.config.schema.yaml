@@ -1,0 +1,710 @@
+# ffap.config.schema.yaml
+# SECTION 6 — DROP-IN INTERFACES
+# "Configuration Validation Schema"
+
+schema_version: "1.0"
+description: "JSON Schema for FFAP configuration validation"
+
+# ============================================================================
+# ROOT SCHEMA
+# ============================================================================
+
+type: object
+required:
+  - ffap
+  - detection
+  - responses
+  - recovery
+  - escalation
+
+properties:
+  ffap:
+    type: object
+    required:
+      - enabled
+      - mode
+      - environment
+      - version
+    properties:
+      enabled:
+        type: boolean
+        description: "Enable or disable FFAP framework"
+      mode:
+        type: string
+        enum: [strict, permissive, audit_only]
+        description: "Enforcement mode"
+        default: strict
+      environment:
+        type: string
+        enum: [production, staging, development]
+        description: "Deployment environment"
+      version:
+        type: string
+        pattern: "^\\d+\\.\\d+$"
+        description: "FFAP version (semver)"
+      safe_defaults:
+        type: object
+        properties:
+          on_error:
+            type: string
+            enum: [hard_stop, soft_fail, immediate_escalation]
+            default: hard_stop
+          on_missing_config:
+            type: string
+            enum: [fail_fast, use_default, escalate]
+            default: fail_fast
+          on_invalid_state:
+            type: string
+            enum: [escalate, hard_stop, log_continue]
+            default: escalate
+      audit:
+        type: object
+        properties:
+          enabled:
+            type: boolean
+            default: true
+          retention_days:
+            type: integer
+            minimum: 90
+            default: 365
+          include_pii:
+            type: boolean
+            default: false
+
+  detection:
+    type: object
+    required:
+      - profile
+    properties:
+      profile:
+        type: string
+        enum: [production, staging, development, custom]
+        description: "Detection profile to use"
+      override:
+        type: object
+        description: "Override specific thresholds"
+        properties:
+          latency_ms:
+            type: object
+            properties:
+              max:
+                type: integer
+                minimum: 100
+              p95_threshold:
+                type: integer
+              p99_threshold:
+                type: integer
+          error_rate:
+            type: object
+            properties:
+              threshold:
+                type: number
+                minimum: 0
+                maximum: 1
+              window_seconds:
+                type: integer
+                minimum: 10
+          memory_usage:
+            type: object
+            properties:
+              threshold:
+                type: number
+                minimum: 0
+                maximum: 1
+              sustained_seconds:
+                type: integer
+      multi_signal:
+        type: object
+        properties:
+          enabled:
+            type: boolean
+            default: true
+          agreement_threshold:
+            type: number
+            minimum: 0.5
+            maximum: 1.0
+            default: 0.7
+          min_signals:
+            type: integer
+            minimum: 2
+            default: 2
+      silence_detection:
+        type: object
+        properties:
+          enabled:
+            type: boolean
+            default: true
+          max_silence_seconds:
+            type: integer
+            minimum: 30
+            default: 120
+          heartbeat_required:
+            type: boolean
+            default: true
+
+  responses:
+    type: object
+    required:
+      - default
+    properties:
+      default:
+        type: string
+        enum: [soft_fail, hard_stop, immediate_escalation]
+        description: "Default response for all failures"
+      overrides:
+        type: object
+        description: "Failure-type specific overrides"
+        patternProperties:
+          "^[a-z_]+\\.[a-z_]+$":
+            type: string
+            enum: [soft_fail, hard_stop, immediate_escalation]
+      soft_fail_config:
+        type: object
+        properties:
+          allow_degraded_mode:
+            type: boolean
+            default: true
+          max_degradation_time_minutes:
+            type: integer
+            minimum: 5
+            default: 15
+          alert_after_minutes:
+            type: integer
+            minimum: 1
+            default: 5
+      hard_stop_config:
+        type: object
+        properties:
+          freeze_writes:
+            type: boolean
+            default: true
+          preserve_state:
+            type: boolean
+            default: true
+          require_human_approval:
+            type: boolean
+            default: true
+      immediate_escalation_config:
+        type: object
+        properties:
+          bypass_recovery:
+            type: boolean
+            default: true
+          escalate_immediately:
+            type: boolean
+            default: true
+          isolate_component:
+            type: boolean
+            default: true
+
+  recovery:
+    type: object
+    required:
+      - enabled
+    properties:
+      enabled:
+        type: boolean
+        description: "Enable recovery strategies"
+      retry:
+        type: object
+        properties:
+          enabled:
+            type: boolean
+            default: true
+          max_attempts:
+            type: integer
+            minimum: 1
+            maximum: 5
+            default: 3
+          base_delay_ms:
+            type: integer
+            minimum: 50
+            default: 100
+          max_delay_ms:
+            type: integer
+            minimum: 1000
+            default: 5000
+          jitter_factor:
+            type: number
+            minimum: 0
+            maximum: 0.5
+            default: 0.1
+          forbidden_for:
+            type: array
+            items:
+              type: string
+              enum: [data, security, agent, infrastructure, dependency, logic, human, unknown]
+      fallback:
+        type: object
+        properties:
+          enabled:
+            type: boolean
+            default: true
+          allowed_types:
+            type: array
+            items:
+              type: string
+              enum: [cached_response, heuristic_model, read_only_mode, static_content]
+          forbidden_types:
+            type: array
+            items:
+              type: string
+              enum: [stale_write, partial_commit, silent_substitution, outdated_schema]
+      rollback:
+        type: object
+        properties:
+          enabled:
+            type: boolean
+            default: true
+          max_per_incident:
+            type: integer
+            minimum: 1
+            maximum: 5
+            default: 2
+          require_snapshot_integrity:
+            type: boolean
+            default: true
+          require_invariant_validation:
+            type: boolean
+            default: true
+      isolation:
+        type: object
+        properties:
+          enabled:
+            type: boolean
+            default: true
+          levels:
+            type: array
+            items:
+              type: string
+              enum: [soft, hard, total]
+      rehydration:
+        type: object
+        properties:
+          enabled:
+            type: boolean
+            default: true
+          require_schema_validation:
+            type: boolean
+            default: true
+          max_snapshot_age_minutes:
+            type: integer
+            minimum: 5
+            default: 30
+      exhaustion:
+        type: object
+        properties:
+          on_exhaustion:
+            type: string
+            enum: [hard_stop, immediate_escalation]
+            default: hard_stop
+          escalate_immediately:
+            type: boolean
+            default: true
+
+  escalation:
+    type: object
+    required:
+      - enabled
+      - confidence_threshold
+      - channels
+    properties:
+      enabled:
+        type: boolean
+        description: "Enable human escalation"
+      confidence_threshold:
+        type: number
+        minimum: 0.5
+        maximum: 1.0
+        default: 0.8
+        description: "Minimum confidence for escalation"
+      channels:
+        type: object
+        required:
+          - low
+          - medium
+          - high
+        properties:
+          low:
+            type: string
+            enum: [email, slack, webhook]
+          medium:
+            type: string
+            enum: [email, slack, webhook, pagerduty]
+          high:
+            type: string
+            enum: [pagerduty, opsgenie, slack]
+      channel_config:
+        type: object
+        description: "Channel-specific configuration"
+      rate_limits:
+        type: object
+        properties:
+          max_pages_per_hour:
+            type: integer
+            minimum: 1
+            maximum: 10
+            default: 3
+          max_pages_per_day:
+            type: integer
+            minimum: 5
+            maximum: 100
+            default: 20
+          cooldown_minutes:
+            type: integer
+            minimum: 5
+            maximum: 120
+            default: 30
+          suppress_duplicates:
+            type: boolean
+            default: true
+      pre_diagnosis:
+        type: object
+        properties:
+          enabled:
+            type: boolean
+            default: true
+          require_hypothesis:
+            type: boolean
+            default: true
+          min_confidence:
+            type: number
+            minimum: 0.0
+            maximum: 1.0
+            default: 0.6
+      override:
+        type: object
+        properties:
+          enabled:
+            type: boolean
+            default: true
+          require_justification:
+            type: boolean
+            default: true
+          require_mfa:
+            type: boolean
+            default: true
+          audit_all:
+            type: boolean
+            default: true
+
+  agent_policy:
+    type: object
+    properties:
+      enabled:
+        type: boolean
+        default: true
+      requirements:
+        type: object
+        properties:
+          failure_awareness:
+            type: string
+            enum: [required, optional, disabled]
+            default: required
+          self_reporting:
+            type: string
+            enum: [required, optional, disabled]
+            default: required
+          recovery_compliance:
+            type: string
+            enum: [mandatory, recommended, optional]
+            default: mandatory
+          confidence_reporting:
+            type: string
+            enum: [required, optional, disabled]
+            default: required
+      permissions:
+        type: object
+        properties:
+          healthy:
+            type: array
+            items:
+              type: string
+              enum: [read, write, tool_use, external_api_calls]
+          degraded:
+            type: array
+            items:
+              type: string
+              enum: [read, limited_tool_use, no_write, read_only]
+          hard_stop:
+            type: array
+            items:
+              type: string
+              enum: [emit_report, read_only]
+      forbidden:
+        type: array
+        items:
+          type: string
+      self_reflection:
+        type: object
+        properties:
+          required_outputs:
+            type: array
+            items:
+              type: string
+          failure_to_report:
+            type: string
+            enum: [detection_event, escalation, ignore]
+            default: detection_event
+
+  policy_enforcement:
+    type: object
+    properties:
+      enabled:
+        type: boolean
+        default: true
+      mode:
+        type: string
+        enum: [strict, permissive, audit_only]
+        default: strict
+      on_violation:
+        type: object
+        properties:
+          block:
+            type: boolean
+            default: true
+          emit_event:
+            type: boolean
+            default: true
+          escalate_on_repeat:
+            type: boolean
+            default: true
+          isolation_on_critical:
+            type: boolean
+            default: true
+      repeat_violation:
+        type: object
+        properties:
+          threshold:
+            type: integer
+            minimum: 1
+            default: 3
+          window_minutes:
+            type: integer
+            minimum: 10
+            default: 60
+          action:
+            type: string
+            enum: [immediate_escalation, hard_stop, isolate]
+            default: immediate_escalation
+
+  middleware:
+    type: object
+    properties:
+      enabled:
+        type: boolean
+        default: true
+      enforce:
+        type: array
+        items:
+          type: string
+          enum:
+            - validate_failure_contract
+            - enforce_detection
+            - gate_side_effects
+            - invoke_recovery
+            - emit_audit_events
+      guardrails:
+        type: object
+        properties:
+          forbid:
+            type: array
+            items:
+              type: string
+              enum:
+                - bypass_failure_modes
+                - silent_state_mutation
+                - unlogged_recovery
+      on_disabled:
+        type: string
+        enum: [unsafe_mode_escalate, allow, block]
+        default: unsafe_mode_escalate
+
+  validation:
+    type: object
+    properties:
+      schema_required:
+        type: boolean
+        default: true
+      fail_fast:
+        type: boolean
+        default: true
+      validate_on_startup:
+        type: boolean
+        default: true
+      validate_on_reload:
+        type: boolean
+        default: true
+
+  change_control:
+    type: object
+    properties:
+      hot_reload:
+        type: string
+        enum: [allowed, forbidden, approval_required]
+        default: allowed
+      require_approval:
+        type: array
+        items:
+          type: string
+      pre_reload_validation:
+        type: boolean
+        default: true
+      rollback_on_validation_failure:
+        type: boolean
+        default: true
+
+  observability:
+    type: object
+    properties:
+      metrics:
+        type: object
+        properties:
+          enabled:
+            type: boolean
+            default: true
+          export_format:
+            type: string
+            enum: [prometheus, statsd, datadog]
+          port:
+            type: integer
+            minimum: 1024
+            maximum: 65535
+      logging:
+        type: object
+        properties:
+          enabled:
+            type: boolean
+            default: true
+          level:
+            type: string
+            enum: [debug, info, warning, error]
+            default: info
+          format:
+            type: string
+            enum: [json, text]
+            default: json
+          destination:
+            type: string
+            enum: [stdout, file, syslog]
+      tracing:
+        type: object
+        properties:
+          enabled:
+            type: boolean
+            default: true
+          sample_rate:
+            type: number
+            minimum: 0
+            maximum: 1.0
+            default: 0.1
+          exporter:
+            type: string
+            enum: [jaeger, zipkin, otlp]
+
+# ============================================================================
+# VALIDATION RULES
+# ============================================================================
+
+validation_rules:
+  cross_field_validations:
+    - rule: "If recovery.enabled=false, responses.default must be hard_stop or immediate_escalation"
+      rationale: "No recovery means failures cannot be handled gracefully"
+    
+    - rule: "If escalation.enabled=false, responses.default cannot be immediate_escalation"
+      rationale: "immediate_escalation requires escalation to be enabled"
+    
+    - rule: "If agent_policy.enabled=true, agent_policy.requirements.self_reporting must be required"
+      rationale: "Agents must self-report when agent policy is active"
+    
+    - rule: "escalation.confidence_threshold must be >= 0.6"
+      rationale: "Below 0.6 confidence too likely to be false alarm"
+    
+    - rule: "recovery.retry.max_attempts must be <= 5"
+      rationale: "More than 5 retries indicates infinite loop risk"
+  
+  security_validations:
+    - rule: "If environment=production, ffap.mode must be strict"
+      rationale: "Production must enforce strict policies"
+    
+    - rule: "If environment=production, policy_enforcement.mode must be strict"
+      rationale: "Production requires strict policy enforcement"
+    
+    - rule: "If environment=production, escalation.override.require_mfa must be true"
+      rationale: "Production overrides require MFA"
+  
+  consistency_checks:
+    - rule: "All failure types in responses.overrides must exist in taxonomy"
+      rationale: "Prevent typos in override configuration"
+    
+    - rule: "channel_config must define all channels referenced in escalation.channels"
+      rationale: "All channels must have configuration"
+    
+    - rule: "If hot_reload=allowed, change_control.pre_reload_validation must be true"
+      rationale: "Hot reload requires validation to prevent bad configs"
+
+# ============================================================================
+# DEFAULTS INHERITANCE
+# ============================================================================
+
+defaults:
+  description: "If fields are missing, these defaults apply"
+  priority: "safe over convenient"
+  
+  missing_field_behavior:
+    ffap.mode: strict
+    responses.default: hard_stop
+    recovery.enabled: true
+    escalation.enabled: true
+    policy_enforcement.mode: strict
+    validation.fail_fast: true
+
+# ============================================================================
+# EXAMPLES
+# ============================================================================
+
+valid_examples:
+  minimal_valid_config:
+    ffap:
+      enabled: true
+      mode: strict
+      environment: production
+      version: "1.0"
+    detection:
+      profile: production
+    responses:
+      default: soft_fail
+    recovery:
+      enabled: true
+    escalation:
+      enabled: true
+      confidence_threshold: 0.8
+      channels:
+        low: email
+        medium: slack
+        high: pagerduty
+  
+  full_production_config:
+    # See ffap.config.yaml for complete example
+
+invalid_examples:
+  missing_required_field:
+    error: "Missing required field: escalation.confidence_threshold"
+    config:
+      ffap:
+        enabled: true
+      # Missing escalation.confidence_threshold
+  
+  invalid_enum_value:
+    error: "Invalid value for ffap.mode: 'relaxed' (must be strict, permissive, or audit_only)"
+    config:
+      ffap:
+        mode: relaxed
+  
+  cross_field_violation:
+    error: "If recovery.enabled=false, responses.default must be hard_stop or immediate_escalation"
+    config:
+      recovery:
+        enabled: false
+      responses:
+        default: soft_fail

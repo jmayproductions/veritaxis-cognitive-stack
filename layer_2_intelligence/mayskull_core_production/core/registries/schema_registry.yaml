@@ -1,0 +1,324 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Schema Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+description: Data schemas and contract definitions
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MESSAGE SCHEMAS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+schemas:
+  message:
+    type: object
+    description: Single message in a conversation
+    properties:
+      role:
+        type: string
+        enum: [system, user, assistant, tool]
+        description: Message role
+      content:
+        type: string
+        description: Message content
+      name:
+        type: string
+        description: Optional name for the message author
+      tool_call_id:
+        type: string
+        description: ID of tool call this message responds to
+      tool_calls:
+        type: array
+        description: Tool calls requested by assistant
+        items:
+          $ref: "#/schemas/tool_call"
+    required: [role, content]
+    
+  tool_call:
+    type: object
+    description: Request to execute a tool
+    properties:
+      id:
+        type: string
+        description: Unique tool call ID
+      type:
+        type: string
+        enum: [function]
+      function:
+        type: object
+        properties:
+          name:
+            type: string
+          arguments:
+            type: string
+            description: JSON-encoded arguments
+        required: [name, arguments]
+    required: [id, type, function]
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# REQUEST/RESPONSE SCHEMAS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+  chat_request:
+    type: object
+    description: Chat completion request
+    properties:
+      messages:
+        type: array
+        items:
+          $ref: "#/schemas/message"
+        minItems: 1
+      model:
+        type: string
+      temperature:
+        type: number
+        minimum: 0
+        maximum: 2
+        default: 0.7
+      max_tokens:
+        type: integer
+        minimum: 1
+        maximum: 128000
+      stream:
+        type: boolean
+        default: false
+      tools:
+        type: array
+        items:
+          $ref: "#/schemas/tool_definition"
+      tool_choice:
+        oneOf:
+          - type: string
+            enum: [none, auto, required]
+          - type: object
+            properties:
+              type:
+                type: string
+                enum: [function]
+              function:
+                type: object
+                properties:
+                  name:
+                    type: string
+    required: [messages]
+    
+  chat_response:
+    type: object
+    description: Chat completion response
+    properties:
+      id:
+        type: string
+      object:
+        type: string
+        enum: [chat.completion]
+      created:
+        type: integer
+      model:
+        type: string
+      choices:
+        type: array
+        items:
+          type: object
+          properties:
+            index:
+              type: integer
+            message:
+              $ref: "#/schemas/message"
+            finish_reason:
+              type: string
+              enum: [stop, length, tool_calls, content_filter]
+      usage:
+        type: object
+        properties:
+          prompt_tokens:
+            type: integer
+          completion_tokens:
+            type: integer
+          total_tokens:
+            type: integer
+    required: [id, object, created, model, choices, usage]
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# TOOL SCHEMAS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+  tool_definition:
+    type: object
+    description: Tool/function definition for LLM
+    properties:
+      type:
+        type: string
+        enum: [function]
+      function:
+        type: object
+        properties:
+          name:
+            type: string
+            pattern: "^[a-zA-Z_][a-zA-Z0-9_]*$"
+            maxLength: 64
+          description:
+            type: string
+            maxLength: 1024
+          parameters:
+            type: object
+            description: JSON Schema for function parameters
+          strict:
+            type: boolean
+            default: false
+        required: [name, description, parameters]
+    required: [type, function]
+    
+  tool_result:
+    type: object
+    description: Result from tool execution
+    properties:
+      tool_call_id:
+        type: string
+      success:
+        type: boolean
+      result:
+        type: any
+      error:
+        type: string
+      execution_time_ms:
+        type: number
+    required: [tool_call_id, success]
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# AGENT SCHEMAS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+  agent_state:
+    type: object
+    description: Current state of an agent
+    properties:
+      agent_id:
+        type: string
+      status:
+        type: string
+        enum: [idle, thinking, acting, waiting, error]
+      current_goal:
+        type: string
+      memory_context:
+        type: object
+      tool_permissions:
+        type: array
+        items:
+          type: string
+      token_budget:
+        type: integer
+      tokens_used:
+        type: integer
+    required: [agent_id, status]
+    
+  agent_action:
+    type: object
+    description: Action taken by an agent
+    properties:
+      action_id:
+        type: string
+      agent_id:
+        type: string
+      action_type:
+        type: string
+        enum: [think, speak, tool_call, delegate, complete]
+      content:
+        type: any
+      reasoning:
+        type: string
+      confidence:
+        type: number
+        minimum: 0
+        maximum: 1
+      timestamp:
+        type: string
+        format: date-time
+    required: [action_id, agent_id, action_type, timestamp]
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MEMORY SCHEMAS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+  memory_entry:
+    type: object
+    description: Entry in memory storage
+    properties:
+      id:
+        type: string
+      content:
+        type: string
+      embedding:
+        type: array
+        items:
+          type: number
+      metadata:
+        type: object
+        properties:
+          source:
+            type: string
+          timestamp:
+            type: string
+            format: date-time
+          session_id:
+            type: string
+          importance:
+            type: number
+            minimum: 0
+            maximum: 1
+      created_at:
+        type: string
+        format: date-time
+      updated_at:
+        type: string
+        format: date-time
+    required: [id, content]
+    
+  retrieval_result:
+    type: object
+    description: Result from memory retrieval
+    properties:
+      entries:
+        type: array
+        items:
+          type: object
+          properties:
+            entry:
+              $ref: "#/schemas/memory_entry"
+            score:
+              type: number
+              minimum: 0
+              maximum: 1
+      total_results:
+        type: integer
+      query_time_ms:
+        type: number
+    required: [entries, total_results]
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# CONFIDENCE SCHEMAS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+  confidence_envelope:
+    type: object
+    description: Value wrapped with confidence metadata
+    properties:
+      value:
+        type: any
+      confidence:
+        type: number
+        minimum: 0
+        maximum: 1
+      uncertainty:
+        type: number
+        minimum: 0
+        maximum: 1
+      evidence:
+        type: array
+        items:
+          type: string
+      source:
+        type: string
+      timestamp:
+        type: string
+        format: date-time
+    required: [value, confidence]

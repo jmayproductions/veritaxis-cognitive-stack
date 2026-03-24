@@ -1,0 +1,8 @@
+{
+    "name": "com.stacktemplate.implementation-intelligence",
+    "version": "1.0.0",
+    "displayName": "Implementation Intelligence",
+    "description": "Implementation tools",
+    "unity": "2021.3",
+    "dependencies": {}
+}

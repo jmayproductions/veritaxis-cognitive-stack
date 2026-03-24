@@ -1,0 +1,397 @@
+# FFAP Section 4: Recovery Playbooks
+# Mandatory mapping of failure types to recovery strategies
+
+# Core Principle
+core_principle: |
+  Every failure type must map to a playbook.
+  No playbook = no recovery attempt.
+  If you don't know how to fix it safely, stop and escalate.
+
+# Playbook Structure
+playbook_structure:
+  failure_type:
+    description: "Human-readable description"
+    strategies: [ordered list of recovery strategies to try]
+    max_attempts: integer
+    escalate_on_failure: boolean
+    special_conditions: optional dictionary
+    validation: required checks
+
+# Infrastructure Failure Playbooks
+infrastructure:
+  api_timeout:
+    description: "External API did not respond in time"
+    strategies:
+      - retry:
+          max_attempts: 3
+          backoff_ms: [100, 500, 2000]
+      - fallback:
+          type: cached_response
+          max_age_seconds: 300
+      - isolate:
+          level: soft
+    escalate_on_exhaustion: true
+    validation:
+      - response_valid
+      - latency_acceptable
+  
+  memory_exhausted:
+    description: "Process running out of memory"
+    strategies:
+      - isolate:
+          level: hard
+          actions: [pause_workload, gc_aggressive]
+      - rollback:
+          to: last_stable_state
+      - rehydrate:
+          from: snapshot
+          after: restart
+    escalate_immediately: true
+    validation:
+      - memory_usage_normal
+      - no_leaks_detected
+  
+  disk_full:
+    description: "Storage capacity exhausted"
+    strategies:
+      - isolate:
+          level: hard
+          actions: [pause_writes, alert_ops]
+      - fallback:
+          type: read_only_mode
+    escalate_immediately: true
+    no_automated_recovery: true
+    reason: "Disk full requires manual intervention (delete logs, expand storage)"
+  
+  network_partition:
+    description: "Network connectivity lost"
+    strategies:
+      - retry:
+          max_attempts: 3
+          backoff_ms: [1000, 5000, 15000]
+      - isolate:
+          level: soft
+          actions: [queue_requests, use_cache]
+      - fallback:
+          type: cached_response
+    escalate_on_exhaustion: true
+    validation:
+      - network_reachable
+      - latency_acceptable
+
+# Dependency Failure Playbooks
+dependency:
+  dependency_unavailable:
+    description: "Required service is down"
+    strategies:
+      - retry:
+          max_attempts: 3
+          backoff_ms: [500, 2000, 5000]
+      - fallback:
+          type: cached_response
+          max_age_seconds: 600
+      - isolate:
+          level: soft
+    escalate_after_minutes: 5
+    validation:
+      - dependency_healthy
+      - response_fresh
+  
+  rate_limit_hit:
+    description: "Dependency rate limit exceeded"
+    strategies:
+      - retry:
+          max_attempts: 3
+          backoff_ms: [5000, 15000, 30000]  # Longer backoff for rate limits
+      - fallback:
+          type: cached_response
+      - isolate:
+          level: soft
+          actions: [reduce_traffic]
+    escalate_on_exhaustion: false
+    validation:
+      - rate_limit_cleared
+  
+  dependency_data_invalid:
+    description: "Dependency returned malformed data"
+    strategies:
+      - isolate:
+          level: hard
+          actions: [block_dependency, alert_ops]
+    escalate_immediately: true
+    no_retry: true
+    reason: "Invalid data cannot be fixed by retry"
+
+# Data Failure Playbooks
+data:
+  validation_failure:
+    description: "Input data failed validation"
+    strategies:
+      - fallback:
+          type: reject_with_error
+          preserve_input: true
+    escalate_on_repeated: true
+    no_retry: true
+    no_rollback: true
+    reason: "Bad input is not a system failure"
+  
+  schema_drift:
+    description: "Data schema does not match expected structure"
+    strategies:
+      - isolate:
+          level: hard
+          actions: [freeze_writes, preserve_forensics]
+      - rollback:
+          to: last_schema_compatible_state
+          max_attempts: 1
+    escalate_immediately: true
+    validation:
+      - schema_valid
+      - no_data_loss
+  
+  corrupt_payload:
+    description: "Data payload is corrupted"
+    strategies:
+      - isolate:
+          level: hard
+      - rollback:
+          to: last_known_good
+          max_attempts: 1
+    escalate_immediately: true
+    no_retry: true
+  
+  data_loss:
+    description: "Data was lost or deleted"
+    strategies:
+      - isolate:
+          level: total
+      - rehydrate:
+          from: backup
+          verify_integrity: true
+    escalate_immediately: true
+    no_retry: true
+    manual_approval_required: true
+
+# Logic Failure Playbooks
+logic:
+  assertion_failure:
+    description: "Code assertion failed"
+    strategies:
+      - isolate:
+          level: hard
+      - rollback:
+          to: pre_assertion_state
+          max_attempts: 1
+    escalate_immediately: true
+    no_retry: true
+  
+  infinite_loop:
+    description: "Code stuck in infinite loop"
+    strategies:
+      - isolate:
+          level: hard
+          actions: [kill_loop, pause_workload]
+      - rollback:
+          to: pre_loop_state
+    escalate_immediately: true
+    no_retry: true
+  
+  exception_unhandled:
+    description: "Unhandled exception in code"
+    strategies:
+      - isolate:
+          level: soft
+      - rollback:
+          to: last_stable
+          max_attempts: 1
+      - fallback:
+          type: safe_default
+    escalate_on_repeated: true
+
+# Agent Failure Playbooks
+agent:
+  low_confidence:
+    description: "Agent confidence below threshold"
+    strategies:
+      - fallback:
+          type: heuristic_model
+          confidence_threshold: 0.7
+      - fallback:
+          type: cached_response
+    escalate_on_repeated: true
+    no_rollback: true
+  
+  hallucination:
+    description: "Agent generated incorrect/nonsensical output"
+    strategies:
+      - fallback:
+          type: heuristic_model
+          disable_features: [advanced_reasoning]
+      - isolate:
+          level: soft
+    escalate_on_repeated: true
+    validation:
+      - output_coherent
+      - facts_verifiable
+  
+  runaway_recursion:
+    description: "Agent entered infinite recursion"
+    strategies:
+      - isolate:
+          level: hard
+          actions: [kill_recursion, clear_stack]
+      - rollback:
+          to: pre_recursion_state
+    escalate_immediately: true
+    no_retry: true
+  
+  policy_violation:
+    description: "Agent violated usage policy"
+    strategies:
+      - isolate:
+          level: total
+    escalate_immediately: true
+    no_automated_recovery: true
+    reason: "Policy violations require human review"
+
+# Security Failure Playbooks
+security:
+  auth_failure:
+    description: "Authentication failed"
+    strategies:
+      - retry:
+          max_attempts: 3
+          backoff_ms: [1000, 3000, 5000]
+      - isolate:
+          level: soft
+          actions: [rate_limit_user]
+    escalate_on_exhaustion: true
+  
+  auth_breach:
+    description: "Authentication system compromised"
+    strategies:
+      - isolate:
+          level: total
+          actions: [revoke_all_tokens, force_reauth]
+    escalate_immediately: true
+    no_automated_recovery: true
+  
+  injection_attempt:
+    description: "SQL/code injection detected"
+    strategies:
+      - isolate:
+          level: total
+          actions: [block_source, preserve_forensics]
+    escalate_immediately: true
+    no_automated_recovery: true
+  
+  data_exfiltration:
+    description: "Unauthorized data access detected"
+    strategies:
+      - isolate:
+          level: total
+          actions: [network_cut, revoke_access, alert_security]
+    escalate_immediately: true
+    no_automated_recovery: true
+
+# Human Failure Playbooks
+human:
+  misconfiguration:
+    description: "Configuration error by human"
+    strategies:
+      - rollback:
+          to: last_known_good_config
+          max_attempts: 1
+      - isolate:
+          level: soft
+    escalate_immediately: true
+    validation:
+      - config_valid
+      - no_side_effects
+  
+  manual_intervention_timeout:
+    description: "Human did not respond in time"
+    strategies:
+      - isolate:
+          level: hard
+      - fallback:
+          type: safe_default
+    escalate_immediately: true
+
+# Unknown Failure Playbooks
+unknown:
+  unknown_error:
+    description: "Error of unknown type"
+    strategies:
+      - isolate:
+          level: hard
+          actions: [preserve_forensics, capture_logs]
+    escalate_immediately: true
+    no_automated_recovery: true
+    reason: "Cannot safely recover from unknown failures"
+  
+  repeated_unknown:
+    description: "Unknown error repeated multiple times"
+    strategies:
+      - isolate:
+          level: total
+    escalate_immediately: true
+    no_automated_recovery: true
+
+# Recovery Exhaustion
+recovery_exhaustion:
+  trigger:
+    - all_strategies_attempted: true
+    - all_strategies_failed: true
+  
+  action:
+    - isolate:
+        level: hard
+    - hard_stop:
+        preserve_state: true
+        preserve_forensics: true
+    - escalate:
+        priority: high
+        include_forensics: true
+  
+  rationale: |
+    Continuing after exhaustion is reckless.
+    If none of our playbooks work, we must stop and get humans involved.
+
+# Playbook Validation
+validation:
+  required_on_use:
+    - playbook_exists
+    - strategies_defined
+    - escalation_path_defined
+  
+  forbidden:
+    - ad_hoc_recovery
+    - undefined_strategies
+    - missing_validation_checks
+
+# Playbook Selection Logic
+selection:
+  lookup_order:
+    1: exact_failure_type_match
+    2: failure_class_default
+    3: severity_based_default
+    4: unknown_failure_playbook
+  
+  override_rules:
+    - if_immediate_escalation: no_recovery_allowed
+    - if_irreversible: no_retry_allowed
+    - if_security: escalate_immediately
+
+# Metadata
+metadata:
+  version: "4.0.0"
+  last_updated: "2026-01-05"
+  total_playbooks: 29
+  change_control: required
+  audit_trail: mandatory
+  
+  warning: |
+    Every failure type MUST have a playbook.
+    Playbooks are reviewed and approved by SRE team.
+    Ad-hoc recovery is forbidden.

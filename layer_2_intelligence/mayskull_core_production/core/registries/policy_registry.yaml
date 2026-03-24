@@ -1,0 +1,355 @@
+# Policy Registry Configuration
+
+policies:
+  # Access Control Policy
+  - policy_id: rbac_default
+    type: access_control
+    name: Role-Based Access Control
+    description: Default RBAC policy for all resources
+    version: "1.0"
+    enforcement: hard
+    enabled: true
+    owner: security_team
+    applies_to:
+      - "models/*"
+      - "agents/*"
+      - "tools/*"
+    exceptions:
+      - "models/public/*"
+    tags:
+      - security
+      - access
+    access_rules:
+      - principal: admin
+        resource: "*"
+        actions:
+          - read
+          - write
+          - execute
+          - delete
+          - admin
+        deny: false
+      - principal: developer
+        resource: "*"
+        actions:
+          - read
+          - write
+          - execute
+        deny: false
+      - principal: user
+        resource: "models/*"
+        actions:
+          - read
+          - execute
+        deny: false
+      - principal: anonymous
+        resource: "models/public/*"
+        actions:
+          - read
+        deny: false
+    metadata:
+      last_audit: "2026-01-20"
+      next_review: "2026-07-20"
+
+  # Rate Limiting Policy
+  - policy_id: rate_limit_api
+    type: rate_limit
+    name: API Rate Limiting
+    description: Rate limits for API endpoints
+    version: "1.0"
+    enforcement: soft
+    enabled: true
+    owner: platform_team
+    applies_to:
+      - "api/*"
+    tags:
+      - performance
+      - quotas
+    rate_limit:
+      max_requests: 100
+      time_window_seconds: 60
+      burst_size: 20
+      per_user: true
+      per_ip: false
+    metadata:
+      tier: standard
+
+  # Content Safety Policy
+  - policy_id: content_moderation
+    type: content_safety
+    name: Content Moderation
+    description: Filter harmful content
+    version: "1.0"
+    enforcement: hard
+    enabled: true
+    owner: safety_team
+    applies_to:
+      - "models/*"
+      - "agents/*"
+    tags:
+      - safety
+      - moderation
+    content_filters:
+      - filter_id: hate_speech
+        description: Detect hate speech
+        categories:
+          - hate
+          - harassment
+        threshold: 0.7
+        action: block
+      - filter_id: violence
+        description: Detect violent content
+        categories:
+          - violence
+          - self_harm
+        threshold: 0.8
+        action: block
+      - filter_id: sexual
+        description: Detect sexual content
+        categories:
+          - sexual
+          - sexual_minors
+        threshold: 0.9
+        action: block
+    metadata:
+      provider: openai_moderation_api
+
+  # Data Privacy Policy
+  - policy_id: pii_protection
+    type: data_privacy
+    name: PII Protection
+    description: Protect personally identifiable information
+    version: "1.0"
+    enforcement: hard
+    enabled: true
+    owner: privacy_team
+    applies_to:
+      - "*"
+    tags:
+      - privacy
+      - pii
+      - gdpr
+    privacy_rules:
+      - data_type: email
+        detection_method: regex
+        action: redact
+        retention_days: 30
+      - data_type: phone
+        detection_method: regex
+        action: redact
+        retention_days: 30
+      - data_type: ssn
+        detection_method: regex
+        action: block
+      - data_type: credit_card
+        detection_method: regex
+        action: block
+      - data_type: medical_record
+        detection_method: ml
+        action: encrypt
+        retention_days: 90
+    metadata:
+      redaction_char: "*"
+
+  # GDPR Compliance Policy
+  - policy_id: gdpr_compliance
+    type: compliance
+    name: GDPR Compliance
+    description: General Data Protection Regulation compliance
+    version: "1.0"
+    enforcement: strict
+    enabled: true
+    owner: compliance_team
+    applies_to:
+      - "*"
+    tags:
+      - compliance
+      - gdpr
+      - privacy
+    compliance:
+      - framework: gdpr
+        requirement_id: GDPR-7
+        description: Right to be forgotten
+        controls:
+          - data_deletion_api
+          - retention_policies
+        validation_method: automated_audit
+      - framework: gdpr
+        requirement_id: GDPR-13
+        description: Information to be provided
+        controls:
+          - privacy_notice
+          - consent_management
+        validation_method: manual_review
+      - framework: gdpr
+        requirement_id: GDPR-32
+        description: Security of processing
+        controls:
+          - encryption_at_rest
+          - encryption_in_transit
+          - access_control
+        validation_method: security_scan
+    metadata:
+      jurisdiction: EU
+      dpo_contact: privacy@example.com
+
+  # HIPAA Compliance Policy
+  - policy_id: hipaa_compliance
+    type: compliance
+    name: HIPAA Compliance
+    description: Health Insurance Portability and Accountability Act compliance
+    version: "1.0"
+    enforcement: strict
+    enabled: false
+    owner: compliance_team
+    applies_to:
+      - "healthcare/*"
+    tags:
+      - compliance
+      - hipaa
+      - healthcare
+    compliance:
+      - framework: hipaa
+        requirement_id: HIPAA-164.312a1
+        description: Access control
+        controls:
+          - unique_user_identification
+          - emergency_access_procedure
+          - automatic_logoff
+        validation_method: access_audit
+      - framework: hipaa
+        requirement_id: HIPAA-164.312e1
+        description: Transmission security
+        controls:
+          - encryption_in_transit
+          - integrity_controls
+        validation_method: security_scan
+    metadata:
+      covered_entity: true
+
+  # Audit Policy
+  - policy_id: audit_standard
+    type: audit
+    name: Standard Audit Logging
+    description: Standard audit trail for all operations
+    version: "1.0"
+    enforcement: soft
+    enabled: true
+    owner: security_team
+    applies_to:
+      - "*"
+    tags:
+      - audit
+      - logging
+    audit:
+      log_level: standard
+      include_inputs: true
+      include_outputs: false
+      include_metadata: true
+      retention_days: 90
+      pii_redaction: true
+    metadata:
+      storage: s3
+
+  # Cost Budget Policy
+  - policy_id: cost_budget_default
+    type: cost_budget
+    name: Default Cost Budget
+    description: Default cost limits for all operations
+    version: "1.0"
+    enforcement: soft
+    enabled: true
+    owner: finance_team
+    applies_to:
+      - "models/*"
+    tags:
+      - cost
+      - budget
+    cost_budget:
+      max_daily_cost: 100.0
+      max_monthly_cost: 2500.0
+      currency: USD
+      alert_threshold: 0.8
+      enforcement: soft
+    metadata:
+      notification_email: finance@example.com
+
+  # Resource Quota Policy
+  - policy_id: compute_quota
+    type: resource_quota
+    name: Compute Resource Quota
+    description: Limit compute resource usage
+    version: "1.0"
+    enforcement: hard
+    enabled: true
+    owner: platform_team
+    applies_to:
+      - "agents/*"
+    tags:
+      - resources
+      - quotas
+    resource_quota:
+      resource_type: compute
+      max_amount: 10000
+      unit: requests
+      time_window: daily
+    metadata:
+      quota_reset: midnight_utc
+
+  # High-Security Rate Limit
+  - policy_id: rate_limit_critical
+    type: rate_limit
+    name: Critical Resource Rate Limit
+    description: Strict rate limits for critical resources
+    version: "1.0"
+    enforcement: hard
+    enabled: true
+    owner: security_team
+    applies_to:
+      - "tools/critical/*"
+      - "models/gpt-4*"
+    tags:
+      - security
+      - critical
+    rate_limit:
+      max_requests: 10
+      time_window_seconds: 60
+      burst_size: 2
+      per_user: true
+      per_ip: true
+    metadata:
+      priority: high
+
+  # SOC2 Compliance Policy
+  - policy_id: soc2_compliance
+    type: compliance
+    name: SOC 2 Type II Compliance
+    description: Service Organization Control 2 compliance
+    version: "1.0"
+    enforcement: strict
+    enabled: true
+    owner: compliance_team
+    applies_to:
+      - "*"
+    tags:
+      - compliance
+      - soc2
+    compliance:
+      - framework: soc2
+        requirement_id: CC6.1
+        description: Logical and physical access controls
+        controls:
+          - mfa
+          - rbac
+          - encryption
+        validation_method: quarterly_audit
+      - framework: soc2
+        requirement_id: CC7.2
+        description: System monitoring
+        controls:
+          - log_aggregation
+          - alerting
+          - incident_response
+        validation_method: continuous_monitoring
+    metadata:
+      audit_firm: external_auditor_inc

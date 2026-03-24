@@ -1,0 +1,150 @@
+# TEST TEMPLATE
+# Adapt to your language: pytest, Jest, Go testing, Rust tests, etc.
+
+# UNIT TEST EXAMPLE
+"""
+Test business logic in isolation
+- No external dependencies
+- Fast execution
+- Deterministic results
+"""
+
+def test_calculate_discount_for_gold_customer():
+    # Arrange
+    order = create_test_order(total=1000)
+    customer_tier = 'GOLD'
+    
+    # Act
+    result = calculate_discount(order, customer_tier)
+    
+    # Assert
+    assert result.success == true
+    assert result.result.discount == 150  # 15% of 1000
+    assert result.result.final == 850
+    assert result.error == null
+
+def test_calculate_discount_handles_invalid_order():
+    # Arrange
+    order = create_test_order(total=-100)
+    customer_tier = 'SILVER'
+    
+    # Act
+    result = calculate_discount(order, customer_tier)
+    
+    # Assert
+    assert result.success == false
+    assert result.error == 'Invalid order total'
+
+# INPUT VALIDATION TEST
+def test_validate_user_input_requires_email():
+    # Arrange
+    raw_data = { 'name': 'John' }  # missing email
+    
+    # Act
+    result = validate_user_input(raw_data)
+    
+    # Assert
+    assert result.valid == false
+    assert 'email is required' in result.errors
+
+def test_validate_user_input_accepts_valid_data():
+    # Arrange
+    raw_data = { 'email': 'user@example.com', 'name': 'John' }
+    
+    # Act
+    result = validate_user_input(raw_data)
+    
+    # Assert
+    assert result.valid == true
+    assert result.errors == []
+
+# OUTPUT FORMATTING TEST
+def test_format_api_response_success():
+    # Arrange
+    domain_result = create_test_result()
+    status_code = 200
+    
+    # Act
+    response = format_api_response(domain_result, status_code)
+    
+    # Assert
+    assert response.status == 200
+    assert response.body contains 'success'
+    assert response.headers['Content-Type'] == 'application/json'
+
+# FAILSAFE TEST
+def test_retry_succeeds_on_third_attempt():
+    # Arrange
+    call_count = 0
+    def flaky_operation():
+        nonlocal call_count
+        call_count += 1
+        if call_count < 3:
+            raise RetryableError('Temporary failure')
+        return 'success'
+    
+    # Act
+    result = retry_with_exponential_backoff(flaky_operation, max_attempts=3)
+    
+    # Assert
+    assert result.success == true
+    assert result.attempts == 3
+    assert call_count == 3
+
+def test_circuit_breaker_opens_after_threshold():
+    # Arrange
+    circuit = CircuitBreaker(failure_threshold=3)
+    def failing_operation():
+        raise Error('Service down')
+    
+    # Act - trigger failures
+    for i in range(3):
+        circuit.execute(failing_operation)
+    
+    # Assert
+    assert circuit.state == 'OPEN'
+    
+    # Act - try again
+    result = circuit.execute(failing_operation)
+    
+    # Assert
+    assert result.success == false
+    assert result.error contains 'Circuit breaker is OPEN'
+
+# INTEGRATION TEST
+def test_end_to_end_user_creation():
+    # Arrange
+    raw_input = { 'email': 'test@example.com', 'name': 'Test User' }
+    
+    # Act - Full flow
+    validation_result = validate_user_input(raw_input)
+    assert validation_result.valid
+    
+    business_result = create_user(validation_result.data)
+    assert business_result.success
+    
+    output = format_api_response(business_result.result, 201)
+    
+    # Assert
+    assert output.status == 201
+    assert output.body contains 'test@example.com'
+
+# MOCKING EXAMPLE
+def test_output_with_mocked_database():
+    # Arrange
+    mock_db = MockDatabase()
+    domain_data = create_test_user()
+    
+    # Act
+    result = write_to_database(domain_data, db_client=mock_db)
+    
+    # Assert
+    assert result.success == true
+    assert mock_db.insert_was_called == true
+    assert mock_db.last_insert == domain_data
+
+# IMPLEMENT IN YOUR LANGUAGE
+# - Use native test framework
+# - Add test fixtures and helpers
+# - Configure CI/CD test running
+# - Track coverage metrics

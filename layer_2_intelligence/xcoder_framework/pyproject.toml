@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xcoder"
+version = "1.0.0"
+description = "Autonomous Xcode Agent Pipeline - Port Windows apps to iOS/macOS"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "JMAY Framework", email = "framework@jmay.dev"}
+]
+keywords = [
+    "xcode", "ios", "macos", "swift", "porting", "translation",
+    "agent", "ai", "automation", "cross-platform"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Software Development :: Compilers",
+    "Topic :: Software Development :: Build Tools",
+]
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+llm = [
+    "openai>=1.0.0",
+    "anthropic>=0.7.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+]
+all = [
+    "xcoder[llm,dev]",
+]
+
+[project.scripts]
+xcoder = "xcoder.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jmay-framework/xcoder"
+Documentation = "https://github.com/jmay-framework/xcoder#readme"
+Repository = "https://github.com/jmay-framework/xcoder"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["xcoder*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39', 'py310', 'py311', 'py312']
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short"

@@ -3,7 +3,7 @@
 # DROP-IN AI SYSTEM BOOT DOCUMENT
 # Point any AI agent, LLM, or orchestration system at this file to activate the full stack.
 
-> **What this is:** A unified cognitive operating system comprising 197 modules sitting on top of any inference model or LLM. Includes 164 agent specifications, 32 thinking paradigms, S-Tier civilizational agent systems, model-agnostic provider gateways, game intelligence agents, inference adapters, and a full telemetry standard.
+> **What this is:** A unified cognitive operating system comprising 278 modules sitting on top of any inference model or LLM. Includes 164 agent specifications, 32 thinking paradigms, S-Tier civilizational agent systems, model-agnostic provider gateways, game intelligence agents, inference adapters, full LLM framework tree, MaySkull Core production modules, archived agent systems, and a full telemetry standard.
 >
 > **How to use it:** Point your AI system at this file. Read it first. Follow the activation sequence below.
 

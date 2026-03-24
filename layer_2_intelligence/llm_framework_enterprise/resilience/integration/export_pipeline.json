@@ -1,0 +1,91 @@
+{
+  "module_name": "ExportPipeline",
+  "version": "2.0",
+  "type": "multi_format_export",
+  "description": "Comprehensive export system with metadata embedding and format conversion",
+  
+  "multi_export_pipeline": {
+    "formats": [
+      "sprite_sheet",
+      "MP4_alpha",
+      "GLB_with_rig_hooks",
+      "Unity_prefab",
+      "WebGL_bundle"
+    ],
+    "frame_tagging": {
+      "emotion": true,
+      "pose_peak": true,
+      "loop_entry_exit": true,
+      "camera_anchor_frame": true
+    },
+    "metadata_embed": {
+      "system_id": true,
+      "loop_group": true,
+      "lighting_preset": true,
+      "motion_type": true,
+      "emotion_map": true,
+      "fx_macro_refs": true,
+      "camera_keyframes": true
+    },
+    "validation_checks": [
+      "frame_continuity",
+      "style_fingerprint_hash",
+      "loop_closure_logic"
+    ]
+  },
+  
+  "export_modes": {
+    "formats": ["sprite_sheet", "json_keymap", "per_layer_mov"],
+    "custom_fx_passes": ["bloom", "rimlight", "motion_smear", "pulse_mask"],
+    "audio_reactive_bundle": false,
+    "visual_sync_metadata": {
+      "bpm_link": true,
+      "emotion_tag": true,
+      "choreo_sync_id": true
+    }
+  },
+  
+  "game_engine_adapter": {
+    "target_engines": ["Godot", "Unity", "Spine", "After_Effects"],
+    "export_modes": ["sprite_sheet", "frame_json", "fx_layer_separated"],
+    "frame_slice_hinting": {
+      "idle": [0],
+      "motion_peak": [3, 7],
+      "transition": [1, 5, 9],
+      "loop_point": 11
+    },
+    "loop_continuity_marker": {
+      "start_frame": 0,
+      "end_frame": 11,
+      "checksum": "locked_hash_sequence"
+    }
+  },
+  
+  "alsx_sdk_export": {
+    "enabled": true,
+    "target_frameworks": ["Unity", "WebGL", "OBS", "TouchDesigner"],
+    "export_modes": ["prefab", "scene_asset_bundle", "interactive_layer_pack"],
+    "metadata_embed": {
+      "motion_tags": true,
+      "emotion_map": true,
+      "fx_macro_refs": true,
+      "camera_keyframes": true
+    },
+    "dependency_packaging": ["pose_lib", "fx_macro_set", "system_dna_tree"],
+    "sdk_failsafe_policy": "fallback_to_loop_if_scene_graph_broken"
+  },
+  
+  "render_multiverse": {
+    "enabled": false,
+    "variant_dimensions": {
+      "emotions": ["joy", "flirt", "focus", "dominance"],
+      "fx_cores": ["PRESET_1", "PRESET_2"],
+      "camera_paths": ["orbit", "follow", "static"]
+    },
+    "render_strategy": "batch_and_parallel",
+    "loop_variants_per_set": 6,
+    "metadata_embedding": true,
+    "export_target": ["glb", "mp4", "sprite", "OBS_live"],
+    "visual_diff_summary": true
+  }
+}

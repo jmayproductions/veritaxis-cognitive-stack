@@ -1,0 +1,294 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Deployment Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+description: Deployment configurations, environments, and infrastructure specs
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# ENVIRONMENTS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+environments:
+  local:
+    description: Local development
+    tier: development
+    url: http://localhost:8000
+    config:
+      replicas: 1
+      auto_scaling: false
+      
+  development:
+    description: Shared development environment
+    tier: development
+    url: https://dev.s-tier-llm.example.com
+    config:
+      replicas: 1
+      auto_scaling: false
+      
+  staging:
+    description: Pre-production staging
+    tier: staging
+    url: https://staging.s-tier-llm.example.com
+    config:
+      replicas: 2
+      auto_scaling: true
+      min_replicas: 2
+      max_replicas: 5
+      
+  production:
+    description: Production environment
+    tier: production
+    url: https://api.s-tier-llm.example.com
+    config:
+      replicas: 3
+      auto_scaling: true
+      min_replicas: 3
+      max_replicas: 20
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# INFRASTRUCTURE
+# ═══════════════════════════════════════════════════════════════════════════════
+
+infrastructure:
+  compute:
+    default:
+      cpu: 2
+      memory_gb: 4
+      
+    high_memory:
+      cpu: 4
+      memory_gb: 16
+      
+    gpu:
+      cpu: 8
+      memory_gb: 32
+      gpu_type: nvidia-a100
+      gpu_count: 1
+      
+  networking:
+    load_balancer:
+      type: application
+      protocol: https
+      health_check_path: /health
+      
+    cdn:
+      enabled: true
+      provider: cloudflare
+      
+    dns:
+      provider: route53
+      ttl: 300
+      
+  storage:
+    persistent:
+      type: ssd
+      size_gb: 100
+      iops: 3000
+      
+    ephemeral:
+      type: local
+      size_gb: 50
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# CONTAINER CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+containers:
+  base_image: python:3.11-slim
+  
+  images:
+    api:
+      name: s-tier-llm-api
+      dockerfile: docker/Dockerfile.api
+      ports:
+        - 8000
+      health_check:
+        path: /health
+        interval: 30s
+        timeout: 5s
+        
+    worker:
+      name: s-tier-llm-worker
+      dockerfile: docker/Dockerfile.worker
+      
+    scheduler:
+      name: s-tier-llm-scheduler
+      dockerfile: docker/Dockerfile.scheduler
+      
+  registries:
+    - name: docker_hub
+      url: docker.io
+      
+    - name: ecr
+      url: ${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com
+      
+    - name: gcr
+      url: gcr.io/${GCP_PROJECT_ID}
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# KUBERNETES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+kubernetes:
+  namespace: s-tier-llm
+  
+  resources:
+    api:
+      replicas: 3
+      resources:
+        requests:
+          cpu: "500m"
+          memory: "512Mi"
+        limits:
+          cpu: "2000m"
+          memory: "2Gi"
+      hpa:
+        min_replicas: 3
+        max_replicas: 20
+        target_cpu_utilization: 70
+        
+    worker:
+      replicas: 5
+      resources:
+        requests:
+          cpu: "1000m"
+          memory: "1Gi"
+        limits:
+          cpu: "4000m"
+          memory: "4Gi"
+          
+  services:
+    - name: api
+      type: LoadBalancer
+      port: 443
+      target_port: 8000
+      
+  ingress:
+    enabled: true
+    class: nginx
+    tls:
+      enabled: true
+      issuer: letsencrypt-prod
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# CI/CD PIPELINE
+# ═══════════════════════════════════════════════════════════════════════════════
+
+cicd:
+  provider: github_actions
+  
+  stages:
+    - name: lint
+      commands:
+        - ruff check .
+        - mypy .
+        
+    - name: test
+      commands:
+        - pytest --cov=src
+      coverage_threshold: 80
+      
+    - name: security
+      commands:
+        - bandit -r src
+        - safety check
+        
+    - name: build
+      commands:
+        - docker build -t ${IMAGE_NAME}:${VERSION} .
+        
+    - name: deploy
+      environments:
+        - staging
+        - production
+      approval_required:
+        production: true
+        
+  notifications:
+    slack:
+      channel: "#deployments"
+      on_success: true
+      on_failure: true
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# DEPLOYMENT STRATEGIES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+strategies:
+  rolling:
+    description: Gradual rollout
+    max_surge: 25%
+    max_unavailable: 25%
+    
+  blue_green:
+    description: Full environment swap
+    traffic_switch: instant
+    rollback_enabled: true
+    
+  canary:
+    description: Incremental traffic shift
+    steps:
+      - weight: 10
+        pause: 5m
+      - weight: 25
+        pause: 10m
+      - weight: 50
+        pause: 15m
+      - weight: 100
+    analysis:
+      metrics:
+        - error_rate
+        - latency_p99
+      threshold:
+        error_rate: 0.01
+        latency_p99: 1000
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MONITORING & OBSERVABILITY
+# ═══════════════════════════════════════════════════════════════════════════════
+
+monitoring:
+  metrics:
+    provider: prometheus
+    scrape_interval: 15s
+    
+  dashboards:
+    provider: grafana
+    auto_provision: true
+    
+  alerting:
+    provider: alertmanager
+    routes:
+      critical:
+        receiver: pagerduty
+      warning:
+        receiver: slack
+        
+  tracing:
+    provider: jaeger
+    sampling_rate: 0.1
+    
+  logging:
+    provider: loki
+    retention_days: 30
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SECRETS MANAGEMENT
+# ═══════════════════════════════════════════════════════════════════════════════
+
+secrets:
+  provider: vault
+  
+  paths:
+    llm_keys: secret/llm-keys
+    database: secret/database
+    encryption: secret/encryption
+    
+  rotation:
+    enabled: true
+    interval_days: 90
+    
+  injection:
+    method: env_vars
+    reload_on_change: true

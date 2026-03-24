@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0.0",
+    "FriendlyName": "CameraSystem",
+    "Description": "Camera controls and cinematics",
+    "Category": "Gameplay",
+    "CreatedBy": "Unreal Agent System",
+    "CanContainContent": true,
+    "Modules": [
+        {
+            "Name": "CameraSystem",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

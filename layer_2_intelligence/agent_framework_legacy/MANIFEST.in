@@ -1,0 +1,25 @@
+include README.md
+include LICENSE
+include SECURITY.md
+include DEPLOYMENT.md
+include DISTRIBUTION.md
+include QUICK_START.md
+include AGENT_FRAMEWORK_DOCS.md
+include VERSION
+include pytest.ini
+
+recursive-include agent_framework *.py
+recursive-include tests *.py
+recursive-include examples *.py
+
+exclude agent_framework/__pycache__
+exclude tests/__pycache__
+exclude examples/__pycache__
+exclude .git
+exclude .gitignore
+exclude .pytest_cache
+exclude .venv
+exclude venv
+exclude build
+exclude dist
+exclude *.egg-info

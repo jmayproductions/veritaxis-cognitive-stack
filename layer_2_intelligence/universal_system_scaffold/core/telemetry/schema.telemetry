@@ -1,0 +1,741 @@
+# TELEMETRY SCHEMA
+# Universal System Scaffold
+# Observability Standard v1.0
+# Generated: January 4, 2026
+
+# =============================================================================
+# EVENTS TO LOG
+# =============================================================================
+
+## INPUT VALIDATION EVENTS
+
+Event: input.validation.started
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string (uuid)
+    - layer: "inputs"
+    - operation: string (validation rule name)
+    - input_size_bytes: integer
+    - input_hash: string (for deduplication)
+    - validation_rules_count: integer
+
+Event: input.validation.success
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "inputs"
+    - operation: string
+    - duration_ms: integer
+    - rules_passed: integer
+    - sanitization_applied: boolean
+
+Event: input.validation.failure
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "inputs"
+    - operation: string
+    - duration_ms: integer
+    - failed_rules: array[string]
+    - error_class: string
+    - validation_errors: array[object]
+    - severity: enum[WARN, ERROR]
+
+## BUSINESS LOGIC EVENTS
+
+Event: logic.execution.started
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "logic"
+    - business_rule: string
+    - operation_type: enum[computation, decision, transformation]
+    - input_context_size: integer
+
+Event: logic.execution.success
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "logic"
+    - business_rule: string
+    - duration_ms: integer
+    - decision_outcome: string
+    - confidence_score: float (0.0-1.0, if applicable)
+    - branch_taken: string (if/else path)
+
+Event: logic.execution.failure
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "logic"
+    - business_rule: string
+    - duration_ms: integer
+    - error_class: string
+    - error_message: string
+    - recovery_attempted: boolean
+
+## OUTPUT FORMATTING EVENTS
+
+Event: output.format.started
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "outputs"
+    - formatter: string
+    - output_type: enum[json, xml, html, protobuf]
+    - data_size: integer
+
+Event: output.format.success
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "outputs"
+    - formatter: string
+    - duration_ms: integer
+    - output_size_bytes: integer
+    - compression_applied: boolean
+
+Event: output.format.failure
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "outputs"
+    - formatter: string
+    - error_class: string
+    - serialization_error: string
+
+## FAILSAFE EVENTS
+
+Event: failsafe.retry.attempt
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "failsafes"
+    - operation: string
+    - attempt_number: integer
+    - max_attempts: integer
+    - backoff_delay_ms: integer
+    - error_class: string
+    - idempotent: boolean
+
+Event: failsafe.retry.exhausted
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "failsafes"
+    - operation: string
+    - total_attempts: integer
+    - total_duration_ms: integer
+    - final_error: string
+    - fallback_activated: boolean
+
+Event: failsafe.circuit_breaker.state_change
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "failsafes"
+    - circuit_name: string
+    - previous_state: enum[CLOSED, OPEN, HALF_OPEN]
+    - new_state: enum[CLOSED, OPEN, HALF_OPEN]
+    - failure_count: integer
+    - success_count: integer
+    - trigger_reason: string
+
+Event: failsafe.circuit_breaker.rejected
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "failsafes"
+    - circuit_name: string
+    - state: enum[OPEN, HALF_OPEN]
+    - time_until_retry_ms: integer
+    - fallback_available: boolean
+
+Event: failsafe.fallback.activated
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "failsafes"
+    - operation: string
+    - fallback_type: enum[cache, static, degraded]
+    - primary_error: string
+    - fallback_data_age_seconds: integer (if cache)
+
+Event: failsafe.timeout.triggered
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "failsafes"
+    - operation: string
+    - timeout_ms: integer
+    - elapsed_ms: integer
+    - cancellation_successful: boolean
+
+Event: failsafe.terminal_error.detected
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: "failsafes"
+    - operation: string
+    - error_class: string (OOM, disk_full, security_breach)
+    - error_category: enum[RESOURCE, SECURITY, DATA, SYSTEM]
+    - retry_prevented: boolean
+    - shutdown_initiated: boolean
+
+## CROSS-CUTTING EVENTS
+
+Event: request.started
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string (generated here)
+    - request_id: string
+    - endpoint: string
+    - method: string
+    - user_id: string (if authenticated)
+    - client_ip: string (anonymized)
+    - user_agent: string
+
+Event: request.completed
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - request_id: string
+    - status_code: integer
+    - duration_ms: integer
+    - layers_traversed: array[string]
+    - error_occurred: boolean
+    - fallback_used: boolean
+
+Event: error.unhandled
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - layer: string
+    - error_class: string
+    - error_message: string
+    - stack_trace: string
+    - severity: enum[ERROR, FATAL]
+    - recovery_possible: boolean
+
+Event: performance.degradation
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - operation: string
+    - expected_duration_ms: integer
+    - actual_duration_ms: integer
+    - degradation_factor: float
+    - bottleneck: string
+
+Event: security.violation
+  Fields:
+    - timestamp: ISO8601
+    - correlation_id: string
+    - violation_type: enum[auth_failure, rate_limit, injection_attempt]
+    - user_id: string (if known)
+    - client_ip: string (anonymized)
+    - blocked: boolean
+
+Event: architecture.boundary_violation
+  Fields:
+    - timestamp: ISO8601
+    - file_path: string
+    - violation_type: enum[cross_layer_import, io_in_logic, validation_in_output]
+    - source_layer: string
+    - target_layer: string
+    - detected_at: enum[commit, build, runtime]
+
+# =============================================================================
+# METRICS TO TRACK
+# =============================================================================
+
+## REQUEST METRICS
+
+Metric: requests.total
+  Type: counter
+  Definition: Total number of requests received
+  Tags:
+    - endpoint: string
+    - method: string
+    - status_code: integer
+  Aggregations:
+    - rate per second
+    - count per minute
+
+Metric: requests.duration_ms
+  Type: histogram
+  Definition: Request processing time in milliseconds
+  Tags:
+    - endpoint: string
+    - layer: string
+  Percentiles: [p50, p90, p95, p99]
+  Aggregations:
+    - mean
+    - median
+    - max
+
+Metric: requests.size_bytes
+  Type: histogram
+  Definition: Request payload size in bytes
+  Tags:
+    - endpoint: string
+    - direction: enum[in, out]
+  Percentiles: [p50, p95, p99]
+
+## LAYER-SPECIFIC METRICS
+
+Metric: inputs.validation.duration_ms
+  Type: histogram
+  Definition: Time spent validating input
+  Tags:
+    - validation_rule: string
+    - success: boolean
+  Percentiles: [p50, p95, p99]
+
+Metric: inputs.validation.failures
+  Type: counter
+  Definition: Number of validation failures
+  Tags:
+    - rule_name: string
+    - error_type: string
+
+Metric: logic.execution.duration_ms
+  Type: histogram
+  Definition: Business logic execution time
+  Tags:
+    - business_rule: string
+    - operation_type: string
+  Percentiles: [p50, p90, p99]
+
+Metric: logic.decision.outcomes
+  Type: counter
+  Definition: Business decision outcomes
+  Tags:
+    - business_rule: string
+    - outcome: string
+    - branch: string
+
+Metric: outputs.format.duration_ms
+  Type: histogram
+  Definition: Output formatting time
+  Tags:
+    - formatter: string
+    - output_type: string
+  Percentiles: [p50, p95, p99]
+
+## FAILSAFE METRICS
+
+Metric: failsafe.retries.attempted
+  Type: counter
+  Definition: Number of retry attempts
+  Tags:
+    - operation: string
+    - attempt_number: integer
+    - success: boolean
+    - idempotent: boolean
+
+Metric: failsafe.retries.exhausted
+  Type: counter
+  Definition: Retries that exhausted max attempts
+  Tags:
+    - operation: string
+    - error_class: string
+
+Metric: failsafe.circuit_breaker.state
+  Type: gauge
+  Definition: Circuit breaker current state (0=CLOSED, 1=HALF_OPEN, 2=OPEN)
+  Tags:
+    - circuit_name: string
+    - dependency: string
+
+Metric: failsafe.circuit_breaker.state_duration_seconds
+  Type: gauge
+  Definition: How long circuit has been in current state
+  Tags:
+    - circuit_name: string
+    - state: enum[CLOSED, OPEN, HALF_OPEN]
+
+Metric: failsafe.circuit_breaker.rejections
+  Type: counter
+  Definition: Requests rejected by open circuit
+  Tags:
+    - circuit_name: string
+    - fallback_used: boolean
+
+Metric: failsafe.fallback.activations
+  Type: counter
+  Definition: Number of fallback activations
+  Tags:
+    - operation: string
+    - fallback_type: enum[cache, static, degraded]
+    - success: boolean
+
+Metric: failsafe.timeout.triggered
+  Type: counter
+  Definition: Operations that hit timeout
+  Tags:
+    - operation: string
+    - timeout_ms: integer
+
+Metric: failsafe.terminal_errors
+  Type: counter
+  Definition: Terminal errors detected
+  Tags:
+    - error_class: string
+    - error_category: enum[RESOURCE, SECURITY, DATA, SYSTEM]
+
+## ERROR METRICS
+
+Metric: errors.total
+  Type: counter
+  Definition: Total errors encountered
+  Tags:
+    - layer: string
+    - error_class: string
+    - severity: enum[WARN, ERROR, FATAL]
+    - recoverable: boolean
+
+Metric: errors.rate_percent
+  Type: gauge
+  Definition: Error rate as percentage of total requests
+  Tags:
+    - layer: string
+    - time_window: string
+
+## PERFORMANCE METRICS
+
+Metric: performance.cpu_usage_percent
+  Type: gauge
+  Definition: CPU utilization percentage
+  Tags:
+    - process: string
+
+Metric: performance.memory_usage_bytes
+  Type: gauge
+  Definition: Memory usage in bytes
+  Tags:
+    - type: enum[heap, non_heap, total]
+
+Metric: performance.gc.duration_ms
+  Type: histogram
+  Definition: Garbage collection pause time
+  Tags:
+    - gc_type: string
+  Percentiles: [p50, p95, p99]
+
+Metric: performance.thread_pool.active
+  Type: gauge
+  Definition: Active threads in pool
+  Tags:
+    - pool_name: string
+
+Metric: performance.thread_pool.queue_depth
+  Type: gauge
+  Definition: Tasks queued in thread pool
+  Tags:
+    - pool_name: string
+
+## BUSINESS METRICS
+
+Metric: business.operations.completed
+  Type: counter
+  Definition: Business operations successfully completed
+  Tags:
+    - operation_type: string
+    - outcome: string
+
+Metric: business.revenue.amount
+  Type: counter
+  Definition: Revenue generated (if financial system)
+  Tags:
+    - currency: string
+    - product: string
+
+Metric: business.transactions.value
+  Type: histogram
+  Definition: Transaction value distribution
+  Tags:
+    - transaction_type: string
+    - currency: string
+  Percentiles: [p50, p90, p95, p99]
+
+## OBSERVABILITY METRICS
+
+Metric: telemetry.log.volume_bytes_per_second
+  Type: gauge
+  Definition: Log output rate
+  Tags:
+    - log_level: enum[DEBUG, INFO, WARN, ERROR]
+
+Metric: telemetry.log.overhead_percent
+  Type: gauge
+  Definition: Logging overhead as percentage of request time
+  Tags:
+    - operation: string
+
+Metric: telemetry.metrics.dropped
+  Type: counter
+  Definition: Metrics dropped due to backpressure
+  Tags:
+    - metric_type: string
+    - reason: string
+
+# =============================================================================
+# ERROR CLASSES
+# =============================================================================
+
+Error_Class: ValidationError
+  Severity: WARN
+  Trigger_Condition: Input fails validation rules
+  Recoverable: true
+  Retry_Safe: false
+  Example_Codes:
+    - INVALID_FORMAT
+    - MISSING_REQUIRED_FIELD
+    - OUT_OF_RANGE
+    - PATTERN_MISMATCH
+
+Error_Class: BusinessRuleViolation
+  Severity: ERROR
+  Trigger_Condition: Business logic constraint violated
+  Recoverable: false
+  Retry_Safe: false
+  Example_Codes:
+    - INSUFFICIENT_FUNDS
+    - DUPLICATE_TRANSACTION
+    - CONFLICT_DETECTED
+    - QUOTA_EXCEEDED
+
+Error_Class: TransientError
+  Severity: WARN
+  Trigger_Condition: Temporary failure, likely to succeed on retry
+  Recoverable: true
+  Retry_Safe: true
+  Example_Codes:
+    - NETWORK_TIMEOUT
+    - RATE_LIMITED
+    - SERVICE_UNAVAILABLE
+    - TEMPORARY_FAILURE
+
+Error_Class: DependencyError
+  Severity: ERROR
+  Trigger_Condition: External dependency failed
+  Recoverable: depends_on_circuit_breaker
+  Retry_Safe: true
+  Example_Codes:
+    - DATABASE_UNAVAILABLE
+    - API_CALL_FAILED
+    - QUEUE_UNREACHABLE
+    - CACHE_MISS_CRITICAL
+
+Error_Class: TerminalError
+  Severity: FATAL
+  Trigger_Condition: Unrecoverable system state
+  Recoverable: false
+  Retry_Safe: false
+  Example_Codes:
+    - OUT_OF_MEMORY
+    - DISK_FULL
+    - SECURITY_BREACH
+    - DATA_CORRUPTION
+    - AUTH_REVOKED
+
+Error_Class: ConfigurationError
+  Severity: ERROR
+  Trigger_Condition: System misconfigured
+  Recoverable: false
+  Retry_Safe: false
+  Example_Codes:
+    - MISSING_CONFIG
+    - INVALID_CONFIG
+    - ENVIRONMENT_MISMATCH
+    - INCOMPATIBLE_VERSION
+
+Error_Class: TimeoutError
+  Severity: WARN
+  Trigger_Condition: Operation exceeded time limit
+  Recoverable: true
+  Retry_Safe: true
+  Example_Codes:
+    - OPERATION_TIMEOUT
+    - CIRCUIT_BREAKER_TIMEOUT
+    - REQUEST_TIMEOUT
+    - LOCK_TIMEOUT
+
+Error_Class: ConcurrencyError
+  Severity: WARN
+  Trigger_Condition: Concurrent access conflict
+  Recoverable: true
+  Retry_Safe: true
+  Example_Codes:
+    - OPTIMISTIC_LOCK_FAILURE
+    - DEADLOCK_DETECTED
+    - RACE_CONDITION
+    - VERSION_CONFLICT
+
+Error_Class: ArchitectureViolation
+  Severity: ERROR
+  Trigger_Condition: Code violates architectural boundaries
+  Recoverable: false
+  Retry_Safe: false
+  Example_Codes:
+    - CROSS_LAYER_COUPLING
+    - IO_IN_LOGIC_LAYER
+    - VALIDATION_IN_OUTPUT
+    - CIRCULAR_DEPENDENCY
+
+# =============================================================================
+# CONFIDENCE / CERTAINTY SCORES
+# =============================================================================
+
+## When to Use Confidence Scores
+
+USE_WHEN:
+  - Machine learning predictions involved
+  - Probabilistic business rules
+  - Heuristic-based decisions
+  - External data with varying reliability
+  - Fallback data of uncertain freshness
+
+## Confidence Score Schema
+
+Confidence_Score:
+  Field: confidence_score
+  Type: float
+  Range: 0.0 to 1.0
+  Interpretation:
+    - 1.0: Absolute certainty (verified data, deterministic rule)
+    - 0.9-0.99: High confidence (ML model with high accuracy)
+    - 0.7-0.89: Medium confidence (heuristic rule, stale cache)
+    - 0.5-0.69: Low confidence (best guess, degraded mode)
+    - <0.5: Very uncertain (should probably reject)
+  
+  Include_In_Events:
+    - logic.execution.success
+    - logic.decision.made
+    - fallback.activated
+    - prediction.made
+  
+  Use_Cases:
+    - fraud_detection_score: float (0.0-1.0)
+    - cache_freshness_score: float (0.0-1.0)
+    - prediction_confidence: float (0.0-1.0)
+    - data_quality_score: float (0.0-1.0)
+
+## Certainty Score (Alternative)
+
+Certainty_Score:
+  Field: certainty_level
+  Type: enum
+  Values:
+    - DEFINITE: Verified, deterministic
+    - PROBABLE: High likelihood based on evidence
+    - POSSIBLE: Plausible but uncertain
+    - SPECULATIVE: Best guess with low evidence
+  
+  Include_In_Events:
+    - logic.decision.made
+    - business.rule.applied
+  
+  Mapping_To_Float:
+    - DEFINITE: 1.0
+    - PROBABLE: 0.8
+    - POSSIBLE: 0.5
+    - SPECULATIVE: 0.3
+
+## Degraded Mode Certainty
+
+Degraded_Mode_Certainty:
+  Field: degradation_severity
+  Type: enum
+  Values:
+    - NONE: Full functionality, fresh data
+    - MINOR: Slightly stale data (<5 min), all features
+    - MODERATE: Stale data (<1 hour), reduced features
+    - MAJOR: Very stale data (>1 hour), minimal features
+    - SEVERE: Static fallback, no dynamic behavior
+  
+  Include_In_Events:
+    - failsafe.fallback.activated
+    - request.completed
+  
+  Impact_On_Confidence:
+    - NONE: confidence unchanged
+    - MINOR: confidence * 0.95
+    - MODERATE: confidence * 0.8
+    - MAJOR: confidence * 0.6
+    - SEVERE: confidence = 0.5 (maximum)
+
+# =============================================================================
+# CORRELATION & CONTEXT
+# =============================================================================
+
+## Required Context Fields (All Events)
+
+Standard_Context:
+  - correlation_id: string (uuid, trace entire request)
+  - request_id: string (external request identifier)
+  - user_id: string (if authenticated)
+  - session_id: string (if applicable)
+  - service_name: string (this service)
+  - service_version: string (deployment version)
+  - environment: enum[dev, staging, production]
+  - region: string (if multi-region)
+  - instance_id: string (container/pod/server ID)
+
+## Sensitive Data Handling
+
+NEVER_LOG:
+  - passwords
+  - api_keys
+  - tokens
+  - credit_card_numbers
+  - social_security_numbers
+  - full_names (prefer user_id)
+  - email_addresses (prefer hashed)
+  - phone_numbers (prefer hashed)
+
+ALWAYS_SANITIZE:
+  - truncate_large_payloads: true (max 1KB)
+  - anonymize_ip_addresses: true (last octet)
+  - hash_pii: true (one-way hash)
+  - redact_credentials: true
+
+# =============================================================================
+# ALERT THRESHOLDS
+# =============================================================================
+
+Alert: high_error_rate
+  Condition: errors.rate_percent > 5 for 5 minutes
+  Severity: WARNING
+  Notification: team_channel
+
+Alert: critical_error_rate
+  Condition: errors.rate_percent > 20 for 2 minutes
+  Severity: CRITICAL
+  Notification: pager
+
+Alert: terminal_error
+  Condition: failsafe.terminal_errors > 0
+  Severity: CRITICAL
+  Notification: pager
+
+Alert: circuit_breaker_open
+  Condition: failsafe.circuit_breaker.state = 2 (OPEN)
+  Severity: WARNING
+  Notification: team_channel
+
+Alert: circuit_breaker_stuck
+  Condition: failsafe.circuit_breaker.state_duration_seconds > 300
+  Severity: CRITICAL
+  Notification: pager
+
+Alert: performance_degradation
+  Condition: requests.duration_ms.p99 > 2 * baseline for 5 minutes
+  Severity: WARNING
+  Notification: team_channel
+
+Alert: telemetry_overhead
+  Condition: telemetry.log.overhead_percent > 20
+  Severity: WARNING
+  Notification: ops_team

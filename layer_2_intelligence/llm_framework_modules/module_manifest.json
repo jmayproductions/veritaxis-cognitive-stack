@@ -1,0 +1,252 @@
+{
+  "version": "1.0.0",
+  "name": "llm_logic_modules",
+  "description": "Comprehensive LLM module collection",
+  "stats": {
+    "total_modules": 65,
+    "total_packages": 79,
+    "total_files": 583,
+    "total_lines": 196053
+  },
+  "categories": {
+    "agents": {
+      "count": 9,
+      "modules": [
+        "agent_collaboration",
+        "agent_orchestration",
+        "agent_supervision",
+        "agentic_workflows",
+        "autonomous_supervisor",
+        "multi_agent",
+        "tool_calling",
+        "tool_execution",
+        "tool_integration"
+      ]
+    },
+    "core": {
+      "count": 6,
+      "modules": [
+        "llm_evaluator",
+        "llm_gateway",
+        "model_manager",
+        "model_registry",
+        "provider_abstraction",
+        "unified_model_router"
+      ]
+    },
+    "data": {
+      "count": 4,
+      "modules": [
+        "adaptive_retrieval",
+        "data_pipeline",
+        "export_management",
+        "multimodal_integration"
+      ]
+    },
+    "domain": {
+      "count": 2,
+      "modules": [
+        "bim_integration",
+        "field_qaqc"
+      ]
+    },
+    "evaluation": {
+      "count": 5,
+      "modules": [
+        "advanced_eval",
+        "data_quality",
+        "quality_validator",
+        "simulation_validation",
+        "testing_evaluation"
+      ]
+    },
+    "forensics": {
+      "count": 5,
+      "modules": [
+        "forensic_evidence",
+        "forensic_testing",
+        "forensic_validation",
+        "incident_response",
+        "osint_collection"
+      ]
+    },
+    "hitl": {
+      "count": 3,
+      "modules": [
+        "hitl",
+        "hitl",
+        "hitl_checkpoints"
+      ]
+    },
+    "infrastructure": {
+      "count": 8,
+      "modules": [
+        "batch_finetune",
+        "deployment",
+        "edge_deployment",
+        "error_recovery",
+        "failover_handler",
+        "inference_optimization",
+        "model_compression",
+        "streaming_handlers"
+      ]
+    },
+    "logic": {
+      "count": 7,
+      "modules": [
+        "computational_complexity",
+        "first_order_logic",
+        "formal_languages",
+        "homotopy_type_theory",
+        "proof_theory",
+        "propositional_logic",
+        "type_theory"
+      ]
+    },
+    "mathematics": {
+      "count": 27,
+      "modules": [
+        "abstract_algebra",
+        "algebraic_topology",
+        "bayesian_inference",
+        "category_theory",
+        "combinatorics",
+        "convex_optimization",
+        "decision_theory",
+        "differential_geometry",
+        "functional_analysis",
+        "game_theory",
+        "graph_theory",
+        "harmonic_analysis",
+        "information_theory",
+        "math_agent",
+        "measure_theory",
+        "number_theory",
+        "numerical_analysis",
+        "operator_theory",
+        "partial_differential_equations",
+        "probability_theory",
+        "set_construction",
+        "set_reasoning",
+        "set_theory",
+        "statistical_inference",
+        "stochastic_analysis",
+        "time_series_analysis",
+        "topology"
+      ]
+    },
+    "memory": {
+      "count": 7,
+      "modules": [
+        "advanced_memory",
+        "context_manager",
+        "conversation_memory",
+        "knowledge_graph",
+        "knowledge_management",
+        "knowledge_representation",
+        "memory_persistence"
+      ]
+    },
+    "ml_techniques": {
+      "count": 7,
+      "modules": [
+        "anomaly_detection",
+        "clustering",
+        "dimensionality_reduction",
+        "explainability",
+        "learning_theory",
+        "meta_learning",
+        "reinforcement_learning"
+      ]
+    },
+    "observability": {
+      "count": 6,
+      "modules": [
+        "advanced_analytics",
+        "cost_optimization",
+        "cost_tracker",
+        "observability",
+        "observability_debug",
+        "production_monitor"
+      ]
+    },
+    "other": {
+      "count": 8,
+      "modules": [
+        "add_module56",
+        "add_module57",
+        "add_module58",
+        "add_module59",
+        "callback_events",
+        "message_protocol",
+        "strategic_planning",
+        "test_pdf_integration"
+      ]
+    },
+    "query": {
+      "count": 8,
+      "modules": [
+        "document_understanding",
+        "intent_router",
+        "prompt_engineering",
+        "prompt_processor",
+        "query_decomposition",
+        "query_understanding",
+        "response_generation",
+        "structured_query"
+      ]
+    },
+    "rag": {
+      "count": 9,
+      "modules": [
+        "advanced_rag",
+        "embedding_manager",
+        "pdf_enhanced_workflows",
+        "pdf_rag_integration",
+        "rag_evaluation",
+        "rag_indexing",
+        "rag_memory",
+        "rag_retrieval",
+        "semantic_cache"
+      ]
+    },
+    "reasoning": {
+      "count": 8,
+      "modules": [
+        "advanced_reasoning",
+        "causal_reasoning",
+        "hypothesis_generation",
+        "neuro_symbolic",
+        "reflection_refinement",
+        "self_consistency",
+        "self_improvement",
+        "temporal_reasoning"
+      ]
+    },
+    "safety": {
+      "count": 6,
+      "modules": [
+        "audit_trail",
+        "compliance",
+        "grounding_verification",
+        "guardrails",
+        "pii_detection",
+        "safety_alignment"
+      ]
+    },
+    "workflows": {
+      "count": 9,
+      "modules": [
+        "advanced_workflow",
+        "conditional_routing",
+        "langgraph_functions",
+        "langgraph_workflows",
+        "lcel_composition",
+        "state_machine",
+        "unified_orchestration",
+        "workflow_optimizer",
+        "workflow_orchestration"
+      ]
+    }
+  }
+}

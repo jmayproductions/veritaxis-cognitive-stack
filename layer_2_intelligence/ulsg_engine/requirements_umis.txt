@@ -1,0 +1,54 @@
+# ULSG + UMIS™ Optional Dependencies
+# Install based on your needs
+
+# Core ULSG (already included in base installation)
+# No additional requirements
+
+# UMIS™ PDF Support
+PyMuPDF>=1.23.0          # PDF text extraction
+pdfplumber>=0.10.0       # PDF table extraction
+pytesseract>=0.3.10      # OCR for scanned PDFs (requires Tesseract installation)
+
+# UMIS™ DOCX Support
+python-docx>=1.0.0       # Microsoft Word document processing
+
+# UMIS™ HTML Support
+beautifulsoup4>=4.12.0   # HTML parsing and text extraction
+lxml>=4.9.0              # XML/HTML parser
+
+# UMIS™ EPUB Support
+ebooklib>=0.18           # E-book processing
+
+# UMIS™ Advanced NLP (Optional - for better domain detection and summarization)
+transformers>=4.30.0     # Hugging Face transformers for NLP
+sentence-transformers>=2.2.0  # Semantic chunking
+spacy>=3.5.0             # NLP toolkit
+
+# UMIS™ Multi-language Support (Optional)
+langdetect>=1.0.9        # Language detection
+
+# Visualization Enhancement (Optional)
+pillow>=10.0.0           # Image processing for visualizations
+
+# Cloud Integration (Optional)
+gspread>=5.10.0          # Google Sheets/Drive integration
+# notion-client>=2.0.0   # Notion API integration
+# dropbox>=11.36.0       # Dropbox integration
+
+# Development and Testing
+pytest>=7.4.0            # Testing framework
+pytest-cov>=4.1.0        # Code coverage
+
+# Install all at once:
+# pip install -r requirements_umis_full.txt
+
+# Or install minimal (no additional requirements):
+# ULSG + UMIS™ core work with Python standard library only!
+
+# Install by category:
+# PDF: pip install PyMuPDF pdfplumber pytesseract
+# DOCX: pip install python-docx
+# HTML: pip install beautifulsoup4 lxml
+# EPUB: pip install ebooklib
+# NLP: pip install transformers sentence-transformers spacy
+# Cloud: pip install gspread

@@ -1,0 +1,11 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Kubernetes Namespace
+# ═══════════════════════════════════════════════════════════════════════════════
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: s-tier-llm
+  labels:
+    name: s-tier-llm
+    environment: production

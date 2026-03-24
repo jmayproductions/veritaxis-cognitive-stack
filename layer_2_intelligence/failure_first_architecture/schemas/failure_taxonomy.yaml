@@ -1,0 +1,537 @@
+# Failure Taxonomy - Machine-Readable Ontology
+# Section 1 - What Will Break, Enumerated and Classified
+# If a failure is not in this taxonomy, it is considered unhandled by design.
+
+version: "1.0.0"
+last_updated: "2026-01-05"
+taxonomy_type: "deterministic"
+scope: "all_failure_modes"
+
+# Top-level failure classes (mutually exclusive)
+failure_classes:
+  - infra
+  - dependency
+  - data
+  - logic
+  - agent
+  - security
+  - human
+
+# Infrastructure Failures - Runtime environment issues
+infra:
+  cpu_exhaustion:
+    class: "infra"
+    type: "resource_exhaustion"
+    severity: "high"
+    blast_radius: "local"
+    reversibility: true
+    detectability: "high"
+    default_response: "soft_fail"
+    owner: "platform_team"
+    detection_signals:
+      - "cpu_usage_percent > 90"
+      - "process_throttling_detected"
+    recovery_strategies:
+      - "reduce_workload"
+      - "scale_horizontally"
+    escalation_threshold: "5 minutes sustained"
+    
+  memory_leak:
+    class: "infra"
+    type: "resource_exhaustion"
+    severity: "critical"
+    blast_radius: "system"
+    reversibility: true
+    detectability: "medium"
+    default_response: "hard_stop"
+    owner: "platform_team"
+    detection_signals:
+      - "memory_usage_growing_monotonically"
+      - "oom_killer_triggered"
+    recovery_strategies:
+      - "restart_process"
+      - "allocate_more_memory"
+    escalation_threshold: "immediate"
+    
+  disk_full:
+    class: "infra"
+    type: "resource_exhaustion"
+    severity: "critical"
+    blast_radius: "system"
+    reversibility: true
+    detectability: "high"
+    default_response: "hard_stop"
+    owner: "platform_team"
+    detection_signals:
+      - "disk_usage_percent > 95"
+      - "write_operation_failed"
+    recovery_strategies:
+      - "rotate_logs"
+      - "delete_temp_files"
+      - "expand_storage"
+    escalation_threshold: "immediate"
+    
+  network_partition:
+    class: "infra"
+    type: "connectivity"
+    severity: "high"
+    blast_radius: "multi_system"
+    reversibility: true
+    detectability: "low"
+    default_response: "degrade"
+    owner: "platform_team"
+    detection_signals:
+      - "peer_unreachable"
+      - "consensus_lost"
+    recovery_strategies:
+      - "fallback_to_local_mode"
+      - "wait_for_reconnection"
+    escalation_threshold: "2 minutes"
+    
+  container_crash:
+    class: "infra"
+    type: "process_failure"
+    severity: "high"
+    blast_radius: "local"
+    reversibility: true
+    detectability: "high"
+    default_response: "restart"
+    owner: "platform_team"
+    detection_signals:
+      - "container_exit_non_zero"
+      - "health_check_failed"
+    recovery_strategies:
+      - "automatic_restart"
+      - "use_standby_instance"
+    escalation_threshold: "3 restarts in 5 minutes"
+
+# Dependency Failures - External service issues
+dependency:
+  api_timeout:
+    class: "dependency"
+    type: "latency"
+    severity: "medium"
+    blast_radius: "local"
+    reversibility: true
+    detectability: "high"
+    default_response: "soft_fail"
+    owner: "integration_team"
+    detection_signals:
+      - "request_duration > timeout_threshold"
+      - "no_response_received"
+    recovery_strategies:
+      - "retry_with_backoff"
+      - "use_cached_response"
+    escalation_threshold: "10 failures in 1 minute"
+    
+  api_schema_change:
+    class: "dependency"
+    type: "contract_violation"
+    severity: "critical"
+    blast_radius: "system"
+    reversibility: false
+    detectability: "low"
+    default_response: "hard_stop"
+    owner: "integration_team"
+    detection_signals:
+      - "response_validation_failed"
+      - "missing_required_field"
+    recovery_strategies:
+      - "use_adapter_layer"
+      - "rollback_to_previous_version"
+    escalation_threshold: "immediate"
+    
+  rate_limit:
+    class: "dependency"
+    type: "quota_exceeded"
+    severity: "medium"
+    blast_radius: "local"
+    reversibility: true
+    detectability: "high"
+    default_response: "degrade"
+    owner: "integration_team"
+    detection_signals:
+      - "http_429_received"
+      - "quota_header_exceeded"
+    recovery_strategies:
+      - "exponential_backoff"
+      - "use_alternative_endpoint"
+    escalation_threshold: "sustained for 5 minutes"
+    
+  auth_expired:
+    class: "dependency"
+    type: "authentication"
+    severity: "high"
+    blast_radius: "system"
+    reversibility: true
+    detectability: "high"
+    default_response: "hard_stop"
+    owner: "security_team"
+    detection_signals:
+      - "http_401_received"
+      - "token_expired"
+    recovery_strategies:
+      - "refresh_token"
+      - "re_authenticate"
+    escalation_threshold: "refresh_failed"
+    
+  service_unavailable:
+    class: "dependency"
+    type: "availability"
+    severity: "high"
+    blast_radius: "system"
+    reversibility: true
+    detectability: "high"
+    default_response: "degrade"
+    owner: "integration_team"
+    detection_signals:
+      - "http_503_received"
+      - "connection_refused"
+    recovery_strategies:
+      - "use_backup_service"
+      - "enable_degraded_mode"
+    escalation_threshold: "3 minutes"
+
+# Data Failures - Data integrity issues
+data:
+  corrupt_payload:
+    class: "data"
+    type: "integrity_violation"
+    severity: "critical"
+    blast_radius: "system"
+    reversibility: false
+    detectability: "medium"
+    default_response: "hard_stop"
+    owner: "backend_team"
+    detection_signals:
+      - "checksum_mismatch"
+      - "deserialization_failed"
+    recovery_strategies:
+      - "reject_payload"
+      - "quarantine_data"
+    escalation_threshold: "immediate"
+    
+  schema_drift:
+    class: "data"
+    type: "consistency"
+    severity: "high"
+    blast_radius: "multi_system"
+    reversibility: false
+    detectability: "low"
+    default_response: "hard_stop"
+    owner: "backend_team"
+    detection_signals:
+      - "schema_version_mismatch"
+      - "migration_required"
+    recovery_strategies:
+      - "run_migration"
+      - "use_compatibility_layer"
+    escalation_threshold: "immediate"
+    
+  stale_cache:
+    class: "data"
+    type: "consistency"
+    severity: "low"
+    blast_radius: "local"
+    reversibility: true
+    detectability: "high"
+    default_response: "soft_fail"
+    owner: "backend_team"
+    detection_signals:
+      - "cache_age > ttl"
+      - "validation_failed"
+    recovery_strategies:
+      - "invalidate_cache"
+      - "fetch_fresh_data"
+    escalation_threshold: "none"
+    
+  data_loss:
+    class: "data"
+    type: "integrity_violation"
+    severity: "existential"
+    blast_radius: "organization"
+    reversibility: false
+    detectability: "medium"
+    default_response: "immediate_isolation"
+    owner: "backend_team"
+    detection_signals:
+      - "record_count_decreased_unexpectedly"
+      - "backup_validation_failed"
+    recovery_strategies:
+      - "restore_from_backup"
+      - "initiate_disaster_recovery"
+    escalation_threshold: "immediate"
+
+# Logic Failures - Code and state transition issues
+logic:
+  infinite_loop:
+    class: "logic"
+    type: "control_flow"
+    severity: "critical"
+    blast_radius: "system"
+    reversibility: true
+    detectability: "high"
+    default_response: "hard_stop"
+    owner: "engineering_team"
+    detection_signals:
+      - "execution_time > max_threshold"
+      - "cpu_spike_without_progress"
+    recovery_strategies:
+      - "kill_process"
+      - "restart_with_timeout"
+    escalation_threshold: "immediate"
+    
+  deadlock:
+    class: "logic"
+    type: "concurrency"
+    severity: "critical"
+    blast_radius: "system"
+    reversibility: true
+    detectability: "medium"
+    default_response: "hard_stop"
+    owner: "engineering_team"
+    detection_signals:
+      - "lock_wait_timeout"
+      - "threads_blocked_mutually"
+    recovery_strategies:
+      - "kill_and_restart"
+      - "release_locks_forcefully"
+    escalation_threshold: "immediate"
+    
+  invalid_state_transition:
+    class: "logic"
+    type: "state_machine"
+    severity: "critical"
+    blast_radius: "system"
+    reversibility: false
+    detectability: "low"
+    default_response: "hard_stop"
+    owner: "engineering_team"
+    detection_signals:
+      - "state_validation_failed"
+      - "invariant_violated"
+    recovery_strategies:
+      - "isolate_component"
+      - "restore_last_valid_state"
+    escalation_threshold: "immediate"
+    
+  division_by_zero:
+    class: "logic"
+    type: "arithmetic"
+    severity: "medium"
+    blast_radius: "local"
+    reversibility: true
+    detectability: "high"
+    default_response: "soft_fail"
+    owner: "engineering_team"
+    detection_signals:
+      - "arithmetic_exception"
+    recovery_strategies:
+      - "return_default_value"
+      - "skip_calculation"
+    escalation_threshold: "repeated_occurrence"
+
+# Agent-Specific Failures - AI/LLM behavior issues
+agent:
+  hallucination:
+    class: "agent"
+    type: "output_validity"
+    severity: "high"
+    blast_radius: "user"
+    reversibility: true
+    detectability: "medium"
+    default_response: "soft_fail_then_escalate"
+    owner: "ai_team"
+    detection_signals:
+      - "confidence_score < threshold"
+      - "fact_check_failed"
+      - "inconsistent_with_context"
+    recovery_strategies:
+      - "regenerate_with_constraints"
+      - "fallback_to_retrieval"
+      - "request_human_review"
+    escalation_threshold: "3 consecutive hallucinations"
+    
+  runaway_recursion:
+    class: "agent"
+    type: "execution_pattern"
+    severity: "critical"
+    blast_radius: "system"
+    reversibility: true
+    detectability: "high"
+    default_response: "hard_stop"
+    owner: "ai_team"
+    detection_signals:
+      - "call_depth > max_recursion"
+      - "identical_state_repeated"
+    recovery_strategies:
+      - "terminate_execution"
+      - "reset_agent_state"
+    escalation_threshold: "immediate"
+    
+  tool_misuse:
+    class: "agent"
+    type: "execution_pattern"
+    severity: "high"
+    blast_radius: "system"
+    reversibility: true
+    detectability: "high"
+    default_response: "hard_stop"
+    owner: "ai_team"
+    detection_signals:
+      - "invalid_tool_parameters"
+      - "unauthorized_tool_access"
+      - "tool_called_out_of_context"
+    recovery_strategies:
+      - "block_tool_access"
+      - "revert_tool_action"
+    escalation_threshold: "immediate"
+    
+  policy_violation:
+    class: "agent"
+    type: "compliance"
+    severity: "critical"
+    blast_radius: "legal"
+    reversibility: false
+    detectability: "high"
+    default_response: "immediate_escalation"
+    owner: "compliance_team"
+    detection_signals:
+      - "content_filter_triggered"
+      - "prohibited_action_attempted"
+    recovery_strategies:
+      - "reject_output"
+      - "log_for_audit"
+      - "notify_compliance_team"
+    escalation_threshold: "immediate"
+    
+  context_overflow:
+    class: "agent"
+    type: "resource_constraint"
+    severity: "medium"
+    blast_radius: "local"
+    reversibility: true
+    detectability: "high"
+    default_response: "soft_fail"
+    owner: "ai_team"
+    detection_signals:
+      - "token_limit_exceeded"
+      - "context_truncation_required"
+    recovery_strategies:
+      - "summarize_context"
+      - "use_sliding_window"
+    escalation_threshold: "none"
+
+# Security Failures - Authentication and authorization issues
+security:
+  auth_breach:
+    class: "security"
+    type: "authentication"
+    severity: "existential"
+    blast_radius: "organization"
+    reversibility: false
+    detectability: "medium"
+    default_response: "immediate_isolation"
+    owner: "security_team"
+    detection_signals:
+      - "suspicious_login_pattern"
+      - "credential_compromise_detected"
+    recovery_strategies:
+      - "revoke_all_sessions"
+      - "force_password_reset"
+      - "enable_mfa"
+    escalation_threshold: "immediate"
+    
+  privilege_escalation:
+    class: "security"
+    type: "authorization"
+    severity: "existential"
+    blast_radius: "organization"
+    reversibility: false
+    detectability: "low"
+    default_response: "immediate_isolation"
+    owner: "security_team"
+    detection_signals:
+      - "unauthorized_access_attempt"
+      - "permission_boundary_violated"
+    recovery_strategies:
+      - "revoke_permissions"
+      - "isolate_account"
+      - "audit_access_logs"
+    escalation_threshold: "immediate"
+    
+  injection_attack:
+    class: "security"
+    type: "input_validation"
+    severity: "critical"
+    blast_radius: "system"
+    reversibility: true
+    detectability: "medium"
+    default_response: "reject_and_log"
+    owner: "security_team"
+    detection_signals:
+      - "malicious_pattern_detected"
+      - "sql_injection_attempt"
+    recovery_strategies:
+      - "sanitize_input"
+      - "reject_request"
+      - "block_ip"
+    escalation_threshold: "repeated_attempts"
+
+# Human-Originated Failures - Configuration and operational errors
+human:
+  misconfiguration:
+    class: "human"
+    type: "operational"
+    severity: "high"
+    blast_radius: "system"
+    reversibility: true
+    detectability: "medium"
+    default_response: "hard_stop"
+    owner: "ops_team"
+    detection_signals:
+      - "config_validation_failed"
+      - "unexpected_behavior_post_change"
+    recovery_strategies:
+      - "rollback_configuration"
+      - "use_safe_defaults"
+    escalation_threshold: "immediate"
+    
+  invalid_input:
+    class: "human"
+    type: "user_error"
+    severity: "low"
+    blast_radius: "local"
+    reversibility: true
+    detectability: "high"
+    default_response: "soft_fail"
+    owner: "product_team"
+    detection_signals:
+      - "input_validation_failed"
+      - "type_mismatch"
+    recovery_strategies:
+      - "show_validation_error"
+      - "suggest_correction"
+    escalation_threshold: "none"
+    
+  deployment_error:
+    class: "human"
+    type: "operational"
+    severity: "critical"
+    blast_radius: "system"
+    reversibility: true
+    detectability: "medium"
+    default_response: "rollback"
+    owner: "ops_team"
+    detection_signals:
+      - "deployment_health_check_failed"
+      - "error_rate_spike_post_deploy"
+    recovery_strategies:
+      - "automatic_rollback"
+      - "canary_termination"
+    escalation_threshold: "immediate"
+
+meta:
+  purpose: "Eliminate ambiguity in failure classification and enable deterministic recovery"
+  completeness: "Any failure not in this taxonomy is considered unhandled by design"
+  extensibility: "New failure types must follow the required_fields schema"

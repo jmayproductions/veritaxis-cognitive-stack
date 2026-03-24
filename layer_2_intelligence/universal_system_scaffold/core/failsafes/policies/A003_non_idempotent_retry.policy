@@ -1,0 +1,164 @@
+# FAILSAFE POLICY: A-003
+# Non-Idempotent Operation Retry Prevention
+# Severity: CRITICAL
+
+FAILURE_CASE_ID: A-003
+FAILURE_NAME: Non-Idempotent Operation Retried
+CATEGORY: Transaction Safety
+
+# =============================================================================
+# DETECTION
+# =============================================================================
+DETECTION:
+  METHOD: runtime_check
+  TRIGGER_CONDITIONS:
+    - operation.idempotency_flag = false AND retry_count > 0
+    - transaction_log.contains_duplicate(transaction_id)
+    - operation_type IN [payment, order_create, message_send, account_debit]
+  
+  IMPLEMENTATION:
+    PRE_RETRY:
+      - check_idempotency_flag(operation)
+      - validate_idempotency_key_exists(request)
+      - query_transaction_log(transaction_id)
+    
+    RUNTIME:
+      - monitor_duplicate_transaction_ids()
+      - track_operation_fingerprints()
+      - compare_request_hashes()
+  
+  SIGNALS:
+    - idempotent: boolean
+    - duplicate_detected: boolean
+    - retry_attempt: integer
+    - original_transaction_id: string
+
+# =============================================================================
+# IMMEDIATE RESPONSE
+# =============================================================================
+RESPONSE:
+  AUTOMATIC:
+    IF non_idempotent AND retry_attempted:
+      - abort_retry_immediately()
+      - log_critical(
+          level: CRITICAL,
+          message: "Non-idempotent retry blocked",
+          transaction_id: original_id,
+          operation_type: op_type
+        )
+      - emit_alert(channel: critical, pager: true)
+      - return_cached_result(original_transaction_id)
+  
+  ACTIONS:
+    - status: ABORTED
+    - return: original_result OR error_with_transaction_id
+    - audit_log: true
+
+# =============================================================================
+# DEGRADED MODE
+# =============================================================================
+DEGRADED_MODE:
+  ENABLED: true
+  CONDITIONS:
+    - original_result_cached = true
+    - transaction_log_accessible = true
+  
+  BEHAVIOR:
+    - return_cached_response(original_transaction_id)
+    - mark_request_as_potential_duplicate()
+    - queue_for_manual_reconciliation()
+    - notify_customer_service(if: customer_facing)
+  
+  CONSTRAINTS:
+    - never_execute_duplicate_payment: true
+    - require_human_review_for_financial: true
+
+# =============================================================================
+# ESCALATION
+# =============================================================================
+ESCALATION:
+  LEVEL_1:
+    CONDITION: duplicate_attempt_count > 1 per operation
+    ACTION:
+      - disable_auto_retry_for_operation_type()
+      - notify_on_call_engineer()
+      - create_incident_ticket(priority: P1)
+  
+  LEVEL_2:
+    CONDITION: duplicate_financial_transaction_executed
+    ACTION:
+      - trigger_incident_response()
+      - notify_finance_team()
+      - initiate_reversal_process()
+      - customer_notification_required()
+  
+  LEVEL_3:
+    CONDITION: multiple_customers_affected
+    ACTION:
+      - escalate_to_incident_commander()
+      - halt_similar_operations()
+      - legal_compliance_notification()
+
+# =============================================================================
+# HUMAN INTERVENTION
+# =============================================================================
+HUMAN_TRIGGER:
+  REQUIRED_WHEN:
+    - financial_transaction_duplicated
+    - customer_complaint_duplicate_charge
+    - reversal_required
+  
+  INTERVENTION:
+    ROLE: Operations Engineer + Finance
+    ACTIONS:
+      - verify_duplicate_execution()
+      - initiate_refund_if_applicable()
+      - customer_communication()
+      - root_cause_analysis()
+  
+  SLA: 15 minutes for financial, 1 hour for non-financial
+
+# =============================================================================
+# PREVENTION REQUIREMENTS
+# =============================================================================
+PREVENTION:
+  MANDATORY:
+    - all_mutations_require_idempotency_key: true
+    - idempotency_key_storage_ttl: 24 hours
+    - transaction_log_retention: 90 days
+  
+  OPERATION_CLASSIFICATION:
+    IDEMPOTENT:
+      - GET requests
+      - read operations
+      - status checks
+    
+    NON_IDEMPOTENT:
+      - payment processing
+      - order creation
+      - message sending
+      - account modifications
+      - inventory decrements
+  
+  RETRY_POLICY_BY_TYPE:
+    idempotent:
+      max_retries: 3
+      backoff: exponential
+    non_idempotent:
+      max_retries: 0
+      action: return_error_with_transaction_id
+
+# =============================================================================
+# METRICS
+# =============================================================================
+METRICS:
+  TRACK:
+    - duplicate_attempts_blocked
+    - duplicate_executions_detected
+    - idempotency_key_collisions
+    - retry_abort_rate
+    - manual_reconciliation_queue_size
+  
+  ALERT_THRESHOLDS:
+    duplicate_executions_detected: 1 (immediate)
+    duplicate_attempts_per_hour: 10

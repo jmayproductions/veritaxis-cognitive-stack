@@ -1,0 +1,42 @@
+using UnityEngine;
+using System;
+using System.Collections.Generic;
+
+namespace RtsIntelligence
+{
+    /// <summary>
+    /// ResourceGathering
+    /// </summary>
+    public class ResourceGathering : MonoBehaviour
+    {
+        [Header("ResourceGathering Settings")]
+        [SerializeField] private bool isEnabled = true;
+        
+        private void Awake()
+        {
+            Initialize();
+        }
+        
+        private void Initialize()
+        {
+            if (!isEnabled) return;
+            // Initialize ResourceGathering
+        }
+        
+        private void Update()
+        {
+            if (!isEnabled) return;
+            // Update logic
+        }
+        
+        public void Enable()
+        {
+            isEnabled = true;
+        }
+        
+        public void Disable()
+        {
+            isEnabled = false;
+        }
+    }
+}

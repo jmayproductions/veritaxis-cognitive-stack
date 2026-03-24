@@ -1,0 +1,376 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LicenseToken",
+  "description": "Cryptographic license token for entity access control",
+  "type": "object",
+  "required": [
+    "license_id",
+    "license_type",
+    "version",
+    "entity",
+    "licensor",
+    "licensee",
+    "terms",
+    "validity",
+    "cryptographic"
+  ],
+  "properties": {
+    "license_id": {
+      "type": "string",
+      "pattern": "^lic_[a-f0-9]{16}$",
+      "description": "Unique license identifier"
+    },
+    "license_type": {
+      "type": "string",
+      "enum": [
+        "OPEN_PUBLIC",
+        "OPEN_ATTRIBUTION",
+        "COMMERCIAL_STANDARD",
+        "COMMERCIAL_PER_SEAT",
+        "COMMERCIAL_PER_PROJECT",
+        "COMMERCIAL_PER_BUILD",
+        "SUBSCRIPTION_MONTHLY",
+        "SUBSCRIPTION_ANNUAL",
+        "ENTERPRISE_SITE",
+        "ENTERPRISE_GLOBAL",
+        "NON_COMMERCIAL",
+        "EVALUATION",
+        "INTERNAL_ONLY"
+      ],
+      "description": "Type of license"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "License schema version"
+    },
+    "issued_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "License issuance timestamp (ISO 8601)"
+    },
+    "entity": {
+      "type": "object",
+      "required": ["type", "entity_id", "fingerprint", "version"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["ASSET", "DATASET", "PIPELINE", "MODULE"],
+          "description": "Type of licensed entity"
+        },
+        "entity_id": {
+          "type": "string",
+          "description": "Unique entity identifier"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 fingerprint of entity"
+        },
+        "version": {
+          "type": "string",
+          "description": "Entity version"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable entity name"
+        }
+      }
+    },
+    "licensor": {
+      "type": "object",
+      "required": ["creator_id", "name"],
+      "properties": {
+        "creator_id": {
+          "type": "string",
+          "pattern": "^creator_[a-z0-9_]+$",
+          "description": "Unique creator identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Creator display name"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Creator website"
+        },
+        "attribution_required": {
+          "type": "boolean",
+          "description": "Whether attribution is required"
+        },
+        "attribution_text": {
+          "type": "string",
+          "description": "Required attribution text"
+        }
+      }
+    },
+    "licensee": {
+      "type": "object",
+      "required": ["user_id"],
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "pattern": "^user_[a-z0-9_]+$",
+          "description": "Unique licensee identifier"
+        },
+        "organization": {
+          "type": "string",
+          "description": "Licensee organization name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Licensee email address"
+        },
+        "machine_id": {
+          "type": "string",
+          "description": "Bound machine identifier (if applicable)"
+        },
+        "project_id": {
+          "type": "string",
+          "description": "Bound project identifier (if applicable)"
+        }
+      }
+    },
+    "terms": {
+      "type": "object",
+      "required": [
+        "commercial_use",
+        "modification_allowed",
+        "redistribution_allowed",
+        "attribution_required"
+      ],
+      "properties": {
+        "commercial_use": {
+          "type": "boolean",
+          "description": "Whether commercial use is allowed"
+        },
+        "modification_allowed": {
+          "type": "boolean",
+          "description": "Whether modifications are allowed"
+        },
+        "redistribution_allowed": {
+          "type": "boolean",
+          "description": "Whether redistribution is allowed"
+        },
+        "attribution_required": {
+          "type": "boolean",
+          "description": "Whether attribution is required"
+        },
+        "source_disclosure_required": {
+          "type": "boolean",
+          "description": "Whether source code disclosure is required"
+        },
+        "usage_restrictions": {
+          "type": "object",
+          "properties": {
+            "max_projects": {
+              "type": ["integer", "null"],
+              "minimum": 1,
+              "description": "Maximum number of projects (null = unlimited)"
+            },
+            "max_builds": {
+              "type": ["integer", "null"],
+              "minimum": 1,
+              "description": "Maximum number of builds (null = unlimited)"
+            },
+            "max_users": {
+              "type": ["integer", "null"],
+              "minimum": 1,
+              "description": "Maximum number of users/seats (null = unlimited)"
+            },
+            "geographic_restrictions": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "Prohibited geographic regions"
+            },
+            "industry_restrictions": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "Prohibited industries (e.g., gambling, adult)"
+            }
+          }
+        },
+        "technical_restrictions": {
+          "type": "object",
+          "properties": {
+            "watermark_required": {
+              "type": "boolean",
+              "description": "Whether outputs must be watermarked"
+            },
+            "drm_required": {
+              "type": "boolean",
+              "description": "Whether DRM is required"
+            },
+            "offline_allowed": {
+              "type": "boolean",
+              "description": "Whether offline usage is allowed"
+            },
+            "ci_cd_allowed": {
+              "type": "boolean",
+              "description": "Whether CI/CD usage is allowed"
+            },
+            "max_offline_days": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Maximum days offline before re-validation required"
+            }
+          }
+        }
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "required": ["model", "amount", "currency"],
+      "properties": {
+        "model": {
+          "type": "string",
+          "enum": ["free", "one_time", "subscription", "revenue_share", "custom"]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "description": "License cost"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "JPY"]
+        },
+        "revenue_share_percentage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Revenue share percentage (if applicable)"
+        },
+        "billing_period": {
+          "type": "string",
+          "enum": ["monthly", "annual"],
+          "description": "Billing period for subscriptions"
+        },
+        "transaction_id": {
+          "type": "string",
+          "description": "Payment transaction identifier"
+        }
+      }
+    },
+    "validity": {
+      "type": "object",
+      "required": ["issued_at", "revocable", "transferable"],
+      "properties": {
+        "issued_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "License issuance timestamp"
+        },
+        "expires_at": {
+          "type": ["string", "null"],
+          "format": "date-time",
+          "description": "License expiration timestamp (null = perpetual)"
+        },
+        "grace_period_days": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Grace period for offline validation (days)"
+        },
+        "revocable": {
+          "type": "boolean",
+          "description": "Whether license can be revoked"
+        },
+        "transferable": {
+          "type": "boolean",
+          "description": "Whether license can be transferred"
+        },
+        "auto_renew": {
+          "type": "boolean",
+          "description": "Whether subscription auto-renews"
+        }
+      }
+    },
+    "cryptographic": {
+      "type": "object",
+      "required": ["token", "signature", "public_key_id"],
+      "properties": {
+        "token": {
+          "type": "string",
+          "description": "JWT token containing license claims"
+        },
+        "signature": {
+          "type": "string",
+          "description": "ECDSA signature of token (hex-encoded)"
+        },
+        "public_key_id": {
+          "type": "string",
+          "description": "Public key identifier for verification"
+        },
+        "verification_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL for online license verification"
+        },
+        "nonce": {
+          "type": "string",
+          "description": "Unique nonce for replay attack prevention"
+        }
+      }
+    },
+    "usage_tracking": {
+      "type": "object",
+      "properties": {
+        "usage_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of times license has been used"
+        },
+        "last_validated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last validation timestamp"
+        },
+        "last_machine_id": {
+          "type": "string",
+          "description": "Last machine that validated license"
+        },
+        "activation_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of activation events"
+        },
+        "max_activations": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "Maximum allowed activations (null = unlimited)"
+        }
+      }
+    },
+    "revocation": {
+      "type": "object",
+      "properties": {
+        "revoked": {
+          "type": "boolean",
+          "description": "Whether license has been revoked"
+        },
+        "revoked_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Revocation timestamp"
+        },
+        "revocation_reason": {
+          "type": "string",
+          "enum": [
+            "payment_dispute",
+            "terms_violation",
+            "fraud",
+            "user_request",
+            "other"
+          ],
+          "description": "Reason for revocation"
+        },
+        "revocation_details": {
+          "type": "string",
+          "description": "Additional revocation details"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,79 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_DETERMINISTIC_CORE - Deterministic Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Core determinism settings
+determinism:
+  # Master seed for reproducibility
+  master_seed: null  # Set to integer for fixed seed, null for random
+  
+  # Strict determinism mode
+  strict_mode: true
+  
+  # Seed derivation algorithm
+  seed_derivation: "sha256"
+  
+  # Component-specific seeds
+  component_seeds:
+    enabled: true
+    prefix: "component"
+
+# Randomness control
+randomness:
+  # Block non-deterministic operations
+  block_nondeterministic: true
+  
+  # Allowed entropy sources
+  allowed_sources:
+    - "seeded_random"
+    - "deterministic_uuid"
+  
+  # Blocked entropy sources
+  blocked_sources:
+    - "system_random"
+    - "hardware_random"
+    - "network_time"
+    - "system_time"
+
+# Entropy limiting
+entropy:
+  # Maximum entropy bits per operation
+  max_entropy_bits: 64
+  
+  # Entropy budget per execution
+  budget_per_execution: 1024
+  
+  # Fixed values for determinism
+  fixed_values:
+    timestamp: null  # Set to ISO string for fixed time
+    uuid_counter: 0
+
+# Validation settings
+validation:
+  # Determinism level required
+  required_level: "FULL"  # FULL, PARTIAL, NONE
+  
+  # Number of validation runs
+  validation_runs: 3
+  
+  # Hash consistency check
+  hash_consistency: true
+  
+  # Allow partial determinism
+  allow_partial: false
+
+# Detection settings
+detection:
+  # Enable nondeterminism detection
+  enabled: true
+  
+  # Detection patterns
+  patterns:
+    random_calls: true
+    time_calls: true
+    uuid_generation: true
+    network_calls: true
+    file_system: true
+  
+  # Auto-remediation
+  auto_remediate: false

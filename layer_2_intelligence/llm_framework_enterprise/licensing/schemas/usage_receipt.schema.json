@@ -1,0 +1,341 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UsageReceipt",
+  "description": "Audit receipt for license usage events",
+  "type": "object",
+  "required": [
+    "receipt_id",
+    "license_id",
+    "usage_event",
+    "compliance",
+    "timestamp"
+  ],
+  "properties": {
+    "receipt_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique receipt identifier"
+    },
+    "license_id": {
+      "type": "string",
+      "pattern": "^lic_[a-f0-9]{16}$",
+      "description": "Associated license identifier"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Receipt generation timestamp (ISO 8601)"
+    },
+    "usage_event": {
+      "type": "object",
+      "required": ["event_type", "timestamp", "context"],
+      "properties": {
+        "event_type": {
+          "type": "string",
+          "enum": [
+            "validation",
+            "activation",
+            "execution",
+            "build",
+            "export",
+            "training",
+            "inference",
+            "deployment"
+          ],
+          "description": "Type of usage event"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Event occurrence timestamp"
+        },
+        "context": {
+          "type": "string",
+          "enum": ["local", "ci_cd", "cloud", "offline"],
+          "description": "Execution context"
+        },
+        "machine_id": {
+          "type": "string",
+          "description": "Machine/runner identifier"
+        },
+        "user_id": {
+          "type": "string",
+          "description": "User performing the action"
+        },
+        "project_id": {
+          "type": "string",
+          "description": "Associated project identifier"
+        },
+        "session_id": {
+          "type": "string",
+          "description": "Execution session identifier"
+        },
+        "entity_path": {
+          "type": "string",
+          "description": "Path to licensed entity used"
+        },
+        "operation_details": {
+          "type": "object",
+          "description": "Additional operation-specific details"
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "required": ["type", "entity_id", "fingerprint"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["ASSET", "DATASET", "PIPELINE", "MODULE"]
+        },
+        "entity_id": {
+          "type": "string",
+          "description": "Entity identifier"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 fingerprint of entity"
+        },
+        "version": {
+          "type": "string",
+          "description": "Entity version used"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable entity name"
+        }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "required": [
+        "license_valid",
+        "fingerprint_verified",
+        "usage_within_limits"
+      ],
+      "properties": {
+        "license_valid": {
+          "type": "boolean",
+          "description": "Whether license was valid at time of use"
+        },
+        "fingerprint_verified": {
+          "type": "boolean",
+          "description": "Whether entity fingerprint matched license"
+        },
+        "expiration_valid": {
+          "type": "boolean",
+          "description": "Whether license was not expired"
+        },
+        "not_revoked": {
+          "type": "boolean",
+          "description": "Whether license was not revoked"
+        },
+        "usage_within_limits": {
+          "type": "boolean",
+          "description": "Whether usage was within license limits"
+        },
+        "attribution_included": {
+          "type": "boolean",
+          "description": "Whether required attribution was included"
+        },
+        "geographic_compliant": {
+          "type": "boolean",
+          "description": "Whether usage complied with geographic restrictions"
+        },
+        "industry_compliant": {
+          "type": "boolean",
+          "description": "Whether usage complied with industry restrictions"
+        },
+        "context_allowed": {
+          "type": "boolean",
+          "description": "Whether usage context was allowed (e.g., CI/CD)"
+        },
+        "offline_grace_active": {
+          "type": "boolean",
+          "description": "Whether offline grace period was active"
+        }
+      }
+    },
+    "validation_result": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": [
+            "GRANTED",
+            "DENIED_NO_LICENSE",
+            "DENIED_EXPIRED",
+            "DENIED_REVOKED",
+            "DENIED_FINGERPRINT_MISMATCH",
+            "DENIED_USAGE_LIMIT",
+            "DENIED_RESTRICTION",
+            "GRACE_PERIOD"
+          ],
+          "description": "Validation outcome"
+        },
+        "denial_reason": {
+          "type": "string",
+          "description": "Reason for denial (if denied)"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Validation warnings"
+        },
+        "compliance_notes": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Compliance notes and requirements"
+        },
+        "grace_period_remaining_days": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Remaining grace period (days)"
+        }
+      }
+    },
+    "usage_metrics": {
+      "type": "object",
+      "properties": {
+        "build_number": {
+          "type": "integer",
+          "description": "Sequential build number"
+        },
+        "execution_duration_seconds": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Execution duration in seconds"
+        },
+        "output_size_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Size of generated output"
+        },
+        "resource_usage": {
+          "type": "object",
+          "properties": {
+            "cpu_hours": {"type": "number"},
+            "memory_gb_hours": {"type": "number"},
+            "gpu_hours": {"type": "number"}
+          },
+          "description": "Resource consumption metrics"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": ["Windows", "Linux", "macOS"],
+          "description": "Operating system platform"
+        },
+        "platform_version": {
+          "type": "string",
+          "description": "OS version"
+        },
+        "blender_version": {
+          "type": "string",
+          "description": "Blender version used"
+        },
+        "python_version": {
+          "type": "string",
+          "description": "Python version used"
+        },
+        "mayskull_version": {
+          "type": "string",
+          "description": "MaySkull system version"
+        },
+        "hostname": {
+          "type": "string",
+          "description": "Machine hostname"
+        },
+        "ip_address": {
+          "type": "string",
+          "description": "Machine IP address"
+        },
+        "ci_cd_runner": {
+          "type": "string",
+          "description": "CI/CD runner identifier (if applicable)"
+        }
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "description": "Whether attribution is required"
+        },
+        "attribution_text": {
+          "type": "string",
+          "description": "Required attribution text"
+        },
+        "attributed_in_output": {
+          "type": "boolean",
+          "description": "Whether attribution was included in output"
+        },
+        "attribution_location": {
+          "type": "string",
+          "description": "Location where attribution was included"
+        }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "properties": {
+        "receipt_signed": {
+          "type": "boolean",
+          "description": "Whether receipt is cryptographically signed"
+        },
+        "receipt_signature": {
+          "type": "string",
+          "description": "Cryptographic signature of receipt"
+        },
+        "chain_previous_receipt": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Previous receipt ID (for audit chain)"
+        },
+        "synced_to_remote": {
+          "type": "boolean",
+          "description": "Whether receipt has been synced to remote"
+        },
+        "sync_timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Remote sync timestamp"
+        }
+      }
+    },
+    "creator_revenue": {
+      "type": "object",
+      "description": "Revenue attribution for creator",
+      "properties": {
+        "revenue_model": {
+          "type": "string",
+          "enum": ["one_time", "subscription", "revenue_share", "custom"]
+        },
+        "amount_owed": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Amount owed to creator for this usage"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "JPY"]
+        },
+        "revenue_share_percentage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "calculated_from": {
+          "type": "string",
+          "description": "Basis for revenue calculation"
+        }
+      }
+    }
+  }
+}

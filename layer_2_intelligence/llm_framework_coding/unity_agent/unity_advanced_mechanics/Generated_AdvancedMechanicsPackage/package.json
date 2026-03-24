@@ -1,0 +1,8 @@
+{
+    "name": "com.stacktemplate.advanced-mechanics",
+    "version": "1.0.0",
+    "displayName": "Advanced Mechanics",
+    "description": "Advanced gameplay",
+    "unity": "2021.3",
+    "dependencies": {}
+}

@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0.0",
+    "FriendlyName": "QuestSystem",
+    "Description": "Quest and mission management",
+    "Category": "Gameplay",
+    "CreatedBy": "Unreal Agent System",
+    "CanContainContent": true,
+    "Modules": [
+        {
+            "Name": "QuestSystem",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

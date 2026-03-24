@@ -1,0 +1,8 @@
+{
+    "name": "com.stacktemplate.input",
+    "version": "1.0.0",
+    "displayName": "Input",
+    "description": "Input handling",
+    "unity": "2021.3",
+    "dependencies": {}
+}

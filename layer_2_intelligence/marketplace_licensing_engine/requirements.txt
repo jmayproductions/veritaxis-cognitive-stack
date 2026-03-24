@@ -1,0 +1,11 @@
+# marketplace_licensing - License Engine Requirements
+
+# Core
+pydantic>=2.0.0
+cryptography>=41.0.0
+python-dotenv>=1.0.0
+PyYAML>=6.0.0
+
+# Development
+pytest>=7.4.0
+pytest-cov>=4.1.0

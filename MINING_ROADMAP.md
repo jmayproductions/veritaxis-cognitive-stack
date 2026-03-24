@@ -1,5 +1,5 @@
 # Veritaxis Mining Roadmap
-<!-- v2.2.0 | Phase 28 Complete | 2026-03-23 -->
+<!-- v2.3.0 | Phase 29 Complete | 2026-03-23 -->
 
 ---
 
@@ -13,8 +13,9 @@
 | 26 (codebase R2) | 2026-03-23 | 11 modules | `MaySkull/codebase/` (kinematic_intelligence, influence_ops, rag_infrastructure, + 8) |
 | 27 (cross-integration) | 2026-03-23 | 43 modules | 5 source trees: Veritaxis core, agent specs, Layer 1 engines, Layer 3 agents, codebase remaining |
 | 28 (S-Tier + gamedev) | 2026-03-23 | 40 modules | S_TIER_LLM_CORE (6 civilizational + 23 runtime), integrations/adapters, xcoder, STS-001, gamedev (blender/gamemaker/godot/unity/unreal) |
+| 29 (archives + LLM framework + core) | 2026-03-23 | 81 modules | old_frameworks/* (21 modules), llm_framework full tree (34 modules), MaySkull_Core production (7), mayskull-edition agents (6), xcoder/living_docs/RAG, stier deeper subs (6), adapters+demos |
 
-**Total: 197 modules | Committed to GitHub**
+**Total: 278 modules | Committed to GitHub**
 
 ---
 

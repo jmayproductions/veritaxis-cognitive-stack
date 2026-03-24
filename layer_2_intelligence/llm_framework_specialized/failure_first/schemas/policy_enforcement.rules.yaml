@@ -1,0 +1,518 @@
+# policy_enforcement.rules.yaml
+# SECTION 6 — DROP-IN INTERFACES
+# "Policy Enforcement Rules — Policies are Enforced, Not Advisory"
+
+rules_version: "1.0"
+description: "Enforcement rules for FFAP policies (no silent degradation)"
+
+core_principle: "Policies are enforced, not advisory. Violations trigger blocks, events, and escalations."
+
+# ============================================================================
+# ENFORCEMENT MODES
+# ============================================================================
+
+enforcement_modes:
+  strict:
+    description: "All violations are blocked immediately"
+    behavior:
+      block_on_violation: true
+      emit_violation_event: true
+      escalate_on_repeat: true
+      isolate_on_critical: true
+    use_when:
+      - production
+      - high_security_environments
+      - compliance_required
+  
+  permissive:
+    description: "Violations are logged but not always blocked"
+    behavior:
+      block_on_violation: false
+      emit_violation_event: true
+      escalate_on_repeat: true
+      isolate_on_critical: true
+    use_when:
+      - development
+      - testing
+      - debugging
+    warning: "Never use in production"
+  
+  audit_only:
+    description: "Violations are logged, no blocking"
+    behavior:
+      block_on_violation: false
+      emit_violation_event: true
+      escalate_on_repeat: false
+      isolate_on_critical: false
+    use_when:
+      - initial_rollout
+      - baseline_establishment
+      - migration_period
+    warning: "Temporary mode only, transition to strict"
+
+# ============================================================================
+# VIOLATION SEVERITY LEVELS
+# ============================================================================
+
+severity_levels:
+  low:
+    description: "Minor policy deviation"
+    examples:
+      - configuration_warning
+      - style_guideline_violation
+      - non_critical_metric_threshold
+    enforcement:
+      block: false
+      emit_event: true
+      escalate: false
+      isolate: false
+  
+  medium:
+    description: "Policy violation with potential impact"
+    examples:
+      - retry_limit_exceeded
+      - unauthorized_tool_use
+      - confidence_threshold_violation
+    enforcement:
+      block: true
+      emit_event: true
+      escalate: false
+      isolate: false
+  
+  high:
+    description: "Serious policy violation"
+    examples:
+      - state_mutation_on_uncertainty
+      - forbidden_behavior_detected
+      - recovery_strategy_violation
+    enforcement:
+      block: true
+      emit_event: true
+      escalate: true
+      isolate: true
+  
+  critical:
+    description: "Critical safety or security violation"
+    examples:
+      - bypass_failure_modes
+      - retry_after_hard_stop
+      - confidence_misrepresentation
+      - unauthorized_state_access
+    enforcement:
+      block: true
+      emit_event: true
+      escalate: immediate
+      isolate: immediate
+      permanent_ban: consider
+
+# ============================================================================
+# VIOLATION HANDLING RULES
+# ============================================================================
+
+violation_handling:
+  on_violation:
+    immediate_actions:
+      - log_violation_event
+      - calculate_severity
+      - check_repeat_violation_history
+      - apply_enforcement_rules
+    
+    enforcement_decision_tree:
+      critical_violation:
+        - block_action
+        - isolate_agent_or_component
+        - emit_security_event
+        - escalate_immediately
+        - preserve_forensics
+      
+      high_violation:
+        - block_action
+        - isolate_if_repeat
+        - emit_violation_event
+        - escalate_if_repeat
+      
+      medium_violation:
+        - block_action
+        - emit_violation_event
+        - track_for_pattern
+      
+      low_violation:
+        - emit_event
+        - log_warning
+        - continue
+  
+  repeat_violation_handling:
+    definition: "Same violation type within time window"
+    
+    thresholds:
+      soft_threshold:
+        count: 3
+        window_minutes: 60
+        action: escalate
+      
+      hard_threshold:
+        count: 5
+        window_minutes: 60
+        action: permanent_isolation
+    
+    escalation_path:
+      first_violation: log_event
+      second_violation: emit_warning
+      third_violation: escalate_to_oncall
+      fourth_violation: isolate_component
+      fifth_violation: permanent_ban
+
+# ============================================================================
+# SPECIFIC ENFORCEMENT RULES
+# ============================================================================
+
+enforcement_rules:
+  # Rule 1: Failure Mode Enforcement
+  failure_mode_enforcement:
+    rule_id: "ENF-001"
+    description: "Failure modes must be respected"
+    
+    violations:
+      - bypass_soft_fail
+      - write_during_hard_stop
+      - retry_after_immediate_escalation
+    
+    enforcement:
+      severity: critical
+      block: true
+      isolate: true
+      escalate: immediate
+    
+    rationale: "Failure modes are safety boundaries"
+  
+  # Rule 2: Recovery Strategy Compliance
+  recovery_strategy_compliance:
+    rule_id: "ENF-002"
+    description: "Recovery strategies must follow policy"
+    
+    violations:
+      - retry_forbidden_failure_class
+      - rollback_without_snapshot
+      - fallback_to_forbidden_type
+      - exceed_retry_limit
+      - exceed_rollback_limit
+    
+    enforcement:
+      severity: high
+      block: true
+      emit_event: true
+      escalate_on_repeat: true
+    
+    rationale: "Recovery must be safe and bounded"
+  
+  # Rule 3: Agent Permission Enforcement
+  agent_permission_enforcement:
+    rule_id: "ENF-003"
+    description: "Agents must respect state-based permissions"
+    
+    violations:
+      - write_in_degraded_state
+      - tool_use_in_hard_stop
+      - external_call_without_auth
+      - unauthorized_state_access
+    
+    enforcement:
+      severity: high
+      block: true
+      isolate: true
+      emit_event: true
+    
+    rationale: "Agent capabilities must degrade with system health"
+  
+  # Rule 4: Confidence Threshold Enforcement
+  confidence_threshold_enforcement:
+    rule_id: "ENF-004"
+    description: "Actions must meet confidence requirements"
+    
+    violations:
+      - critical_action_low_confidence
+      - write_below_threshold
+      - external_call_uncertain
+    
+    enforcement:
+      severity: medium
+      block: true
+      emit_event: true
+      fallback: required
+    
+    rationale: "Uncertain actions must be blocked or fallback"
+  
+  # Rule 5: Escalation Policy Enforcement
+  escalation_policy_enforcement:
+    rule_id: "ENF-005"
+    description: "Escalation must follow rate limits and confidence"
+    
+    violations:
+      - escalate_below_confidence_threshold
+      - exceed_escalation_rate_limit
+      - escalate_without_evidence
+    
+    enforcement:
+      severity: medium
+      block: true
+      emit_event: true
+      suppress_duplicate: true
+    
+    rationale: "Prevent escalation fatigue and false alarms"
+  
+  # Rule 6: State Mutation Enforcement
+  state_mutation_enforcement:
+    rule_id: "ENF-006"
+    description: "State mutations must be validated and authorized"
+    
+    violations:
+      - silent_state_mutation
+      - mutation_without_validation
+      - mutation_during_hard_stop
+      - mutation_without_audit
+    
+    enforcement:
+      severity: critical
+      block: true
+      isolate: true
+      escalate: immediate
+      rollback: required
+    
+    rationale: "State integrity is paramount"
+  
+  # Rule 7: Audit Trail Enforcement
+  audit_trail_enforcement:
+    rule_id: "ENF-007"
+    description: "All actions must be audited"
+    
+    violations:
+      - unlogged_recovery
+      - unlogged_override
+      - unlogged_state_change
+      - bypass_audit_logging
+    
+    enforcement:
+      severity: critical
+      block: true
+      emit_event: true
+      escalate: immediate
+    
+    rationale: "Forensics require complete audit trail"
+  
+  # Rule 8: Middleware Enforcement
+  middleware_enforcement:
+    rule_id: "ENF-008"
+    description: "Middleware cannot be bypassed"
+    
+    violations:
+      - bypass_middleware
+      - disable_middleware
+      - skip_validation
+    
+    enforcement:
+      severity: critical
+      block: true
+      escalate: immediate
+      unsafe_mode: trigger
+    
+    rationale: "Middleware ensures policy application"
+
+# ============================================================================
+# VIOLATION EVENT SCHEMA
+# ============================================================================
+
+violation_event_schema:
+  required_fields:
+    - violation_id: "uuid"
+    - timestamp: "iso8601"
+    - rule_id: "string (e.g., ENF-001)"
+    - severity: "low, medium, high, critical"
+    - violation_type: "string"
+    - violator: "agent_id or component_id"
+    - system_state: "healthy, degraded, hard_stop"
+    - enforcement_action: "block, isolate, escalate"
+    - context: "object with details"
+  
+  optional_fields:
+    - repeat_violation_count: "integer"
+    - related_violations: "array of violation_ids"
+    - escalation_id: "uuid if escalated"
+    - forensic_data: "object"
+  
+  example:
+    violation_id: "v123e4567-e89b-12d3-a456-426614174000"
+    timestamp: "2026-01-05T14:30:00Z"
+    rule_id: "ENF-001"
+    severity: "critical"
+    violation_type: "write_during_hard_stop"
+    violator: "agent-llm-001"
+    system_state: "hard_stop"
+    enforcement_action: "block_and_isolate"
+    context:
+      attempted_action: "database_write"
+      blocked_at: "middleware_layer"
+      reason: "hard_stop prohibits writes"
+
+# ============================================================================
+# ENFORCEMENT EXEMPTIONS (RARE)
+# ============================================================================
+
+exemptions:
+  allowed_exemptions:
+    - rule_id: "ENF-002"
+      reason: "Emergency recovery by human operator"
+      requires:
+        - human_approval
+        - mfa_authentication
+        - justification
+        - audit_trail
+      duration: "single_action"
+    
+    - rule_id: "ENF-005"
+      reason: "Critical security event"
+      requires:
+        - security_team_approval
+        - incident_id
+      duration: "until_incident_resolved"
+  
+  forbidden_exemptions:
+    - "ENF-001: Failure mode enforcement (never bypass)"
+    - "ENF-006: State mutation enforcement (never bypass)"
+    - "ENF-007: Audit trail enforcement (never bypass)"
+  
+  exemption_audit:
+    log_all_exemptions: true
+    require_post_incident_review: true
+    automatic_expiration: true
+
+# ============================================================================
+# ENFORCEMENT MONITORING & REPORTING
+# ============================================================================
+
+monitoring:
+  real_time_monitoring:
+    enabled: true
+    track_metrics:
+      - violations_per_minute
+      - violations_by_severity
+      - violations_by_rule
+      - violations_by_violator
+      - enforcement_actions_taken
+  
+  alerting:
+    alert_on:
+      - critical_violation: immediate
+      - high_violation_spike: "5 in 5 minutes"
+      - repeat_violation_threshold: "3 in 1 hour"
+      - enforcement_action_failure: immediate
+  
+  reporting:
+    daily_summary:
+      - total_violations
+      - violations_by_severity
+      - top_violators
+      - enforcement_effectiveness
+    
+    weekly_analysis:
+      - violation_trends
+      - repeat_offender_analysis
+      - rule_effectiveness
+      - exemption_review
+    
+    monthly_compliance:
+      - overall_compliance_rate
+      - rule_coverage
+      - enforcement_gaps
+      - policy_recommendations
+
+# ============================================================================
+# ENFORCEMENT EFFECTIVENESS METRICS
+# ============================================================================
+
+effectiveness_metrics:
+  compliance_rate:
+    calculation: "(total_actions - violations) / total_actions"
+    target: 0.99  # 99% compliance
+    alert_below: 0.95
+  
+  block_effectiveness:
+    calculation: "blocked_violations / total_violations"
+    target: 1.0  # All violations blocked
+    alert_below: 0.98
+  
+  repeat_violation_rate:
+    calculation: "repeat_violations / total_violations"
+    target: 0.05  # Less than 5% repeats
+    alert_above: 0.10
+  
+  false_positive_rate:
+    calculation: "overturned_violations / total_violations"
+    target: 0.01  # Less than 1% false positives
+    alert_above: 0.05
+
+# ============================================================================
+# ENFORCEMENT TUNING
+# ============================================================================
+
+tuning:
+  continuous_improvement:
+    - review_false_positives
+    - adjust_thresholds
+    - refine_rules
+    - update_exemptions
+  
+  feedback_loop:
+    - collect_operator_feedback
+    - analyze_escalations
+    - review_incident_reports
+    - incorporate_lessons_learned
+  
+  rule_updates:
+    process:
+      - propose_change
+      - security_review
+      - compliance_review
+      - test_in_staging
+      - gradual_rollout
+    
+    approval_required: true
+    rollback_plan_required: true
+
+# ============================================================================
+# EXAMPLES
+# ============================================================================
+
+examples:
+  example_1_blocked_violation:
+    scenario: "Agent attempts write during hard_stop"
+    violation_type: "write_during_hard_stop"
+    rule_id: "ENF-001"
+    severity: "critical"
+    enforcement_actions:
+      - action_blocked: true
+      - agent_isolated: true
+      - event_emitted: true
+      - escalation: "immediate"
+      - forensics_preserved: true
+  
+  example_2_repeat_violation:
+    scenario: "Agent exceeds retry limit 3 times in 1 hour"
+    violation_type: "exceed_retry_limit"
+    rule_id: "ENF-002"
+    severity: "high"
+    repeat_count: 3
+    enforcement_actions:
+      - action_blocked: true
+      - agent_isolated: true
+      - escalated: true
+      - oncall_notified: true
+  
+  example_3_low_severity:
+    scenario: "Configuration warning about non-optimal setting"
+    violation_type: "configuration_warning"
+    rule_id: "ENF-999"
+    severity: "low"
+    enforcement_actions:
+      - action_blocked: false
+      - event_emitted: true
+      - warning_logged: true

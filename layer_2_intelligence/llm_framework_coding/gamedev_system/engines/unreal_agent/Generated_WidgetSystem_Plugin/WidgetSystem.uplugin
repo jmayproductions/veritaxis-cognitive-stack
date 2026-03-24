@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0.0",
+    "FriendlyName": "WidgetSystem",
+    "Description": "UMG widget framework",
+    "Category": "Gameplay",
+    "CreatedBy": "Unreal Agent System",
+    "CanContainContent": true,
+    "Modules": [
+        {
+            "Name": "WidgetSystem",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

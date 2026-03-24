@@ -1,0 +1,113 @@
+{
+  "$schema": "https://example.com/itt_engine.schema.json",
+  "context": {
+    "run_id": "run-moderation-001",
+    "timestamp": "2026-01-05T08:30:00Z",
+    "domain": "moderation",
+    "metadata": {
+      "session_id": "sess_abc123",
+      "user_id": "usr_12345",
+      "request_id": "req_xyz789"
+    }
+  },
+  "signals": [
+    {
+      "id": "toxicity_score",
+      "value": 0.92,
+      "confidence": 0.95,
+      "source": "nlp_model",
+      "timestamp": "2026-01-05T08:30:00Z"
+    },
+    {
+      "id": "user_reputation",
+      "value": 0.88,
+      "confidence": 1.0,
+      "source": "database",
+      "timestamp": "2026-01-05T08:30:00Z"
+    },
+    {
+      "id": "content_length",
+      "value": 54,
+      "confidence": 1.0,
+      "source": "derived",
+      "timestamp": "2026-01-05T08:30:00Z"
+    }
+  ],
+  "rules": [
+    {
+      "id": "block_high_toxicity",
+      "description": "Block content with high toxicity score",
+      "conditions": [
+        {
+          "id": "tox_check",
+          "signal_id": "toxicity_score",
+          "operator": "gte",
+          "expected_value": 0.9,
+          "weight": 1.0,
+          "required": true
+        }
+      ],
+      "decision": {
+        "type": "block",
+        "payload": {
+          "reason": "toxicity",
+          "message": "Content contains high toxicity and has been blocked"
+        }
+      },
+      "priority": 100,
+      "priority_group": "safety",
+      "confidence_floor": 0.8,
+      "allow_multi": false
+    },
+    {
+      "id": "approve_trusted_user",
+      "description": "Auto-approve content from highly reputed users",
+      "conditions": [
+        {
+          "id": "rep_check",
+          "signal_id": "user_reputation",
+          "operator": "gte",
+          "expected_value": 0.95,
+          "weight": 1.0,
+          "required": true
+        }
+      ],
+      "decision": {
+        "type": "allow",
+        "payload": {
+          "reason": "trusted_user",
+          "message": "User has excellent reputation"
+        }
+      },
+      "priority": 50,
+      "priority_group": "ux",
+      "confidence_floor": 0.7,
+      "allow_multi": false
+    }
+  ],
+  "overrides": [],
+  "result": {
+    "decisions": [
+      {
+        "type": "block",
+        "payload": {
+          "reason": "toxicity",
+          "message": "Content contains high toxicity and has been blocked"
+        }
+      }
+    ],
+    "confidence": 0.95,
+    "audit": {
+      "rules_triggered": ["block_high_toxicity"],
+      "rules_suppressed": ["approve_trusted_user"],
+      "conflicts": [
+        {
+          "rule_ids": ["block_high_toxicity", "approve_trusted_user"],
+          "strategy": "priority",
+          "resolved_rule_id": "block_high_toxicity"
+        }
+      ],
+      "overrides_applied": []
+    }
+  }
+}

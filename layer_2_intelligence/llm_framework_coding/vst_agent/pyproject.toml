@@ -1,0 +1,49 @@
+[project]
+name = "vst-agent"
+version = "1.0.0-alpha"
+description = "God-tier VST plugin development coding agent"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.18.0",
+    "openai>=1.0.0",
+    "mcp>=0.9.0",
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "pyyaml>=6.0",
+    "jinja2>=3.1.0",
+    "rich>=13.0.0",
+    "click>=8.1.0",
+    "pypdf2>=3.0.0",
+    "pdfplumber>=0.10.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.5.0",
+]
+
+[project.scripts]
+vst-agent = "vst_agent.cli:main"
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true

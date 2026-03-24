@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0.0",
+    "FriendlyName": "Inventory",
+    "Description": "Inventory and item management system",
+    "Category": "Gameplay",
+    "CreatedBy": "Unreal Agent System",
+    "CanContainContent": true,
+    "Modules": [
+        {
+            "Name": "Inventory",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

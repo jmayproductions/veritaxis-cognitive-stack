@@ -1,0 +1,85 @@
+{
+  "module_name": "SceneComposer",
+  "version": "2.3",
+  "type": "scene_orchestration",
+  "description": "Multi-character scene management with timeline blocks and camera control",
+  
+  "scene_manifest": {
+    "scene_id": "CUSTOMIZE_SCENE_ID",
+    "duration_frames": 128,
+    "bpm": 100,
+    "camera_track": "dynamic_follow",
+    "lighting_scheme": "CUSTOMIZE",
+    "emotion_arc": ["EMOTION_1", "EMOTION_2", "EMOTION_3"]
+  },
+  
+  "choreography_block": [
+    {
+      "character": "lead_character",
+      "motion_sequence": ["MOTION_1", "MOTION_2"],
+      "fx_personality": "CUSTOMIZE",
+      "camera_focus": true,
+      "entry_frame": 0
+    }
+  ],
+  
+  "timeline_blocks": [
+    {
+      "frame_range": [0, 32],
+      "emotion": "EMOTION_TAG",
+      "lighting_preset": "LIGHTING_PRESET",
+      "camera_behavior": "track_lead"
+    }
+  ],
+  
+  "scene_composer_grid": {
+    "enabled": true,
+    "stage_dimensions": [1920, 1080],
+    "grid_resolution": [5, 3],
+    "character_slots": [
+      {
+        "id": "character_1",
+        "style_profile_id": "PROFILE_ID",
+        "position": [2, 1],
+        "motion_id": "MOTION_ID"
+      }
+    ],
+    "sync_mode": "pose_wave",
+    "camera_behavior": "auto_pan_plus_orbit_lead"
+  },
+  
+  "camera_script_hooks": {
+    "enabled": true,
+    "camera_tracks": [
+      {
+        "id": "cam_main",
+        "movement": "pan_right_plus_zoom_in",
+        "duration_frames": 16,
+        "ease_curve": "ease_in_out",
+        "trigger": "emotion_change"
+      }
+    ],
+    "failsafe_if_stutter": {
+      "method": "snap_back_to_loop_midpoint",
+      "cooldown_frames": 4
+    }
+  },
+  
+  "multi_angle_render_sync": {
+    "enabled": false,
+    "camera_presets": [
+      {
+        "id": "cam_front_static",
+        "angle": "0°",
+        "zoom": 1.0
+      }
+    ],
+    "sync_interval": "per_frame",
+    "export_format": "mov_sequence_with_alpha"
+  },
+  
+  "failsafe_reroute": {
+    "on_motion_conflict": "use_fallback_loop_core_idle",
+    "on_camera_overlap": "snap_to_static_preset"
+  }
+}

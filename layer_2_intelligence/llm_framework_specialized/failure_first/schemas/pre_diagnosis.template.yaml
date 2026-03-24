@@ -1,0 +1,432 @@
+# pre_diagnosis.template.yaml
+# SECTION 5 — HUMAN ESCALATION & INCIDENT CONTEXT
+# "Turn humans into validators, not detectives"
+
+template_version: "1.0"
+description: "Pre-diagnosis engine template for hypothesis generation"
+
+core_principle: "Before escalation, the system must generate a hypothesis, not just symptoms"
+
+# ============================================================================
+# DIAGNOSIS STRUCTURE
+# ============================================================================
+
+diagnosis_schema:
+  required:
+    probable_cause:
+      type: "string"
+      description: "Most likely root cause based on available evidence"
+      max_length: 500
+      format: "Plain English, actionable statement"
+      example: "Upstream payment API timeout due to network partition"
+      
+      quality_requirements:
+        - "Specific, not vague"
+        - "Falsifiable (can be proven wrong)"
+        - "Actionable (suggests next steps)"
+      
+      forbidden_statements:
+        - "Something is wrong"
+        - "Unknown error occurred"
+        - "System is broken"
+        - "Need to investigate"
+      
+      required_format: "What happened + Why it happened"
+    
+    confidence:
+      type: "float"
+      range: [0.0, 1.0]
+      description: "Confidence in the probable_cause hypothesis"
+      minimum_for_escalation: 0.6
+      interpretation:
+        - "0.9-1.0: Very confident, actionable"
+        - "0.7-0.9: Confident, worth acting on"
+        - "0.6-0.7: Moderate, needs validation"
+        - "<0.6: Low, gather more evidence"
+      
+      calculation_factors:
+        - signal_agreement
+        - historical_match
+        - evidence_quantity
+        - evidence_quality
+  
+  optional:
+    alternative_causes:
+      type: "array"
+      items: "string"
+      description: "Other plausible explanations ranked by likelihood"
+      max_items: 5
+      rationale: "Give humans fallback hypotheses if primary is wrong"
+      
+      example:
+        - "Memory leak in payment service (confidence: 0.65)"
+        - "Database connection pool exhausted (confidence: 0.50)"
+        - "Rate limit hit on external API (confidence: 0.40)"
+    
+    supporting_evidence:
+      type: "array"
+      items: "string"
+      description: "Specific facts that support the probable_cause"
+      min_items: 3
+      max_items: 10
+      
+      quality_requirements:
+        - "Quantitative when possible"
+        - "Recent (not stale)"
+        - "Relevant to hypothesis"
+      
+      example:
+        - "API response time p95: 5000ms (baseline: 100ms)"
+        - "Network connection errors: 47 in last 60 seconds"
+        - "Similar incident INC-2024-1203 resolved by provider fix"
+        - "No application errors in logs (rules out code bug)"
+        - "CPU usage normal at 35% (rules out resource exhaustion)"
+    
+    contradicting_evidence:
+      type: "array"
+      items: "string"
+      description: "Facts that weaken or contradict the hypothesis"
+      rationale: "Show humans what doesn't fit (builds trust)"
+      
+      example:
+        - "Provider status page shows 'all systems operational'"
+        - "Other services using same API are healthy"
+        - "Network monitoring shows no packet loss"
+    
+    next_diagnostic_steps:
+      type: "array"
+      items: "string"
+      description: "Specific actions to validate or refine the diagnosis"
+      max_items: 5
+      
+      example:
+        - "Check provider API status page and incident history"
+        - "Inspect network traces for packet loss or high latency"
+        - "Compare with telemetry from other regions"
+        - "Review recent deployments in last 4 hours"
+
+# ============================================================================
+# HYPOTHESIS GENERATION RULES
+# ============================================================================
+
+hypothesis_generation:
+  rule_1_specificity:
+    principle: "Specific beats vague"
+    good: "Network partition to upstream API gateway in us-west-2"
+    bad: "Network issue"
+  
+  rule_2_falsifiability:
+    principle: "Must be testable"
+    good: "Database connection pool exhausted (check pool size vs active connections)"
+    bad: "Database is slow"
+  
+  rule_3_actionability:
+    principle: "Suggests what to do next"
+    good: "Memory leak in payment service (restart or investigate heap dump)"
+    bad: "Something wrong with payment service"
+  
+  rule_4_evidence_based:
+    principle: "Grounded in observed signals"
+    good: "CPU at 98% for 10 minutes → likely infinite loop or runaway process"
+    bad: "Probably a bug somewhere"
+  
+  rule_5_scope_appropriate:
+    principle: "Match blast radius"
+    good_global: "Load balancer routing all traffic to single unhealthy instance"
+    good_isolated: "Single user session expired due to inactivity timeout"
+
+# ============================================================================
+# CONFIDENCE SCORING METHODOLOGY
+# ============================================================================
+
+confidence_scoring:
+  formula: "weighted_average(signal_agreement, historical_match, evidence_strength)"
+  
+  factors:
+    signal_agreement:
+      weight: 0.4
+      description: "Multiple detection signals agree on failure class and type"
+      calculation: "agreeing_signals / total_signals"
+      example:
+        scenario: "3 signals all detect 'api_timeout'"
+        score: 1.0
+    
+    historical_match:
+      weight: 0.3
+      description: "Current pattern matches known resolved incidents"
+      calculation: "similarity_score to best matching historical incident"
+      example:
+        scenario: "87% similar to INC-2024-1203 (network partition)"
+        score: 0.87
+    
+    evidence_strength:
+      weight: 0.3
+      description: "Quality and quantity of supporting evidence"
+      calculation: "quantitative_evidence_ratio * recency_factor"
+      example:
+        scenario: "8 of 10 evidence items are quantitative, all < 5min old"
+        score: 0.8 * 1.0 = 0.8
+  
+  # Adjustments
+  adjustments:
+    contradicting_evidence_penalty:
+      description: "Reduce confidence if evidence contradicts hypothesis"
+      formula: "confidence *= (1 - 0.1 * num_contradictions)"
+      example: "2 contradictions → multiply by 0.8"
+    
+    novel_failure_penalty:
+      description: "Reduce confidence for never-seen-before failures"
+      formula: "confidence *= 0.7 if no historical match"
+    
+    multiple_signals_bonus:
+      description: "Increase confidence when independent signals agree"
+      formula: "confidence *= (1 + 0.05 * (num_agreeing_signals - 1))"
+      max_bonus: 0.2
+
+# ============================================================================
+# ALTERNATIVE CAUSES RANKING
+# ============================================================================
+
+alternative_causes_ranking:
+  principle: "Order alternatives by likelihood, not alphabetically"
+  
+  ranking_factors:
+    - historical_frequency
+    - evidence_match_score
+    - expert_knowledge_base
+  
+  max_alternatives: 5
+  rationale: "More than 5 overwhelms humans"
+  
+  presentation_format: "Cause (confidence: X.XX)"
+
+# ============================================================================
+# TEMPLATES BY FAILURE CLASS
+# ============================================================================
+
+templates:
+  infrastructure_api_timeout:
+    probable_cause: "Upstream API timeout due to [network|provider outage|overload]"
+    supporting_evidence:
+      - "API response time p95: [VALUE]ms (baseline: [BASELINE]ms)"
+      - "Connection errors: [COUNT] in last [DURATION] seconds"
+      - "Provider status: [STATUS]"
+    alternative_causes:
+      - "API client connection pool exhausted"
+      - "DNS resolution delays"
+      - "Rate limiting by provider"
+    next_diagnostic_steps:
+      - "Check provider status page"
+      - "Inspect network traces"
+      - "Review API client configuration"
+  
+  infrastructure_memory_exhausted:
+    probable_cause: "Memory exhaustion due to [memory leak|unbounded growth|resource spike]"
+    supporting_evidence:
+      - "Memory usage: [VALUE]% (threshold: [THRESHOLD]%)"
+      - "OOM kill events: [COUNT]"
+      - "Heap growth rate: [RATE] MB/min"
+    alternative_causes:
+      - "Memory leak in dependency library"
+      - "Unexpected traffic surge"
+      - "Large payload processing"
+    next_diagnostic_steps:
+      - "Analyze heap dump"
+      - "Review recent code changes"
+      - "Check for traffic anomalies"
+  
+  dependency_unavailable:
+    probable_cause: "Downstream dependency [SERVICE_NAME] unavailable due to [deployment|outage|network]"
+    supporting_evidence:
+      - "Dependency health: [STATUS]"
+      - "Failed requests: [COUNT] ([PERCENTAGE]%)"
+      - "Last successful response: [TIMESTAMP]"
+    alternative_causes:
+      - "Network partition isolating dependency"
+      - "Authentication token expired"
+      - "Dependency rate limiting this service"
+    next_diagnostic_steps:
+      - "Check dependency health endpoint"
+      - "Verify authentication credentials"
+      - "Test connectivity from another host"
+  
+  data_validation_failure:
+    probable_cause: "Data validation failed due to [schema drift|corrupt payload|invalid input]"
+    supporting_evidence:
+      - "Validation errors: [COUNT]"
+      - "Failed fields: [FIELD_LIST]"
+      - "Schema version: expected [EXPECTED], received [ACTUAL]"
+    alternative_causes:
+      - "Upstream service schema change"
+      - "Data corruption in transit"
+      - "Client sending wrong version"
+    next_diagnostic_steps:
+      - "Compare schema versions"
+      - "Inspect failed payload samples"
+      - "Check upstream service release notes"
+  
+  agent_hallucination:
+    probable_cause: "Agent hallucination detected due to [low confidence|policy violation|fact contradiction]"
+    supporting_evidence:
+      - "Confidence score: [SCORE] (threshold: [THRESHOLD])"
+      - "Policy violations: [COUNT]"
+      - "Fact-check failures: [COUNT]"
+    alternative_causes:
+      - "Training data drift"
+      - "Context window truncation"
+      - "Prompt injection attempt"
+    next_diagnostic_steps:
+      - "Review agent response for factual errors"
+      - "Check context completeness"
+      - "Test with known-good prompts"
+  
+  security_auth_breach:
+    probable_cause: "Authentication breach detected: [unauthorized access|credential theft|token abuse]"
+    supporting_evidence:
+      - "Failed auth attempts: [COUNT] from [IP/USER]"
+      - "Suspicious patterns: [PATTERN_DESCRIPTION]"
+      - "Compromised tokens: [COUNT]"
+    alternative_causes:
+      - "Brute force attack"
+      - "Phishing victim"
+      - "Insider threat"
+    next_diagnostic_steps:
+      - "Revoke all tokens for affected user"
+      - "Audit access logs for unauthorized actions"
+      - "Notify security team immediately"
+
+# ============================================================================
+# HYPOTHESIS QUALITY CHECKS
+# ============================================================================
+
+quality_checks:
+  check_1_not_symptom:
+    description: "Probable cause must be root cause, not symptom"
+    bad: "API is returning errors"
+    good: "API is returning errors due to database connection timeout"
+  
+  check_2_not_tautology:
+    description: "Avoid circular explanations"
+    bad: "Service is down because it's not working"
+    good: "Service is down due to OOM kill after memory leak"
+  
+  check_3_includes_mechanism:
+    description: "Explain how the cause leads to the symptom"
+    bad: "Network problem"
+    good: "Network partition causing API timeouts after TCP connection failures"
+  
+  check_4_time_consistent:
+    description: "Timeline must make sense"
+    check: "cause timestamp < symptom timestamp"
+    example: "Memory leak started 2 hours ago → OOM occurred 30 min ago ✓"
+  
+  check_5_evidence_relevant:
+    description: "Evidence must actually support the hypothesis"
+    bad_example:
+      hypothesis: "Network partition"
+      evidence: "CPU usage is high"
+      problem: "CPU usage doesn't validate network partition"
+    good_example:
+      hypothesis: "Network partition"
+      evidence: "TCP connection timeouts: 47 in 60 seconds"
+      rationale: "Connection timeouts directly indicate network issues"
+
+# ============================================================================
+# FORBIDDEN DIAGNOSIS PATTERNS
+# ============================================================================
+
+forbidden_patterns:
+  vague_causes:
+    examples:
+      - "Something went wrong"
+      - "System error"
+      - "Unknown issue"
+      - "Needs investigation"
+    enforcement: "hard_block"
+    rationale: "Provides no value to humans"
+  
+  blame_without_evidence:
+    examples:
+      - "Probably a code bug"
+      - "User did something wrong"
+      - "Database is bad"
+    enforcement: "hard_block"
+    rationale: "Guessing without evidence is harmful"
+  
+  non_actionable:
+    examples:
+      - "Multiple things could be wrong"
+      - "Hard to say what happened"
+      - "Could be many reasons"
+    enforcement: "hard_block"
+    rationale: "Humans need clear next steps"
+
+# ============================================================================
+# EXAMPLE DIAGNOSES (GOOD vs BAD)
+# ============================================================================
+
+examples:
+  example_good_1:
+    probable_cause: "Payment API timeout (5000ms) due to network partition between us-west-2 and provider gateway"
+    confidence: 0.88
+    supporting_evidence:
+      - "API p95 latency: 5000ms (baseline 100ms)"
+      - "TCP connection errors: 47 in 60 seconds to provider IP"
+      - "Other services in us-west-2 also affected"
+      - "Provider status shows 'investigating connectivity in us-west'"
+    alternative_causes:
+      - "Provider API overloaded (confidence: 0.65)"
+      - "DNS resolution delays (confidence: 0.40)"
+    quality: "Specific, falsifiable, actionable, evidence-based"
+  
+  example_good_2:
+    probable_cause: "Memory exhaustion (98% usage) caused by unbounded cache growth after cache eviction policy disabled in deploy #4523"
+    confidence: 0.92
+    supporting_evidence:
+      - "Memory usage: 98% (baseline 45%)"
+      - "Cache size: 15GB (expected max 1GB)"
+      - "Deploy #4523 changed cache config 2 hours ago"
+      - "Heap growth: 500MB/min since deploy"
+    alternative_causes:
+      - "Memory leak in new code (confidence: 0.70)"
+      - "Traffic surge (confidence: 0.30)"
+    quality: "Root cause identified, timeline clear, rollback target known"
+  
+  example_bad_1:
+    probable_cause: "Something is wrong with the API"
+    confidence: 0.40
+    problems:
+      - "Vague, not specific"
+      - "No mechanism explained"
+      - "Not actionable"
+      - "Low evidence"
+    should_be: "API timeout (5000ms) due to network partition to provider"
+  
+  example_bad_2:
+    probable_cause: "Unknown error occurred"
+    confidence: 0.20
+    problems:
+      - "Provides zero value"
+      - "Not falsifiable"
+      - "No next steps"
+    should_be: "If truly unknown, state 'Novel failure pattern with no historical match' and list observed symptoms"
+
+# ============================================================================
+# INTEGRATION WITH ESCALATION
+# ============================================================================
+
+integration:
+  when_to_generate:
+    - before_escalation
+    - after_hard_stop
+    - after_recovery_exhausted
+  
+  confidence_gates:
+    - "confidence >= 0.6 → include in escalation payload"
+    - "confidence < 0.6 → state 'insufficient evidence for diagnosis' and list symptoms"
+  
+  human_validation:
+    description: "Humans validate or refute the hypothesis"
+    feedback_loop:
+      - human_confirms → increase confidence in similar future cases
+      - human_refutes → learn from mistake, adjust model

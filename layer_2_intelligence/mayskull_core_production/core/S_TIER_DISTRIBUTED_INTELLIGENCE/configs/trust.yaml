@@ -1,0 +1,79 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_DISTRIBUTED_INTELLIGENCE - Trust Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+trust:
+  version: "1.0.0"
+  
+  # Trust model
+  model: WEB_OF_TRUST  # HIERARCHICAL, WEB_OF_TRUST, REPUTATION, HYBRID
+  
+  # Trust levels
+  levels:
+    - name: UNKNOWN
+      score_range: [0.0, 0.2]
+      permissions: []
+    - name: MINIMAL
+      score_range: [0.2, 0.4]
+      permissions: [read]
+    - name: BASIC
+      score_range: [0.4, 0.6]
+      permissions: [read, query]
+    - name: STANDARD
+      score_range: [0.6, 0.8]
+      permissions: [read, query, execute]
+    - name: HIGH
+      score_range: [0.8, 0.95]
+      permissions: [read, query, execute, write]
+    - name: ABSOLUTE
+      score_range: [0.95, 1.0]
+      permissions: [all]
+      
+  # Trust calculation
+  calculation:
+    initial_trust: 0.3
+    decay_rate_per_day: 0.01
+    max_transitive_depth: 3
+    transitive_decay: 0.7
+    
+  # Attestation settings
+  attestation:
+    validity_days: 365
+    renewal_threshold_days: 30
+    required_attesters: 2
+    cross_attestation: true
+    
+  # Reputation settings
+  reputation:
+    enabled: true
+    history_weight: 0.3
+    recent_weight: 0.7
+    positive_action_boost: 0.05
+    negative_action_penalty: 0.1
+    
+  # Consensus settings
+  consensus:
+    algorithm: BYZANTINE_TOLERANT
+    quorum: 0.67
+    timeout_seconds: 30
+    max_rounds: 5
+    
+  # Revocation
+  revocation:
+    enabled: true
+    propagation: IMMEDIATE
+    appeal_period_hours: 24
+    
+  # Trust recovery
+  recovery:
+    enabled: true
+    probation_period_days: 30
+    recovery_rate_per_day: 0.02
+    max_recovery_attempts: 3
+    
+  # Monitoring
+  monitoring:
+    track_changes: true
+    alert_on_drop: true
+    drop_threshold: 0.2
+    audit_all_changes: true

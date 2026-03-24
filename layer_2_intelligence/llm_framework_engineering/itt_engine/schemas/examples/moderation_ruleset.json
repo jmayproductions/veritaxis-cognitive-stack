@@ -1,0 +1,257 @@
+{
+  "$schema": "../itt_engine.schema.json",
+  "name": "Content Moderation Rules",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "block_toxic_content",
+      "name": "Block Toxic Content",
+      "priority": 200,
+      "priority_group": "safety",
+      "condition_set": {
+        "conditions": [
+          {
+            "signal_name": "content.toxicity",
+            "operator": ">",
+            "threshold": 0.8,
+            "weight": 1.0,
+            "is_soft": false,
+            "fallback": "fail"
+          }
+        ],
+        "logic": "AND"
+      },
+      "decision_template": {
+        "type": "block",
+        "action": "reject",
+        "reason": "High toxicity detected"
+      },
+      "conflict_strategy": "priority_wins",
+      "metadata": {
+        "author": "moderation-team@example.com",
+        "version": "1.2.0",
+        "tags": ["safety", "toxicity"],
+        "enabled": true
+      }
+    },
+    {
+      "id": "block_spam_indicators",
+      "name": "Block Spam Patterns",
+      "priority": 180,
+      "priority_group": "safety",
+      "condition_set": {
+        "conditions": [
+          {
+            "signal_name": "content.spam_score",
+            "operator": ">",
+            "threshold": 0.75,
+            "weight": 1.0,
+            "is_soft": false,
+            "fallback": "skip"
+          },
+          {
+            "signal_name": "user.ip_reputation",
+            "operator": "<",
+            "threshold": 0.4,
+            "weight": 0.8,
+            "is_soft": true,
+            "fallback": "skip"
+          }
+        ],
+        "logic": "OR"
+      },
+      "decision_template": {
+        "type": "block",
+        "action": "reject",
+        "reason": "Spam patterns detected"
+      },
+      "conflict_strategy": "priority_wins",
+      "metadata": {
+        "author": "anti-spam@example.com",
+        "version": "2.0.0",
+        "tags": ["safety", "spam"],
+        "enabled": true
+      }
+    },
+    {
+      "id": "review_borderline_content",
+      "name": "Review Borderline Content",
+      "priority": 100,
+      "priority_group": "compliance",
+      "condition_set": {
+        "conditions": [
+          {
+            "signal_name": "content.toxicity",
+            "operator": ">",
+            "threshold": 0.5,
+            "weight": 1.0,
+            "is_soft": false,
+            "fallback": "fail"
+          },
+          {
+            "signal_name": "content.toxicity",
+            "operator": "<=",
+            "threshold": 0.8,
+            "weight": 1.0,
+            "is_soft": false,
+            "fallback": "fail"
+          }
+        ],
+        "logic": "AND"
+      },
+      "decision_template": {
+        "type": "review",
+        "action": "queue_for_review",
+        "reason": "Borderline toxicity - human review required"
+      },
+      "conflict_strategy": "priority_wins",
+      "metadata": {
+        "author": "moderation-team@example.com",
+        "version": "1.0.0",
+        "tags": ["compliance", "human-review"],
+        "enabled": true
+      }
+    },
+    {
+      "id": "review_new_accounts",
+      "name": "Review New Account Content",
+      "priority": 80,
+      "priority_group": "compliance",
+      "condition_set": {
+        "conditions": [
+          {
+            "signal_name": "user.account_age_days",
+            "operator": "<",
+            "threshold": 7,
+            "weight": 1.0,
+            "is_soft": false,
+            "fallback": "fail"
+          }
+        ],
+        "logic": "AND"
+      },
+      "decision_template": {
+        "type": "review",
+        "action": "queue_for_review",
+        "reason": "New account requires review"
+      },
+      "conflict_strategy": "priority_wins",
+      "metadata": {
+        "author": "trust-safety@example.com",
+        "version": "1.0.0",
+        "tags": ["new-users", "compliance"],
+        "enabled": true
+      }
+    },
+    {
+      "id": "approve_trusted_users",
+      "name": "Auto-Approve Trusted Users",
+      "priority": 120,
+      "priority_group": "ux",
+      "condition_set": {
+        "conditions": [
+          {
+            "signal_name": "user.reputation",
+            "operator": ">=",
+            "threshold": 0.95,
+            "weight": 1.0,
+            "is_soft": false,
+            "fallback": "fail"
+          },
+          {
+            "signal_name": "content.toxicity",
+            "operator": "<",
+            "threshold": 0.3,
+            "weight": 1.0,
+            "is_soft": false,
+            "fallback": "fail"
+          }
+        ],
+        "logic": "AND"
+      },
+      "decision_template": {
+        "type": "allow",
+        "action": "approve",
+        "reason": "Trusted user with clean content"
+      },
+      "conflict_strategy": "priority_wins",
+      "metadata": {
+        "author": "product@example.com",
+        "version": "1.1.0",
+        "tags": ["trusted-users", "ux"],
+        "enabled": true
+      }
+    },
+    {
+      "id": "fast_track_premium",
+      "name": "Fast Track Premium Users",
+      "priority": 90,
+      "priority_group": "monetization",
+      "condition_set": {
+        "conditions": [
+          {
+            "signal_name": "user.tier",
+            "operator": "==",
+            "threshold": "premium",
+            "weight": 1.0,
+            "is_soft": false,
+            "fallback": "fail"
+          },
+          {
+            "signal_name": "content.toxicity",
+            "operator": "<",
+            "threshold": 0.4,
+            "weight": 1.0,
+            "is_soft": false,
+            "fallback": "fail"
+          }
+        ],
+        "logic": "AND"
+      },
+      "decision_template": {
+        "type": "allow",
+        "action": "fast_track",
+        "reason": "Premium user with acceptable content"
+      },
+      "conflict_strategy": "priority_wins",
+      "metadata": {
+        "author": "monetization@example.com",
+        "version": "1.0.0",
+        "tags": ["premium", "monetization"],
+        "enabled": true
+      }
+    },
+    {
+      "id": "default_allow",
+      "name": "Default Allow Clean Content",
+      "priority": 10,
+      "priority_group": "other",
+      "condition_set": {
+        "conditions": [
+          {
+            "signal_name": "content.toxicity",
+            "operator": "<",
+            "threshold": 0.3,
+            "weight": 1.0,
+            "is_soft": false,
+            "fallback": "fail"
+          }
+        ],
+        "logic": "AND"
+      },
+      "decision_template": {
+        "type": "allow",
+        "action": "approve",
+        "reason": "Content is clean"
+      },
+      "conflict_strategy": "priority_wins",
+      "metadata": {
+        "author": "moderation-team@example.com",
+        "version": "1.0.0",
+        "tags": ["default", "allow"],
+        "enabled": true
+      }
+    }
+  ],
+  "default_conflict_strategy": "priority_wins"
+}

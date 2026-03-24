@@ -1,0 +1,384 @@
+# Detection Signals Configuration
+# Section 2 - Multi-signal failure detection
+# Detection is decision-grade signal extraction, not logging.
+
+version: "1.0.0"
+last_updated: "2026-01-05"
+detection_philosophy: "detect_early_over_detect_often"
+
+# Core detection principles (hard rules)
+detection_principles:
+  - detect_early_over_detect_often
+  - signals_over_logs
+  - rate_of_change_over_static_thresholds
+  - silence_is_actionable
+  - confidence_is_a_signal
+
+# Mandatory signal categories - every system must implement at least one from each
+signal_categories:
+  required:
+    - metrics
+    - logs
+    - heartbeats
+    - semantic
+    - behavioral
+    - silence
+  rationale: "Missing a category creates a blind spot"
+
+# ===================================================================
+# METRICS-BASED DETECTION (Quantitative)
+# ===================================================================
+# Purpose: Detect resource exhaustion, performance collapse, systemic stress
+# S-Tier Rule: Rate-of-change detection required, not just static thresholds
+
+metrics:
+  latency_ms:
+    name: "Request latency"
+    unit: "milliseconds"
+    static_threshold:
+      max: 1200
+      min: 0
+    rate_of_change:
+      enabled: true
+      slope_multiplier: 2.5
+      window_sec: 60
+      rationale: "Gradual degradation catches failure while recovery is cheap"
+    detection_logic: "threshold_breach OR slope_exceeds_multiplier"
+    severity_mapping:
+      threshold_breach: "medium"
+      slope_critical: "high"
+    sample_rate_sec: 5
+    
+  error_rate:
+    name: "Error rate ratio"
+    unit: "ratio"
+    static_threshold:
+      max: 0.05  # 5% error rate
+      min: 0
+    rate_of_change:
+      enabled: true
+      slope_multiplier: 3.0
+      window_sec: 30
+    detection_logic: "threshold_breach OR rapid_increase"
+    severity_mapping:
+      above_threshold: "high"
+      rapid_spike: "critical"
+    sample_rate_sec: 10
+    
+  memory_mb:
+    name: "Memory usage"
+    unit: "megabytes"
+    static_threshold:
+      max: 4096
+      min: 0
+    rate_of_change:
+      enabled: true
+      slope_multiplier: 1.5
+      window_sec: 300  # 5 minute window
+      rationale: "Memory leaks are gradual - detect the trend"
+    detection_logic: "threshold_breach OR monotonic_increase"
+    severity_mapping:
+      high_usage: "medium"
+      leak_detected: "critical"
+    sample_rate_sec: 30
+    
+  cpu_percent:
+    name: "CPU utilization"
+    unit: "percent"
+    static_threshold:
+      max: 90
+      min: 0
+    rate_of_change:
+      enabled: true
+      slope_multiplier: 2.0
+      window_sec: 120
+    detection_logic: "threshold_breach OR sustained_high"
+    severity_mapping:
+      high_cpu: "medium"
+      cpu_exhaustion: "high"
+    sample_rate_sec: 5
+    
+  disk_usage_percent:
+    name: "Disk usage"
+    unit: "percent"
+    static_threshold:
+      max: 95
+      warning: 85
+    rate_of_change:
+      enabled: true
+      slope_multiplier: 2.0
+      window_sec: 600  # 10 minutes
+    detection_logic: "threshold_breach OR rapid_fill"
+    severity_mapping:
+      warning_level: "low"
+      critical_level: "critical"
+    sample_rate_sec: 60
+    
+  queue_depth:
+    name: "Message queue depth"
+    unit: "count"
+    static_threshold:
+      max: 10000
+      warning: 5000
+    rate_of_change:
+      enabled: true
+      slope_multiplier: 3.0
+      window_sec: 60
+    detection_logic: "threshold_breach OR backlog_building"
+    severity_mapping:
+      backlog: "medium"
+      queue_overflow: "high"
+    sample_rate_sec: 10
+
+# ===================================================================
+# LOG-BASED DETECTION (Pattern & Semantics)
+# ===================================================================
+# Logs are inputs, not alerts. Extract structured failure hints.
+
+log_detection:
+  structured_required: true
+  pattern_matching:
+    enabled: true
+    
+  patterns:
+    - name: "unhandled_exception"
+      match: "UnhandledException|UncaughtException|FatalError"
+      match_type: "regex"
+      severity: "high"
+      confidence: 0.9
+      failure_class: "logic"
+      action: "capture_stack_trace"
+      
+    - name: "invariant_violation"
+      match: "StateInvariantViolation|AssertionError|ConstraintViolation"
+      match_type: "regex"
+      severity: "critical"
+      confidence: 0.95
+      failure_class: "logic"
+      action: "hard_stop"
+      
+    - name: "out_of_memory"
+      match: "OutOfMemory|MemoryError|OOM"
+      match_type: "regex"
+      severity: "critical"
+      confidence: 0.95
+      failure_class: "infra"
+      action: "immediate_restart"
+      
+    - name: "connection_refused"
+      match: "ConnectionRefused|ECONNREFUSED"
+      match_type: "regex"
+      severity: "high"
+      confidence: 0.85
+      failure_class: "dependency"
+      action: "retry_with_backoff"
+      
+    - name: "timeout"
+      match: "TimeoutError|RequestTimeout|OperationTimedOut"
+      match_type: "regex"
+      severity: "medium"
+      confidence: 0.8
+      failure_class: "dependency"
+      action: "soft_fail"
+      
+    - name: "authentication_failure"
+      match: "AuthenticationFailed|Unauthorized|InvalidCredentials"
+      match_type: "regex"
+      severity: "high"
+      confidence: 0.9
+      failure_class: "security"
+      action: "escalate_security_team"
+      
+    - name: "data_corruption"
+      match: "DataCorruption|ChecksumMismatch|IntegrityViolation"
+      match_type: "regex"
+      severity: "critical"
+      confidence: 0.95
+      failure_class: "data"
+      action: "immediate_isolation"
+
+  # S-Tier: Structured log schema
+  structured_schema:
+    required_fields:
+      - failure_class
+      - component
+      - state
+      - confidence
+      - timestamp
+    optional_fields:
+      - stack_trace
+      - context
+      - correlation_id
+    format: "json"
+    example:
+      failure_class: "logic"
+      component: "payment_processor"
+      state: "failed"
+      confidence: 0.92
+      timestamp: "2026-01-05T10:30:00Z"
+      message: "Invalid state transition detected"
+
+# ===================================================================
+# HEARTBEAT DETECTION (Liveness)
+# ===================================================================
+# Detects: hung processes, deadlocks, agent stalls, partial outages
+# Rule: A component that stops talking is assumed unhealthy
+
+heartbeat:
+  enabled: true
+  interval_sec: 15
+  miss_limit: 2
+  failure_on_silence: true
+  grace_period_sec: 5  # Allow slight delays
+  
+  detection_rules:
+    - condition: "missed_heartbeats >= miss_limit"
+      severity: "high"
+      action: "assume_unhealthy"
+      confidence: 0.9
+      
+    - condition: "heartbeat_interval_increasing"
+      severity: "medium"
+      action: "degraded_performance_warning"
+      confidence: 0.7
+      
+  heartbeat_payload:
+    required_fields:
+      - component_id
+      - timestamp
+      - state
+      - health_metrics
+    optional_fields:
+      - active_operations
+      - resource_usage
+      
+  escalation:
+    first_miss: "log_warning"
+    second_miss: "transition_to_unstable"
+    third_miss: "escalate_to_human"
+
+# ===================================================================
+# SILENCE DETECTION (The Most Missed Signal)
+# ===================================================================
+# Silence is not neutral. Silence is a failure.
+
+silence_detection:
+  enabled: true
+  rationale: "No signal indicates broken instrumentation or dead systems"
+  
+  expected_events:
+    logs:
+      interval_sec: 60
+      miss_limit: 2
+      severity_on_silence: "high"
+      
+    metrics:
+      interval_sec: 30
+      miss_limit: 2
+      severity_on_silence: "high"
+      
+    heartbeats:
+      interval_sec: 15
+      miss_limit: 2
+      severity_on_silence: "critical"
+      
+    agent_outputs:
+      interval_sec: 120
+      miss_limit: 3
+      severity_on_silence: "medium"
+      
+  action_on_silence: "escalate_detection_state"
+  
+  silence_types:
+    - type: "total_silence"
+      definition: "No signals of any kind"
+      severity: "critical"
+      action: "assume_dead"
+      
+    - type: "partial_silence"
+      definition: "Some signal categories missing"
+      severity: "high"
+      action: "investigate_instrumentation"
+      
+    - type: "intermittent_silence"
+      definition: "Signals dropping in and out"
+      severity: "medium"
+      action: "network_partition_suspected"
+
+# ===================================================================
+# DETECTION CONFIDENCE SCORING
+# ===================================================================
+# All detections must include confidence score
+
+confidence_scoring:
+  enabled: true
+  
+  factors:
+    signal_count:
+      weight: 0.3
+      description: "More corroborating signals = higher confidence"
+      calculation: "min(signal_count / 3, 1.0)"
+      
+    signal_agreement:
+      weight: 0.4
+      description: "Signals agreeing on failure class"
+      calculation: "agreeing_signals / total_signals"
+      
+    historical_match:
+      weight: 0.3
+      description: "Pattern matches known failure signatures"
+      calculation: "similarity_to_known_patterns"
+      
+  confidence_thresholds:
+    low: 0.0 - 0.5
+    medium: 0.5 - 0.75
+    high: 0.75 - 0.9
+    very_high: 0.9 - 1.0
+    
+  action_mapping:
+    low_confidence:
+      action: "soft_fail"
+      escalate: false
+      log_level: "warning"
+      
+    medium_confidence:
+      action: "degrade"
+      escalate: false
+      log_level: "error"
+      
+    high_confidence:
+      action: "hard_stop_eligible"
+      escalate: true
+      log_level: "critical"
+      
+    very_high_confidence:
+      action: "immediate_action"
+      escalate: true
+      log_level: "critical"
+
+# ===================================================================
+# DETECTION AGGREGATION
+# ===================================================================
+# Combine multiple signals for robust detection
+
+aggregation:
+  enabled: true
+  window_sec: 60
+  
+  rules:
+    - name: "multi_signal_failure"
+      condition: "metrics_alert AND log_pattern_match"
+      confidence_boost: 0.2
+      
+    - name: "corroborated_failure"
+      condition: "signal_count >= 3 AND agreement > 0.8"
+      confidence_boost: 0.3
+      
+    - name: "cascading_failure"
+      condition: "multiple_components_failing"
+      severity_escalation: "increase_by_one_level"
+
+meta:
+  purpose: "Detect failure early with multi-signal, confidence-scored detection"
+  philosophy: "Detection is decision-grade signal extraction, not logging"
+  coverage: "Every system must implement signals from all categories"

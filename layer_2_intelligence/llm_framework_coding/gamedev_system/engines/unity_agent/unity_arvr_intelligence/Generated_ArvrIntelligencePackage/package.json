@@ -1,0 +1,8 @@
+{
+    "name": "com.stacktemplate.arvr-intelligence",
+    "version": "1.0.0",
+    "displayName": "Arvr Intelligence",
+    "description": "AR/VR systems",
+    "unity": "2021.3",
+    "dependencies": {}
+}

@@ -1,0 +1,25 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0.0",
+    "FriendlyName": "Core Infrastructure",
+    "Description": "Production-ready core infrastructure systems for Unreal Engine 5",
+    "Category": "Game Systems",
+    "CreatedBy": "Unreal Agent System",
+    "CreatedByURL": "",
+    "DocsURL": "",
+    "MarketplaceURL": "",
+    "SupportURL": "",
+    "CanContainContent": true,
+    "IsBetaVersion": false,
+    "IsExperimentalVersion": false,
+    "Installed": false,
+    "Modules": [
+        {
+            "Name": "CoreInfrastructure",
+            "Type": "Runtime",
+            "LoadingPhase": "PreDefault"
+        }
+    ],
+    "Plugins": []
+}

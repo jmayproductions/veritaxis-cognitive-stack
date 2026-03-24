@@ -1,0 +1,278 @@
+# Ownership Map - Team Responsibility Assignment
+# Section 1 - Automatic failure routing to responsible teams
+
+version: "1.0.0"
+last_updated: "2026-01-05"
+scope: "organizational_structure"
+
+# Team definitions
+teams:
+  platform_team:
+    name: "Platform Engineering"
+    responsibility: "Infrastructure, runtime, containers, networking"
+    contact:
+      slack: "#platform-oncall"
+      email: "platform-oncall@company.com"
+      pagerduty: "platform_schedule"
+    escalation_path:
+      - "platform_lead"
+      - "engineering_director"
+    response_sla:
+      high: "30 minutes"
+      critical: "15 minutes"
+      existential: "immediate"
+    failure_classes:
+      - "infra"
+    
+  integration_team:
+    name: "Integration & External Services"
+    responsibility: "API integrations, third-party services, webhooks"
+    contact:
+      slack: "#integrations-oncall"
+      email: "integrations@company.com"
+      pagerduty: "integrations_schedule"
+    escalation_path:
+      - "integration_lead"
+      - "engineering_director"
+    response_sla:
+      high: "30 minutes"
+      critical: "15 minutes"
+    failure_classes:
+      - "dependency"
+    
+  backend_team:
+    name: "Backend Engineering"
+    responsibility: "Data layer, business logic, API endpoints"
+    contact:
+      slack: "#backend-oncall"
+      email: "backend-oncall@company.com"
+      pagerduty: "backend_schedule"
+    escalation_path:
+      - "backend_lead"
+      - "engineering_director"
+    response_sla:
+      high: "30 minutes"
+      critical: "15 minutes"
+      existential: "immediate"
+    failure_classes:
+      - "data"
+    
+  engineering_team:
+    name: "Core Engineering"
+    responsibility: "Application logic, state machines, algorithms"
+    contact:
+      slack: "#engineering-oncall"
+      email: "engineering-oncall@company.com"
+      pagerduty: "engineering_schedule"
+    escalation_path:
+      - "engineering_lead"
+      - "engineering_director"
+      - "cto"
+    response_sla:
+      high: "30 minutes"
+      critical: "15 minutes"
+    failure_classes:
+      - "logic"
+    
+  ai_team:
+    name: "AI & Machine Learning"
+    responsibility: "Agent behavior, LLM operations, model safety"
+    contact:
+      slack: "#ai-oncall"
+      email: "ai-team@company.com"
+      pagerduty: "ai_schedule"
+    escalation_path:
+      - "ai_lead"
+      - "ml_director"
+      - "cto"
+    response_sla:
+      high: "15 minutes"
+      critical: "immediate"
+    failure_classes:
+      - "agent"
+    
+  security_team:
+    name: "Security & Trust"
+    responsibility: "Authentication, authorization, threat detection"
+    contact:
+      slack: "#security-incidents"
+      email: "security@company.com"
+      pagerduty: "security_schedule"
+    escalation_path:
+      - "security_lead"
+      - "ciso"
+      - "ceo"
+    response_sla:
+      high: "immediate"
+      critical: "immediate"
+      existential: "immediate"
+    failure_classes:
+      - "security"
+    special_handling:
+      - "All security incidents require incident response team activation"
+      - "Forensic preservation of evidence"
+      - "Legal team notification for breaches"
+    
+  compliance_team:
+    name: "Compliance & Legal"
+    responsibility: "Policy enforcement, regulatory adherence"
+    contact:
+      slack: "#compliance"
+      email: "compliance@company.com"
+    escalation_path:
+      - "compliance_officer"
+      - "general_counsel"
+      - "ceo"
+    response_sla:
+      critical: "immediate"
+      existential: "immediate"
+    failure_types:
+      - "policy_violation"
+    special_handling:
+      - "Document preservation required"
+      - "External notification may be mandatory"
+    
+  ops_team:
+    name: "Operations"
+    responsibility: "Configuration, deployment, monitoring"
+    contact:
+      slack: "#ops-oncall"
+      email: "ops@company.com"
+      pagerduty: "ops_schedule"
+    escalation_path:
+      - "ops_lead"
+      - "engineering_director"
+    response_sla:
+      high: "30 minutes"
+      critical: "15 minutes"
+    failure_classes:
+      - "human"
+    
+  product_team:
+    name: "Product"
+    responsibility: "User experience, feature specifications, user errors"
+    contact:
+      slack: "#product"
+      email: "product@company.com"
+    escalation_path:
+      - "product_manager"
+      - "vp_product"
+    response_sla:
+      high: "2 hours"
+    failure_types:
+      - "invalid_input"
+
+# Routing rules
+routing_rules:
+  by_class:
+    enabled: true
+    description: "Route failures to teams based on failure class"
+    
+  by_severity:
+    enabled: true
+    description: "High severity failures cc multiple teams"
+    rules:
+      existential:
+        notify:
+          - "primary_owner"
+          - "security_team"
+          - "engineering_director"
+          - "cto"
+          - "ceo"
+      critical:
+        notify:
+          - "primary_owner"
+          - "engineering_director"
+    
+  by_blast_radius:
+    enabled: true
+    description: "Wide blast radius triggers broader notification"
+    rules:
+      organization:
+        notify:
+          - "primary_owner"
+          - "all_team_leads"
+          - "executive_team"
+      legal:
+        notify:
+          - "primary_owner"
+          - "compliance_team"
+          - "legal_team"
+          - "ceo"
+    
+  time_based:
+    enabled: true
+    description: "After-hours routing to on-call"
+    business_hours: "Mon-Fri 9AM-6PM local time"
+    after_hours_escalation: "immediate_pagerduty"
+
+# Escalation policies
+escalation_policies:
+  standard:
+    name: "Standard Escalation"
+    stages:
+      - delay: "0 minutes"
+        notify: "primary_oncall"
+      - delay: "15 minutes"
+        notify: "backup_oncall"
+      - delay: "30 minutes"
+        notify: "team_lead"
+      - delay: "45 minutes"
+        notify: "director"
+        
+  security:
+    name: "Security Incident Escalation"
+    stages:
+      - delay: "0 minutes"
+        notify: "security_oncall"
+      - delay: "0 minutes"
+        notify: "security_lead"
+      - delay: "5 minutes"
+        notify: "ciso"
+      - delay: "15 minutes"
+        notify: "ceo"
+        
+  agent:
+    name: "AI Agent Escalation"
+    stages:
+      - delay: "0 minutes"
+        notify: "ai_oncall"
+      - delay: "5 minutes"
+        notify: "ai_lead"
+      - delay: "15 minutes"
+        notify: "ml_director"
+    special_conditions:
+      - condition: "policy_violation"
+        immediate_notify:
+          - "compliance_team"
+          - "legal_team"
+
+# Cross-team collaboration
+collaboration_matrix:
+  agent_failures_with_security_implications:
+    primary: "ai_team"
+    collaborate: ["security_team", "compliance_team"]
+    
+  data_corruption_from_infrastructure:
+    primary: "backend_team"
+    collaborate: ["platform_team", "ops_team"]
+    
+  dependency_causing_data_issues:
+    primary: "integration_team"
+    collaborate: ["backend_team"]
+
+# Ownership assignment validation
+ownership_validation:
+  required_fields:
+    - "name"
+    - "responsibility"
+    - "contact"
+    - "escalation_path"
+    - "response_sla"
+  coverage_check:
+    enabled: true
+    rule: "Every failure type must have exactly one primary owner"
+
+meta:
+  purpose: "Deterministic routing of failures to responsible teams"
+  automation: "This map is used by escalation manager to route alerts"

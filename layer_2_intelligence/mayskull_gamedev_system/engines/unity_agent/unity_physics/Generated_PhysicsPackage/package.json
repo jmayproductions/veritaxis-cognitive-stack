@@ -1,0 +1,8 @@
+{
+    "name": "com.stacktemplate.physics",
+    "version": "1.0.0",
+    "displayName": "Physics",
+    "description": "Physics simulation",
+    "unity": "2021.3",
+    "dependencies": {}
+}

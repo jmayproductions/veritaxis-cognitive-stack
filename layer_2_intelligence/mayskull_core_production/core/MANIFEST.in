@@ -1,0 +1,40 @@
+# Include metadata and documentation files
+include README.md
+include LICENSE
+include CHANGELOG.md
+include py.typed
+
+# Include configuration files
+recursive-include S_TIER_LLM_CORE *.yaml
+recursive-include S_TIER_LLM_CORE *.yml
+recursive-include S_TIER_LLM_CORE *.json
+recursive-include S_TIER_LLM_CORE *.toml
+
+# Include type stubs
+recursive-include S_TIER_LLM_CORE *.pyi
+recursive-include S_TIER_LLM_CORE py.typed
+
+# Exclude test files and caches
+recursive-exclude tests *
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]
+recursive-exclude * *.so
+recursive-exclude * .DS_Store
+recursive-exclude * .pytest_cache
+recursive-exclude * .mypy_cache
+recursive-exclude * .ruff_cache
+
+# Exclude build artifacts
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude *.pyd
+global-exclude .git*
+global-exclude .coverage
+global-exclude htmlcov
+
+# Exclude IDE files
+global-exclude .vscode
+global-exclude .idea
+global-exclude *.swp
+global-exclude *.swo
+global-exclude *~

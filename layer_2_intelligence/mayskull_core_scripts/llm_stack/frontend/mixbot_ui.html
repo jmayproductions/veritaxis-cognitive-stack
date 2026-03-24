@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaySkull MixBot - Multimodal Inference</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+      color: #eee;
+      padding: 2em;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2em;
+      border-bottom: 2px solid #333;
+      padding-bottom: 1em;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      background: linear-gradient(90deg, #00d4ff, #ff00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.3em;
+    }
+
+    .subtitle {
+      color: #999;
+      font-size: 1.1em;
+    }
+
+    .upload-section {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px dashed #444;
+      border-radius: 12px;
+      padding: 2em;
+      margin: 2em 0;
+      transition: border-color 0.3s;
+    }
+
+    .upload-section:hover {
+      border-color: #00d4ff;
+    }
+
+    .file-input-group {
+      margin: 1.5em 0;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #00d4ff;
+      margin-bottom: 0.5em;
+      font-size: 1.1em;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 0.8em;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid #444;
+      border-radius: 8px;
+      color: #eee;
+      cursor: pointer;
+      transition: border-color 0.3s;
+    }
+
+    input[type="file"]:hover {
+      border-color: #00d4ff;
+    }
+
+    button {
+      width: 100%;
+      padding: 1em 2em;
+      font-size: 1.2em;
+      font-weight: 600;
+      background: linear-gradient(90deg, #00d4ff, #0095ff);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      cursor: pointer;
+      margin-top: 1.5em;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      background: #555;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .spinner {
+      display: none;
+      text-align: center;
+      margin: 2em 0;
+    }
+
+    .spinner.active {
+      display: block;
+    }
+
+    .spinner::after {
+      content: "⏳";
+      font-size: 2em;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .result-box {
+      display: none;
+      background: rgba(0, 212, 255, 0.1);
+      border: 2px solid #00d4ff;
+      border-radius: 12px;
+      padding: 2em;
+      margin-top: 2em;
+      animation: fadeIn 0.5s;
+    }
+
+    .result-box.visible {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-box h3 {
+      color: #00d4ff;
+      margin-bottom: 1em;
+      font-size: 1.5em;
+    }
+
+    .result-item {
+      margin: 1em 0;
+      padding: 1em;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+    }
+
+    .result-label {
+      font-weight: 600;
+      color: #ff00ff;
+      margin-bottom: 0.5em;
+    }
+
+    .result-value {
+      font-size: 1.1em;
+      line-height: 1.6;
+    }
+
+    .label-block {
+      font-family: 'Courier New', monospace;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 1em;
+      border-radius: 8px;
+      border-left: 4px solid #00d4ff;
+      font-size: 1.2em;
+    }
+
+    .error {
+      background: rgba(255, 0, 0, 0.1);
+      border: 2px solid #ff4444;
+      color: #ff8888;
+      padding: 1em;
+      border-radius: 8px;
+      margin-top: 1em;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3em;
+      padding-top: 2em;
+      border-top: 1px solid #333;
+      color: #666;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.2);
+      color: #00d4ff;
+      padding: 0.3em 0.8em;
+      border-radius: 20px;
+      font-size: 0.9em;
+      margin: 0.2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎛️ MaySkull MixBot</h1>
+      <p class="subtitle">Multimodal AI Inference: Image + Audio</p>
+      <div>
+        <span class="badge">LLaVA Vision</span>
+        <span class="badge">Audio Genre Classifier</span>
+        <span class="badge">LoRA-Tuned</span>
+      </div>
+    </header>
+
+    <form id="mixForm" class="upload-section">
+      <div class="file-input-group">
+        <label for="imageInput">📸 Image File (.jpg, .png)</label>
+        <input type="file" id="imageInput" name="image" accept="image/*" required />
+      </div>
+
+      <div class="file-input-group">
+        <label for="audioInput">🎵 Audio File (.wav, .mp3)</label>
+        <input type="file" id="audioInput" name="audio" accept="audio/*" required />
+      </div>
+
+      <button type="submit" id="submitBtn">
+        🧠 Run Inference
+      </button>
+    </form>
+
+    <div class="spinner" id="spinner"></div>
+
+    <div class="result-box" id="resultBox">
+      <h3>🔎 Inference Results</h3>
+      
+      <div class="result-item">
+        <div class="result-label">🎵 Audio Genre:</div>
+        <div class="result-value" id="genreOut">-</div>
+      </div>
+
+      <div class="result-item">
+        <div class="result-label">📸 Image Caption:</div>
+        <div class="result-value" id="captionOut">-</div>
+      </div>
+
+      <div class="result-item">
+        <div class="result-label">🏷️ Combined Label Block:</div>
+        <div class="result-value label-block" id="blockOut">-</div>
+      </div>
+    </div>
+
+    <footer>
+      <p>MaySkull Core v1.0.0 | Local AI Stack</p>
+      <p>API Endpoint: <code>http://localhost:8010/mixbot</code></p>
+    </footer>
+  </div>
+
+  <script>
+    const form = document.getElementById('mixForm');
+    const spinner = document.getElementById('spinner');
+    const resultBox = document.getElementById('resultBox');
+    const submitBtn = document.getElementById('submitBtn');
+    const genreOut = document.getElementById('genreOut');
+    const captionOut = document.getElementById('captionOut');
+    const blockOut = document.getElementById('blockOut');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Hide previous results
+      resultBox.classList.remove('visible');
+      
+      // Show spinner
+      spinner.classList.add('active');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '⏳ Processing...';
+
+      try {
+        const formData = new FormData(form);
+        
+        const response = await fetch('http://localhost:8010/mixbot', {
+          method: 'POST',
+          body: formData
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.detail || 'Request failed');
+        }
+
+        const data = await response.json();
+
+        // Update results
+        genreOut.textContent = data.genre || 'N/A';
+        captionOut.textContent = data.caption || 'N/A';
+        blockOut.textContent = data.label_block || 'N/A';
+
+        // Show results
+        resultBox.classList.add('visible');
+
+      } catch (error) {
+        // Show error
+        resultBox.innerHTML = `
+          <div class="error">
+            <h3>❌ Error</h3>
+            <p>${error.message}</p>
+            <p style="margin-top: 1em; font-size: 0.9em;">
+              Make sure the MixBot API is running on http://localhost:8010
+            </p>
+          </div>
+        `;
+        resultBox.classList.add('visible');
+      } finally {
+        // Hide spinner
+        spinner.classList.remove('active');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '🧠 Run Inference';
+      }
+    });
+
+    // Check API status on load
+    window.addEventListener('load', async () => {
+      try {
+        const response = await fetch('http://localhost:8010/ping');
+        if (response.ok) {
+          console.log('✅ MixBot API is online');
+        }
+      } catch (e) {
+        console.warn('⚠️ MixBot API not responding - make sure it\'s running');
+      }
+    });
+  </script>
+</body>
+</html>

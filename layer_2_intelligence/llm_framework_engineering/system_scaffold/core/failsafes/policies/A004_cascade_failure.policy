@@ -1,0 +1,189 @@
+# FAILSAFE POLICY: A-004
+# Cascade Failure Prevention
+# Severity: CRITICAL
+
+FAILURE_CASE_ID: A-004
+FAILURE_NAME: Circuit Breaker Cascade Failure
+CATEGORY: System Resilience
+
+# =============================================================================
+# DETECTION
+# =============================================================================
+DETECTION:
+  METHOD: distributed_monitoring
+  TRIGGER_CONDITIONS:
+    - circuit_breakers_open_count > 2 within 30 seconds
+    - correlation_coefficient(open_timestamps) > 0.8
+    - upstream_error_rate_spike > 50%
+    - all_instances_circuit_open = true
+  
+  IMPLEMENTATION:
+    REAL_TIME:
+      - monitor_circuit_breaker_states(all_services)
+      - track_state_change_timestamps()
+      - calculate_cascade_probability()
+      - detect_synchronized_failures()
+    
+    CORRELATION:
+      - analyze_failure_propagation_path()
+      - identify_root_cause_service()
+      - map_dependency_chain()
+  
+  SIGNALS:
+    - cascade_detected: boolean
+    - affected_services: list[service_name]
+    - root_cause_service: string
+    - propagation_depth: integer
+
+# =============================================================================
+# IMMEDIATE RESPONSE
+# =============================================================================
+RESPONSE:
+  AUTOMATIC:
+    IF cascade_detected:
+      - implement_exponential_backoff_per_instance()
+      - stagger_recovery_by_instance_hash()
+      - isolate_root_cause_service()
+      - enable_aggressive_fallback_mode()
+  
+  CIRCUIT_BREAKER_OVERRIDE:
+    - force_half_open_state(max_instances: 1)
+    - limit_concurrent_recovery_attempts(max: 10%)
+    - jitter_recovery_timing(variance: 5000ms)
+  
+  ACTIONS:
+    - status: CASCADE_MITIGATION_ACTIVE
+    - mode: STAGGERED_RECOVERY
+    - notification: all_affected_teams
+
+# =============================================================================
+# DEGRADED MODE
+# =============================================================================
+DEGRADED_MODE:
+  ENABLED: true
+  CONDITIONS:
+    - cascade_detected = true
+    - fallback_available = true
+  
+  BEHAVIOR:
+    SERVICE_LEVEL:
+      - return_cached_responses(ttl: stale_ok)
+      - enable_static_fallback_responses()
+      - queue_requests_for_replay()
+      - shed_non_critical_load()
+    
+    RECOVERY_STRATEGY:
+      - one_instance_probe_first: true
+      - success_threshold_before_others: 3
+      - gradual_traffic_restoration: true
+      - max_recovery_rate: 10% per minute
+  
+  CONSTRAINTS:
+    - prevent_thundering_herd: true
+    - synchronized_recovery_blocked: true
+
+# =============================================================================
+# ESCALATION
+# =============================================================================
+ESCALATION:
+  LEVEL_1:
+    CONDITION: cascade_affects_services > 2
+    ACTION:
+      - notify_on_call_sre()
+      - create_incident(severity: SEV2)
+      - enable_war_room_channel()
+  
+  LEVEL_2:
+    CONDITION: all_instances_open AND recovery_failed >= 3
+    ACTION:
+      - require_manual_reset()
+      - escalate_to_incident_commander()
+      - notify_engineering_leadership()
+  
+  LEVEL_3:
+    CONDITION: cascade_persists > 10 minutes
+    ACTION:
+      - trigger_disaster_recovery()
+      - customer_communication_required()
+      - executive_notification()
+
+# =============================================================================
+# HUMAN INTERVENTION
+# =============================================================================
+HUMAN_TRIGGER:
+  REQUIRED_WHEN:
+    - auto_recovery_failed >= 3 times
+    - cascade_affects_services > 3
+    - cascade_duration > 10 minutes
+    - customer_impact_detected
+  
+  INTERVENTION:
+    ROLE: SRE / Incident Commander
+    ACTIONS:
+      - manual_circuit_reset()
+      - force_dependency_bypass()
+      - enable_emergency_static_mode()
+      - coordinate_multi_team_recovery()
+  
+  SLA: 5 minutes acknowledgment, 15 minutes action
+
+# =============================================================================
+# PREVENTION MECHANISMS
+# =============================================================================
+PREVENTION:
+  CIRCUIT_BREAKER_CONFIG:
+    - randomize_failure_thresholds: true
+    - jitter_timeout_duration: true
+    - instance_aware_state: true
+    - prevent_synchronized_open: true
+  
+  DEPENDENCY_MANAGEMENT:
+    - bulkhead_isolation: true
+    - fallback_required_for_critical: true
+    - graceful_degradation_paths: defined
+  
+  ARCHITECTURE:
+    - async_over_sync_where_possible: true
+    - timeout_budgets_per_layer: true
+    - load_shedding_enabled: true
+
+# =============================================================================
+# RECOVERY PROTOCOL
+# =============================================================================
+RECOVERY:
+  AUTOMATIC:
+    PHASE_1_PROBE:
+      - select_single_instance: hash(service_id) % instance_count
+      - send_health_probe()
+      - wait_for_success(count: 3)
+    
+    PHASE_2_GRADUAL:
+      - enable_10_percent_instances()
+      - monitor_success_rate()
+      - IF success_rate > 95% THEN enable_next_10_percent()
+    
+    PHASE_3_FULL:
+      - restore_all_instances()
+      - monitor_for_regression(duration: 5 minutes)
+      - IF regression THEN rollback_to_phase_1()
+  
+  MANUAL:
+    - force_closed_state(requires: sre_approval)
+    - bypass_circuit_breaker(requires: incident_commander)
+    - emergency_static_mode(requires: on_call_approval)
+
+# =============================================================================
+# METRICS
+# =============================================================================
+METRICS:
+  TRACK:
+    - cascade_events_count
+    - cascade_duration_seconds
+    - affected_services_per_cascade
+    - recovery_time_seconds
+    - manual_interventions_required
+  
+  ALERT_THRESHOLDS:
+    simultaneous_circuit_opens: 2
+    cascade_duration_seconds: 60
+    affected_services: 3

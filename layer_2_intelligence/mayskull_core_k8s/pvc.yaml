@@ -1,0 +1,16 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Persistent Volume Claim for Data
+# ═══════════════════════════════════════════════════════════════════════════════
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: stier-data-pvc
+  namespace: s-tier-llm
+spec:
+  accessModes:
+  - ReadWriteMany
+  resources:
+    requests:
+      storage: 50Gi
+  storageClassName: standard

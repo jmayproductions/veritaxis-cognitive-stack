@@ -1,0 +1,145 @@
+{
+  "package_id": "gamemaker_agent_complete",
+  "name": "GameMaker Complete Module Suite",
+  "version": "1.0.0",
+  "price_usd": 997,
+  "license": "commercial",
+  "marketing": {
+    "tagline": "Production-ready GML modules for GameMaker Studio",
+    "description": "Complete suite of 36 battle-tested GML modules optimized for GameMaker's event-driven architecture. Perfect for 2D games, rapid prototyping, and genre-specific templates.",
+    "target_audience": "2D game developers, rapid prototypers, genre specialists",
+    "skill_level": "beginner_to_advanced"
+  },
+  "contents": {
+    "total_modules": 36,
+    "total_loc": 23000,
+    "primary_language": "GML",
+    "secondary_languages": ["GLSL ES"],
+    "categories": {
+      "core_systems": 7,
+      "movement_physics": 4,
+      "genre_systems": 8,
+      "ui_menus": 3,
+      "presentation": 6,
+      "advanced": 8
+    },
+    "includes_implementation_intelligence": true
+  },
+  "modules": [
+    "gm_core_gml",
+    "gm_core_objects",
+    "gm_core_events",
+    "gm_core_sprites",
+    "gm_core_rooms",
+    "gm_core_project",
+    "gm_input",
+    "gm_movement",
+    "gm_physics",
+    "gm_collision",
+    "gm_platformer",
+    "gm_shooter",
+    "gm_rpg",
+    "gm_strategy",
+    "gm_racing",
+    "gm_puzzle",
+    "gm_horror",
+    "gm_ai",
+    "gm_menus",
+    "gm_hud",
+    "gm_dialogue",
+    "gm_audio",
+    "gm_audio_manager",
+    "gm_shaders",
+    "gm_particles",
+    "gm_lighting",
+    "gm_camera",
+    "gm_inventory",
+    "gm_save",
+    "gm_state",
+    "gm_multiplayer",
+    "gm_analytics",
+    "gm_mobile",
+    "gm_performance",
+    "gm_animation",
+    "gm_combat"
+  ],
+  "special_features": {
+    "implementation_intelligence": {
+      "description": "AI-powered code generation system for GameMaker",
+      "capabilities": [
+        "Automatic project scaffolding",
+        "GML code generation from descriptions",
+        "Object/sprite/room generation",
+        "Best practice enforcement",
+        "Quick-start templates"
+      ]
+    }
+  },
+  "features": [
+    "GameMaker event-driven patterns",
+    "Drag-and-drop friendly",
+    "2D game specialists",
+    "Rapid prototyping tools",
+    "Genre templates (8 genres)",
+    "Mobile export ready",
+    "Pixel-perfect collision",
+    "Performance optimized GML",
+    "State machine systems",
+    "Shader library included",
+    "Audio management system",
+    "Implementation intelligence AI"
+  ],
+  "technical_requirements": {
+    "gamemaker_version_min": "2023.8",
+    "gamemaker_version_recommended": "2024.2+",
+    "language": "GML (GameMaker Language)",
+    "platforms_supported": ["PC", "Mobile", "Console", "HTML5"]
+  },
+  "included_assets": {
+    "documentation": true,
+    "example_projects": 8,
+    "sprite_templates": true,
+    "shader_library": true,
+    "quickstart_generator": true
+  },
+  "support": {
+    "documentation_url": "/docs/gamemaker_agent",
+    "example_projects_path": "/examples/gamemaker",
+    "community_forum": true,
+    "email_support": true,
+    "updates": "lifetime",
+    "priority_support": false
+  },
+  "licensing": {
+    "type": "commercial_perpetual",
+    "users": "unlimited",
+    "projects": "unlimited",
+    "revenue_cap": "none",
+    "source_access": "full",
+    "redistribution": "compiled_only",
+    "white_label": false
+  },
+  "bundle_discounts": {
+    "with_godot_agent": 0.10,
+    "with_quad_stack": 0.55,
+    "with_ultimate_system": 0.62
+  },
+  "competitive_advantages": [
+    "Only complete GameMaker module suite",
+    "AI-powered code generation",
+    "8 genre templates included",
+    "2D optimization specialists",
+    "Rapid development focused",
+    "Beginner-friendly architecture"
+  ],
+  "use_cases": [
+    "2D indie games",
+    "Game jam projects",
+    "Pixel art games",
+    "Retro-style games",
+    "Mobile casual games",
+    "Rapid prototyping",
+    "Learning game development",
+    "Portfolio projects"
+  ]
+}

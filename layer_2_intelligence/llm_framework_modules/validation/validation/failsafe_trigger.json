@@ -1,0 +1,6 @@
+{
+  "failsafe_id": "drift_recovery_004",
+  "trigger": ["anatomy_shift > 3px", "palette_error", "style_loss"],
+  "action": ["reupload anchor", "apply stricter negative prompt", "rerender current frame"],
+  "log_to": "failsafe_audit_log.json"
+}

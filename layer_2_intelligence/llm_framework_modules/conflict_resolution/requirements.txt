@@ -1,0 +1,9 @@
+# Conflict Resolution Engine - Production Dependencies
+# 
+# This project uses only Python standard library.
+# No external dependencies required for production use.
+#
+# For development and testing, install:
+#   pip install -e ".[dev]"
+# or:
+#   pip install -r requirements-dev.txt

@@ -1,0 +1,428 @@
+# Universal Ingestor Configuration
+# Production-ready settings for document, image, video, and multimedia ingestion
+
+# =============================================================================
+# INPUT & OUTPUT PATHS
+# =============================================================================
+input:
+  # Primary input directory to scan recursively
+  base_path: "./input_data"
+  
+  # File patterns to include (glob patterns)
+  include_patterns:
+    - "**/*.pdf"
+    - "**/*.png"
+    - "**/*.jpg"
+    - "**/*.jpeg"
+    - "**/*.webp"
+    - "**/*.gif"
+    - "**/*.bmp"
+    - "**/*.tiff"
+    - "**/*.mp4"
+    - "**/*.webm"
+    - "**/*.avi"
+    - "**/*.mov"
+    - "**/*.txt"
+    - "**/*.md"
+    - "**/*.py"
+    - "**/*.js"
+    - "**/*.html"
+    - "**/*.csv"
+    - "**/*.json"
+  
+  # File patterns to exclude
+  exclude_patterns:
+    - "**/.*"
+    - "**/__pycache__/**"
+    - "**/node_modules/**"
+    - "**/.git/**"
+    - "**/temp/**"
+    - "**/tmp/**"
+  
+  # Maximum file size (bytes) - 500MB default
+  max_file_size: 524288000
+  
+  # Minimum file size (bytes) - skip tiny files
+  min_file_size: 100
+
+output:
+  # Base output directory
+  base_path: "./output"
+  
+  # Subdirectories for different output types
+  vectors: "vectors"
+  metadata: "metadata"
+  extracted_text: "extracted_text"
+  extracted_images: "extracted_images"
+  logs: "logs"
+  checkpoints: "checkpoints"
+  
+  # Output formats
+  text_format: "txt"  # txt, json, jsonl
+  metadata_format: "json"  # json, csv, parquet
+  vector_format: "faiss"  # faiss, hdf5, npy
+
+# =============================================================================
+# PROCESSING MODES & PERFORMANCE
+# =============================================================================
+processing:
+  # Available modes: fast, balanced, full, custom
+  mode: "balanced"
+  
+  # Parallel processing
+  max_workers: 4  # Auto-detect if null
+  chunk_size: 100  # Files per batch
+  
+  # Memory management
+  max_memory_usage: 0.8  # 80% of available RAM
+  garbage_collect_interval: 1000  # Files processed before GC
+  
+  # Checkpointing
+  checkpoint_interval: 500  # Files processed before checkpoint
+  resume_on_restart: true
+  
+  # GPU acceleration
+  use_gpu: true
+  gpu_batch_size: 32
+  gpu_memory_fraction: 0.7
+
+# =============================================================================
+# PREPROCESSING
+# =============================================================================
+preprocessing:
+  # Image preprocessing
+  image:
+    # Auto-rotation and de-skewing
+    auto_rotate: true
+    deskew: true
+    deskew_angle_threshold: 1.0  # degrees
+    
+    # Noise reduction
+    denoise: true
+    denoise_strength: 3  # 1-10 scale
+    
+    # Resolution enhancement
+    upscale_small_images: true
+    min_resolution: 300  # DPI
+    max_resolution: 2400  # DPI to avoid memory issues
+    
+    # Color/contrast enhancement
+    auto_contrast: true
+    auto_white_balance: true
+    
+    # Format standardization
+    convert_to_rgb: true
+    preserve_original: false
+  
+  # Video preprocessing
+  video:
+    # Frame extraction settings
+    extract_keyframes_only: true
+    frame_sample_rate: 1.0  # seconds between frames
+    max_frames_per_video: 1000
+    
+    # Frame deduplication
+    deduplicate_frames: true
+    similarity_threshold: 0.95  # 0-1, higher = more similar required
+    
+    # Resolution limits
+    min_frame_resolution: 240  # height in pixels
+    max_frame_resolution: 1080  # height in pixels
+
+# =============================================================================
+# OCR & TEXT EXTRACTION
+# =============================================================================
+ocr:
+  # Primary OCR engine: tesseract, paddleocr, or both
+  primary_engine: "tesseract"
+  fallback_engine: "paddleocr"
+  
+  # Tesseract settings
+  tesseract:
+    path: "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"  # Windows path
+    # path: "/usr/bin/tesseract"  # Linux path
+    language: "eng"  # eng, eng+fra, eng+deu, etc.
+    oem: 3  # OCR Engine Mode (0-3)
+    psm: 6  # Page Segmentation Mode (0-13)
+    config: "--dpi 300"
+    
+    # Confidence thresholds
+    min_confidence: 30  # 0-100, reject text below this
+    word_confidence_threshold: 50
+  
+  # PaddleOCR settings
+  paddleocr:
+    use_angle_cls: true
+    lang: "en"
+    use_gpu: true
+    precision: "fp16"  # fp16, fp32
+  
+  # Table extraction
+  table_extraction:
+    enabled: true
+    method: "layout_analysis"  # layout_analysis, line_detection
+    min_table_confidence: 0.7
+    preserve_formatting: true
+    output_format: "csv"  # csv, json, html
+  
+  # Code block detection
+  code_detection:
+    enabled: true
+    languages: ["python", "javascript", "java", "cpp", "sql"]
+    min_code_confidence: 0.6
+
+# =============================================================================
+# AI ENRICHMENT
+# =============================================================================
+ai_enrichment:
+  # Enable/disable AI processing
+  enabled: true
+  
+  # Named Entity Recognition
+  ner:
+    enabled: true
+    model: "en_core_web_sm"  # spaCy model
+    extract_entities: ["PERSON", "ORG", "GPE", "DATE", "MONEY", "PRODUCT"]
+  
+  # Language detection and translation
+  language:
+    detect_language: true
+    translate_to_english: false  # Only if not English
+    confidence_threshold: 0.8
+  
+  # Keyphrase extraction
+  keyphrases:
+    enabled: true
+    method: "tfidf"  # tfidf, textrank, yake
+    max_keyphrases: 20
+    min_keyphrase_length: 2
+  
+  # Topic modeling
+  topics:
+    enabled: false  # Computationally expensive
+    num_topics: 10
+    method: "lda"  # lda, nmf
+  
+  # Image analysis
+  image_analysis:
+    enabled: true
+    
+    # Object detection
+    object_detection:
+      enabled: true
+      model: "yolo"  # yolo, detectron2
+      confidence_threshold: 0.5
+    
+    # Image captioning
+    captioning:
+      enabled: true
+      model: "blip"  # blip, clip
+      max_caption_length: 200
+    
+    # NSFW detection
+    nsfw_detection:
+      enabled: true
+      threshold: 0.7
+
+# =============================================================================
+# SAFETY & GOVERNANCE
+# =============================================================================
+safety:
+  # PII/PHI detection
+  pii_detection:
+    enabled: true
+    types: ["email", "phone", "ssn", "credit_card", "ip_address"]
+    action: "mask"  # mask, remove, log_only
+    
+  # Content filtering
+  content_filter:
+    # NSFW content
+    nsfw_filter: true
+    nsfw_threshold: 0.8
+    
+    # Harmful content detection
+    toxicity_filter: false  # Requires additional models
+    toxicity_threshold: 0.7
+  
+  # Copyright and watermark detection
+  copyright:
+    watermark_detection: true
+    copyright_text_patterns:
+      - "copyright"
+      - "©"
+      - "all rights reserved"
+      - "proprietary"
+  
+  # Data governance
+  governance:
+    log_all_processing: true
+    retain_original_metadata: true
+    audit_trail: true
+
+# =============================================================================
+# CHUNKING & VECTORIZATION
+# =============================================================================
+chunking:
+  # Text splitting strategy
+  strategy: "recursive"  # recursive, sentence, semantic
+  
+  # Chunk sizes
+  chunk_size: 1000  # characters
+  chunk_overlap: 200  # characters
+  
+  # Minimum chunk size (skip smaller chunks)
+  min_chunk_size: 50
+  
+  # Preserve document structure
+  respect_document_boundaries: true
+  respect_section_boundaries: true
+
+vectorization:
+  # Embedding model
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  
+  # Alternative models for different use cases
+  # model_name: "sentence-transformers/all-mpnet-base-v2"  # Better quality
+  # model_name: "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"  # Multilingual
+  
+  # Model settings
+  max_sequence_length: 512
+  normalize_embeddings: true
+  
+  # Batch processing
+  batch_size: 32
+  device: "auto"  # auto, cpu, cuda
+
+# =============================================================================
+# STORAGE
+# =============================================================================
+storage:
+  # Vector database
+  vector_db:
+    type: "faiss"  # faiss, chroma, pinecone
+    
+    # FAISS settings
+    faiss:
+      index_type: "IndexFlatIP"  # IndexFlatIP, IndexIVFFlat, IndexHNSWFlat
+      nlist: 100  # for IVF indices
+      m: 16  # for HNSW indices
+      ef_construction: 200  # for HNSW indices
+      ef_search: 100  # for HNSW indices
+      metric: "inner_product"  # inner_product, l2
+  
+  # Metadata database
+  metadata_db:
+    type: "sqlite"  # sqlite, mongodb, postgresql
+    
+    # SQLite settings
+    sqlite:
+      path: "./output/metadata/documents.db"
+      
+    # MongoDB settings (if used)
+    mongodb:
+      uri: "mongodb://localhost:27017"
+      database: "universal_ingestor"
+      collection: "documents"
+  
+  # Deduplication
+  deduplication:
+    enabled: true
+    method: "content_hash"  # content_hash, fuzzy_hash, embedding_similarity
+    similarity_threshold: 0.95  # for embedding similarity
+    hash_algorithm: "sha256"  # sha256, md5, xxhash
+
+# =============================================================================
+# LOGGING & MONITORING
+# =============================================================================
+logging:
+  # Log level
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Log files
+  file_logging: true
+  log_directory: "./output/logs"
+  max_log_size: 104857600  # 100MB
+  backup_count: 5
+  
+  # Console logging
+  console_logging: true
+  rich_console: true  # Use rich for better formatting
+  
+  # Progress tracking
+  progress_bar: true
+  progress_detail_level: "normal"  # minimal, normal, detailed
+
+monitoring:
+  # Performance monitoring
+  track_performance: true
+  profile_memory: true
+  profile_cpu: true
+  
+  # Statistics collection
+  collect_stats: true
+  stats_interval: 100  # files processed
+  
+  # Health checks
+  health_checks: true
+  disk_space_threshold: 0.1  # 10% minimum free space
+  memory_threshold: 0.9  # 90% maximum memory usage
+
+# =============================================================================
+# PROCESSING MODE PROFILES
+# =============================================================================
+profiles:
+  fast:
+    description: "Fast processing with minimal AI enrichment"
+    ocr:
+      primary_engine: "tesseract"
+      fallback_engine: null
+    ai_enrichment:
+      enabled: false
+    preprocessing:
+      image:
+        denoise: false
+        auto_contrast: false
+        upscale_small_images: false
+    chunking:
+      chunk_size: 2000
+      chunk_overlap: 100
+  
+  balanced:
+    description: "Balanced processing with selective AI features"
+    # Uses default settings above
+  
+  full:
+    description: "Maximum quality with all features enabled"
+    ocr:
+      primary_engine: "paddleocr"
+      fallback_engine: "tesseract"
+    ai_enrichment:
+      enabled: true
+      topics:
+        enabled: true
+      image_analysis:
+        object_detection:
+          enabled: true
+        captioning:
+          enabled: true
+    preprocessing:
+      image:
+        denoise_strength: 5
+        upscale_small_images: true
+    chunking:
+      chunk_size: 800
+      chunk_overlap: 400
+  
+  frame_sparse:
+    description: "Optimized for video processing with sparse frame sampling"
+    preprocessing:
+      video:
+        frame_sample_rate: 5.0  # Every 5 seconds
+        max_frames_per_video: 200
+        deduplicate_frames: true
+        similarity_threshold: 0.98
+    processing:
+      chunk_size: 50  # Smaller batches for video

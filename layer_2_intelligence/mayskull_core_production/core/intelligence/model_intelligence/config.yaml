@@ -1,0 +1,120 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# ModelIntelligenceCore - Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Feature flags
+enabled: true
+auto_profile: true        # Automatically build profiles for new models
+dynamic_learning: true    # Update profiles from runtime observations
+
+# Scoring weights (must sum to 1.0)
+weights:
+  safety: 0.25           # Safety and compliance weight
+  cost: 0.20             # Cost efficiency weight
+  latency: 0.15          # Speed/latency weight
+  reasoning: 0.25        # Reasoning capability weight
+  reliability: 0.15      # Reliability weight
+
+# Selection behavior
+selection:
+  default_task_type: "chat"
+  require_exact_capability_match: false
+  allow_downgrade_on_constraints: true
+  prefer_same_provider: false
+  cache_selections: true
+  cache_ttl_seconds: 300
+
+# Profiling configuration
+profiling:
+  static:
+    enabled: true
+    confidence_score: 0.95
+  
+  dynamic:
+    enabled: true
+    min_observations: 10
+    observation_window_hours: 24
+    update_frequency_minutes: 60
+    confidence_decay_rate: 0.01  # Confidence decays over time without updates
+
+# Taxonomy thresholds
+taxonomy:
+  cognitive:
+    frontier: 0.95
+    expert: 0.85
+    advanced: 0.70
+    intermediate: 0.50
+    basic: 0.0
+  
+  operational:
+    ultra_fast: 100      # ms P95
+    fast: 500
+    standard: 2000
+    slow: 5000
+  
+  economic:
+    free: 0.0            # USD per 1k tokens
+    micro: 0.001
+    low: 0.01
+    medium: 0.10
+    high: 1.00
+
+# Risk assessment
+risk:
+  max_acceptable_risk: "moderate"
+  require_compliance_check: false
+  auto_mitigate: true
+  incident_tracking_enabled: true
+
+# Cost modeling
+cost:
+  enable_tracking: true
+  enable_forecasting: true
+  alert_threshold: 0.8      # Alert at 80% of budget
+  budget_limit_daily: null  # USD, null = unlimited
+  budget_limit_monthly: null
+
+# Latency modeling
+latency:
+  sla_percentile: 95
+  enable_prediction: true
+  cold_start_factor: 1.5
+
+# Task affinity
+task_affinity:
+  enable_heuristic_fallback: true
+  min_confidence: 0.5
+  prefer_specialized_models: true
+
+# Capability graph
+capability_graph:
+  enabled: true
+  auto_build: true
+  min_similarity_threshold: 0.4
+  rebuild_frequency_hours: 24
+
+# Registry
+registry:
+  persistence_enabled: false
+  persistence_path: "./data/model_registry.json"
+  auto_save: true
+  max_profiles: 1000
+
+# Integration
+integration:
+  # Gateway integration
+  inject_into_gateway: true
+  override_router: false      # If true, replace gateway router with IntelligentSelector
+  
+  # Fallback integration
+  inject_into_fallback: true
+  provide_intelligent_alternatives: true
+  
+  # Diagnostics integration
+  expose_metrics: true
+  metrics_port: null          # null = use main diagnostics port
+  
+  # Observability integration
+  emit_selection_events: true
+  emit_profiling_events: true
+  log_level: "INFO"

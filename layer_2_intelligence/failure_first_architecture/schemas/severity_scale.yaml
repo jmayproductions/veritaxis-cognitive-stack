@@ -1,0 +1,182 @@
+# Severity Scale - Standardized Severity Definitions
+# Section 1.11 - Universal severity classification
+
+version: "1.0.0"
+last_updated: "2026-01-05"
+scope: "all_failures"
+
+severity_levels:
+  low:
+    name: "Low"
+    description: "Inconvenience - minor user experience degradation"
+    impact: "Individual user affected, no data risk"
+    response_time: "24 hours"
+    escalation_required: false
+    examples:
+      - "Cosmetic UI issue"
+      - "Optional feature unavailable"
+      - "Stale cache served"
+    alert_channel: "monitoring_dashboard"
+    pager_duty: false
+    
+  medium:
+    name: "Medium"
+    description: "Degraded experience - functionality reduced but available"
+    impact: "Multiple users affected, workarounds available"
+    response_time: "4 hours"
+    escalation_required: false
+    examples:
+      - "Slow response times"
+      - "API timeout with retry success"
+      - "Non-critical feature disabled"
+    alert_channel: "slack_monitoring"
+    pager_duty: false
+    
+  high:
+    name: "High"
+    description: "Service disruption - major functionality unavailable"
+    impact: "All users affected, business impact"
+    response_time: "30 minutes"
+    escalation_required: true
+    examples:
+      - "Core feature down"
+      - "Database connection failed"
+      - "Payment processing blocked"
+    alert_channel: "slack_incidents"
+    pager_duty: true
+    pager_delay: "5 minutes"
+    
+  critical:
+    name: "Critical"
+    description: "Data or system risk - potential for corruption or loss"
+    impact: "System integrity threatened"
+    response_time: "15 minutes"
+    escalation_required: true
+    examples:
+      - "Data corruption detected"
+      - "Memory leak causing instability"
+      - "Invalid state transition"
+    alert_channel: "slack_critical"
+    pager_duty: true
+    pager_delay: "immediate"
+    
+  existential:
+    name: "Existential"
+    description: "Company-threatening - security breach or massive data loss"
+    impact: "Organization viability at risk"
+    response_time: "immediate"
+    escalation_required: true
+    examples:
+      - "Authentication breach"
+      - "Privilege escalation exploit"
+      - "Complete data loss"
+    alert_channel: "executive_alert"
+    pager_duty: true
+    pager_delay: "immediate"
+    executive_notification: true
+
+# Severity progression rules
+progression_rules:
+  auto_escalate:
+    enabled: true
+    rules:
+      - condition: "low severity persists > 48 hours"
+        escalate_to: "medium"
+      - condition: "medium severity persists > 8 hours"
+        escalate_to: "high"
+      - condition: "high severity persists > 2 hours"
+        escalate_to: "critical"
+      - condition: "critical with cascading failures"
+        escalate_to: "existential"
+
+# Blast radius definitions
+blast_radius:
+  local:
+    description: "Single component or user affected"
+    scope: "Isolated impact"
+    
+  system:
+    description: "Entire system or service affected"
+    scope: "All users of the system"
+    
+  multi_system:
+    description: "Multiple interconnected systems affected"
+    scope: "Cross-functional impact"
+    
+  organization:
+    description: "Company-wide impact"
+    scope: "All systems and users"
+    
+  legal:
+    description: "Regulatory or compliance impact"
+    scope: "Legal/financial consequences"
+    
+  user:
+    description: "Individual user session affected"
+    scope: "Single user experience"
+
+# Reversibility classification
+reversibility:
+  true:
+    description: "Failure can be recovered without data loss"
+    recovery_approach: "Automated recovery preferred"
+    
+  false:
+    description: "Failure has permanent consequences"
+    recovery_approach: "Manual intervention required"
+
+# Detectability classification
+detectability:
+  high:
+    description: "Easily detected by automated monitoring"
+    detection_time: "< 1 minute"
+    
+  medium:
+    description: "Detectable with specific instrumentation"
+    detection_time: "1-5 minutes"
+    
+  low:
+    description: "Difficult to detect, may require user reports"
+    detection_time: "> 5 minutes"
+
+# Response types
+response_types:
+  soft_fail:
+    description: "Degrade gracefully, maintain partial functionality"
+    user_impact: "Reduced features"
+    
+  hard_stop:
+    description: "Stop immediately to prevent further damage"
+    user_impact: "Service unavailable"
+    
+  degrade:
+    description: "Reduce quality or throughput"
+    user_impact: "Slower response"
+    
+  immediate_isolation:
+    description: "Quarantine component from system"
+    user_impact: "Feature unavailable"
+    
+  immediate_escalation:
+    description: "Alert humans immediately without recovery attempt"
+    user_impact: "Manual intervention"
+    
+  restart:
+    description: "Restart component or process"
+    user_impact: "Brief interruption"
+    
+  rollback:
+    description: "Revert to previous known-good state"
+    user_impact: "Temporary regression"
+    
+  soft_fail_then_escalate:
+    description: "Attempt graceful degradation, escalate if persists"
+    user_impact: "Progressive degradation"
+
+meta:
+  purpose: "Standardize severity classification across detection, escalation, and compliance"
+  usage:
+    - "Detection threshold configuration"
+    - "Escalation routing logic"
+    - "Alert channel selection"
+    - "SLA compliance reporting"

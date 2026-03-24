@@ -1,0 +1,135 @@
+{
+  "package_id": "unity_agent_complete",
+  "name": "Unity Complete Module Suite",
+  "version": "1.0.0",
+  "price_usd": 1297,
+  "license": "commercial",
+  "marketing": {
+    "tagline": "Enterprise-grade C# modules for Unity 6+",
+    "description": "Complete suite of 46 production-ready modules covering Unity development from basics to advanced features including ECS, Jobs System, AR/VR, and cloud services.",
+    "target_audience": "Professional Unity developers, mobile studios, XR developers",
+    "skill_level": "beginner_to_expert"
+  },
+  "contents": {
+    "total_modules": 46,
+    "total_loc": 31500,
+    "primary_language": "C#",
+    "secondary_languages": ["ShaderLab", "HLSL"],
+    "categories": {
+      "core_infrastructure": 6,
+      "gameplay_systems": 14,
+      "rendering_ui": 8,
+      "platform_specific": 6,
+      "advanced_features": 12
+    }
+  },
+  "modules": [
+    "unity_core_infrastructure",
+    "unity_input",
+    "unity_physics",
+    "unity_ai",
+    "unity_ai_pathfinding",
+    "unity_combat",
+    "unity_animation_ik",
+    "unity_inventory",
+    "unity_dialogue",
+    "unity_quest",
+    "unity_save",
+    "unity_ui",
+    "unity_audio",
+    "unity_vfx",
+    "unity_shader",
+    "unity_rendering",
+    "unity_multiplayer_intelligence",
+    "unity_analytics",
+    "unity_mobile",
+    "unity_ar_vr",
+    "unity_arvr_intelligence",
+    "unity_localization",
+    "unity_asset_pipeline",
+    "unity_performance_optimization",
+    "unity_testing",
+    "unity_build_automation",
+    "unity_cloud_services",
+    "unity_social",
+    "unity_security",
+    "unity_procedural",
+    "unity_cinematics",
+    "unity_patterns",
+    "unity_advanced_mechanics",
+    "unity_rts_intelligence",
+    "unity6_features",
+    "unity_implementation_intelligence"
+  ],
+  "features": [
+    "Unity 6 compatible",
+    "ECS/DOTS patterns included",
+    "Jobs System optimizations",
+    "AR/VR ready modules",
+    "Mobile optimization patterns",
+    "Cloud save integration",
+    "Analytics & monetization",
+    "Addressables system",
+    "Shader Graph examples",
+    "Visual Scripting support",
+    "Cross-platform tested",
+    "Clean architecture patterns"
+  ],
+  "technical_requirements": {
+    "unity_version_min": "2022.3 LTS",
+    "unity_version_recommended": "Unity 6 (6000.0.0f1+)",
+    "csharp_version": "C# 9.0",
+    "packages_required": [
+      "com.unity.inputsystem",
+      "com.unity.addressables",
+      "com.unity.collections"
+    ],
+    "platforms_supported": ["PC", "Mobile", "Console", "WebGL", "XR"]
+  },
+  "included_assets": {
+    "documentation": true,
+    "example_projects": 4,
+    "test_suites": true,
+    "prefab_library": true,
+    "shader_collection": true
+  },
+  "support": {
+    "documentation_url": "/docs/unity_agent",
+    "example_projects_path": "/examples/unity",
+    "community_forum": true,
+    "email_support": true,
+    "updates": "lifetime",
+    "priority_support": false
+  },
+  "licensing": {
+    "type": "commercial_perpetual",
+    "users": "unlimited",
+    "projects": "unlimited",
+    "revenue_cap": "none",
+    "source_access": "full",
+    "redistribution": "compiled_only",
+    "white_label": false
+  },
+  "bundle_discounts": {
+    "with_godot_agent": 0.15,
+    "with_quad_stack": 0.52,
+    "with_ultimate_system": 0.62
+  },
+  "competitive_advantages": [
+    "Largest Unity module collection",
+    "Unity 6 cutting-edge support",
+    "Mobile & XR specialists",
+    "Clean, maintainable code",
+    "Production battle-tested",
+    "No asset store dependencies"
+  ],
+  "use_cases": [
+    "Mobile game development",
+    "AR/VR applications",
+    "Indie game projects",
+    "Educational content",
+    "Simulation & training",
+    "Rapid prototyping",
+    "Portfolio projects"
+  ]
+}

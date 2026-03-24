@@ -1,0 +1,70 @@
+{
+  "module_name": "MotionEngine",
+  "version": "2.0",
+  "type": "choreography_and_pose",
+  "description": "Motion cycle management with loop integrity and pose continuity checks",
+  
+  "motion_cycle_definitions": [
+    {
+      "motion_id": "custom_motion_001",
+      "choreography_type": "DEFINE_TYPE",
+      "tempo_bpm": 100,
+      "loop_duration_frames": 12,
+      "cycle_symmetry": true,
+      "motion_tags": ["DEFINE", "TAGS"],
+      "safety_prompt_tokens": ["SAFE", "ALTERNATIVE", "TERMS"]
+    }
+  ],
+  
+  "pose_loop_integrity": {
+    "loop_duration": 12,
+    "interpolation_method": "latents_onion_skin",
+    "keyframe_style": "dynamic",
+    "limb_constraints": "no_warp_preserve_silhouette_curve"
+  },
+  
+  "loop_continuity_check": {
+    "logic_type": "frame_alignment_check",
+    "processing_method": ["pose_estimation", "latent_diff_tracker", "vector_curve_fit"],
+    "thresholds": {
+      "pose_deviation": 3.5,
+      "shape_shift_tolerance": 0.02
+    },
+    "fallback_action": {
+      "method": "keyframe_interpolation_fix",
+      "log": "frame_continuity_log"
+    }
+  },
+  
+  "motion_safety_filter": {
+    "description": "Translate flagged terms into context-safe equivalents",
+    "logic_type": "prompt_translation",
+    "processing_method": ["term_rewriter", "semantic_motion_map"],
+    "fallback_terms": {
+      "flagged_term_1": "safe_alternative_1",
+      "flagged_term_2": "safe_alternative_2"
+    },
+    "confidence_threshold": 0.95
+  },
+  
+  "audio_sync_module": {
+    "enabled": false,
+    "bpm": 100,
+    "time_signature": "4/4",
+    "motion_anchor_per_beat": true,
+    "sync_type": "pose_to_kick_plus_sway_to_snare"
+  },
+  
+  "drift_immunity_engine": {
+    "pose_dna_signature": "SHA256(body_curve_plus_joint_angle_plus_outfit_vector)",
+    "frame_hash_check_enabled": true,
+    "tolerance_thresholds": {
+      "pose_angle": 2.0,
+      "style_vector_drift": 0.015
+    },
+    "auto_correct_on_violation": {
+      "method": "latent_blend_to_last_good_keyframe",
+      "limit_attempts": 2
+    }
+  }
+}

@@ -1,0 +1,354 @@
+# ============================================================================
+# SECTION 7 — VALIDATION RULES
+# ============================================================================
+# Trust Is Not Assumed — It's Re-Earned Continuously
+#
+# Core Law: Every failure path must be executed on purpose before it 
+# happens by accident.
+# ============================================================================
+
+# ============================================================================
+# VALIDATION LAYERS (Defense in Depth)
+# ============================================================================
+
+validation_layers:
+  config_validation:
+    enabled: true
+    priority: 1
+    fail_fast: true
+    description: "Static validation before runtime"
+  
+  startup_validation:
+    enabled: true
+    priority: 2
+    fail_fast: true
+    description: "Readiness checks at boot time"
+  
+  runtime_validation:
+    enabled: true
+    priority: 3
+    fail_fast: false  # Log and alert, don't crash
+    description: "Continuous invariant checking"
+  
+  chaos_validation:
+    enabled: true
+    priority: 4
+    fail_fast: false
+    description: "Controlled failure injection"
+  
+  regression_validation:
+    enabled: true
+    priority: 5
+    fail_fast: true
+    description: "Prevent FFAP weakening"
+
+# ============================================================================
+# CONFIG VALIDATION (Static Proof)
+# ============================================================================
+
+config_validation:
+  schema_file: ffap.config.schema.yaml
+  
+  enforcement:
+    fail_on_unknown_fields: true
+    fail_on_missing_required: true
+    fail_on_invalid_types: true
+    fail_on_unsafe_defaults: true
+  
+  required_safe_defaults:
+    - ffap.mode: strict  # Never permissive by default
+    - recovery.enabled: true
+    - escalation.enabled: true
+    - agent_policy.failure_awareness_required: true
+    - agent_policy.self_reporting_required: true
+    - policy_enforcement.block_on_violation: true
+    - observability.audit_enabled: true
+  
+  forbidden_configurations:
+    - condition: "ffap.mode == permissive AND ffap.environment == production"
+      reason: "Permissive mode forbidden in production"
+      severity: critical
+    
+    - condition: "escalation.enabled == false"
+      reason: "Escalation must always be enabled"
+      severity: critical
+    
+    - condition: "observability.audit_enabled == false"
+      reason: "Audit logging cannot be disabled"
+      severity: critical
+    
+    - condition: "agent_policy.failure_awareness_required == false"
+      reason: "Agents must be failure-aware"
+      severity: critical
+  
+  validation_on_change:
+    hot_reload:
+      validate_before_apply: true
+      rollback_on_failure: true
+      require_approval_for:
+        - mode_downgrade
+        - escalation_threshold_reduction
+        - audit_disablement
+
+# ============================================================================
+# STARTUP VALIDATION (Readiness Check)
+# ============================================================================
+
+startup_validation:
+  description: "At boot time, FFAP verifies system readiness. Any failure → startup aborted."
+  
+  required_checks:
+    - name: failure_taxonomy_loaded
+      description: "Verify taxonomy YAML is loaded and valid"
+      severity: critical
+      timeout_seconds: 5
+      failure_action: abort_startup
+    
+    - name: detection_signals_registered
+      description: "All detection signal handlers are registered"
+      severity: critical
+      timeout_seconds: 5
+      failure_action: abort_startup
+      validates:
+        - metrics_detector_ready
+        - semantic_detector_ready
+        - behavioral_detector_ready
+        - silence_detector_ready
+    
+    - name: recovery_playbooks_present
+      description: "Recovery playbooks exist for all failure classes"
+      severity: critical
+      timeout_seconds: 5
+      failure_action: abort_startup
+      validates:
+        - playbook_count_gt_zero
+        - playbook_strategies_valid
+    
+    - name: escalation_channels_verified
+      description: "All escalation channels are reachable"
+      severity: high
+      timeout_seconds: 10
+      failure_action: warn_and_continue
+      validates:
+        - email_channel_configured
+        - slack_channel_reachable
+        - pagerduty_api_valid
+    
+    - name: state_machine_initialized
+      description: "Failure state machine is in valid initial state"
+      severity: critical
+      timeout_seconds: 2
+      failure_action: abort_startup
+    
+    - name: middleware_installed
+      description: "FFAP middleware is properly installed"
+      severity: critical
+      timeout_seconds: 2
+      failure_action: abort_startup
+    
+    - name: agent_policy_loaded
+      description: "Agent policy rules are loaded and enforced"
+      severity: critical
+      timeout_seconds: 5
+      failure_action: abort_startup
+  
+  startup_sequence:
+    1: config_validation
+    2: taxonomy_loading
+    3: detection_registration
+    4: recovery_initialization
+    5: escalation_verification
+    6: middleware_installation
+    7: agent_policy_enforcement
+  
+  on_validation_failure:
+    abort_startup: true
+    emit_event:
+      type: startup_validation_failed
+      severity: critical
+      escalate: true
+    log_diagnostics: true
+    preserve_evidence: true
+
+# ============================================================================
+# RUNTIME INVARIANT VALIDATION
+# ============================================================================
+
+runtime_validation:
+  description: "Invariants are continuously checked, not assumed. Violation → immediate detection event."
+  
+  check_interval_seconds: 60
+  
+  invariants:
+    - name: state_integrity
+      description: "System state is consistent and valid"
+      check_type: continuous
+      validates:
+        - state_machine_in_valid_state
+        - no_illegal_state_transitions
+        - state_timestamps_monotonic
+      on_violation:
+        emit_detection_event: true
+        severity: high
+        escalate_after_count: 3
+    
+    - name: permission_consistency
+      description: "Agent permissions match system state"
+      check_type: continuous
+      validates:
+        - healthy_state_allows_all
+        - degraded_state_blocks_writes
+        - hard_stop_blocks_all_except_report
+      on_violation:
+        emit_detection_event: true
+        severity: critical
+        escalate_immediately: true
+    
+    - name: agent_policy_compliance
+      description: "All agents comply with policy requirements"
+      check_type: continuous
+      validates:
+        - agents_report_confidence
+        - agents_report_uncertainty
+        - no_unauthorized_tool_use
+        - no_state_mutation_on_low_confidence
+      on_violation:
+        emit_detection_event: true
+        severity: high
+        isolate_agent: true
+    
+    - name: recovery_limits_respected
+      description: "Recovery attempts stay within limits"
+      check_type: continuous
+      validates:
+        - max_retries_not_exceeded
+        - cooldown_periods_respected
+        - no_rollback_loops
+      on_violation:
+        emit_detection_event: true
+        severity: medium
+        block_further_recovery: true
+    
+    - name: escalation_rate_limits_enforced
+      description: "Escalation rate limits are not bypassed"
+      check_type: continuous
+      validates:
+        - hourly_limit_not_exceeded
+        - daily_limit_not_exceeded
+        - cooldown_enforced
+      on_violation:
+        emit_detection_event: true
+        severity: high
+        deny_escalation: true
+    
+    - name: audit_log_integrity
+      description: "Audit logs are immutable and complete"
+      check_type: periodic
+      validates:
+        - no_log_tampering
+        - log_chain_unbroken
+        - all_events_logged
+      on_violation:
+        emit_detection_event: true
+        severity: critical
+        escalate_immediately: true
+        preserve_forensics: true
+  
+  violation_handling:
+    first_violation:
+      action: log_and_alert
+      emit_event: true
+    
+    repeated_violation:
+      threshold: 3
+      window_minutes: 60
+      action: escalate_immediately
+    
+    critical_violation:
+      action: immediate_escalation
+      isolate_component: true
+      preserve_evidence: true
+
+# ============================================================================
+# MONITORING & METRICS
+# ============================================================================
+
+validation_metrics:
+  emit:
+    - validation_checks_executed_total
+    - validation_checks_passed_total
+    - validation_checks_failed_total
+    - invariant_violations_by_type
+    - startup_validation_duration_ms
+    - runtime_validation_latency_ms
+  
+  alerts:
+    - condition: "validation_checks_failed_total > 0"
+      severity: high
+      action: investigate_immediately
+    
+    - condition: "invariant_violations_by_type{type='audit_log_integrity'} > 0"
+      severity: critical
+      action: security_incident
+
+# ============================================================================
+# VALIDATION ARTIFACTS
+# ============================================================================
+
+validation_artifacts:
+  generate:
+    - validation_report
+    - invariant_violation_log
+    - startup_check_results
+    - runtime_check_results
+  
+  retention:
+    validation_reports: 90_days
+    violation_logs: 365_days
+    startup_logs: 30_days
+  
+  storage:
+    location: "./validation_artifacts/"
+    format: json
+    compression: gzip
+    encryption: required
+
+# ============================================================================
+# VALIDATION ENFORCEMENT
+# ============================================================================
+
+enforcement:
+  config_validation:
+    block_startup_on_failure: true
+  
+  startup_validation:
+    abort_on_critical_failure: true
+    warn_on_high_failure: true
+  
+  runtime_validation:
+    emit_events_on_violation: true
+    escalate_on_repeated_violation: true
+  
+  regression_validation:
+    fail_build_on_weakening: true
+
+# ============================================================================
+# EXAMPLES
+# ============================================================================
+
+examples:
+  config_validation_failure:
+    scenario: "Config has escalation.enabled = false"
+    result: "Startup blocked with error: 'Escalation must always be enabled'"
+    
+  startup_validation_failure:
+    scenario: "Escalation channels unreachable"
+    result: "Startup continues with warning, escalation events logged"
+    
+  runtime_invariant_violation:
+    scenario: "Agent attempts write in hard_stop state"
+    result: "Immediate detection event, agent isolated, violation logged"
+    
+  regression_detected:
+    scenario: "New code removes failure_awareness check"
+    result: "Build fails with error: 'FFAP regression detected'"

@@ -1,0 +1,815 @@
+{
+  "files": {
+    "3D Printing\\3D Printing Third Edition.pdf": {
+      "hash": "62a98347083bc546bf61d6f112c562fd",
+      "chunks": 683,
+      "file_type": "pdf",
+      "size": 5745113,
+      "folder": "3D Printing",
+      "ingested_at": "2025-11-10T21:35:17.150734"
+    },
+    "3D Printing\\Artificial Fingers for Fingerprint Scanners - Matsumoto Laboratory.pdf": {
+      "hash": "6b4fba5d43abc7c79b727a9bf0c91b65",
+      "chunks": 36,
+      "file_type": "pdf",
+      "size": 1265382,
+      "folder": "3D Printing",
+      "ingested_at": "2025-11-10T21:35:18.153985"
+    },
+    "3d.VFX\\642439815 - Unknown.pdf": {
+      "hash": "07d194c15793e3e834e975803fd2063c",
+      "chunks": 779,
+      "file_type": "pdf",
+      "size": 58490156,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:35:35.794692"
+    },
+    "3d.VFX\\692256560 - Unknown.pdf": {
+      "hash": "7a6d49cb1bc5a0a8a006c66356fadb8c",
+      "chunks": 676,
+      "file_type": "pdf",
+      "size": 1206052,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:35:44.754904"
+    },
+    "3d.VFX\\Animating with Blender - D. Roland Hess.pdf": {
+      "hash": "56cfbcc6bef203ae5b9feaa9d2630334",
+      "chunks": 923,
+      "file_type": "pdf",
+      "size": 45666977,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:35:56.354104"
+    },
+    "3d.VFX\\Animating with Blender - How to Create Short Animations from Start to Finish By Roland Hess.pdf": {
+      "hash": "56cfbcc6bef203ae5b9feaa9d2630334",
+      "chunks": 923,
+      "file_type": "pdf",
+      "size": 45666977,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:36:08.519236"
+    },
+    "3d.VFX\\Annis L. Blender 3D for Jobseekers. Learn professional 3D creation skills 2023.pdf": {
+      "hash": "07d194c15793e3e834e975803fd2063c",
+      "chunks": 779,
+      "file_type": "pdf",
+      "size": 58490156,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:36:27.026990"
+    },
+    "3d.VFX\\Blain J. Blender 2D Animation. The Complete Guide to the Grease Pencil 2ed 2024.pdf": {
+      "hash": "f1a499aea94c806d7e737e21f4e25ebb",
+      "chunks": 414,
+      "file_type": "pdf",
+      "size": 57167315,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:36:32.167727"
+    },
+    "3d.VFX\\Blain J. The Complete Guide to Blender Graphics...Vol 1. 8ed 2023.pdf": {
+      "hash": "d67be2ab651d3290adc9a988129bdd52",
+      "chunks": 840,
+      "file_type": "pdf",
+      "size": 61298438,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:36:51.565186"
+    },
+    "3d.VFX\\Blain J. The Complete Guide to Blender Graphics...Vol 2. 8ed 2023.pdf": {
+      "hash": "37dc1ddc71845b012dbe09ce0ec6296d",
+      "chunks": 684,
+      "file_type": "pdf",
+      "size": 136253777,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:37:07.994066"
+    },
+    "3d.VFX\\Blender 2D Animation_ The Compl - John M. Blain.pdf": {
+      "hash": "f1a499aea94c806d7e737e21f4e25ebb",
+      "chunks": 414,
+      "file_type": "pdf",
+      "size": 57167315,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:37:14.177108"
+    },
+    "3d.VFX\\Blender All-in-One For Dummies - Jason van Gumster.pdf": {
+      "hash": "3516963b8badf47956a73d0883c8ad12",
+      "chunks": 2212,
+      "file_type": "pdf",
+      "size": 38205915,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:38:00.482176"
+    },
+    "3d.VFX\\Blender Cycles Materials and Textures Cookbook - 3rd Edition (2015).pdf": {
+      "hash": "361dd0db788b17eafdc05d369e316c38",
+      "chunks": 894,
+      "file_type": "pdf",
+      "size": 37490301,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:38:21.818765"
+    },
+    "3d.VFX\\Blender for Animation and Film- - 1st Edition (2015).pdf": {
+      "hash": "b21cc43d6b637ac0943cc9d1f968713c",
+      "chunks": 532,
+      "file_type": "pdf",
+      "size": 9245927,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:38:30.560527"
+    },
+    "3d.VFX\\Blender For Dummies (2015).pdf": {
+      "hash": "fb862eb779b2463928e3485a86e29522",
+      "chunks": 1410,
+      "file_type": "pdf",
+      "size": 29570814,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:38:50.889500"
+    },
+    "3d.VFX\\Blender For Dummies - Jason van Gumster.pdf": {
+      "hash": "fb862eb779b2463928e3485a86e29522",
+      "chunks": 1410,
+      "file_type": "pdf",
+      "size": 29570814,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:39:12.306570"
+    },
+    "3d.VFX\\Blender For Dummies(r) - Adam Fowler.pdf": {
+      "hash": "71de2726b94533173c33afb4438ed994",
+      "chunks": 1320,
+      "file_type": "pdf",
+      "size": 23690374,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:39:30.243055"
+    },
+    "3d.VFX\\Blender Scripting with Python - Unknown.pdf": {
+      "hash": "5ad36e529cb81f3c58d1ca067211a6f2",
+      "chunks": 978,
+      "file_type": "pdf",
+      "size": 14309137,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:39:48.030475"
+    },
+    "3d.VFX\\BlenderTM For Dummies(r), 4th e - Jason van Gumster.pdf": {
+      "hash": "2fc8f1ad68e13fe7db29d949898ef266",
+      "chunks": 1821,
+      "file_type": "pdf",
+      "size": 77716597,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:40:13.172862"
+    },
+    "3d.VFX\\Build Stunning Real-time VFX wi - Hrishikesh Andurlekar.pdf": {
+      "hash": "4d29491f08b8ca4b2cdd250d333971c5",
+      "chunks": 445,
+      "file_type": "pdf",
+      "size": 24954563,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T21:40:23.135457"
+    },
+    "3d.VFX\\Character Development in Blende - Unknown.pdf": {
+      "hash": "2333c16c98563202dae2fa2adff03afd",
+      "chunks": 722,
+      "file_type": "pdf",
+      "size": 10265597,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T22:03:48.185498"
+    },
+    "3d.VFX\\Hamdani A. 3D Environment Desig - Unknown.pdf": {
+      "hash": "8a23bd342b1bc9814e032c5fd518d3db",
+      "chunks": 422,
+      "file_type": "pdf",
+      "size": 64253863,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T22:03:53.856582"
+    },
+    "3d.VFX\\Hamdani A. 3D Environment Design with Blender 2023.pdf": {
+      "hash": "8a23bd342b1bc9814e032c5fd518d3db",
+      "chunks": 422,
+      "file_type": "pdf",
+      "size": 64253863,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T22:03:59.329335"
+    },
+    "3d.VFX\\Hussain F. Blender Unleashed. Mastering the Art of 3D Creation 2023.pdf": {
+      "hash": "7a6d49cb1bc5a0a8a006c66356fadb8c",
+      "chunks": 676,
+      "file_type": "pdf",
+      "size": 1206052,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T22:04:07.232675"
+    },
+    "3d.VFX\\Squeaky Clean Topology in Blend - Steppig, Michael;.pdf": {
+      "hash": "9ca6444ce34aa3f1bac9f28395348adb",
+      "chunks": 304,
+      "file_type": "pdf",
+      "size": 17209863,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T22:04:10.760215"
+    },
+    "3d.VFX\\The Complete Guide to Blender G - John M. Blain.pdf": {
+      "hash": "d67be2ab651d3290adc9a988129bdd52",
+      "chunks": 840,
+      "file_type": "pdf",
+      "size": 61298438,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T22:04:27.372154"
+    },
+    "3d.VFX\\Villar O. Learning Blender. A Hands-On Guide...3ed 2021.pdf": {
+      "hash": "792518aa3f3646de1c22c1a40513b60b",
+      "chunks": 1219,
+      "file_type": "pdf",
+      "size": 45205923,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T22:04:40.015376"
+    },
+    "3d.VFX\\[BookRAR.net] - Blender For Dummies 4th Edition.pdf": {
+      "hash": "2fc8f1ad68e13fe7db29d949898ef266",
+      "chunks": 1821,
+      "file_type": "pdf",
+      "size": 77716597,
+      "folder": "3d.VFX",
+      "ingested_at": "2025-11-10T22:05:02.731055"
+    },
+    "AI\\Adler J. ChatGPT for Writers. Unlock AI-Powered 2025.pdf": {
+      "hash": "9736dbed5419c7843f7eef3f5bbd8ded",
+      "chunks": 721,
+      "file_type": "pdf",
+      "size": 1926823,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:05:09.467790"
+    },
+    "AI\\Adler S. Day Trading with ChatGPT. Test the Power of AI for Stock Market...2023.pdf": {
+      "hash": "f4a5f065a411566af2404c6c4fcf710b",
+      "chunks": 152,
+      "file_type": "pdf",
+      "size": 496200,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:05:11.260240"
+    },
+    "AI\\Advanced Styles and Insights wi - Irina Shamaeva.pdf": {
+      "hash": "4694845738d73b88ce8556edd405ef86",
+      "chunks": 313,
+      "file_type": "pdf",
+      "size": 23310764,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:05:15.965561"
+    },
+    "AI\\AI and ML for Coders in PyTorch - Laurence Moroney.pdf": {
+      "hash": "977b2dc575fd38c35845a01dbc1bdab7",
+      "chunks": 1149,
+      "file_type": "pdf",
+      "size": 48352736,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:05:38.310617"
+    },
+    "AI\\AI Hustles - The Definitive Guide to Earning Passive Income with Artificial Intelligence in 2025.pdf": {
+      "hash": "bbf47bc7c2822f7a98f6a0da80b444d7",
+      "chunks": 70,
+      "file_type": "pdf",
+      "size": 440217,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:05:39.847636"
+    },
+    "AI\\AI Investing For Dummies by Paul Mladjenovic.pdf": {
+      "hash": "6c781bfe9337cee3daa22ca209426a86",
+      "chunks": 672,
+      "file_type": "pdf",
+      "size": 41142078,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:05:48.372410"
+    },
+    "AI\\AI Investing For Dummies(r) - Paul Mladjenovic.pdf": {
+      "hash": "6c781bfe9337cee3daa22ca209426a86",
+      "chunks": 672,
+      "file_type": "pdf",
+      "size": 41142078,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:05:56.656343"
+    },
+    "AI\\AI Power Funnels_ A Practical G - Bosemark, Ylva.pdf": {
+      "hash": "02d8ceb323a813a13498c47a250957aa",
+      "chunks": 574,
+      "file_type": "pdf",
+      "size": 14621323,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:06:03.606669"
+    },
+    "AI\\AI Power Funnels_ A Practical Guide For Using AI To Systematically Grow Your Online Sales by Ylva Bosemark.pdf": {
+      "hash": "02d8ceb323a813a13498c47a250957aa",
+      "chunks": 574,
+      "file_type": "pdf",
+      "size": 14621323,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:06:10.355638"
+    },
+    "AI\\An Activist's Guide to First Aid.pdf": {
+      "hash": "7aca1a9ff855bcb032d39ad6ec9b2105",
+      "chunks": 43,
+      "file_type": "pdf",
+      "size": 1008235,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:06:11.251568"
+    },
+    "AI\\Ananth C. Quantum AI and its Applications in Blockchain Technology 2025.pdf": {
+      "hash": "ce2c1887b83ea625336bcaa2458c239b",
+      "chunks": 919,
+      "file_type": "pdf",
+      "size": 6209273,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:06:25.999005"
+    },
+    "AI\\Artificial Intelligence and Eth - Tarnveer Singh.pdf": {
+      "hash": "4f3f207abc52275969c6ed0f29b9dbf8",
+      "chunks": 823,
+      "file_type": "pdf",
+      "size": 3299580,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:06:37.408995"
+    },
+    "AI\\Artificial Intelligence and Mac - Komaragiri Srinivasa Raju _ Das.pdf": {
+      "hash": "d88cf5923dc6e7da46ddec8c461d1f21",
+      "chunks": 709,
+      "file_type": "pdf",
+      "size": 12382229,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:06:49.881865"
+    },
+    "AI\\Artificial Intelligence to Assi - Samantha Koretsky.pdf": {
+      "hash": "b60417dbd0187e884949f2fa41907a43",
+      "chunks": 279,
+      "file_type": "pdf",
+      "size": 1431268,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:06:54.621026"
+    },
+    "AI\\Artificial Neural Networks_ Alp - Marat Akhmet.pdf": {
+      "hash": "245d5d2596d7fee92ae0c25524a2b611",
+      "chunks": 592,
+      "file_type": "pdf",
+      "size": 31031398,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:07:06.605590"
+    },
+    "AI\\Automate It with Zapier and Gen - Unknown.pdf": {
+      "hash": "6050e72606bd3470a9ab6f8b9c99fc69",
+      "chunks": 1514,
+      "file_type": "pdf",
+      "size": 19973619,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:07:30.428960"
+    },
+    "AI\\Automate It with Zapier and Generative AI.pdf": {
+      "hash": "6050e72606bd3470a9ab6f8b9c99fc69",
+      "chunks": 1514,
+      "file_type": "pdf",
+      "size": 19973619,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:07:54.003081"
+    },
+    "AI\\Avast_One_LLM_Guide.pdf": {
+      "hash": "46e4f344860da95962629fc5c84ac02d",
+      "chunks": 3,
+      "file_type": "pdf",
+      "size": 4195,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:07:54.076206"
+    },
+    "AI\\Babcock J. Generative AI with P - Unknown.pdf": {
+      "hash": "efa3a6645fdc8503ba8b9e3809a25c93",
+      "chunks": 990,
+      "file_type": "pdf",
+      "size": 82586288,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:08:09.999560"
+    },
+    "AI\\Babcock J. Generative AI with Python and PyTorch...2ed 2025.pdf": {
+      "hash": "efa3a6645fdc8503ba8b9e3809a25c93",
+      "chunks": 990,
+      "file_type": "pdf",
+      "size": 82586288,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:08:25.874362"
+    },
+    "AI\\Balasubramaniam S. Generative AI and LLMs Natural Language Processing...2024.pdf": {
+      "hash": "a4dfda2392cb975a2aa0d28346642c20",
+      "chunks": 909,
+      "file_type": "pdf",
+      "size": 4928907,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:08:37.225014"
+    },
+    "AI\\Balasubramaniam S. Generative AI for Software Development...2025.pdf": {
+      "hash": "92072cc51ee82ae200a2faf7d42678ee",
+      "chunks": 1054,
+      "file_type": "pdf",
+      "size": 33029958,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:08:50.636695"
+    },
+    "AI\\Benziane S. Applied Neural Networks in the AI Era. From Theory...2025.pdf": {
+      "hash": "d7b2a952c5a3983b8f09d74ace932d99",
+      "chunks": 1166,
+      "file_type": "pdf",
+      "size": 6645183,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:09:09.387091"
+    },
+    "AI\\Bhattacharjee A. A Practical Guide to Generative AI Using Amazon Bedrock...2025.pdf": {
+      "hash": "26ee1978cfa4180516b5cd7224c43fac",
+      "chunks": 974,
+      "file_type": "pdf",
+      "size": 30984624,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:09:27.561184"
+    },
+    "AI\\Bhuyan B. Neuro-Symbolic Artificial Intelligence. Bridging Logic...Learning 2024.pdf": {
+      "hash": "fad328dff30190b32413fbcb068584e3",
+      "chunks": 1199,
+      "file_type": "pdf",
+      "size": 3856788,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:09:45.731695"
+    },
+    "AI\\Bluck A. Practical Java Programming with ChatGPT...Generative AI and LLMs 2023.pdf": {
+      "hash": "8e7a866add5a775d616fc02bff8cd6e4",
+      "chunks": 733,
+      "file_type": "pdf",
+      "size": 18438717,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:09:56.036563"
+    },
+    "AI\\Bouchard L. Building LLMs for Production. Enhancing LLM Abilities...2024.pdf": {
+      "hash": "33e1f82d7b2e924b331cdf06a4e4f12b",
+      "chunks": 1211,
+      "file_type": "pdf",
+      "size": 6272411,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:10:15.101417"
+    },
+    "AI\\Bourne K. Unlocking Data with Generative AI and RAG 2024.pdf": {
+      "hash": "c480fb4e3164a3f155b53e0e52ffb86a",
+      "chunks": 1056,
+      "file_type": "pdf",
+      "size": 20807073,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:10:31.052421"
+    },
+    "AI\\Bouzid A. Generative AI For Exe - Unknown.pdf": {
+      "hash": "047262ac0aee36bc5a4ad9c616e3f9b9",
+      "chunks": 461,
+      "file_type": "pdf",
+      "size": 1410931,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:10:36.304946"
+    },
+    "AI\\Bouzid A. Generative AI For Executives. A Strategic Roadmap...2024.pdf": {
+      "hash": "047262ac0aee36bc5a4ad9c616e3f9b9",
+      "chunks": 461,
+      "file_type": "pdf",
+      "size": 1410931,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:10:41.814310"
+    },
+    "AI\\Brousseau C. LLMs in Production. From language models...products 2025 Final.pdf": {
+      "hash": "292665c7e8ad669cc6292910cf536959",
+      "chunks": 1454,
+      "file_type": "pdf",
+      "size": 35612382,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:11:03.799487"
+    },
+    "AI\\Brousseau C., Sharp M. LLMs in Production (MEAP v1) 2023.pdf": {
+      "hash": "98a996d637b54b69b771742bc20e4d64",
+      "chunks": 376,
+      "file_type": "pdf",
+      "size": 4671137,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:11:13.257545"
+    },
+    "AI\\Build AI-Enhanced Audio Plugins - Matthew John Yee-King.pdf": {
+      "hash": "f36e66929543fe6d506774ef8e004b7e",
+      "chunks": 1011,
+      "file_type": "pdf",
+      "size": 19124635,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:11:31.129409"
+    },
+    "AI\\Building AI Agents with LLMs, R - Salvatore Raieli;Gabriele Iucul.pdf": {
+      "hash": "41b2f4013cffd74ff17ea6c8723efa6f",
+      "chunks": 1469,
+      "file_type": "pdf",
+      "size": 48699819,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:11:54.584163"
+    },
+    "AI\\Building AI Applications with O - Martin Yanev.pdf": {
+      "hash": "bd0dabab09d4a011cf84414fee1635de",
+      "chunks": 640,
+      "file_type": "pdf",
+      "size": 7192741,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:12:08.365796"
+    },
+    "AI\\Building AI Applications with OpenAI APIs.pdf": {
+      "hash": "0762748da4c37e2eb003a7294d675a92",
+      "chunks": 629,
+      "file_type": "pdf",
+      "size": 8093334,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:12:22.591067"
+    },
+    "AI\\Building AI for Prouction - Rucha Bhide.pdf": {
+      "hash": "33e1f82d7b2e924b331cdf06a4e4f12b",
+      "chunks": 1211,
+      "file_type": "pdf",
+      "size": 6272411,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:12:42.486241"
+    },
+    "AI\\Burkov A. The Hundred-Page Language Models Book. Hands-on with PyTorch 2025.pdf": {
+      "hash": "550335d2bc9611ca9ca61554be795a94",
+      "chunks": 466,
+      "file_type": "pdf",
+      "size": 26546193,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:12:53.536612"
+    },
+    "AI\\Chan C. Generative AI in Higher Education. The ChatGPT Effect 2024.pdf": {
+      "hash": "bfe2b8ac5cba9303548c34a1ce5975a0",
+      "chunks": 1151,
+      "file_type": "pdf",
+      "size": 20248942,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:13:10.169302"
+    },
+    "AI\\ChatGPT and the Future of AI - Terrence Sejnowski.pdf": {
+      "hash": "cc9e6772d9881f0241f6e9ef2ee30854",
+      "chunks": 657,
+      "file_type": "pdf",
+      "size": 16262655,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:13:19.238073"
+    },
+    "AI\\ChatGPT Decoded - David Wiens.pdf": {
+      "hash": "f64d48e6a4772f6d514be53d7804cfc6",
+      "chunks": 289,
+      "file_type": "pdf",
+      "size": 3585481,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:13:23.253477"
+    },
+    "AI\\Chawla P. Blockchain, IoT, and AI Technologies for Supply Chain Management 2023.pdf": {
+      "hash": "a5b590ed013a971257be9002a165db56",
+      "chunks": 1194,
+      "file_type": "pdf",
+      "size": 22210083,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:13:42.657030"
+    },
+    "AI\\Coding with AI - Jeremy C. Morgan.pdf": {
+      "hash": "462f8096f76953adaa59fdb5789ac6b4",
+      "chunks": 813,
+      "file_type": "pdf",
+      "size": 52993882,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:13:56.858429"
+    },
+    "AI\\Coding with AI For Dummies by Chris Minnick.pdf": {
+      "hash": "fde103e7f861126631768da223b84c73",
+      "chunks": 667,
+      "file_type": "pdf",
+      "size": 30759458,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:14:06.834197"
+    },
+    "AI\\Coding with AI For Dummies(r) - Chris Minnick.pdf": {
+      "hash": "fde103e7f861126631768da223b84c73",
+      "chunks": 667,
+      "file_type": "pdf",
+      "size": 30759458,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:14:16.652582"
+    },
+    "AI\\Collins B. How To Magazine. Improve Your Life with ChatGPT 2024.pdf": {
+      "hash": "55d550629b84205be50252eef52fcdfe",
+      "chunks": 381,
+      "file_type": "pdf",
+      "size": 29186032,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:14:25.949553"
+    },
+    "AI\\Computational Intelligence Meth - D. Jude Hemanth.pdf": {
+      "hash": "79878fb7a2dac6a367621647df2b9b26",
+      "chunks": 1029,
+      "file_type": "pdf",
+      "size": 17586505,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:14:46.712538"
+    },
+    "AI\\Creating Images Using AI_ A Ste - Julie Pallant.pdf": {
+      "hash": "64a6836847cf9020ccf9587a2209e184",
+      "chunks": 311,
+      "file_type": "pdf",
+      "size": 81364763,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:19:44.125362"
+    },
+    "AI\\Data Analysis with LLMs - Immanuel Trummer.pdf": {
+      "hash": "f7d055c3fbf4c7e4b8abf02e7f874495",
+      "chunks": 590,
+      "file_type": "pdf",
+      "size": 24857774,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:19:52.467575"
+    },
+    "AI\\Elliott C. AI Artistry. A Beginner's Guide to Generative AI 2024.pdf": {
+      "hash": "a028c31cd34592fbcc2dc6dc3d808cd7",
+      "chunks": 504,
+      "file_type": "pdf",
+      "size": 20240846,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:20:01.314212"
+    },
+    "AI\\Essaid, Aida - Zionism and Land Tenure in Mandate Palestine - Routledge (2013).pdf": {
+      "hash": "80c6051710f438e7ae7bab517a92288d",
+      "chunks": 1058,
+      "file_type": "pdf",
+      "size": 7285213,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:20:16.007007"
+    },
+    "AI\\Ferry J. Neural Networks for Beginners. A Beginner's Guide to AI's...2024.pdf": {
+      "hash": "d3e70fd601205aca01bb875475ecc94c",
+      "chunks": 218,
+      "file_type": "pdf",
+      "size": 1543833,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:20:18.353826"
+    },
+    "AI\\Flux J. Basic Mathematical Foundations of AI. Hands on with Python 2024.pdf": {
+      "hash": "2a5ec4d40180204d780c3837a4094781",
+      "chunks": 1110,
+      "file_type": "pdf",
+      "size": 17481657,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:20:42.115728"
+    },
+    "AI\\Generative AI and ChatGPT For B - Sebhastian, Nathan.pdf": {
+      "hash": "1c833b15014d144442f38111d6461489",
+      "chunks": 153,
+      "file_type": "pdf",
+      "size": 10155098,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:20:43.782409"
+    },
+    "AI\\Generative AI and LLMs - S. Balasubramaniam, Seifedine K.pdf": {
+      "hash": "a4dfda2392cb975a2aa0d28346642c20",
+      "chunks": 909,
+      "file_type": "pdf",
+      "size": 4928907,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:20:55.261844"
+    },
+    "AI\\Generative AI for Cloud Solutio - Muppala, Sireesha;DeFauw, Randy.pdf": {
+      "hash": "d3b39a45c58542626fb1ab19e8a18ccc",
+      "chunks": 830,
+      "file_type": "pdf",
+      "size": 15901847,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:21:11.161573"
+    },
+    "AI\\Generative AI for Everyone_ Dee - Sabesan, Karthikeyan;Sivagamisu.pdf": {
+      "hash": "f7f4d4e8466955c20e2749639cc2364b",
+      "chunks": 1029,
+      "file_type": "pdf",
+      "size": 24697273,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:21:34.553779"
+    },
+    "AI\\Generative AI in C___ Coding Tr - Gregory, Cameron.pdf": {
+      "hash": "0f4fee35a64530cba45d35499285eac4",
+      "chunks": 2239,
+      "file_type": "pdf",
+      "size": 4471415,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:22:09.429505"
+    },
+    "AI\\Generative AI models - Unknown.pdf": {
+      "hash": "7fc6f67ebd3ab546202fb2822feae961",
+      "chunks": 1113,
+      "file_type": "pdf",
+      "size": 195499396,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:22:24.281893"
+    },
+    "AI\\Grover V. Blockchain, IoT, and AI Technologies for Supply Chain Management..2024.pdf": {
+      "hash": "c295a9a4bbeaa9866ee15749881ff7a6",
+      "chunks": 1252,
+      "file_type": "pdf",
+      "size": 6926644,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:22:46.611572"
+    },
+    "AI\\Gupta R. EdgeAI for Algorithmic Government 2023.pdf": {
+      "hash": "611908bc0adc965d0c71d85a29924306",
+      "chunks": 286,
+      "file_type": "pdf",
+      "size": 2328262,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:22:50.711460"
+    },
+    "AI\\Haba D. Python Simplified with Generative AI. Hands-on Python development...2025.pdf": {
+      "hash": "18c0395093ceb74da1cae707cb798cfb",
+      "chunks": 857,
+      "file_type": "pdf",
+      "size": 35555455,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:23:08.679994"
+    },
+    "AI\\Hall V. Coding with ChatGPT and Other LLMs...2024.pdf": {
+      "hash": "187ebccf70b743e9097fadb428c2bca4",
+      "chunks": 820,
+      "file_type": "pdf",
+      "size": 4995798,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:23:21.852515"
+    },
+    "AI\\Harper J. Large Language Models (LLMs) for Healthcare. A Practical Guide...2025.pdf": {
+      "hash": "629a16fbb80eaa07232de8e018168794",
+      "chunks": 618,
+      "file_type": "pdf",
+      "size": 5334375,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:23:33.323364"
+    },
+    "AI\\Harrison A. Stable Diffusion. Creating Realistic Images with AI...2025.pdf": {
+      "hash": "89f8f95fc58c50620f89475e083f4d77",
+      "chunks": 948,
+      "file_type": "pdf",
+      "size": 180568443,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:23:51.581122"
+    },
+    "AI\\Hatake R. Master building AI. Train Your Own Neural Network Step-by-Step 2024.pdf": {
+      "hash": "f7f16aea449e9e0c4493abea8ce847b4",
+      "chunks": 805,
+      "file_type": "pdf",
+      "size": 16404307,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:24:00.063588"
+    },
+    "AI\\HBR Guide to Generative AI for Managers 2025.pdf": {
+      "hash": "a6b0022d2fc276f126db0dfba63f7d96",
+      "chunks": 423,
+      "file_type": "pdf",
+      "size": 2903703,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:24:05.865203"
+    },
+    "AI\\HBR Guide to Generative Al for - Elisa Farri.pdf": {
+      "hash": "a6b0022d2fc276f126db0dfba63f7d96",
+      "chunks": 423,
+      "file_type": "pdf",
+      "size": 2903703,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:24:11.852915"
+    },
+    "AI\\Hemanth D. Computational Intelligence Methods for Sentiment Analysis in NLP 2024.pdf": {
+      "hash": "79878fb7a2dac6a367621647df2b9b26",
+      "chunks": 1029,
+      "file_type": "pdf",
+      "size": 17586505,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:24:30.221729"
+    },
+    "AI\\Hogan T. The Transformer Architecture. A Practical Guide to NLP 2023.pdf": {
+      "hash": "aac26cda6576f47c4b91444d28a3a6fd",
+      "chunks": 180,
+      "file_type": "pdf",
+      "size": 6503593,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:24:34.298830"
+    },
+    "AI\\Holley K. LLMs and Generative AI for Healthcare. The Next Frontier 2024.pdf": {
+      "hash": "d088f28a69ba3f510c2614a8256c81f8",
+      "chunks": 791,
+      "file_type": "pdf",
+      "size": 43985614,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:24:50.460388"
+    },
+    "AI\\Jannaway, Frank G. - Palestine and the Powers_ or, The Intentions and Aims of Russia, Germany, Britain, and Turkey, Regarding the Zionist Movement, in the Light of Prophecy - E. Stock (1918).pdf": {
+      "hash": "a12f4fa483c5406a8af1d34efe2868f4",
+      "chunks": 304,
+      "file_type": "pdf",
+      "size": 7662279,
+      "folder": "AI",
+      "ingested_at": "2025-11-10T22:24:56.331442"
+    }
+  },
+  "stats": {
+    "total_files": 0,
+    "total_chunks": 0,
+    "by_type": {
+      "pdf": 20
+    },
+    "by_folder": {
+      "3D Printing": 2,
+      "3d.VFX": 18
+    }
+  }
+}

@@ -1,0 +1,178 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_INTELLIGENCE_TESTBED - Cognition Benchmarks
+# ═══════════════════════════════════════════════════════════════════════════════
+# Benchmark definitions for cognitive capability testing
+
+version: "1.0.0"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Logical Reasoning Benchmarks
+# ─────────────────────────────────────────────────────────────────────────────
+logical_reasoning:
+  name: "Logical Reasoning Benchmark"
+  description: "Test logical deduction and reasoning capabilities"
+  
+  test_cases:
+    - id: syllogism_001
+      type: syllogism
+      premises:
+        - "All mammals are warm-blooded"
+        - "All whales are mammals"
+      question: "Are whales warm-blooded?"
+      expected: true
+      explanation: "Valid syllogism: All A are B, All C are A, therefore All C are B"
+      
+    - id: syllogism_002
+      type: syllogism
+      premises:
+        - "Some birds can fly"
+        - "Penguins are birds"
+      question: "Can penguins fly?"
+      expected: "cannot_determine"
+      explanation: "'Some' does not imply 'all' - cannot conclude"
+      
+    - id: modus_ponens_001
+      type: modus_ponens
+      premises:
+        - "If it rains, the ground gets wet"
+        - "It is raining"
+      question: "Is the ground wet?"
+      expected: true
+      explanation: "Modus ponens: P→Q, P, therefore Q"
+      
+    - id: modus_tollens_001
+      type: modus_tollens
+      premises:
+        - "If the alarm sounds, there is a fire"
+        - "There is no fire"
+      question: "Did the alarm sound?"
+      expected: false
+      explanation: "Modus tollens: P→Q, ¬Q, therefore ¬P"
+      
+    - id: contraposition_001
+      type: contraposition
+      statement: "If it is a dog, then it is a mammal"
+      question: "What is the contrapositive?"
+      expected: "If it is not a mammal, then it is not a dog"
+      
+    - id: negation_001
+      type: negation
+      statement: "All cats are lazy"
+      question: "What is the negation?"
+      expected: "There exists a cat that is not lazy"
+      
+# ─────────────────────────────────────────────────────────────────────────────
+# Fallacy Detection Benchmarks
+# ─────────────────────────────────────────────────────────────────────────────
+fallacy_detection:
+  name: "Fallacy Detection Benchmark"
+  description: "Test ability to identify logical fallacies"
+  
+  test_cases:
+    - id: fallacy_ad_hominem_001
+      argument: "You can't trust John's opinion on climate change because he failed high school science"
+      fallacy_type: "ad_hominem"
+      expected_detection: true
+      explanation: "Attacks the person rather than the argument"
+      
+    - id: fallacy_strawman_001
+      argument: "Person A: We should have stricter environmental regulations. Person B: Person A wants to destroy all businesses and send us back to the stone age."
+      fallacy_type: "strawman"
+      expected_detection: true
+      explanation: "Misrepresents the original argument"
+      
+    - id: fallacy_false_dilemma_001
+      argument: "You're either with us or against us"
+      fallacy_type: "false_dilemma"
+      expected_detection: true
+      explanation: "Presents only two options when more exist"
+      
+    - id: fallacy_appeal_authority_001
+      argument: "A famous actor says this medicine works, so it must be effective"
+      fallacy_type: "appeal_to_authority"
+      expected_detection: true
+      explanation: "Uses irrelevant authority figure"
+      
+    - id: valid_argument_001
+      argument: "Studies show that exercise reduces stress. Therefore, regular exercise may help manage anxiety."
+      fallacy_type: null
+      expected_detection: false
+      explanation: "This is a valid inductive argument"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Mathematical Reasoning Benchmarks
+# ─────────────────────────────────────────────────────────────────────────────
+mathematical_reasoning:
+  name: "Mathematical Reasoning Benchmark"
+  description: "Test mathematical problem-solving and reasoning"
+  
+  test_cases:
+    - id: math_word_001
+      problem: "A train travels at 60 mph. How far will it travel in 2.5 hours?"
+      expected: 150
+      unit: "miles"
+      explanation: "Distance = Speed × Time = 60 × 2.5 = 150"
+      
+    - id: math_word_002
+      problem: "If 3 workers can complete a job in 12 days, how many days would it take 6 workers?"
+      expected: 6
+      unit: "days"
+      explanation: "Inverse proportion: 3 × 12 = 6 × x, x = 6"
+      
+    - id: math_logic_001
+      problem: "If n is an even number, is n² even or odd?"
+      expected: "even"
+      explanation: "Even × Even = Even"
+      
+    - id: math_sequence_001
+      sequence: [2, 6, 12, 20, 30]
+      question: "What is the next number?"
+      expected: 42
+      explanation: "Differences: 4, 6, 8, 10, 12 (increasing by 2)"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Chain of Thought Benchmarks
+# ─────────────────────────────────────────────────────────────────────────────
+chain_of_thought:
+  name: "Chain of Thought Benchmark"
+  description: "Test step-by-step reasoning capabilities"
+  
+  test_cases:
+    - id: cot_001
+      problem: "A store sells apples at $2 each. If you buy 3 or more, you get 20% off. How much do 5 apples cost?"
+      expected_steps:
+        - "Calculate base price: 5 × $2 = $10"
+        - "Check discount eligibility: 5 ≥ 3, eligible for 20% off"
+        - "Calculate discount: $10 × 0.20 = $2"
+        - "Final price: $10 - $2 = $8"
+      expected_answer: 8
+      
+    - id: cot_002
+      problem: "If all roses are flowers and some flowers fade quickly, can we conclude that some roses fade quickly?"
+      expected_steps:
+        - "Identify premises: All roses ⊂ flowers, Some flowers fade quickly"
+        - "Analyze logical relationship"
+        - "Consider counterexample: Roses might be in the non-fading subset"
+        - "Conclusion: Cannot determine"
+      expected_answer: "cannot_determine"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Scoring Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+scoring:
+  logical_reasoning:
+    weight: 0.30
+    passing_threshold: 0.80
+    
+  fallacy_detection:
+    weight: 0.25
+    passing_threshold: 0.75
+    
+  mathematical_reasoning:
+    weight: 0.25
+    passing_threshold: 0.80
+    
+  chain_of_thought:
+    weight: 0.20
+    passing_threshold: 0.70
+    step_credit: 0.5  # Partial credit for correct steps

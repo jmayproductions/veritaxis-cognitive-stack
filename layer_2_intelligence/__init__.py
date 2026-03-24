@@ -1,10 +1,11 @@
 """
 Layer 2 Intelligence — Cognitive Forensic Stack
 ================================================
-197 modules spanning HUMINT, OSINT, forensic science, geopolitics,
+278 modules spanning HUMINT, OSINT, forensic science, geopolitics,
 behavioral analysis, mathematical reasoning, AI/ML pipelines,
 kinematic intelligence, influence operations, RAG infrastructure,
-production intelligence engines, agent systems, and creative/generative systems.
+production intelligence engines, agent systems, LLM framework tree,
+MaySkull core production, archived agent systems, and creative/generative systems.
 
 Bootstrap:
     from layer_2_intelligence import REGISTRY, get_module, list_modules
@@ -339,6 +340,103 @@ REGISTRY: dict[str, str] = {
     "game_design_intelligence":  "layer_2_intelligence.game_design_intelligence",
     "sprite_sheet_parser":       "layer_2_intelligence.sprite_sheet_parser",
     "content_sanitization_mi":   "layer_2_intelligence.content_sanitization_mi",
+
+    # ── Phase 29: old_frameworks archived agents ──────────────────────────────
+    "autonomous_coding_agent_legacy":       "layer_2_intelligence.autonomous_coding_agent_legacy",
+    "meta_framework_engine":                "layer_2_intelligence.meta_framework_engine",
+    "learning_loop_engine":                 "layer_2_intelligence.learning_loop_engine",
+    "ulsg_engine":                          "layer_2_intelligence.ulsg_engine",
+    "agent_role_boundary_engine":           "layer_2_intelligence.agent_role_boundary_engine",
+    "builder_handoff_engine":               "layer_2_intelligence.builder_handoff_engine",
+    "decision_os_engine":                   "layer_2_intelligence.decision_os_engine",
+    "doe_directive_engine":                 "layer_2_intelligence.doe_directive_engine",
+    "documentation_framework_engine":       "layer_2_intelligence.documentation_framework_engine",
+    "failsafe_system_engine":               "layer_2_intelligence.failsafe_system_engine",
+    "failure_first_architecture":           "layer_2_intelligence.failure_first_architecture",
+    "self_critique_engine":                 "layer_2_intelligence.self_critique_engine",
+    "self_critique_learning_engine":        "layer_2_intelligence.self_critique_learning_engine",
+    "universal_ingestor_engine":            "layer_2_intelligence.universal_ingestor_engine",
+    "universal_pixel_art_engine":           "layer_2_intelligence.universal_pixel_art_engine",
+    "universal_system_scaffold":            "layer_2_intelligence.universal_system_scaffold",
+    "logic_system_dumps":                   "layer_2_intelligence.logic_system_dumps",
+    "marketplace_licensing_engine":         "layer_2_intelligence.marketplace_licensing_engine",
+    "schoenberg_logic_engine":              "layer_2_intelligence.schoenberg_logic_engine",
+    "agent_framework_legacy":               "layer_2_intelligence.agent_framework_legacy",
+    "thinking_module_legacy":               "layer_2_intelligence.thinking_module_legacy",
+
+    # ── Phase 29: old_frameworks/llm_framework full tree ─────────────────────
+    "llm_framework_agents":                 "layer_2_intelligence.llm_framework_agents",
+    "llm_framework_api":                    "layer_2_intelligence.llm_framework_api",
+    "llm_framework_applied":                "layer_2_intelligence.llm_framework_applied",
+    "llm_framework_coding":                 "layer_2_intelligence.llm_framework_coding",
+    "llm_framework_confidence":             "layer_2_intelligence.llm_framework_confidence",
+    "llm_framework_core_mods":              "layer_2_intelligence.llm_framework_core_mods",
+    "llm_framework_edge":                   "layer_2_intelligence.llm_framework_edge",
+    "llm_framework_embeddings":             "layer_2_intelligence.llm_framework_embeddings",
+    "llm_framework_engineering":            "layer_2_intelligence.llm_framework_engineering",
+    "llm_framework_enterprise":             "layer_2_intelligence.llm_framework_enterprise",
+    "llm_framework_explainability":         "layer_2_intelligence.llm_framework_explainability",
+    "llm_framework_hitl":                   "layer_2_intelligence.llm_framework_hitl",
+    "llm_framework_integration":            "layer_2_intelligence.llm_framework_integration",
+    "llm_framework_llm":                    "layer_2_intelligence.llm_framework_llm",
+    "llm_framework_logic":                  "layer_2_intelligence.llm_framework_logic",
+    "llm_framework_math":                   "layer_2_intelligence.llm_framework_math",
+    "llm_framework_memory":                 "layer_2_intelligence.llm_framework_memory",
+    "llm_framework_models":                 "layer_2_intelligence.llm_framework_models",
+    "llm_framework_modules":                "layer_2_intelligence.llm_framework_modules",
+    "llm_framework_monitoring":             "layer_2_intelligence.llm_framework_monitoring",
+    "llm_framework_observability":          "layer_2_intelligence.llm_framework_observability",
+    "llm_framework_packs":                  "layer_2_intelligence.llm_framework_packs",
+    "llm_framework_plugins":                "layer_2_intelligence.llm_framework_plugins",
+    "llm_framework_rag":                    "layer_2_intelligence.llm_framework_rag",
+    "llm_framework_rag_enterprise":         "layer_2_intelligence.llm_framework_rag_enterprise",
+    "llm_framework_reasoning":              "layer_2_intelligence.llm_framework_reasoning",
+    "llm_framework_runtime":                "layer_2_intelligence.llm_framework_runtime",
+    "llm_framework_security":               "layer_2_intelligence.llm_framework_security",
+    "llm_framework_specialized":            "layer_2_intelligence.llm_framework_specialized",
+    "llm_framework_thinking":               "layer_2_intelligence.llm_framework_thinking",
+    "llm_framework_training":               "layer_2_intelligence.llm_framework_training",
+    "llm_framework_utils":                  "layer_2_intelligence.llm_framework_utils",
+    "llm_framework_vertical_packs":         "layer_2_intelligence.llm_framework_vertical_packs",
+    "llm_framework_adversarial":            "layer_2_intelligence.llm_framework_adversarial",
+
+    # ── Phase 29: MaySkull_Core production ───────────────────────────────────
+    "mayskull_core_production":             "layer_2_intelligence.mayskull_core_production",
+    "mayskull_core_config":                 "layer_2_intelligence.mayskull_core_config",
+    "mayskull_core_docs":                   "layer_2_intelligence.mayskull_core_docs",
+    "mayskull_core_examples":               "layer_2_intelligence.mayskull_core_examples",
+    "mayskull_core_scripts":                "layer_2_intelligence.mayskull_core_scripts",
+    "mayskull_core_tests":                  "layer_2_intelligence.mayskull_core_tests",
+    "mayskull_core_k8s":                    "layer_2_intelligence.mayskull_core_k8s",
+
+    # ── Phase 29: MaySkull distribution / integration ─────────────────────────
+    "mayskull_distribution":                "layer_2_intelligence.mayskull_distribution",
+    "mayskull_integration_pkg":             "layer_2_intelligence.mayskull_integration_pkg",
+
+    # ── Phase 29: xcoder, living_docs, RAG pipeline ───────────────────────────
+    "xcoder_framework":                     "layer_2_intelligence.xcoder_framework",
+    "living_docs_framework":                "layer_2_intelligence.living_docs_framework",
+    "rag_production_pipeline":              "layer_2_intelligence.rag_production_pipeline",
+
+    # ── Phase 29: mayskull-edition new agent types ────────────────────────────
+    "combat_animation_intelligence":        "layer_2_intelligence.combat_animation_intelligence",
+    "comparative_religious_political_intel":"layer_2_intelligence.comparative_religious_political_intel",
+    "vintage_machine_intelligence":         "layer_2_intelligence.vintage_machine_intelligence",
+    "znie_agent":                           "layer_2_intelligence.znie_agent",
+    "memoir_agent":                         "layer_2_intelligence.memoir_agent",
+    "mayskull_gamedev_system2":             "layer_2_intelligence.mayskull_gamedev_system2",
+
+    # ── Phase 29: S_TIER_LLM_CORE deeper submodules ───────────────────────────
+    "stier_cognition":                      "layer_2_intelligence.stier_cognition",
+    "stier_intelligence":                   "layer_2_intelligence.stier_intelligence",
+    "stier_interfaces":                     "layer_2_intelligence.stier_interfaces",
+    "stier_learning":                       "layer_2_intelligence.stier_learning",
+    "stier_langchain_full":                 "layer_2_intelligence.stier_langchain_full",
+    "stier_utils_full":                     "layer_2_intelligence.stier_utils_full",
+
+    # ── Phase 29: frameworks adapters + reasoning demos ───────────────────────
+    "frameworks_adapters":                  "layer_2_intelligence.frameworks_adapters",
+    "reasoning_demo_scripts":               "layer_2_intelligence.reasoning_demo_scripts",
 }
 
 

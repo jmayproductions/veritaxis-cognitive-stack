@@ -1,0 +1,281 @@
+# SIMPLE API EXAMPLE
+# Language-agnostic pseudocode showing the scaffold in action
+
+# ============================================
+# INPUTS LAYER
+# ============================================
+
+function validate_order_request(raw_data):
+    errors = []
+    
+    # Required fields
+    if not has_field(raw_data, 'product_id'):
+        errors.append('product_id is required')
+    if not has_field(raw_data, 'quantity'):
+        errors.append('quantity is required')
+    
+    # Type validation
+    if not is_integer(raw_data.quantity):
+        errors.append('quantity must be integer')
+    
+    # Business constraints (simple ones)
+    if raw_data.quantity <= 0:
+        errors.append('quantity must be positive')
+    
+    if errors:
+        return { valid: false, data: null, errors: errors }
+    
+    # Normalize
+    normalized = {
+        product_id: raw_data.product_id,
+        quantity: to_integer(raw_data.quantity),
+        customer_id: raw_data.customer_id || null
+    }
+    
+    return { valid: true, data: normalized, errors: [] }
+
+# ============================================
+# LOGIC LAYER
+# ============================================
+
+function process_order(order_data):
+    # Get product info (injected dependency)
+    product = product_repository.get(order_data.product_id)
+    
+    if not product:
+        return { success: false, error: 'Product not found' }
+    
+    # Check inventory
+    if product.stock < order_data.quantity:
+        return { success: false, error: 'Insufficient stock' }
+    
+    # Calculate pricing
+    unit_price = product.price
+    subtotal = unit_price * order_data.quantity
+    
+    # Apply discounts if customer exists
+    discount = 0
+    if order_data.customer_id:
+        customer = customer_repository.get(order_data.customer_id)
+        discount = calculate_customer_discount(customer, subtotal)
+    
+    total = subtotal - discount
+    tax = calculate_tax(total)
+    final_total = total + tax
+    
+    # Create order object
+    order = {
+        order_id: generate_order_id(),
+        product_id: order_data.product_id,
+        quantity: order_data.quantity,
+        customer_id: order_data.customer_id,
+        unit_price: unit_price,
+        subtotal: subtotal,
+        discount: discount,
+        tax: tax,
+        total: final_total,
+        status: 'pending',
+        created_at: current_timestamp()
+    }
+    
+    return { success: true, order: order, error: null }
+
+function calculate_customer_discount(customer, subtotal):
+    if customer.tier == 'PLATINUM':
+        return subtotal * 0.20
+    elif customer.tier == 'GOLD':
+        return subtotal * 0.15
+    elif customer.tier == 'SILVER':
+        return subtotal * 0.10
+    else:
+        return 0
+
+function calculate_tax(amount):
+    TAX_RATE = 0.08
+    return amount * TAX_RATE
+
+# ============================================
+# OUTPUTS LAYER
+# ============================================
+
+function format_order_response(order):
+    return {
+        id: order.order_id,
+        product: order.product_id,
+        quantity: order.quantity,
+        pricing: {
+            unit_price: format_currency(order.unit_price),
+            subtotal: format_currency(order.subtotal),
+            discount: format_currency(order.discount),
+            tax: format_currency(order.tax),
+            total: format_currency(order.total)
+        },
+        status: order.status,
+        created_at: format_timestamp(order.created_at)
+    }
+
+function save_order_to_database(order):
+    with_retry(max_attempts=3):
+        db.orders.insert({
+            id: order.order_id,
+            product_id: order.product_id,
+            quantity: order.quantity,
+            customer_id: order.customer_id,
+            unit_price: order.unit_price,
+            subtotal: order.subtotal,
+            discount: order.discount,
+            tax: order.tax,
+            total: order.total,
+            status: order.status,
+            created_at: order.created_at
+        })
+
+function send_order_confirmation_email(order, customer_email):
+    with_failsafe(fallback=queue_for_later):
+        email_service.send({
+            to: customer_email,
+            subject: 'Order Confirmation',
+            template: 'order_confirmation',
+            data: order
+        })
+
+# ============================================
+# FAILSAFES LAYER
+# ============================================
+
+function with_retry(operation, max_attempts=3):
+    attempt = 0
+    delay = 100  # ms
+    
+    while attempt < max_attempts:
+        try:
+            return operation()
+        except RetryableError as error:
+            attempt += 1
+            if attempt >= max_attempts:
+                raise error
+            sleep(delay)
+            delay *= 2
+
+function with_failsafe(operation, fallback):
+    try:
+        return operation()
+    except Error as error:
+        logger.warn('Operation failed, using fallback', { error: error })
+        return fallback(error)
+
+# ============================================
+# TELEMETRY LAYER
+# ============================================
+
+function log_order_creation(order, duration_ms):
+    logger.info('Order created', {
+        order_id: order.order_id,
+        product_id: order.product_id,
+        total: order.total,
+        duration_ms: duration_ms
+    })
+    
+    metrics.counter('orders.created', 1, {
+        product_id: order.product_id
+    })
+    
+    metrics.timer('order.processing_time', duration_ms)
+
+# ============================================
+# MAIN HANDLER (Wiring)
+# ============================================
+
+function create_order_handler(request):
+    start_time = now()
+    span = tracer.start_span('create_order')
+    
+    try:
+        # INPUT: Validate
+        logger.debug('Validating order request')
+        validation = validate_order_request(request.body)
+        
+        if not validation.valid:
+            logger.warn('Invalid order request', { errors: validation.errors })
+            return {
+                status: 400,
+                body: { status: 'error', errors: validation.errors }
+            }
+        
+        # LOGIC: Process
+        logger.info('Processing order')
+        result = process_order(validation.data)
+        
+        if not result.success:
+            logger.warn('Order processing failed', { error: result.error })
+            return {
+                status: 400,
+                body: { status: 'error', message: result.error }
+            }
+        
+        # OUTPUT: Save and format
+        logger.info('Saving order to database')
+        save_order_to_database(result.order)
+        
+        if validation.data.customer_id:
+            customer = customer_repository.get(validation.data.customer_id)
+            send_order_confirmation_email(result.order, customer.email)
+        
+        response = format_order_response(result.order)
+        
+        # TELEMETRY: Log success
+        duration = now() - start_time
+        log_order_creation(result.order, duration)
+        
+        tracer.end_span(span, 'success')
+        
+        return {
+            status: 201,
+            body: { status: 'success', data: response }
+        }
+        
+    except Error as error:
+        # TELEMETRY: Log error
+        logger.error('Order creation failed', { error: error })
+        metrics.counter('orders.errors', 1)
+        tracer.end_span(span, 'error', error)
+        
+        return {
+            status: 500,
+            body: { status: 'error', message: 'Internal server error' }
+        }
+
+# ============================================
+# TESTS
+# ============================================
+
+# Unit Test - Logic Layer
+function test_calculate_customer_discount():
+    # Arrange
+    platinum_customer = { tier: 'PLATINUM' }
+    subtotal = 1000
+    
+    # Act
+    discount = calculate_customer_discount(platinum_customer, subtotal)
+    
+    # Assert
+    assert discount == 200  # 20% of 1000
+
+# Integration Test - Full Flow
+function test_create_order_success():
+    # Arrange
+    request = {
+        body: {
+            product_id: 'PROD-123',
+            quantity: 2,
+            customer_id: 'CUST-456'
+        }
+    }
+    
+    # Act
+    response = create_order_handler(request)
+    
+    # Assert
+    assert response.status == 201
+    assert response.body.status == 'success'
+    assert response.body.data.quantity == 2

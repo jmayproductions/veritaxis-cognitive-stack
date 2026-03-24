@@ -1,0 +1,68 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_DISTRIBUTED_INTELLIGENCE - Network Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+network:
+  version: "1.0.0"
+  codename: "COGNITIVE_MESH"
+  
+  # Network modes
+  mode: FEDERATED  # STANDALONE, FEDERATED, MESH, HYBRID
+  
+  # Node configuration
+  node:
+    id_prefix: "din-node"
+    max_connections: 100
+    heartbeat_interval_seconds: 30
+    timeout_seconds: 120
+    
+  # Discovery settings
+  discovery:
+    method: MULTICAST  # STATIC, MULTICAST, DHT, BOOTSTRAP
+    bootstrap_nodes: []
+    multicast_group: "239.255.0.1"
+    multicast_port: 5000
+    refresh_interval_seconds: 60
+    
+  # Connection settings
+  connection:
+    protocol: TCP
+    encryption: TLS_1_3
+    compression: true
+    max_message_size_bytes: 10485760  # 10MB
+    keepalive_interval_seconds: 15
+    
+  # Bandwidth limits
+  bandwidth:
+    max_inbound_mbps: 100
+    max_outbound_mbps: 100
+    per_peer_limit_mbps: 10
+    
+  # Quality of service
+  qos:
+    enabled: true
+    priority_classes:
+      - name: critical
+        weight: 100
+      - name: high
+        weight: 75
+      - name: normal
+        weight: 50
+      - name: low
+        weight: 25
+    
+  # Network topology
+  topology:
+    type: MESH  # STAR, MESH, TREE, HYBRID
+    max_hops: 5
+    redundancy_factor: 2
+    
+  # Monitoring
+  monitoring:
+    enabled: true
+    metrics_interval_seconds: 10
+    health_check_interval_seconds: 30
+    alert_thresholds:
+      latency_ms: 500
+      packet_loss_percent: 5
+      connection_failures: 3

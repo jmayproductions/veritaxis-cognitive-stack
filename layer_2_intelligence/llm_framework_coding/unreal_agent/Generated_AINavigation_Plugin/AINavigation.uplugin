@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0.0",
+    "FriendlyName": "AINavigation",
+    "Description": "AI navigation and pathfinding",
+    "Category": "Gameplay",
+    "CreatedBy": "Unreal Agent System",
+    "CanContainContent": true,
+    "Modules": [
+        {
+            "Name": "AINavigation",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

@@ -1,0 +1,108 @@
+# GovernanceCore Configuration
+
+# Global settings
+enabled: true
+mode: full  # minimal, standard, full
+
+# Audit trail
+audit_trail:
+  enabled: true
+  retention_days: 2555  # 7 years
+  chain_verification: true
+  immutable_logs: true
+  checksum_algorithm: sha256
+  export_format: json  # json, csv, parquet
+
+# Lineage tracking
+lineage_tracking:
+  enabled: true
+  max_depth: 50
+  enable_checksums: true
+  enable_signatures: false
+  track_request: true
+  track_prompt: true
+  track_model: true
+  track_memory: true
+  track_context: true
+  track_output: true
+  track_decision: true
+
+# Policy engine
+policy_engine:
+  enabled: true
+  default_action: review  # allow, deny, review
+  priority_mode: highest  # highest, lowest, all
+  custom_evaluators: true
+
+# Compliance
+compliance:
+  enabled: true
+  frameworks:
+    - soc2
+    - gdpr
+    - iso27001
+  auto_check: true
+  reporting_enabled: true
+  evidence_collection: true
+
+# Trust scoring
+trust_scoring:
+  enabled: true
+  confidence_threshold: 0.7
+  reliability_threshold: 0.8
+  verification_enabled: false
+
+# Explainability
+explainability:
+  enabled: true
+  default_method: detailed  # basic, detailed, causal, technical
+  generate_counterfactuals: false
+  include_technical_details: true
+  human_reviewable: true
+
+# Forensics
+forensics:
+  enabled: true
+  reconstruction_depth: unlimited  # number or "unlimited"
+  tamper_detection: true
+  evidence_chain: true
+
+# Risk management
+risk:
+  default_tolerance: medium  # minimal, low, medium, high, critical
+  auto_escalation: true
+  escalation_threshold: high
+  risk_scoring_enabled: true
+
+# Integration
+integration:
+  cognitive_router: true
+  model_intelligence: true
+  memory_core: true
+  diagnostics: true
+  metrics: true
+
+# Performance
+performance:
+  async_operations: true
+  batch_processing: true
+  cache_enabled: true
+  cache_ttl_seconds: 300
+  max_concurrent_evaluations: 100
+
+# Monitoring
+monitoring:
+  track_statistics: true
+  export_metrics: true
+  metrics_interval_seconds: 60
+  alert_on_violations: true
+  alert_on_integrity_failure: true
+
+# Storage
+storage:
+  audit_backend: sqlite  # sqlite, postgres, file
+  audit_db_path: "governance_audit.db"
+  lineage_backend: memory  # memory, sqlite, graph_db
+  policy_backend: memory  # memory, sqlite
+  backup_enabled: true
+  backup_interval_hours: 24

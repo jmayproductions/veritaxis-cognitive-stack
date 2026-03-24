@@ -1,0 +1,8 @@
+{
+    "name": "com.stacktemplate.multiplayer-intelligence",
+    "version": "1.0.0",
+    "displayName": "Multiplayer Intelligence",
+    "description": "Multiplayer systems",
+    "unity": "2021.3",
+    "dependencies": {}
+}

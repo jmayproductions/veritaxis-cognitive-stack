@@ -1,0 +1,174 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "LogicNode": {
+      "type": "object",
+      "required": ["id", "type", "logic", "inputs", "outputs"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["rule", "scorer", "classifier", "transformer", "validator", "aggregator"]
+        },
+        "logic": {
+          "type": "object",
+          "required": ["algorithm", "parameters"],
+          "properties": {
+            "algorithm": {"type": "string"},
+            "parameters": {"type": "object"},
+            "formula": {"type": "string"},
+            "pseudocode": {"type": "string"}
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/DataPort"}
+        },
+        "outputs": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/DataPort"}
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "description": {"type": "string"},
+            "author": {"type": "string"},
+            "version": {"type": "string"},
+            "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        },
+        "fail_safes": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/FailSafe"}
+        }
+      }
+    },
+    "DataPort": {
+      "type": "object",
+      "required": ["name", "type", "schema"],
+      "properties": {
+        "name": {"type": "string"},
+        "type": {"type": "string"},
+        "schema": {"type": "object"},
+        "required": {"type": "boolean", "default": true},
+        "default": {},
+        "validation": {
+          "type": "object",
+          "properties": {
+            "min": {"type": "number"},
+            "max": {"type": "number"},
+            "pattern": {"type": "string"},
+            "enum": {"type": "array"}
+          }
+        }
+      }
+    },
+    "FailSafe": {
+      "type": "object",
+      "required": ["condition", "action", "severity"],
+      "properties": {
+        "condition": {"type": "string"},
+        "action": {"type": "string", "enum": ["halt", "retry", "fallback", "alert", "skip"]},
+        "severity": {"type": "string", "enum": ["critical", "high", "medium", "low"]},
+        "fallback_value": {},
+        "max_retries": {"type": "integer", "minimum": 0},
+        "timeout_ms": {"type": "integer", "minimum": 0}
+      }
+    },
+    "Rule": {
+      "type": "object",
+      "required": ["id", "condition", "action", "priority"],
+      "properties": {
+        "id": {"type": "string"},
+        "condition": {
+          "type": "object",
+          "required": ["expression", "variables"],
+          "properties": {
+            "expression": {"type": "string"},
+            "variables": {"type": "array", "items": {"type": "string"}},
+            "threshold": {"type": "number"}
+          }
+        },
+        "action": {
+          "type": "object",
+          "required": ["type", "parameters"],
+          "properties": {
+            "type": {"type": "string"},
+            "parameters": {"type": "object"}
+          }
+        },
+        "priority": {"type": "integer", "minimum": 0},
+        "conflict_resolution": {
+          "type": "string",
+          "enum": ["priority_based", "consensus", "voting", "override", "merge"]
+        }
+      }
+    },
+    "Score": {
+      "type": "object",
+      "required": ["value", "confidence", "components"],
+      "properties": {
+        "value": {"type": "number"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "value", "weight"],
+            "properties": {
+              "name": {"type": "string"},
+              "value": {"type": "number"},
+              "weight": {"type": "number"},
+              "decay_factor": {"type": "number", "minimum": 0, "maximum": 1}
+            }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "timestamp": {"type": "string", "format": "date-time"},
+            "source": {"type": "string"},
+            "provenance": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "ExecutionGraph": {
+      "type": "object",
+      "required": ["nodes", "edges", "execution_order"],
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/LogicNode"}
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["from", "to", "type"],
+            "properties": {
+              "from": {"type": "string"},
+              "to": {"type": "string"},
+              "type": {"type": "string", "enum": ["data", "control", "dependency"]},
+              "condition": {"type": "string"}
+            }
+          }
+        },
+        "execution_order": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "cycle_detection": {
+          "type": "object",
+          "properties": {
+            "has_cycles": {"type": "boolean"},
+            "cycles": {"type": "array", "items": {"type": "array", "items": {"type": "string"}}}
+          }
+        }
+      }
+    }
+  }
+}

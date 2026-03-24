@@ -1,0 +1,44 @@
+{
+  "audio_genre_lora": {
+    "type": "audio_classification",
+    "framework": "torch+peft",
+    "model_path": "S:/Stack Template/frameworks/MaySkull_Core/.data/models/audio_genre_lora.pt",
+    "base_model": "facebook/wav2vec2-base",
+    "processor": "Wav2Vec2Processor",
+    "input_format": "wav",
+    "labels": ["jazz", "rock", "classical", "hiphop", "pop", "electronic", "blues", "folk"],
+    "device": "auto",
+    "description": "Fine-tuned audio genre classifier using LoRA on wav2vec2"
+  },
+
+  "llava_captioner": {
+    "type": "image_captioning",
+    "framework": "transformers",
+    "model_path": "llava-hf/llava-1.5-7b-hf",
+    "processor": "LlavaProcessor",
+    "llm": "LlavaForConditionalGeneration",
+    "input_format": "image",
+    "device": "auto",
+    "description": "LLaVA vision-language model for image captioning"
+  },
+
+  "ollama_llama2": {
+    "type": "text_generation",
+    "framework": "ollama",
+    "endpoint": "http://localhost:11434",
+    "model": "llama2",
+    "task": "rag",
+    "langchain": true,
+    "description": "Local LLaMA2 via Ollama for RAG queries"
+  },
+
+  "whisper_base": {
+    "type": "speech_recognition",
+    "framework": "transformers",
+    "model_path": "openai/whisper-base",
+    "processor": "WhisperProcessor",
+    "input_format": "audio",
+    "device": "auto",
+    "description": "Whisper speech-to-text model"
+  }
+}

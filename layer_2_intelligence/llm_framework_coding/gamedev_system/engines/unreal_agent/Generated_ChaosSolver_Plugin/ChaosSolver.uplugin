@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0.0",
+    "FriendlyName": "ChaosSolver",
+    "Description": "Chaos physics solver",
+    "Category": "Gameplay",
+    "CreatedBy": "Unreal Agent System",
+    "CanContainContent": true,
+    "Modules": [
+        {
+            "Name": "ChaosSolver",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

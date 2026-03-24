@@ -1,0 +1,239 @@
+# MaySkull Distribution Core Configuration v1.0.0
+# Complete AI OS distribution and packaging configuration
+
+module:
+  name: "mayskull_distribution_core"
+  version: "1.0.0"
+  description: "MaySkull AI OS Distribution and Packaging System"
+  author: "MaySkull Platform Team"
+  license: "Proprietary"
+
+# Platform identity
+platform:
+  name: "MAYSKULL"
+  codename: "Skull"
+  vendor: "MaySkull AI"
+  website: "https://mayskull.ai"
+  support: "support@mayskull.ai"
+
+# Distribution types
+distributions:
+  sovereign:
+    enabled: true
+    default_profile: "security"
+    air_gapped: true
+    offline_first: true
+    
+  enterprise:
+    enabled: true
+    default_profile: "production"
+    compliance_frameworks:
+      - "SOC2"
+      - "GDPR"
+      - "HIPAA"
+    multi_tenant: true
+    
+  developer:
+    enabled: true
+    default_profile: "development"
+    debug_mode: true
+    hot_reload: true
+    
+  edge:
+    enabled: true
+    default_profile: "minimal"
+    lightweight: true
+    low_memory: true
+    
+  embedded:
+    enabled: true
+    default_profile: "minimal"
+    hardware_bind: true
+    identity_lock: true
+    
+  api:
+    enabled: true
+    default_profile: "standard"
+    rest_enabled: true
+    grpc_enabled: true
+    graphql_enabled: false
+    
+  local:
+    enabled: true
+    default_profile: "standard"
+    desktop_integration: true
+    local_models: true
+    
+  cloud:
+    enabled: true
+    default_profile: "production"
+    auto_scaling: true
+    multi_region: true
+    kubernetes_native: true
+    
+  hybrid:
+    enabled: true
+    default_profile: "full"
+    edge_sync: true
+    cloud_backup: true
+    offline_capable: true
+
+# Build configuration
+build:
+  default_output_dir: "./dist"
+  default_formats:
+    - "mayskull_pkg"
+    - "tar_gz"
+    - "docker"
+  
+  signing:
+    enabled: true
+    default_algorithm: "RSA-SHA256"
+    require_signature: true
+    
+  verification:
+    enabled: true
+    integrity_level: "standard"
+    hash_algorithm: "sha256"
+    
+  optimization:
+    strip_debug: true
+    compress: true
+    minify: false
+
+# Package formats
+packages:
+  mayskull_pkg:
+    extension: ".msk"
+    compression: "gztar"
+    include_manifest: true
+    include_signature: true
+    
+  docker:
+    base_image: "python:3.11-slim"
+    multi_stage: true
+    layer_caching: true
+    
+  helm:
+    api_version: "v2"
+    type: "application"
+    
+  wheel:
+    universal: false
+    python_requires: ">=3.10"
+
+# Deployment targets
+deployment:
+  targets:
+    - "bare_metal"
+    - "vm"
+    - "container"
+    - "kubernetes"
+    - "aws"
+    - "azure"
+    - "gcp"
+    - "edge_device"
+    - "embedded_system"
+    - "desktop"
+    
+  default_target: "container"
+  
+  kubernetes:
+    min_replicas: 2
+    max_replicas: 10
+    cpu_request: "500m"
+    memory_request: "1Gi"
+    cpu_limit: "2"
+    memory_limit: "4Gi"
+
+# Version management
+versioning:
+  semantic: true
+  channels:
+    - "nightly"
+    - "alpha"
+    - "beta"
+    - "rc"
+    - "stable"
+    - "lts"
+  default_channel: "stable"
+
+# Signature configuration
+signatures:
+  key_store: "./keys"
+  algorithms:
+    - "RSA-SHA256"
+    - "RSA-SHA512"
+    - "ECDSA-P256"
+    - "ED25519"
+  chain_of_trust: true
+  timestamp: true
+
+# Integrity verification
+integrity:
+  algorithms:
+    - "sha256"
+    - "sha512"
+    - "blake2b"
+  merkle_tree: true
+  manifest_required: true
+
+# Components
+components:
+  core:
+    required: true
+    category: "core"
+    
+  intelligence:
+    required: true
+    category: "intelligence"
+    
+  cognition:
+    required: false
+    category: "cognition"
+    
+  memory:
+    required: false
+    category: "memory"
+    
+  identity:
+    required: true
+    category: "identity"
+    
+  governance:
+    required: false
+    category: "governance"
+    
+  economics:
+    required: false
+    category: "economics"
+    
+  agents:
+    required: false
+    category: "agents"
+    
+  learning:
+    required: false
+    category: "learning"
+    
+  observability:
+    required: false
+    category: "observability"
+    
+  integration:
+    required: false
+    category: "integration"
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "distribution.log"
+  max_size_mb: 100
+  backup_count: 5
+
+# Metrics
+metrics:
+  enabled: true
+  export_format: "prometheus"
+  port: 9090

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://example.com/itt_engine.schema.json",
+  "context": {
+    "run_id": "run-override-demo-001",
+    "timestamp": "2026-01-05T14:45:00Z",
+    "domain": "moderation",
+    "metadata": {
+      "session_id": "sess_emergency_123",
+      "override_reason": "executive_decision"
+    }
+  },
+  "signals": [
+    {
+      "id": "toxicity_score",
+      "value": 0.95,
+      "confidence": 0.93,
+      "source": "nlp_model",
+      "timestamp": "2026-01-05T14:45:00Z"
+    },
+    {
+      "id": "user_id",
+      "value": "usr_ceo_001",
+      "confidence": 1.0,
+      "source": "auth_service",
+      "timestamp": "2026-01-05T14:45:00Z"
+    },
+    {
+      "id": "user_reputation",
+      "value": 0.75,
+      "confidence": 1.0,
+      "source": "database",
+      "timestamp": "2026-01-05T14:45:00Z"
+    }
+  ],
+  "rules": [
+    {
+      "id": "block_high_toxicity",
+      "description": "Block content with high toxicity",
+      "conditions": [
+        {
+          "id": "tox_check",
+          "signal_id": "toxicity_score",
+          "operator": "gte",
+          "expected_value": 0.9,
+          "weight": 1.0,
+          "required": true
+        }
+      ],
+      "decision": {
+        "type": "block",
+        "payload": {
+          "reason": "toxicity",
+          "message": "High toxicity detected"
+        }
+      },
+      "priority": 100,
+      "priority_group": "safety",
+      "confidence_floor": 0.8,
+      "allow_multi": false
+    },
+    {
+      "id": "default_review",
+      "description": "Default action - send to review queue",
+      "conditions": [
+        {
+          "id": "content_exists",
+          "signal_id": "toxicity_score",
+          "operator": "exists",
+          "weight": 1.0,
+          "required": true
+        }
+      ],
+      "decision": {
+        "type": "review",
+        "payload": {
+          "reason": "default_review",
+          "queue": "standard"
+        }
+      },
+      "priority": 10,
+      "priority_group": "compliance",
+      "confidence_floor": 0.5,
+      "allow_multi": false
+    }
+  ],
+  "overrides": [
+    {
+      "id": "executive_override_001",
+      "target_rule_id": "*",
+      "reason": "CEO account - executive privilege to post without moderation per board resolution 2026-001",
+      "active": true,
+      "expires_at": "2026-12-31T23:59:59Z",
+      "authority": "admin@example.com"
+    }
+  ],
+  "result": {
+    "decisions": [
+      {
+        "type": "allow",
+        "payload": {
+          "reason": "executive_override",
+          "message": "Content approved via executive override",
+          "override_id": "executive_override_001"
+        }
+      }
+    ],
+    "confidence": 1.0,
+    "audit": {
+      "rules_triggered": [],
+      "rules_suppressed": ["block_high_toxicity", "default_review"],
+      "conflicts": [],
+      "overrides_applied": ["executive_override_001"]
+    }
+  }
+}

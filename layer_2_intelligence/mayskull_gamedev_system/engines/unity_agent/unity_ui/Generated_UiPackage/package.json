@@ -1,0 +1,8 @@
+{
+    "name": "com.stacktemplate.ui",
+    "version": "1.0.0",
+    "displayName": "Ui",
+    "description": "User interface",
+    "unity": "2021.3",
+    "dependencies": {}
+}

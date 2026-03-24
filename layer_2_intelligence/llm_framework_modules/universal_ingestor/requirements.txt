@@ -1,0 +1,58 @@
+# Universal Ingestor - Production Requirements
+# Python 3.11 optimized dependencies
+
+# Core Framework
+langchain>=0.3.0
+langchain-community>=0.3.0
+
+# Vector Storage & Database
+faiss-cpu>=1.8.0
+pymongo>=4.6.0
+sqlalchemy>=2.0.0
+alembic>=1.13.0
+
+# Image & Video Processing
+pillow>=10.2.0
+opencv-python-headless>=4.9.0
+imagehash>=4.3.1
+
+# AI & ML
+sentence-transformers>=2.6.0
+torch>=2.2.0
+torchvision>=0.17.0
+transformers>=4.38.0
+spacy>=3.7.0
+scikit-learn>=1.4.0
+
+# OCR & Text Processing
+pytesseract>=0.3.10
+openai-whisper>=20231117
+
+# Data Validation & Configuration
+pydantic[dotenv]>=2.6.0
+
+# CLI & Progress
+click>=8.1.7
+tqdm>=4.66.0
+rich>=13.7.0
+
+# Utilities
+numpy>=1.26.0,<2.0.0  # FAISS compatibility
+aiofiles>=23.2.0
+python-magic>=0.4.27
+matplotlib>=3.8.0
+seaborn>=0.13.0
+tabulate>=0.9.0
+python-dateutil>=2.8.2
+requests>=2.31.0
+aiohttp>=3.9.0
+psutil>=5.9.0
+
+# Development & Testing
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+pytest-cov>=4.0.0
+black>=24.0.0
+isort>=5.13.0
+flake8>=7.0.0
+mypy>=1.8.0

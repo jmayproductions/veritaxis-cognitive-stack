@@ -1,0 +1,215 @@
+# AgentSubstrate Configuration
+# Complete agent infrastructure system
+
+version: "1.0.0"
+
+# Identity System
+identity:
+  enabled: true
+  key_generation: "ed25519_simulated"  # ed25519_simulated | rsa2048 | ecdsa
+  signature_algorithm: "sha256"
+  credential_validity_minutes: 5
+  nonce_tracking: true
+  revocation_enabled: true
+
+# Role System
+roles:
+  enabled: true
+  built_in_roles:
+    orchestrator:
+      authority: 10
+      max_memory_mb: null  # unlimited
+      max_cpu_cores: null
+    specialist:
+      authority: 7
+      max_memory_mb: 10240  # 10GB
+      max_cpu_cores: 4
+    researcher:
+      authority: 5
+      max_memory_mb: 5120  # 5GB
+      max_cpu_cores: 2
+    executor:
+      authority: 6
+      max_memory_mb: 5120
+      max_cpu_cores: 2
+    validator:
+      authority: 6
+      max_memory_mb: 3072  # 3GB
+      max_cpu_cores: 2
+    monitor:
+      authority: 5
+      max_memory_mb: 2048  # 2GB
+      max_cpu_cores: 1
+    coordinator:
+      authority: 8
+      max_memory_mb: 5120
+      max_cpu_cores: 4
+    analyst:
+      authority: 6
+      max_memory_mb: 5120
+      max_cpu_cores: 3
+    planner:
+      authority: 7
+      max_memory_mb: 5120
+      max_cpu_cores: 2
+    responder:
+      authority: 5
+      max_memory_mb: 3072
+      max_cpu_cores: 2
+  custom_roles_allowed: true
+
+# Permission System
+permissions:
+  enabled: true
+  default_scope: "RESOURCE"  # GLOBAL | DOMAIN | RESOURCE | AGENT | SELF
+  permission_expiration_hours: 24
+  audit_enabled: true
+  auto_cleanup_expired: true
+
+# Memory System
+memory:
+  enabled: true
+  default_isolation: "MEDIUM"  # NONE | SOFT | MEDIUM | STRICT | MAXIMUM
+  default_quota_mb: 100
+  encryption_enabled: true
+  snapshot_enabled: true
+  shared_segments_allowed: true
+  access_grant_expiration_hours: 12
+
+# Lifecycle System
+lifecycle:
+  enabled: true
+  auto_cleanup_terminated: true
+  max_evolution_cycles: 5
+  graceful_retirement_timeout_seconds: 30
+  state_transition_hooks: true
+
+# Trust System
+trust:
+  enabled: true
+  decay_rate: 0.01  # 1% per day
+  decay_interval_days: 1
+  min_interactions_for_trust: 10
+  security_incident_penalty: 0.1
+  trust_levels:
+    untrusted: 0.0
+    low: 0.3
+    medium: 0.5
+    high: 0.7
+    verified: 0.85
+    critical: 0.95
+
+# Reputation System
+reputation:
+  enabled: true
+  achievement_bonuses:
+    first_task: 5
+    hundred_tasks: 10
+    thousand_tasks: 20
+    specialist: 15
+    expert_specialist: 30
+    collaborative: 10
+    reliable: 15
+    fast_responder: 10
+  peer_rating_max: 5.0
+  leaderboard_enabled: true
+  reputation_tiers:
+    novice: 0
+    apprentice: 25
+    competent: 45
+    proficient: 60
+    expert: 75
+    master: 90
+
+# Governance System
+governance:
+  enabled: true
+  compliance_checking: true
+  auto_enforcement: true
+  violation_tracking: true
+  risk_assessment: true
+  policies:
+    identity_required:
+      enabled: true
+      severity: "critical"
+    resource_limits:
+      enabled: true
+      severity: "high"
+    trusted_actions:
+      enabled: true
+      severity: "high"
+      min_trust_score: 0.8
+    audit_logging:
+      enabled: true
+      severity: "medium"
+    data_retention:
+      enabled: true
+      severity: "medium"
+
+# Collaboration System
+collaboration:
+  enabled: true
+  max_session_participants: 100
+  message_queue_max_size: 10000
+  consensus_default_mode: "majority"  # majority | unanimous | quorum
+  delegation_allowed: true
+  modes:
+    independent: true
+    cooperative: true
+    competitive: true
+    hierarchical: true
+    consensus: true
+    swarm: true
+
+# Routing System
+routing:
+  enabled: true
+  default_strategy: "capability"  # capability | trust | load | affinity | round_robin
+  load_balancing: true
+  affinity_tracking: true
+  max_agent_load: 10
+  routing_history_size: 1000
+
+# Integration
+integration:
+  memory_core:
+    enabled: true
+    auto_sync: true
+  governance_core:
+    enabled: true
+    auto_compliance_check: true
+  economics_core:
+    enabled: true
+    cost_tracking: true
+  cognitive_router:
+    enabled: true
+    fallback_routing: true
+  model_intelligence:
+    enabled: true
+    capability_matching: true
+
+# Performance
+performance:
+  async_operations: true
+  lock_timeout_seconds: 30
+  cache_enabled: true
+  batch_operations: true
+  statistics_enabled: true
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG | INFO | WARNING | ERROR | CRITICAL
+  audit_trail: true
+  performance_metrics: true
+  security_events: true
+
+# Feature Flags
+features:
+  agent_spawning: true
+  agent_evolution: true
+  multi_agent_coordination: true
+  dynamic_capabilities: true
+  trust_decay: true
+  reputation_achievements: true
+  consensus_voting: true
+  task_delegation: true

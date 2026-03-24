@@ -1,0 +1,54 @@
+{
+  "module_name": "ConflictResolution",
+  "version": "3.0",
+  "type": "temporal_memory",
+  "description": "Multi-tier conflict detection with 72-hour pattern memory and probabilistic fallback",
+  
+  "detection_method": {
+    "method": "multi_pass_eval_with_audit_snapshot",
+    "scope": "live_output_plus_past_trigger_memory"
+  },
+  
+  "resolution_strategy": {
+    "strategy": "override_then_consensus",
+    "priority_levels": [
+      "admin_logic",
+      "confidence_delta",
+      "recent_pass_rate"
+    ],
+    "fallback": "return_probabilistic_output_with_flag"
+  },
+  
+  "conflict_memory": {
+    "enabled": true,
+    "window_hours": 72,
+    "pattern_matching": true,
+    "auto_mute_if_resolved": true
+  },
+  
+  "auto_resolution": {
+    "enabled": true,
+    "threshold_confidence_gap": 0.10,
+    "if_conflict_persists": "trigger_drift_sim_and_notify",
+    "visual_flag": "🧨 conflict_persisting"
+  },
+  
+  "flag_output": {
+    "type": "contradiction",
+    "severity": "high",
+    "visual": "⚠️",
+    "tag": "conflict_flagged"
+  },
+  
+  "logging": {
+    "log_level": "audit",
+    "contradiction_log": true,
+    "destination": ["conflict_log", "admin_dashboard"]
+  },
+  
+  "use_cases": [
+    "multi_model_outputs",
+    "rule_engine_conflicts",
+    "data_validation_disagreements"
+  ]
+}

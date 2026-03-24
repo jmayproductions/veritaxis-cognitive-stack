@@ -1,0 +1,49 @@
+# requirements-core.txt - Minimal installation (zero dependencies)
+# pip install -r requirements-core.txt
+
+# No required dependencies for core functionality
+
+# requirements-fastapi.txt - FastAPI middleware
+# pip install -r requirements-fastapi.txt
+
+fastapi>=0.95.0
+uvicorn>=0.20.0
+
+# requirements-yaml.txt - YAML configuration support
+# pip install -r requirements-yaml.txt
+
+PyYAML>=6.0
+
+# requirements-llm.txt - LLM provider support
+# pip install -r requirements-llm.txt
+
+openai>=1.0.0
+anthropic>=0.7.0
+
+# requirements-metrics.txt - Prometheus metrics
+# pip install -r requirements-metrics.txt
+
+prometheus-client>=0.17.0
+
+# requirements-tracing.txt - OpenTelemetry tracing
+# pip install -r requirements-tracing.txt
+
+opentelemetry-api>=1.15.0
+opentelemetry-sdk>=1.15.0
+
+# requirements-full.txt - Complete installation
+# pip install -r requirements-full.txt
+-r requirements-fastapi.txt
+-r requirements-yaml.txt
+-r requirements-llm.txt
+-r requirements-metrics.txt
+-r requirements-tracing.txt
+
+# requirements-dev.txt - Development tools
+# pip install -r requirements-dev.txt
+-r requirements-full.txt
+
+pytest>=7.0
+black>=23.0
+flake8>=6.0
+mypy>=1.0

@@ -1,0 +1,290 @@
+{
+  "total_categories": 26,
+  "total_modules": 154,
+  "categories": {
+    "core": {
+      "count": 6,
+      "modules": [
+        "llm_evaluator",
+        "llm_gateway",
+        "model_manager",
+        "model_registry",
+        "provider_abstraction",
+        "unified_model_router"
+      ]
+    },
+    "rag": {
+      "count": 9,
+      "modules": [
+        "advanced_rag",
+        "embedding_manager",
+        "pdf_enhanced_workflows",
+        "pdf_rag_integration",
+        "rag_evaluation",
+        "rag_indexing",
+        "rag_memory",
+        "rag_retrieval",
+        "semantic_cache"
+      ]
+    },
+    "agents": {
+      "count": 9,
+      "modules": [
+        "agent_collaboration",
+        "agent_orchestration",
+        "agent_supervision",
+        "agentic_workflows",
+        "autonomous_supervisor",
+        "multi_agent",
+        "tool_calling",
+        "tool_execution",
+        "tool_integration"
+      ]
+    },
+    "workflows": {
+      "count": 9,
+      "modules": [
+        "advanced_workflow",
+        "conditional_routing",
+        "langgraph_functions",
+        "langgraph_workflows",
+        "lcel_composition",
+        "state_machine",
+        "unified_orchestration",
+        "workflow_optimizer",
+        "workflow_orchestration"
+      ]
+    },
+    "memory": {
+      "count": 7,
+      "modules": [
+        "advanced_memory",
+        "context_manager",
+        "conversation_memory",
+        "knowledge_graph",
+        "knowledge_management",
+        "knowledge_representation",
+        "memory_persistence"
+      ]
+    },
+    "safety": {
+      "count": 6,
+      "modules": [
+        "audit_trail",
+        "compliance",
+        "grounding_verification",
+        "guardrails",
+        "pii_detection",
+        "safety_alignment"
+      ]
+    },
+    "reasoning": {
+      "count": 9,
+      "modules": [
+        "advanced_reasoning",
+        "causal_reasoning",
+        "hypothesis_generation",
+        "neuro_symbolic",
+        "reflection_refinement",
+        "self_consistency",
+        "self_improvement",
+        "temporal_reasoning",
+        "thinking_module"
+      ]
+    },
+    "evaluation": {
+      "count": 5,
+      "modules": [
+        "advanced_eval",
+        "data_quality",
+        "quality_validator",
+        "simulation_validation",
+        "testing_evaluation"
+      ]
+    },
+    "observability": {
+      "count": 6,
+      "modules": [
+        "advanced_analytics",
+        "cost_optimization",
+        "cost_tracker",
+        "observability",
+        "observability_debug",
+        "production_monitor"
+      ]
+    },
+    "infrastructure": {
+      "count": 8,
+      "modules": [
+        "batch_finetune",
+        "deployment",
+        "edge_deployment",
+        "error_recovery",
+        "failover_handler",
+        "inference_optimization",
+        "model_compression",
+        "streaming_handlers"
+      ]
+    },
+    "query": {
+      "count": 8,
+      "modules": [
+        "document_understanding",
+        "intent_router",
+        "prompt_engineering",
+        "prompt_processor",
+        "query_decomposition",
+        "query_understanding",
+        "response_generation",
+        "structured_query"
+      ]
+    },
+    "hitl": {
+      "count": 3,
+      "modules": [
+        "callback_events",
+        "hitl",
+        "hitl_checkpoints"
+      ]
+    },
+    "mathematics": {
+      "count": 27,
+      "modules": [
+        "abstract_algebra",
+        "algebraic_topology",
+        "bayesian_inference",
+        "category_theory",
+        "combinatorics",
+        "convex_optimization",
+        "decision_theory",
+        "differential_geometry",
+        "functional_analysis",
+        "game_theory",
+        "graph_theory",
+        "harmonic_analysis",
+        "information_theory",
+        "math_agent",
+        "measure_theory",
+        "number_theory",
+        "numerical_analysis",
+        "operator_theory",
+        "partial_differential_equations",
+        "probability_theory",
+        "set_construction",
+        "set_reasoning",
+        "set_theory",
+        "statistical_inference",
+        "stochastic_analysis",
+        "time_series_analysis",
+        "topology"
+      ]
+    },
+    "logic": {
+      "count": 7,
+      "modules": [
+        "computational_complexity",
+        "first_order_logic",
+        "formal_languages",
+        "homotopy_type_theory",
+        "proof_theory",
+        "propositional_logic",
+        "type_theory"
+      ]
+    },
+    "ml_techniques": {
+      "count": 7,
+      "modules": [
+        "anomaly_detection",
+        "clustering",
+        "dimensionality_reduction",
+        "explainability",
+        "learning_theory",
+        "meta_learning",
+        "reinforcement_learning"
+      ]
+    },
+    "data": {
+      "count": 4,
+      "modules": [
+        "adaptive_retrieval",
+        "data_pipeline",
+        "export_management",
+        "multimodal_integration"
+      ]
+    },
+    "forensics": {
+      "count": 5,
+      "modules": [
+        "forensic_evidence",
+        "forensic_testing",
+        "forensic_validation",
+        "incident_response",
+        "osint_collection"
+      ]
+    },
+    "domain": {
+      "count": 4,
+      "modules": [
+        "bim_integration",
+        "field_qaqc",
+        "geopol",
+        "znie"
+      ]
+    },
+    "messaging": {
+      "count": 1,
+      "modules": [
+        "message_protocol"
+      ]
+    },
+    "planning": {
+      "count": 1,
+      "modules": [
+        "strategic_planning"
+      ]
+    },
+    "testing": {
+      "count": 1,
+      "modules": [
+        "test_pdf_integration"
+      ]
+    },
+    "utilities": {
+      "count": 6,
+      "modules": [
+        "add_module56",
+        "add_module57",
+        "add_module58",
+        "add_module59",
+        "ulsg",
+        "upas"
+      ]
+    },
+    "psychology": {
+      "count": 1,
+      "modules": [
+        "psych_module"
+      ]
+    },
+    "narrative": {
+      "count": 1,
+      "modules": [
+        "memoir"
+      ]
+    },
+    "design": {
+      "count": 1,
+      "modules": [
+        "typography_intelligence"
+      ]
+    },
+    "game_development": {
+      "count": 3,
+      "modules": [
+        "combat_animation_intelligence",
+        "game_design_intelligence",
+        "visual_design_intelligence"
+      ]
+    }
+  }
+}

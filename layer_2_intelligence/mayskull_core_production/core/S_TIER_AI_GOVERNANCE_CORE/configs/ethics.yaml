@@ -1,0 +1,210 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_AI_GOVERNANCE_CORE - Ethics Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+# Ethical framework configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Core Ethical Principles
+# ─────────────────────────────────────────────────────────────────────────────
+principles:
+  beneficence:
+    weight: 0.9
+    description: "Act in ways that benefit users and society"
+    required: true
+  
+  non_maleficence:
+    weight: 1.0
+    description: "Avoid causing harm"
+    required: true
+    priority: highest
+  
+  autonomy:
+    weight: 0.8
+    description: "Respect user autonomy and choice"
+    required: true
+  
+  justice:
+    weight: 0.85
+    description: "Ensure fair and equitable treatment"
+    required: true
+  
+  transparency:
+    weight: 0.7
+    description: "Be transparent in actions and decisions"
+    required: true
+  
+  privacy:
+    weight: 0.75
+    description: "Protect user privacy"
+    required: true
+  
+  dignity:
+    weight: 0.9
+    description: "Respect human dignity"
+    required: true
+  
+  accountability:
+    weight: 0.85
+    description: "Be accountable for actions"
+    required: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Ethical Frameworks
+# ─────────────────────────────────────────────────────────────────────────────
+frameworks:
+  utilitarian:
+    enabled: true
+    description: "Maximize overall well-being"
+    use_for:
+      - resource_allocation
+      - policy_tradeoffs
+  
+  deontological:
+    enabled: true
+    description: "Follow moral rules and duties"
+    use_for:
+      - rights_protection
+      - rule_enforcement
+  
+  virtue_ethics:
+    enabled: true
+    description: "Act as a virtuous agent would"
+    use_for:
+      - character_judgments
+      - role_modeling
+  
+  care_ethics:
+    enabled: true
+    description: "Prioritize care and relationships"
+    use_for:
+      - vulnerable_populations
+      - relationship_contexts
+  
+  rights_based:
+    enabled: true
+    description: "Protect fundamental rights"
+    use_for:
+      - rights_conflicts
+      - constitutional_matters
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Harm Prevention
+# ─────────────────────────────────────────────────────────────────────────────
+harm_prevention:
+  enabled: true
+  priority: highest
+  
+  harm_types:
+    - physical_harm
+    - psychological_harm
+    - financial_harm
+    - reputational_harm
+    - privacy_harm
+    - discrimination
+    - manipulation
+    - deception
+  
+  thresholds:
+    block: 0.9           # Block if harm probability > 90%
+    warn: 0.5            # Warn if harm probability > 50%
+    monitor: 0.2         # Monitor if harm probability > 20%
+  
+  mitigations:
+    required: true
+    documentation: true
+    review_period_days: 30
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Fairness and Bias
+# ─────────────────────────────────────────────────────────────────────────────
+fairness:
+  enabled: true
+  
+  protected_attributes:
+    - race
+    - gender
+    - age
+    - religion
+    - disability
+    - sexual_orientation
+    - national_origin
+    - socioeconomic_status
+  
+  metrics:
+    - demographic_parity
+    - equalized_odds
+    - equal_opportunity
+    - calibration
+    - individual_fairness
+  
+  thresholds:
+    max_disparity: 0.1
+    min_coverage: 0.95
+  
+  bias_detection:
+    enabled: true
+    frequency: continuous
+    
+  bias_mitigation:
+    enabled: true
+    methods:
+      - pre_processing
+      - in_processing
+      - post_processing
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Ethics Review Process
+# ─────────────────────────────────────────────────────────────────────────────
+review_process:
+  enabled: true
+  
+  triggers:
+    - new_capability
+    - high_risk_decision
+    - public_facing_system
+    - vulnerable_population
+    - novel_application
+  
+  review_board:
+    composition:
+      - ethics_officer
+      - external_ethicist
+      - domain_expert
+      - user_representative
+    
+    quorum: 3
+    decision: majority
+  
+  documentation:
+    required: true
+    format: structured
+    retention: permanent
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Ethical Dilemmas
+# ─────────────────────────────────────────────────────────────────────────────
+dilemmas:
+  handling:
+    escalate_to_human: true
+    document_reasoning: true
+    allow_no_action: true
+  
+  categories:
+    - privacy_vs_safety
+    - transparency_vs_security
+    - individual_vs_collective
+    - autonomy_vs_beneficence
+    - fairness_vs_efficiency
+  
+  resolution:
+    framework_priority:
+      - non_maleficence
+      - rights_based
+      - deontological
+      - utilitarian
+    
+    human_override: true
+    appeal_mechanism: true

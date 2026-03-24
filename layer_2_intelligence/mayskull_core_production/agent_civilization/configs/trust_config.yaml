@@ -1,0 +1,196 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_AGENT_CIVILIZATION - Trust Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+# Configuration for trust, reputation, and scoring systems
+
+trust_model:
+  name: "Institutional Trust"
+  version: "1.0.0"
+  
+# Trust Scoring
+trust_scoring:
+  initial_score: 0.5
+  min_score: 0.0
+  max_score: 1.0
+  
+  # Score thresholds
+  thresholds:
+    trusted: 0.8
+    neutral: 0.5
+    suspicious: 0.3
+    untrusted: 0.1
+    
+  # Score adjustments
+  adjustments:
+    successful_task: 0.05
+    failed_task: -0.1
+    policy_violation: -0.15
+    exceptional_performance: 0.1
+    misconduct: -0.25
+    
+  # Decay settings
+  decay:
+    enabled: true
+    rate: 0.001
+    interval_seconds: 3600
+    min_after_decay: 0.3
+
+# Reputation Engine
+reputation:
+  # Score weights
+  weights:
+    task_completion: 0.3
+    reliability: 0.25
+    collaboration: 0.2
+    compliance: 0.15
+    innovation: 0.1
+    
+  # Reputation levels
+  levels:
+    - name: "legendary"
+      min_score: 0.95
+      privileges:
+        - "unlimited_delegation"
+        - "policy_override"
+        - "priority_access"
+        
+    - name: "excellent"
+      min_score: 0.85
+      privileges:
+        - "extended_delegation"
+        - "priority_access"
+        
+    - name: "good"
+      min_score: 0.7
+      privileges:
+        - "standard_delegation"
+        
+    - name: "average"
+      min_score: 0.5
+      privileges: []
+      
+    - name: "poor"
+      min_score: 0.3
+      restrictions:
+        - "limited_delegation"
+        
+    - name: "untrusted"
+      min_score: 0.0
+      restrictions:
+        - "no_delegation"
+        - "supervised_only"
+
+# Reliability Scoring
+reliability:
+  metrics:
+    - name: "availability"
+      weight: 0.3
+      description: "System uptime and responsiveness"
+      
+    - name: "consistency"
+      weight: 0.25
+      description: "Predictable behavior"
+      
+    - name: "accuracy"
+      weight: 0.25
+      description: "Correct outputs"
+      
+    - name: "timeliness"
+      weight: 0.2
+      description: "Meeting deadlines"
+      
+  # Reliability thresholds
+  thresholds:
+    highly_reliable: 0.9
+    reliable: 0.75
+    marginally_reliable: 0.5
+    unreliable: 0.25
+
+# Confidence Scoring
+confidence:
+  # Confidence factors
+  factors:
+    - name: "evidence_quality"
+      weight: 0.3
+      
+    - name: "source_reliability"
+      weight: 0.25
+      
+    - name: "consistency"
+      weight: 0.2
+      
+    - name: "corroboration"
+      weight: 0.15
+      
+    - name: "recency"
+      weight: 0.1
+      
+  # Confidence levels
+  levels:
+    certain: 0.95
+    high: 0.8
+    moderate: 0.6
+    low: 0.4
+    uncertain: 0.2
+
+# Risk Scoring
+risk:
+  # Risk categories
+  categories:
+    - name: "operational"
+      weight: 0.3
+      description: "Risk to operations"
+      
+    - name: "security"
+      weight: 0.25
+      description: "Security risks"
+      
+    - name: "compliance"
+      weight: 0.2
+      description: "Regulatory risks"
+      
+    - name: "reputational"
+      weight: 0.15
+      description: "Risk to reputation"
+      
+    - name: "strategic"
+      weight: 0.1
+      description: "Strategic risks"
+      
+  # Risk levels
+  levels:
+    critical: 0.9
+    high: 0.7
+    medium: 0.5
+    low: 0.3
+    minimal: 0.1
+    
+  # Risk tolerance
+  tolerance:
+    default: 0.5
+    conservative: 0.3
+    aggressive: 0.7
+
+# Trust Graph
+trust_graph:
+  enabled: true
+  max_nodes: 10000
+  max_edges_per_node: 100
+  
+  # Edge types
+  edge_types:
+    - name: "direct_trust"
+      decay_rate: 0.001
+      
+    - name: "inferred_trust"
+      decay_rate: 0.005
+      
+    - name: "delegated_trust"
+      decay_rate: 0.003
+      
+  # Propagation rules
+  propagation:
+    enabled: true
+    max_depth: 3
+    decay_per_hop: 0.2
+    require_minimum: 0.4

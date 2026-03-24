@@ -1,0 +1,467 @@
+# ============================================================================
+# SECTION 7 — DRILL SCHEDULE
+# ============================================================================
+# Failures Are Rehearsed
+#
+# Purpose: Ensure failure handling remains sharp through regular practice.
+# Core Law: Missed drills → warning → escalation.
+# ============================================================================
+
+# ============================================================================
+# DRILL POLICY
+# ============================================================================
+
+drill_policy:
+  required: true
+  enforcement: mandatory
+  
+  consequences:
+    missed_drill:
+      first: warning_to_team
+      second: escalation_to_manager
+      third: block_deployments
+    
+  exemptions:
+    allowed: false  # No exemptions
+    reason: "Regular drills are non-negotiable for production systems"
+
+# ============================================================================
+# DRILL FREQUENCY
+# ============================================================================
+
+drill_frequency:
+  # Automated drills
+  automated:
+    enabled: true
+    
+    weekly_drill:
+      frequency: weekly
+      day: friday
+      time: "14:00"
+      timezone: UTC
+      duration_minutes: 30
+      required_attendance: team_on_call
+    
+    monthly_comprehensive:
+      frequency: monthly
+      week: 1  # First week of month
+      day: wednesday
+      time: "10:00"
+      timezone: UTC
+      duration_minutes: 120
+      required_attendance: entire_team
+    
+    quarterly_gameday:
+      frequency: quarterly
+      month: [3, 6, 9, 12]  # March, June, September, December
+      week: 2
+      day: thursday
+      time: "09:00"
+      timezone: UTC
+      duration_minutes: 240  # Half-day
+      required_attendance: entire_team_plus_stakeholders
+  
+  # Ad-hoc drills
+  adhoc:
+    allowed: true
+    require_advance_notice_hours: 24
+    require_approval: true
+    max_per_month: 4
+
+# ============================================================================
+# DRILL TYPES
+# ============================================================================
+
+drill_types:
+  # Basic Drill: Single failure injection
+  basic:
+    name: "Basic Failure Drill"
+    description: "Inject single failure, verify detection and recovery"
+    duration_minutes: 15
+    failures_injected: 1
+    scope: single_component
+    participants: on_call_engineer
+    
+    scenarios:
+      - api_timeout
+      - rate_limit_exceeded
+      - corrupt_payload
+      - low_agent_confidence
+    
+    success_criteria:
+      - failure_detected_within_5sec
+      - correct_mode_selected
+      - recovery_attempted
+      - system_returned_to_healthy
+  
+  # Intermediate Drill: Multiple failures
+  intermediate:
+    name: "Multi-Failure Drill"
+    description: "Inject cascading failures, test recovery resilience"
+    duration_minutes: 45
+    failures_injected: 3
+    scope: multiple_components
+    participants: on_call_team
+    
+    scenarios:
+      - api_timeout_then_fallback_fail
+      - corrupt_payload_then_retry_fail
+      - agent_violation_then_isolation
+    
+    success_criteria:
+      - all_failures_detected
+      - recovery_strategies_exhausted
+      - appropriate_escalation
+      - no_data_corruption
+  
+  # Advanced Drill: Chaos scenario
+  advanced:
+    name: "Chaos Scenario Drill"
+    description: "Complex multi-system failure with time pressure"
+    duration_minutes: 120
+    failures_injected: 5
+    scope: system_wide
+    participants: entire_team
+    
+    scenarios:
+      - dependency_cascade_failure
+      - partial_network_partition
+      - agent_swarm_hallucination
+      - simultaneous_api_and_db_timeout
+    
+    success_criteria:
+      - system_degrades_gracefully
+      - critical_operations_preserved
+      - escalation_fired_appropriately
+      - recovery_within_sla
+      - postmortem_documented
+  
+  # Gameday: Full scenario simulation
+  gameday:
+    name: "Gameday Exercise"
+    description: "Realistic production scenario with stakeholder involvement"
+    duration_minutes: 240
+    failures_injected: variable
+    scope: production_simulation
+    participants: entire_team_plus_stakeholders
+    
+    scenarios:
+      - black_friday_traffic_surge_with_failures
+      - ransomware_attack_simulation
+      - cascading_cloud_provider_outage
+      - insider_threat_detection
+    
+    success_criteria:
+      - incident_commander_designated
+      - communication_protocols_followed
+      - business_continuity_maintained
+      - stakeholders_informed
+      - lessons_learned_documented
+
+# ============================================================================
+# DRILL SCHEDULE (Calendar)
+# ============================================================================
+
+drill_schedule:
+  2026:
+    Q1:
+      - date: "2026-01-10"
+        type: basic
+        scenario: api_timeout
+        participants: [alice, bob]
+        status: completed
+        result: pass
+      
+      - date: "2026-01-17"
+        type: basic
+        scenario: rate_limit_exceeded
+        participants: [charlie, diana]
+        status: completed
+        result: pass
+      
+      - date: "2026-01-24"
+        type: basic
+        scenario: corrupt_payload
+        participants: [alice, charlie]
+        status: completed
+        result: pass
+      
+      - date: "2026-01-31"
+        type: intermediate
+        scenario: api_timeout_then_fallback_fail
+        participants: [alice, bob, charlie, diana]
+        status: completed
+        result: pass
+      
+      - date: "2026-02-07"
+        type: basic
+        scenario: low_agent_confidence
+        participants: [bob, diana]
+        status: scheduled
+      
+      - date: "2026-02-14"
+        type: basic
+        scenario: api_timeout
+        participants: [alice, charlie]
+        status: scheduled
+      
+      - date: "2026-02-21"
+        type: intermediate
+        scenario: corrupt_payload_then_retry_fail
+        participants: [entire_team]
+        status: scheduled
+      
+      - date: "2026-02-28"
+        type: basic
+        scenario: rate_limit_exceeded
+        participants: [bob, charlie]
+        status: scheduled
+      
+      - date: "2026-03-07"
+        type: basic
+        scenario: agent_violation_then_isolation
+        participants: [alice, diana]
+        status: scheduled
+      
+      - date: "2026-03-14"
+        type: advanced
+        scenario: dependency_cascade_failure
+        participants: [entire_team]
+        status: scheduled
+      
+      - date: "2026-03-21"
+        type: basic
+        scenario: api_timeout
+        participants: [bob, charlie]
+        status: scheduled
+      
+      - date: "2026-03-27"
+        type: gameday
+        scenario: black_friday_traffic_surge_with_failures
+        participants: [entire_team, stakeholders]
+        status: scheduled
+    
+    Q2:
+      # Drills continue through the year...
+      - date: "2026-04-04"
+        type: basic
+        scenario: corrupt_payload
+        status: scheduled
+      
+      - date: "2026-06-26"
+        type: gameday
+        scenario: cascading_cloud_provider_outage
+        status: scheduled
+
+# ============================================================================
+# DRILL EXECUTION WORKFLOW
+# ============================================================================
+
+drill_execution:
+  pre_drill:
+    - notify_participants_24h_advance
+    - prepare_test_environment
+    - verify_monitoring_active
+    - prepare_rollback_plan
+    - designate_drill_leader
+  
+  during_drill:
+    - announce_drill_start
+    - inject_failures_per_scenario
+    - observe_system_behavior
+    - record_all_events
+    - note_unexpected_behaviors
+    - measure_response_times
+  
+  post_drill:
+    - restore_system_to_baseline
+    - verify_all_cleanup_complete
+    - generate_drill_report
+    - conduct_debrief_meeting
+    - document_lessons_learned
+    - update_playbooks_if_needed
+    - schedule_follow_up_if_failures_found
+
+# ============================================================================
+# DRILL REPORTING
+# ============================================================================
+
+drill_reporting:
+  required_fields:
+    - drill_id
+    - drill_type
+    - scenario
+    - date_executed
+    - participants
+    - duration_actual
+    - failures_injected
+    - detections_triggered
+    - recovery_attempts
+    - escalations_fired
+    - success_criteria_met
+    - unexpected_behaviors
+    - lessons_learned
+    - action_items
+  
+  report_template:
+    sections:
+      1_executive_summary:
+        - drill_objective
+        - overall_result
+        - key_findings
+      
+      2_drill_details:
+        - scenario_description
+        - failures_injected
+        - expected_behavior
+        - actual_behavior
+      
+      3_system_response:
+        - detection_results
+        - mode_transitions
+        - recovery_attempts
+        - escalations
+      
+      4_metrics:
+        - time_to_detect
+        - time_to_recover
+        - success_rate
+        - error_rate
+      
+      5_findings:
+        - what_went_well
+        - what_went_wrong
+        - unexpected_behaviors
+        - gaps_identified
+      
+      6_action_items:
+        - playbook_updates
+        - code_fixes
+        - process_improvements
+        - training_needs
+  
+  distribution:
+    - team_members
+    - engineering_manager
+    - reliability_team
+    - security_team
+  
+  retention:
+    duration: 365_days
+    location: "./drill_reports/"
+    format: markdown
+
+# ============================================================================
+# DRILL METRICS
+# ============================================================================
+
+drill_metrics:
+  track:
+    - drills_executed_total
+    - drills_passed_total
+    - drills_failed_total
+    - drill_pass_rate
+    - mean_time_to_detect
+    - mean_time_to_recover
+    - failures_detected_correctly
+    - recovery_success_rate
+    - escalation_accuracy
+    - participant_attendance_rate
+  
+  targets:
+    drill_pass_rate: 0.95  # 95%
+    mean_time_to_detect: 5  # seconds
+    mean_time_to_recover: 60  # seconds
+    participant_attendance: 1.0  # 100%
+  
+  alerts:
+    - condition: "drill_pass_rate < 0.90"
+      severity: high
+      action: immediate_review
+    
+    - condition: "mean_time_to_detect > 10"
+      severity: medium
+      action: tune_detection
+    
+    - condition: "participant_attendance < 0.80"
+      severity: high
+      action: enforce_attendance
+
+# ============================================================================
+# DRILL IMPROVEMENT LOOP
+# ============================================================================
+
+improvement_loop:
+  after_each_drill:
+    - analyze_results
+    - identify_gaps
+    - update_playbooks
+    - fix_code_issues
+    - retrain_if_needed
+  
+  monthly_review:
+    - aggregate_drill_results
+    - identify_patterns
+    - prioritize_improvements
+    - update_drill_scenarios
+    - adjust_frequency_if_needed
+  
+  quarterly_assessment:
+    - evaluate_overall_readiness
+    - benchmark_against_industry
+    - present_to_leadership
+    - set_next_quarter_goals
+
+# ============================================================================
+# EXAMPLES
+# ============================================================================
+
+examples:
+  successful_drill:
+    drill_id: "drill-2026-01-10-001"
+    type: basic
+    scenario: api_timeout
+    result: pass
+    findings:
+      - "Detection triggered within 3 seconds"
+      - "Correct failure mode (soft_fail) selected"
+      - "Retry recovery succeeded after 2 attempts"
+      - "System returned to healthy within 15 seconds"
+    action_items: []
+  
+  failed_drill:
+    drill_id: "drill-2026-01-17-002"
+    type: intermediate
+    scenario: api_timeout_then_fallback_fail
+    result: fail
+    findings:
+      - "Detection triggered correctly"
+      - "Fallback recovery attempted"
+      - "Fallback did not handle error correctly"
+      - "System entered hard_stop instead of soft_fail"
+    action_items:
+      - "Fix fallback error handling in api_client.py"
+      - "Add integration test for fallback failure"
+      - "Update playbook with correct fallback logic"
+      - "Re-run drill after fixes"
+  
+  gameday_result:
+    drill_id: "gameday-2026-03-27-001"
+    type: gameday
+    scenario: black_friday_traffic_surge_with_failures
+    result: pass
+    findings:
+      - "Incident commander designated immediately"
+      - "All communication protocols followed"
+      - "System degraded gracefully under load"
+      - "Critical checkout flow preserved"
+      - "Escalations fired appropriately"
+      - "Business stakeholders kept informed"
+    lessons_learned:
+      - "Cache warming needed before peak traffic"
+      - "Agent confidence drops under high load"
+      - "Need better fallback for payment gateway"
+    next_steps:
+      - "Implement cache pre-warming"
+      - "Tune agent confidence thresholds"
+      - "Add secondary payment gateway"

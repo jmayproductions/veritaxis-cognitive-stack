@@ -1,0 +1,84 @@
+{
+  "module_name": "LiveSync",
+  "version": "2.0",
+  "type": "realtime_control",
+  "description": "OSC/MIDI/audio reactive synchronization with multiplayer coordination",
+  
+  "live_sync_bridge": {
+    "enabled": true,
+    "protocol": "OSC",
+    "target_hosts": ["127.0.0.1:9000", "localhost:10001"],
+    "input_events": ["bpm", "kick", "snare", "modwheel"],
+    "frame_trigger_mode": "bpm_grid_snap",
+    "visual_fx_triggers": {
+      "kick": "glow_burst",
+      "snare": "outline_strobe",
+      "hihat": "accessory_flicker"
+    },
+    "failover_mode": "loop_continue_on_last_beat",
+    "integration_targets": ["Ableton_Live", "VDMX", "Resolume"]
+  },
+  
+  "audio_sync_module": {
+    "enabled": false,
+    "bpm": 100,
+    "time_signature": "4/4",
+    "beat_division": "quarter",
+    "motion_anchor_per_beat": true,
+    "sync_type": "pose_to_kick_plus_sway_to_snare",
+    "audio_tags": ["club_beat", "bass_loop", "syncopated"],
+    "fallback_mode": "loop_neutral",
+    "visual_metronome_log": true
+  },
+  
+  "loop_conductor_module": {
+    "enabled": false,
+    "input_sources": ["OSC", "MIDI", "BPM_pulse"],
+    "live_switch_logic": {
+      "mode": "manual_trigger_plus_bpm_quantized",
+      "loop_transition_types": ["snap", "fade", "fx_warp"],
+      "latency_buffer_ms": 40,
+      "loop_interrupt_policy": "defer_to_loop_end"
+    },
+    "conductor_cue_map": {
+      "pad_1": "MOTION_ID_1",
+      "pad_2": "MOTION_ID_2",
+      "fader_1": "glow_fx_intensity",
+      "modwheel": "camera_zoom_override"
+    },
+    "transition_feedback": {
+      "visual_flash": true,
+      "audio_click_marker": true,
+      "HUD_overlay_sync": true
+    }
+  },
+  
+  "multiplayer_scene_sync": {
+    "enabled": false,
+    "network_mode": "host_client",
+    "host_permissions": ["load_scene", "switch_camera", "adjust_emotion_curve"],
+    "client_roles": {
+      "vj_1": ["bpm_tap", "loop_trigger"],
+      "fx_op": ["toggle_fx_personality", "cue_macro"],
+      "director": ["emotion_override", "path_remix"]
+    },
+    "latency_buffer_ms": 60,
+    "desync_repair": {
+      "heartbeat_interval_ms": 500,
+      "recalibrate_on": ["scene_change", "loop_branch"]
+    },
+    "shared_scene_token": "SESSION_TOKEN"
+  },
+  
+  "voice_control_module": {
+    "enabled": false,
+    "trigger_phrases": {
+      "switch_to_orbit_cam": "camera_path_equals_orbit_lead",
+      "fade_lights": "lighting_scheme_equals_ambient_down",
+      "boost_emotion": "emotion_intensity_plus_0.3"
+    },
+    "transcription_engine": "whisper_fusion_v3",
+    "latency_tolerance": 150,
+    "fallback_on_fail": "repeat_last_command_plus_HUD_flash"
+  }
+}

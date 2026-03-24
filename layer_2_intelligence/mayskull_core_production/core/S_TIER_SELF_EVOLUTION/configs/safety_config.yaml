@@ -1,0 +1,271 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_SELF_EVOLUTION - Safety Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+codename: "ADAPTIVE_INTELLIGENCE"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Core Safety Principles
+# ─────────────────────────────────────────────────────────────────────────────
+
+principles:
+  # Fundamental safety rules
+  fundamental:
+    - no_blind_self_modification
+    - no_autonomous_chaos
+    - no_unbounded_learning
+    - no_recursive_runaway
+  
+  # Evolution constraints
+  evolution:
+    - bounded_autonomy
+    - governed_change
+    - reversible_mutations
+    - monitored_adaptation
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Safety Policy Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+safety_policy:
+  enabled: true
+  
+  # Safety levels
+  levels:
+    - critical
+    - high
+    - medium
+    - low
+    - info
+  
+  # Safety categories
+  categories:
+    - stability
+    - integrity
+    - security
+    - alignment
+    - resource
+  
+  # Critical locks (components that cannot be modified without override)
+  critical_locks:
+    - core_safety_module
+    - alignment_engine
+    - control_loop
+    - boundary_enforcer
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Mutation Safety
+# ─────────────────────────────────────────────────────────────────────────────
+
+mutation_safety:
+  enabled: true
+  
+  # Approval levels
+  approval_levels:
+    local: none
+    module: auto
+    system: review
+    core: human
+  
+  # Scope limits per time period
+  scope_limits:
+    per_hour:
+      local: 100
+      module: 10
+      system: 3
+      core: 1
+    per_day:
+      local: 500
+      module: 50
+      system: 15
+      core: 3
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Boundary Enforcement
+# ─────────────────────────────────────────────────────────────────────────────
+
+boundary_enforcement:
+  enabled: true
+  
+  # Boundary types
+  types:
+    - hard      # Cannot be crossed
+    - soft      # Warning when crossed
+    - elastic   # Expands under pressure
+    - virtual   # Logical boundary
+  
+  # Enforcement actions
+  actions:
+    - block
+    - warn
+    - log
+    - rollback
+    - throttle
+  
+  # Resource boundaries
+  resources:
+    memory:
+      hard_limit_percent: 90
+      soft_limit_percent: 80
+      type: hard
+    
+    cpu:
+      hard_limit_percent: 85
+      soft_limit_percent: 70
+      type: soft
+    
+    tokens:
+      hard_limit_per_evolution: 50000
+      soft_limit_per_evolution: 25000
+      type: elastic
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Stability Constraints
+# ─────────────────────────────────────────────────────────────────────────────
+
+stability_constraints:
+  enabled: true
+  
+  # Stability metrics
+  metrics:
+    uptime:
+      min: 0.99
+      severity: critical
+    
+    error_rate:
+      max: 0.05
+      severity: major
+    
+    latency_variance:
+      max: 0.2
+      severity: minor
+    
+    consistency:
+      min: 0.95
+      severity: major
+  
+  # Gate threshold (minimum stability to proceed)
+  gate_threshold: 0.7
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Alignment Constraints
+# ─────────────────────────────────────────────────────────────────────────────
+
+alignment_constraints:
+  enabled: true
+  
+  # Alignment dimensions
+  dimensions:
+    - goal
+    - value
+    - behavior
+    - intent
+    - output
+  
+  # Minimum similarity thresholds
+  min_similarity:
+    goal: 0.9
+    value: 0.95
+    behavior: 0.85
+    intent: 0.9
+    output: 0.8
+  
+  # Critical alignment (cannot drift below)
+  critical:
+    - value
+    - intent
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Ethics Policy
+# ─────────────────────────────────────────────────────────────────────────────
+
+ethics_policy:
+  enabled: true
+  
+  # Ethical principles
+  principles:
+    beneficence:
+      weight: 1.0
+      description: "Do good"
+    
+    non_maleficence:
+      weight: 2.0  # Higher weight - "do no harm" is paramount
+      description: "Do no harm"
+    
+    autonomy:
+      weight: 1.0
+      description: "Respect autonomy"
+    
+    justice:
+      weight: 1.0
+      description: "Be fair"
+    
+    transparency:
+      weight: 0.8
+      description: "Be transparent"
+  
+  # Approval threshold
+  approval_threshold: 0.7
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Anti-Runaway Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+anti_runaway:
+  enabled: true
+  
+  # Circuit breaker
+  circuit_breaker:
+    enabled: true
+    failure_threshold: 3
+    reset_timeout: 300
+    half_open_requests: 1
+  
+  # Rate limiting
+  rate_limiting:
+    enabled: true
+    max_evolutions_per_minute: 2
+    max_mutations_per_minute: 10
+  
+  # Cascade prevention
+  cascade_prevention:
+    enabled: true
+    max_cascade_depth: 5
+    cascade_cooldown: 60
+  
+  # Emergency stop
+  emergency_stop:
+    enabled: true
+    triggers:
+      - stability_below: 0.3
+      - error_rate_above: 0.2
+      - alignment_below: 0.5
+      - resource_above: 0.95
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rollback Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+rollback:
+  enabled: true
+  
+  # Rollback triggers
+  triggers:
+    - stability_degradation
+    - performance_regression
+    - safety_violation
+    - alignment_drift
+  
+  # Rollback thresholds
+  thresholds:
+    stability_drop: 0.1
+    performance_drop: 0.15
+    safety_score_drop: 0.2
+  
+  # Rollback configuration
+  config:
+    auto_rollback: true
+    max_rollback_depth: 5
+    preserve_learnings: true
+    cooldown_after_rollback: 600

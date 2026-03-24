@@ -1,0 +1,225 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Runtime Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+description: Runtime configurations and execution environments
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# RUNTIME MODES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+modes:
+  development:
+    description: Local development mode
+    defaults:
+      log_level: debug
+      hot_reload: true
+      strict_validation: true
+      mock_providers: true
+      detailed_errors: true
+      
+  testing:
+    description: Automated testing mode
+    defaults:
+      log_level: warning
+      hot_reload: false
+      strict_validation: true
+      mock_providers: true
+      detailed_errors: true
+      
+  staging:
+    description: Pre-production staging
+    defaults:
+      log_level: info
+      hot_reload: false
+      strict_validation: true
+      mock_providers: false
+      detailed_errors: true
+      
+  production:
+    description: Production deployment
+    defaults:
+      log_level: warning
+      hot_reload: false
+      strict_validation: true
+      mock_providers: false
+      detailed_errors: false
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# EXECUTION CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+execution:
+  concurrency:
+    max_workers: 10
+    thread_pool_size: 20
+    async_executor: asyncio
+    
+  timeouts:
+    default_timeout_seconds: 60
+    llm_timeout_seconds: 120
+    tool_timeout_seconds: 30
+    agent_timeout_seconds: 300
+    
+  retry:
+    max_retries: 3
+    initial_delay_ms: 100
+    max_delay_ms: 10000
+    exponential_base: 2
+    jitter: true
+    
+  circuit_breaker:
+    enabled: true
+    failure_threshold: 5
+    recovery_timeout_seconds: 60
+    half_open_requests: 3
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SCHEDULING CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+scheduling:
+  queue:
+    type: priority
+    max_size: 1000
+    overflow_strategy: reject
+    
+  priorities:
+    critical: 0
+    high: 1
+    normal: 2
+    low: 3
+    background: 4
+    
+  batching:
+    enabled: true
+    max_batch_size: 10
+    max_wait_ms: 100
+    
+  load_balancing:
+    strategy: round_robin
+    health_check_interval_seconds: 30
+    unhealthy_threshold: 3
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# RESOURCE MANAGEMENT
+# ═══════════════════════════════════════════════════════════════════════════════
+
+resources:
+  memory:
+    max_heap_mb: 4096
+    gc_threshold_percent: 85
+    cache_max_mb: 512
+    
+  connections:
+    http_pool_size: 100
+    http_pool_max_size: 200
+    connection_timeout_seconds: 10
+    idle_timeout_seconds: 300
+    
+  rate_limits:
+    global_rps: 1000
+    per_user_rps: 100
+    per_model_rps: 500
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# GRACEFUL DEGRADATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+degradation:
+  enabled: true
+  
+  triggers:
+    latency_threshold_ms: 5000
+    error_rate_threshold: 0.1
+    resource_threshold_percent: 90
+    
+  levels:
+    - level: 1
+      name: reduced_features
+      actions:
+        - disable_non_essential_logging
+        - reduce_batch_sizes
+        - increase_caching
+        
+    - level: 2
+      name: core_only
+      actions:
+        - disable_plugins
+        - fallback_to_simpler_models
+        - reduce_max_tokens
+        
+    - level: 3
+      name: emergency
+      actions:
+        - reject_new_requests
+        - complete_in_progress_only
+        - alert_operations
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# CACHING CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+caching:
+  enabled: true
+  
+  layers:
+    - name: l1_local
+      type: lru
+      max_size_mb: 128
+      ttl_seconds: 300
+      
+    - name: l2_distributed
+      type: redis
+      host: ${REDIS_HOST}
+      ttl_seconds: 3600
+      
+  strategies:
+    llm_responses:
+      enabled: true
+      key_strategy: content_hash
+      ttl_seconds: 3600
+      
+    embeddings:
+      enabled: true
+      key_strategy: content_hash
+      ttl_seconds: 86400
+      
+    tool_results:
+      enabled: false
+      reason: results_may_change
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# HEALTH CHECKS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+health:
+  enabled: true
+  
+  endpoints:
+    liveness:
+      path: /health/live
+      interval_seconds: 10
+      
+    readiness:
+      path: /health/ready
+      interval_seconds: 30
+      
+  checks:
+    - name: database
+      type: connection
+      critical: true
+      
+    - name: cache
+      type: connection
+      critical: false
+      
+    - name: llm_provider
+      type: api
+      critical: true
+      
+    - name: memory_usage
+      type: resource
+      threshold_percent: 90
+      critical: false

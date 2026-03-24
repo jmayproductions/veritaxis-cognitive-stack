@@ -1,0 +1,291 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Plugin Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+description: Plugin system configuration and available plugins
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PLUGIN TIERS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+tiers:
+  free:
+    name: Free Tier
+    description: Core functionality, always available
+    price: 0
+    
+  starter:
+    name: Starter
+    description: Enhanced features for individuals
+    price: 29
+    
+  pro:
+    name: Professional
+    description: Full feature set for teams
+    price: 99
+    
+  enterprise:
+    name: Enterprise
+    description: Custom deployment and support
+    price: custom
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PLUGIN CATEGORIES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+categories:
+  core:
+    description: Core framework plugins
+    always_included: true
+    
+  agents:
+    description: Specialized agent plugins
+    
+  providers:
+    description: Additional LLM providers
+    
+  memory:
+    description: Memory backend plugins
+    
+  tools:
+    description: Additional tool plugins
+    
+  integrations:
+    description: Third-party integrations
+    
+  analytics:
+    description: Analytics and reporting
+    
+  security:
+    description: Security enhancements
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# AVAILABLE PLUGINS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+plugins:
+  # Core Plugins (Always Included)
+  core-llm:
+    id: core-llm
+    name: Core LLM Module
+    version: "1.0.0"
+    category: core
+    tier: free
+    description: Base LLM completion and chat functionality
+    author: S_TIER_LLM_CORE
+    enabled: true
+    
+  core-agents:
+    id: core-agents
+    name: Core Agent Module
+    version: "1.0.0"
+    category: core
+    tier: free
+    description: Basic agent functionality
+    author: S_TIER_LLM_CORE
+    enabled: true
+    
+  core-memory:
+    id: core-memory
+    name: Core Memory Module
+    version: "1.0.0"
+    category: core
+    tier: free
+    description: Basic memory and conversation history
+    author: S_TIER_LLM_CORE
+    enabled: true
+    
+  # Provider Plugins
+  provider-anthropic:
+    id: provider-anthropic
+    name: Anthropic Provider
+    version: "1.0.0"
+    category: providers
+    tier: free
+    description: Claude models via Anthropic API
+    author: S_TIER_LLM_CORE
+    dependencies: []
+    
+  provider-google:
+    id: provider-google
+    name: Google AI Provider
+    version: "1.0.0"
+    category: providers
+    tier: free
+    description: Gemini models via Google AI API
+    author: S_TIER_LLM_CORE
+    dependencies: []
+    
+  provider-azure:
+    id: provider-azure
+    name: Azure OpenAI Provider
+    version: "1.0.0"
+    category: providers
+    tier: starter
+    description: OpenAI models via Azure
+    author: S_TIER_LLM_CORE
+    dependencies: []
+    
+  provider-local:
+    id: provider-local
+    name: Local Model Provider
+    version: "1.0.0"
+    category: providers
+    tier: pro
+    description: Local model inference (Ollama, vLLM)
+    author: S_TIER_LLM_CORE
+    dependencies: []
+    
+  # Agent Plugins
+  agent-coding:
+    id: agent-coding
+    name: Coding Agent
+    version: "1.0.0"
+    category: agents
+    tier: starter
+    description: Specialized agent for code generation
+    author: S_TIER_LLM_CORE
+    dependencies: [core-agents]
+    
+  agent-research:
+    id: agent-research
+    name: Research Agent
+    version: "1.0.0"
+    category: agents
+    tier: starter
+    description: Deep research and analysis agent
+    author: S_TIER_LLM_CORE
+    dependencies: [core-agents]
+    
+  agent-multi:
+    id: agent-multi
+    name: Multi-Agent Orchestration
+    version: "1.0.0"
+    category: agents
+    tier: pro
+    description: Coordinate multiple agents
+    author: S_TIER_LLM_CORE
+    dependencies: [core-agents]
+    
+  # Memory Plugins
+  memory-vector:
+    id: memory-vector
+    name: Vector Memory
+    version: "1.0.0"
+    category: memory
+    tier: starter
+    description: Semantic search memory with embeddings
+    author: S_TIER_LLM_CORE
+    dependencies: [core-memory]
+    
+  memory-postgres:
+    id: memory-postgres
+    name: PostgreSQL Memory
+    version: "1.0.0"
+    category: memory
+    tier: pro
+    description: PostgreSQL-backed persistent memory
+    author: S_TIER_LLM_CORE
+    dependencies: [core-memory]
+    
+  memory-pinecone:
+    id: memory-pinecone
+    name: Pinecone Memory
+    version: "1.0.0"
+    category: memory
+    tier: pro
+    description: Cloud-scale vector memory with Pinecone
+    author: S_TIER_LLM_CORE
+    dependencies: [core-memory, memory-vector]
+    
+  # Tool Plugins
+  tools-web:
+    id: tools-web
+    name: Web Tools
+    version: "1.0.0"
+    category: tools
+    tier: free
+    description: Web search and browsing tools
+    author: S_TIER_LLM_CORE
+    dependencies: []
+    
+  tools-code:
+    id: tools-code
+    name: Code Execution Tools
+    version: "1.0.0"
+    category: tools
+    tier: starter
+    description: Sandboxed code execution
+    author: S_TIER_LLM_CORE
+    dependencies: []
+    
+  # Integration Plugins
+  integration-slack:
+    id: integration-slack
+    name: Slack Integration
+    version: "1.0.0"
+    category: integrations
+    tier: starter
+    description: Slack bot integration
+    author: S_TIER_LLM_CORE
+    
+  integration-github:
+    id: integration-github
+    name: GitHub Integration
+    version: "1.0.0"
+    category: integrations
+    tier: starter
+    description: GitHub repository integration
+    author: S_TIER_LLM_CORE
+    
+  # Security Plugins
+  security-advanced:
+    id: security-advanced
+    name: Advanced Security
+    version: "1.0.0"
+    category: security
+    tier: pro
+    description: Enhanced security features
+    author: S_TIER_LLM_CORE
+    features:
+      - advanced_injection_detection
+      - content_moderation
+      - pii_masking
+      
+  security-enterprise:
+    id: security-enterprise
+    name: Enterprise Security
+    version: "1.0.0"
+    category: security
+    tier: enterprise
+    description: Enterprise-grade security
+    author: S_TIER_LLM_CORE
+    features:
+      - sso_integration
+      - audit_compliance
+      - encryption_at_rest
+      - key_management
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PLUGIN POLICIES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+policies:
+  loading:
+    lazy_load: true
+    fail_on_missing_dependency: true
+    
+  discovery:
+    auto_discover: true
+    plugin_directories:
+      - ./plugins
+      - ./custom_plugins
+      
+  security:
+    sandbox_plugins: true
+    verify_signatures: false
+    allowed_permissions:
+      - network
+      - filesystem_read
+      - filesystem_write

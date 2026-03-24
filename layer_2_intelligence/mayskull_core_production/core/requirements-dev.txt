@@ -1,0 +1,40 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE v1.1.0 - Development Dependencies
+# ═══════════════════════════════════════════════════════════════════════════════
+# All dependencies for development, testing, and documentation
+# Install with: pip install -r requirements-dev.txt
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Runtime dependencies (base + enterprise)
+-r requirements.txt
+-r requirements-enterprise.txt
+-r requirements-providers.txt
+
+# Testing framework (PINNED for reproducibility)
+pytest>=7.4.0,<8.0.0
+pytest-asyncio>=0.21.0,<1.0.0
+pytest-cov>=4.1.0,<5.0.0
+pytest-mock>=3.11.0,<4.0.0
+pytest-timeout>=2.1.0,<3.0.0
+
+# Type checking (allow patch-level updates for security)
+mypy>=1.7.0,<2.0.0
+types-pyyaml>=6.0.0
+types-redis>=4.6.0
+
+# Code quality (allow patch-level updates)
+ruff>=0.1.0,<1.0.0
+black>=23.0.0,<24.0.0
+isort>=5.12.0,<6.0.0
+
+# Pre-commit hooks
+pre-commit>=3.5.0,<4.0.0
+
+# Documentation generation
+mkdocs>=1.5.0,<2.0.0
+mkdocs-material>=9.4.0,<10.0.0
+mkdocstrings[python]>=0.24.0,<1.0.0
+
+# Build and distribution tools
+build>=1.0.0,<2.0.0
+twine>=4.0.0,<5.0.0

@@ -1,0 +1,42 @@
+# INPUT VALIDATOR TEMPLATE
+# Adapt to your language: Python, JavaScript, Go, Rust, etc.
+
+# INTERFACE DEFINITION
+"""
+function validate_input(raw_data):
+    input: raw_data (any type)
+    output: { valid: boolean, data: parsed_data | null, errors: list }
+    
+    steps:
+        1. Check required fields exist
+        2. Validate data types
+        3. Check constraints (length, range, format)
+        4. Return structured result
+"""
+
+# PSEUDO-CODE EXAMPLE
+def validate_user_input(raw_data):
+    errors = []
+    
+    # Required fields
+    if not has_field(raw_data, 'email'):
+        errors.append('email is required')
+    
+    # Type validation
+    if not is_string(raw_data.email):
+        errors.append('email must be string')
+    
+    # Format validation
+    if not matches_pattern(raw_data.email, EMAIL_REGEX):
+        errors.append('email format invalid')
+    
+    # Return result
+    if errors:
+        return { valid: false, data: null, errors: errors }
+    else:
+        return { valid: true, data: normalize(raw_data), errors: [] }
+
+# IMPLEMENT IN YOUR LANGUAGE
+# - Use native validation libraries
+# - Add language-specific type checks
+# - Keep validation logic separate from business logic

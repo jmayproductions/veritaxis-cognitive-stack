@@ -1,0 +1,83 @@
+# Forbidden Anti-Patterns - Architecturally Illegal Patterns in FFAP
+# Section 0.4 - Explicitly Disallowed Patterns
+# These patterns must never appear in production code.
+
+version: "1.0.0"
+last_updated: "2026-01-05"
+enforcement: "mandatory"
+scope: "global"
+
+forbidden_patterns:
+  catch_and_ignore:
+    severity: "critical"
+    description: "Catching exceptions without logging, handling, or escalation."
+    why_forbidden: "Silent failures corrupt system observability and prevent learning."
+    detection_method: "Static analysis + runtime monitoring"
+    example_violation: |
+      try:
+          risky_operation()
+      except:
+          pass  # FORBIDDEN
+    correct_pattern: "Catch, classify, log, and either recover or escalate."
+    
+  retry_without_backoff:
+    severity: "critical"
+    description: "Retrying failed operations without exponential backoff or delay."
+    why_forbidden: "Amplifies cascading failures and creates thundering herd problems."
+    detection_method: "Code review + load testing"
+    example_violation: |
+      while not success:
+          attempt()  # FORBIDDEN - immediate retry
+    correct_pattern: "Implement exponential backoff with jitter and max attempts."
+    
+  retry_without_limit:
+    severity: "critical"
+    description: "Infinite retry loops without circuit breaker or timeout."
+    why_forbidden: "Prevents graceful degradation and wastes resources indefinitely."
+    detection_method: "Static analysis + runtime timeout enforcement"
+    example_violation: |
+      while True:
+          try_operation()  # FORBIDDEN - no exit condition
+    correct_pattern: "Define max attempts, circuit breaker threshold, and fallback strategy."
+    
+  alert_without_diagnosis:
+    severity: "high"
+    description: "Sending alerts without actionable context or diagnostic data."
+    why_forbidden: "Creates alert fatigue and forces humans to manually investigate."
+    detection_method: "Alert payload validation"
+    example_violation: |
+      alert("Service failed")  # FORBIDDEN - no context
+    correct_pattern: "Include failure type, affected components, attempted recoveries, and next steps."
+    
+  mutate_state_on_unknown:
+    severity: "critical"
+    description: "Modifying system state when failure cause is unidentified."
+    why_forbidden: "State corruption is irreversible; unknown failures must be isolated."
+    detection_method: "State mutation audit trail + pre-condition checks"
+    example_violation: |
+      if error_type == UNKNOWN:
+          database.update()  # FORBIDDEN
+    correct_pattern: "Isolate component, diagnose failure, then decide recovery action."
+    
+  escalate_without_context:
+    severity: "high"
+    description: "Paging humans without providing diagnostic context or attempted actions."
+    why_forbidden: "Humans become real-time debuggers instead of strategic responders."
+    detection_method: "Escalation payload validation"
+    example_violation: |
+      page_human("System error")  # FORBIDDEN
+    correct_pattern: "Include timeline, diagnostics, recovery attempts, state snapshot, and suggested actions."
+    
+  recover_without_audit_log:
+    severity: "high"
+    description: "Executing recovery actions without durable audit trail."
+    why_forbidden: "Prevents post-incident analysis and obscures system behavior."
+    detection_method: "Audit log requirement enforcement"
+    example_violation: |
+      self.restart()  # FORBIDDEN - no log
+    correct_pattern: "Log decision rationale, pre-state, action taken, post-state, and outcome."
+
+meta:
+  purpose: "Most outages are caused by bad responses to known failures, not by new failures."
+  impact: "These patterns create technical debt that compounds during incidents."
+  enforcement_strategy: "Combination of static analysis, code review, and runtime validation."

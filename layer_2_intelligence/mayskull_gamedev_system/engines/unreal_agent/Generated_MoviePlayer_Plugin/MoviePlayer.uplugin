@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0.0",
+    "FriendlyName": "MoviePlayer",
+    "Description": "Cinematic and movie playback",
+    "Category": "Gameplay",
+    "CreatedBy": "Unreal Agent System",
+    "CanContainContent": true,
+    "Modules": [
+        {
+            "Name": "MoviePlayer",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

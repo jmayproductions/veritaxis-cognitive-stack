@@ -1,0 +1,146 @@
+# Failure State Model - Required State Machine for All Components
+# Section 0.5 - Explicit Failure States
+# No component may exist outside this state machine.
+
+version: "1.0.0"
+last_updated: "2026-01-05"
+enforcement: "mandatory"
+scope: "all_components"
+
+failure_states:
+  healthy:
+    code: 0
+    severity: "none"
+    description: "Operating within expected bounds"
+    characteristics:
+      - All health checks passing
+      - Latency within SLA
+      - Error rate below threshold
+      - Resource utilization normal
+    allowed_transitions:
+      - degraded
+      - unstable
+    required_signals:
+      - heartbeat
+      - performance_metrics
+      - error_rate
+    escalation_required: false
+    recovery_action: "none"
+    
+  degraded:
+    code: 1
+    severity: "warning"
+    description: "Soft-fail active, functionality reduced"
+    characteristics:
+      - Non-critical features disabled
+      - Operating in fallback mode
+      - Partial functionality maintained
+      - Recovery in progress
+    allowed_transitions:
+      - healthy
+      - unstable
+      - failed
+    required_signals:
+      - degradation_reason
+      - affected_features
+      - recovery_progress
+    escalation_required: false
+    recovery_action: "automatic_self_healing"
+    max_duration: "15m"
+    timeout_transition: "unstable"
+    
+  unstable:
+    code: 2
+    severity: "error"
+    description: "Repeated failures, recovery in progress"
+    characteristics:
+      - Multiple recovery attempts made
+      - Pattern of intermittent failures
+      - Circuit breaker may be activated
+      - System thrashing detected
+    allowed_transitions:
+      - healthy
+      - degraded
+      - failed
+      - isolated
+    required_signals:
+      - failure_count
+      - recovery_attempts
+      - failure_pattern
+      - time_in_state
+    escalation_required: true
+    escalation_delay: "5m"
+    recovery_action: "supervised_recovery"
+    max_duration: "10m"
+    timeout_transition: "failed"
+    
+  failed:
+    code: 3
+    severity: "critical"
+    description: "Hard stop triggered"
+    characteristics:
+      - Component ceased operations
+      - Critical failure detected
+      - State preserved if possible
+      - Awaiting intervention
+    allowed_transitions:
+      - isolated
+      - healthy  # Only after manual validation
+    required_signals:
+      - failure_reason
+      - stack_trace
+      - state_snapshot
+      - impact_assessment
+    escalation_required: true
+    escalation_delay: "immediate"
+    recovery_action: "manual_investigation_required"
+    auto_recovery: false
+    
+  isolated:
+    code: 4
+    severity: "critical"
+    description: "Component quarantined to protect system"
+    characteristics:
+      - Removed from service mesh
+      - Traffic redirected
+      - Component contained
+      - System protected from cascade
+    allowed_transitions:
+      - healthy  # Only after validation and approval
+    required_signals:
+      - isolation_reason
+      - containment_measures
+      - system_impact
+      - release_criteria
+    escalation_required: true
+    escalation_delay: "immediate"
+    recovery_action: "formal_approval_required"
+    auto_recovery: false
+
+state_transitions:
+  validation_required: true
+  logging_required: true
+  audit_trail: true
+  transition_rules:
+    - source: "*"
+      target: "isolated"
+      condition: "safety_risk_detected"
+      approval: "automatic"
+    - source: "failed"
+      target: "healthy"
+      condition: "manual_validation_passed"
+      approval: "required"
+    - source: "isolated"
+      target: "*"
+      condition: "release_criteria_met"
+      approval: "required"
+
+monitoring:
+  state_change_notification: true
+  state_duration_tracking: true
+  state_history_retention: "90d"
+  anomaly_detection: true
+
+meta:
+  purpose: "Explicit failure states prevent ambiguous component status and enable deterministic recovery."
+  enforcement: "Components without state reporting are automatically marked as 'failed'."

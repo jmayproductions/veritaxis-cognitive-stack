@@ -1,0 +1,1387 @@
+
+
+--- PAGE 1 ---
+
+CH APTER SAM PLER
+Mixing Techniques for 
+Audio
+www.routledge.com
+
+--- PAGE 2 ---
+
+Contents 
+1.Understanding the Mix
+by Brecht de Man, Ryan Stables and0 
+Joshua D. Reiss
+Intelligent Music Production
+2.3D Sound Processors and0 THE HT OF MIHIN& Surround Sound Mixing
+by David Gibson
+The Art of Mixing
+3.Mixing and the Brain0 by Roey lzhaki
+--@- -
+11111 IIISIN Mixing Audio
+4.Advanced Techniques0 by Wessel Oltheten
+Mixing with Impact
+20% Discount Available 
+You can enjoy a 20% discount across our entire range of Routledge 
+books. Simply add the discount code UML20 at the checkout. 
+Please note: This discount code cannot be combined with any other discount or offer and is only valid on print titles 
+purchased 
+directly from www.routledge.com. Offer ends on 31st J uly 2021. 
+
+--- PAGE 3 ---
+
+3
+Understanding the Mix
+“Like a book, a recording reduces the listener to the position
+of passive consumer.”
+O. B. Hardison, Jr., Disappearing Through the Skylight,
+Penguin, New York, 1989.
+3.1 Fundamentals and Concepts
+3.1.1 Terminology
+The production chain for recorded and live music, from conception to consumption,
+consists of several stages of creative and technical processes. Compositions or improvisations
+materialize as acoustic vibrations, which are then captured, sculpted and rendered. Figure 3.1
+shows a simpliﬁed depiction of such a music production chain.
+Between the performance of the music and the commitment of audio signals to the
+intended medium, the different sources are transformed and merged into one consolidated
+signal, in a process known as the mix. The mastering engineer usually picks up where themixing engineer left off. Mastering involves, among other things, adjusting and signing off
+on the loudness, timbre, dynamic proﬁle, and trailing silence of a song, both on its own and
+as part of an album [ 115].
+The distinction between mixing and mastering herein is blurry, as both use similar tools
+to attain similar goals. The mix engineer indirectly affects the overall spectral contourand dynamic range by processing each source, and may even apply compression andequalization to the mix bus. Excessive use of bus compression is frowned upon as it treads
+on the mastering engineer’s domain and irreversibly reduces the dynamic range. Conversely,
+mastering engineers often receive separate stems in addition to a consolidated stereo (or
+
+
+--- PAGE 4 ---
+
+36•Understanding the Mix
+Figure 3.1 Example of a music production chain in the case of a stereo studio recording (from [114])
+multichannel) mix, so they may still apply some processing of different instrument groups
+individually [ 116].
+In the context of this research, remixing and mixing is not the same. Mixing refers to
+combining recorded audio signals and spectrally or dynamically modifying them. On theother hand, remixing refers to editing audio sources, some of which have been previously
+
+
+--- PAGE 5 ---
+
+Understanding the Mix •37
+mixed, and splicing, looping, reordering and scaling them in time to create a substantially
+different piece of music. For example, a DJ might change the tempo of a mixed song to extend
+its length and match a previous song. The ﬁnal remix is a longer, more complex variation
+of the original. Some confusion about these terms exist, especially as remixing occasionallydenotes ‘mixing again.’ Remastering is also used rather liberally for any kind of processing –
+be it restorative or creative – of old material for a new release, not just typical audio mastering
+processes.
+3.1.2 The Role of the Mix Engineer
+Mixing music is itself a complex task that includes dynamically adjusting levels, stereo
+positions, ﬁlters, dynamic range processing parameters and effect settings of multiple audiostreams [108]. Mix engineers are expected to solve technical issues, such as ensuring the
+audibility of sources, as well as to make creative choices to implement the musical vision
+of the artist, producer, or themselves [ 117]. As such, they occupy a space between artist and
+scientist, relying on creativity as well as speciﬁc domain knowledge [ 207].
+The mix starts after the recording phase, based on the resulting tracks, which the mix
+engineer is then tasked to process and combine into a near ﬁnal version of a song. The processinvolves correcting artifacts that have arisen from the recording process (the ﬁx), processing
+the tracks so that they ﬁt nicely and blend well together (the ﬁt), and highlighting tracks or
+aspects of the multitrack audio in order to heighten the artistic impact of the ﬁnal mix (the
+feature) [ 118].
+3.1.3 The Mixing Workﬂow
+A na s s u m p t i o nt h a ti so f t e nm a d ea b o u tm i x i n gi st h a ti ti sa ni t e r a t i v ep r o c e s s[ 108,119].
+But how is this iteration performed? Izhaki [ 108] suggests that a coarse-to-ﬁne approach
+is applied whereby mixing decisions are continually reﬁned using a somewhat standard
+ordering of audio effects. This is supported by Jillings and Stables [ 120], who measured
+decreasing magnitude of adjustments over the course of a mix project. In contrast, Ma [ 121]
+views mixing as an optimization problem, where a particular aspect is mostly perfectedbefore moving on to the next aspect, with targets and criteria set for the ﬁnal mix. These
+two iterative approaches are depicted in Figure 3.2 . Both views lend themselves well to an
+intelligent systems approach, whereby the steps can be sequenced and diverse optimization
+or adaptive techniques can be applied in order to achieve given objectives.
+Different engineers have different approaches to where to start a mix, and in which order
+to proceed. Pestana [ 119] states that there is no ﬁxed order in the sequence of steps applied.
+Popular choices include having all faders down or all faders up, and begin by processing either
+the drums (bottom-up) or the lead vocal (top-down) [ 122]. Similarly, two main approaches
+exist for mixing drums: using overhead microphones as the main signal and adding emphasis
+as needed with the close kick and snare drum microphones, or using the close microphones as
+primary signals and bringing up the more distant microphones for added ‘air’ or ‘ambiance’
+to taste [55]. Though these considerations may seem arbitrary, research has shown that the
+starting position of faders has signiﬁcant impact on the ﬁnal result [ 120]. Moreover, engineers
+starting with the same initial balance will tend to arrive at a similar outcome, even if theirtrajectories are very different [ 123].
+
+
+--- PAGE 6 ---
+
+38•Understanding the Mix
+Ideal mixNo new objectivesNew objective
+What needs to be done?
+what to do next?
+Evaluation
+How does it sound?
+objective achieved?Processing
+What effects and
+setting to use?Next
+objective
+Ye s
+No
+Raw mix
+Delay
+Reverb Modulation
+Fine
+Processors
+Pan potsFadersCoarse
+Figure 3.2 The iterative approaches to mixing multitrack audio, as described by [ 121] (top) and [108]
+(bottom)
+3.1.4 The Stage Metaphor
+A popular representation of the mix process is to adjust the positions of the sources in
+a virtual live venue, to the extent that some digital mixing interfaces are presented as a
+stage with draggable instrument icons (see Section 9.2.1). In this scenario, the mix engineer
+is crafting the listener’s illusion of attending an imaginary concert, with the instruments
+positioned appropriately. An equally important mental image is the perspective of a musician:
+a piano’s lows are commonly panned left and highs panned right, and drum sets are laid out
+
+
+--- PAGE 7 ---
+
+Understanding the Mix •39
+over the scene according to their physical position in a (right-handed) drum set. As a result,
+many engineers have strong opinions on whether they should adopt a ‘drummer perspective’
+or an ‘audience perspective.’
+This positioning is achieved through simultaneous use of just about every tool available to
+the mix engineer. Reverb is often quoted as the primary device for adding the dimension of‘depth’ to a mix. Width is achieved mostly by panning or by using ‘stereo’ sources where the
+constituent channels are subtly different and widely spaced. Frequency or pitch perceptuallycorrelates with height [ 124,125]. Perceived distance can further be affected by adjusting level
+(closer sources are louder), equalization (a faraway source has attenuated high frequenciesdue to air absorption, and a very nearby source has increased low frequencies due to theproximity effect) and reverberation (a higher level and shorter predelay move the source
+further away). While the recording medium poses few constraints on the perceived locations
+of instruments, it is still often inspired by typical stage setups, and mostly abides by the rules
+of physics.
+Conversely, actual stage positions in live performance may be based on sonic
+considerations. In rock and pop music, it is customary to see the drums and lead vocalistin the center, and guitars, keyboards and brass sections balancing each other on either side.
+In large venues, the effect is merely visual, but can be inspired by the typical positions in amix. In more intimate settings, where a large portion of the sound comes from the stage,
+the physical position of drums and guitar ampliﬁers have a genuine impact on the sound
+and the audience’s ability to spatially resolve different instruments. Even when the PA systemoverpowers the ‘acoustic’ sound coming from the stage, the precedence effect can still result
+in a source’s perceived position to match its position on the stage, if the original sound arrives
+at the listener just before the ampliﬁed version does [ 126].
+3.1.5 Order of Processes
+The mixing setup is usually very modular. Processors can be inserted in an almost limitless
+number of conﬁgurations, especially in a digital environment where few elements are
+‘hard-wired.’ Research about the suggested order of signal processing operations is ongoing,and most practical literature bases the preferred sequence on workﬂow considerations
+[108, 127]. However, when effects are nonlinear, the resulting sound will be different
+depending on their relative position. For instance, a dynamic range compressor will affect
+the signal differently if an EQ is placed before instead of after it [128]. An EQ stage is often
+desired before the compressor, because a heavy low end or a salient frequency may trigger the
+compressor when it is not desired [108, 118,129].
+Faders and pan pots generally manipulate the signal after the effects processors such as
+compressor and equalizer. Mixing consoles are generally wired with pan pots after faders.But because of the linear nature of these these two processes and their independence in thissystem, the sequencing is of no importance in this context.
+3.2 Mix Assumptions
+It may not be possible to compile a single set of rules underpinning the esoteric process of
+mixing. However, some mixes are clearly favored over others, suggesting that there are ‘best
+practices’ in music production [ 130]. Many audio engineering handbooks report standard
+settings for mixing for various instruments, genres and desired effects. Some of these ‘rules’
+
+
+--- PAGE 8 ---
+
+40•Understanding the Mix
+are contradictory and very few have been validated [ 54]. The same sources containing such
+mixing rules also state that mixing is highly nonlinear [ 118] and unpredictable [ 129], and
+that there are no hard and fast rules to follow [ 118], ‘magic’ settings [ 107] or even effective
+equalizer presets [129].
+The typical spectral and dynamic processing of tracks depends very much on the
+characteristics of the input signal [ 9], but presets provide a starting point for many novice
+and professional sound engineers. Essentially ‘deaf’ to the incoming signal, these presets are
+instead based on assumptions about the signal’s properties, and are sometimes intended for
+a particular instrument.
+Important questions arise concerning the psychoacoustics of mixing multitrack content.
+For instance, little has been formally established concerning user preference for relativeamounts of dynamic range compression used on each track. Admittedly, such choices are
+often artistic decisions, but there are many technical tasks in the production process for which
+listening tests have not yet been performed to even establish whether a listener preference
+exists.
+Listening tests must be performed to ascertain the extent to which listeners can detect
+undesired artifacts that commonly occur in the audio production process. Important workin this area has addressed issues such as level balance preference [ 131,132], reverberation level
+preference [ 133, 134], ‘punch’ [135], perceived loudness and dynamic range compression
+[136], as well as the design and interpretation of such listening tests.
+As the perception of any one source is inﬂuenced by the sonic characteristics of other
+simultaneously playing sources, the problem of mixing is multidimensional. Consequently,
+the various types of processing on the individual elements cannot be studied in isolation only.
+There are several important considerations that affect the direction of research in this ﬁeldand help to establish the functionality of Intelligent Music Production tools. These include
+decisions concerning
+which aspects of the production process may be performed by an intelligent system;
+whether or not the goal is to mimic human decisions;
+whether the system should operate in real time or render a mix ofﬂine;
+whether the mix is static or time-varying; and
+whether the mix will be played back in a particular acoustic space.
+Different assumptions apply to the processes of mixing for the different situations. And
+different challenges are addressed using different methods when designing intelligent mixingsystems for them.
+3.2.1 Live Versus Pre-recorded
+Live mixing differs from mixing in the studio in several aspects, the most obvious of which is
+its ephemeral character: the sound is processed in real time, as the musicians are playing and
+as the audience is listening. The live sound engineer also knows the acoustics and playback
+system through which their mix will be consumed. However, the listener position varieswildly, and optimizing the sound for those in the ‘sweet spot’ only is not acceptable.
+Panning between left and right speakers is largely pointless, as this would beneﬁt only
+audience members who are equidistant from both speakers (or at the same relative position
+
+
+--- PAGE 9 ---
+
+Understanding the Mix •41
+as the sound engineer), with everyone else essentially hearing the loudspeaker closest to
+them.
+To complicate things, sound comes directly from the stage and can impose a signiﬁcant
+lower limit to a source’s loudness – especially in the presence of loud instruments like acousticdrums. Acoustic feedback (the ‘screeching’ or ‘howling’ noise that arises when a microphone
+picks up its own signal through a speaker, resulting in an unstable system) also needs to be
+taken into account. Feedback determines the upper limit to the ampliﬁcation factor of thevarious acoustic instruments, along with the maximum sound pressure level permitted or
+desired in the interest of auditory safety. As a result, even the mundane objective of making
+the vocal as loud as the drum set can be a considerable challenge.
+A related task is monitor mixing. Distinct from front of house mixing for the audience, the
+goal here is to produce customized mixes for each musician to hear those instruments theywould like to hear, including their own. Aesthetics are secondary to clarity and audibility,
+but the challenges of avoiding feedback while overpowering ‘noise’ (such as loud drums or
+audience cheers) are still present.
+Mixing live for broadcast is another special case. The transient aspect of the mix process
+remains, but the content may be experienced through a wide range of systems in differentacoustics, immediately or at a later point in time.
+In the case of studio mixing, the overall playback level is dictated by the medium and any
+source can be arbitrarily loud relative to another. The result should neither distort nor havea relatively audible noise ﬂoor. When sources are isolated from each other, or even recordedseparately, the ‘spill’ or acoustic interference of other instruments in a microphone recording
+is no longer a challenge. Mixing pre-recorded content means that there is rarely a requirement
+for real-time processing. The operator – human or machine – can take the entirety of therecorded content into account when deciding how to process any given instant. Any ‘mistakes’
+can be mitigated after the fact, and there is usually the opportunity to apply extensive creative
+enhancements. As a result, there are more possibilities for intelligent systems in the realm ofstudio mixing, but also a higher expectation in terms of quality and creativity.
+3.2.2 Venue Acoustics
+For a small room, there is rarely a need to amplify high sound pressure level instruments like
+trombones. Thus the mix inside the mixing console might be completely different from theacoustic mix heard by the audience, and may contain only those acoustic sources with a low
+sound pressure level.
+In a large room or open space, all sources may be reinforced. The sources do not interact
+with the acoustics of the room, thus removing a challenging complication. In these situations,we can often approximate the mix happening inside the mixing console to be similar to the
+delivered acoustic mix. We can thus take advantage of some of the assumptions made when
+dealing with pre-recorded tracks. For this reason, much of the existing Intelligent Music
+Production research has mainly focused on post-production with pre-recorded tracks, oron large rooms for live production tasks.
+3.2.3 Static Versus Time Varying Mix
+In sound production, time-varying mix parameters are implemented through automation.
+This is currently applied using either scenes or automation tracks. The scene approach
+
+
+--- PAGE 10 ---
+
+42•Understanding the Mix
+uses snapshot representations of a mix, which are recalled at certain points in time. This
+facilitates changing the state of the mixing parameters dynamically. There is usually some
+sort of interpolation mechanism between snapshots to reduce any artifacts introduced when
+recalling a scene. Similarly, automation tracks are the equivalent of a timeline representationof the state of a parameter and are common in digital audio workstations (DAW).
+In recorded media, the mixing of a single song is often comprised of several automation
+scenes, while for live performances the tendency is to have a smaller number of scenes. Ingeneral, for live mixing, a static mix is built ﬁrst, usually during the soundcheck, and then
+the mixing engineer enhances it manually during the show. In current systems these scenes
+are prerecorded. This means the programming of a scene requires prior knowledge of theinput signal and must be reprogrammed if the input sources are to be changed.
+Due to the complexity of dynamic parameters, most prior research on sound production
+has been restricted to time invariant mixes, even though the systems are adaptive and capable
+of real-time use.
+3.3 Challenges
+3.3.1 Cultural Inﬂuence
+There is evidence that the sound of recorded and mixed music can be inﬂuenced by the
+studio’s location and the engineer’s background, to a point where its origin might be
+reliably determined solely based on sonic properties [127, 137, 138]. The same sources
+suggest that these differences have been disappearing due to the increased mobility of
+information, people and equipment. But the ﬁndings of most of those studies are based
+on subjects from a single type of background, so their wider ecological relevance can be
+questioned.
+However, concurrence of the ﬁndings further strengthens the support for the initial
+conclusions. Such was the case with [ 139, 140], which both highlighted cultural and
+generational differences in mixing practices. They identiﬁed a stronger tendency to ‘mixin the box’ among younger engineers, and differences in average mix loudness for mixing
+students from different schools. And on a larger scale, [ 141,142] found that deﬁnitions of
+sound-related adjectives vary between different countries.
+3.3.2 Effect of Experience
+The consistency of a mix engineer, as well as the agreement between different engineers, has
+been shown to be considerably larger with highly trained individuals. For instance, more
+experienced engineers show less variance over time when they are repeatedly asked to set
+the level of a solo instrument accompanied by a background track [ 131]. More experienced
+engineers are also more critical and speciﬁc in their evaluation of mixes by others, and
+more likely to agree with each other on these assessments than amateur music producers
+[139].
+3.3.3 Genre
+Supposed rules underpinning the mixing process cannot be generalized across genres of
+music. For instance, many assumptions are speciﬁc to instruments common in pop music
+
+
+--- PAGE 11 ---
+
+Understanding the Mix •43
+(lead vocal, kick drum, bass guitar), but are not applicable if those instruments are not
+present or if they have a different role in the composition.
+The mixing paradigm is inherently different for most classical and some acoustic and
+traditional music, where the aim of the recording or ampliﬁcation process is to recreatethe experience of a hypothetical audience member attending an acoustic performance
+(realism) or a subtly enhanced version thereof (hyperrealism) [ 143]. To this end, many
+decisions are made prior to recording, by committing to a particular space, microphone
+placement, and ensemble layout. The post-recording process then consists of balancing
+and panning the various microphone feeds, and only subtle dynamic range and temporal
+processing. As the recorded tracks often contain a high level of crosstalk, the timbreof single instruments cannot be extensively altered. Furthermore, as faithful imitation
+of the sound stage requires knowledge of the instrument and microphone positions,
+the recording and mixing engineer work closely together when they are not the same
+person.
+On the other side of the spectrum is electronic, dub and experimental music. Here,
+timbres are shaped by the performer for creative effect. In the case of synthesis, parts are oftendesigned to have a particular frequency spectrum and dynamic proﬁle. Even recorded sources
+like vocals are often heavily processed to ﬁt the artistic vision of the performer, includingreverberation, delays, ﬁlters and distortion. In some cases, the mixing console and effects are
+used as instruments, contributing to the performance as much as any instrumental part. A
+dedicated mix engineer can still improve the result, but their actions depend very much onwhat degree of processing has already been applied. As such, a general description of their
+method is difﬁcult to produce.
+What remain are those musical genres where the mix engineer has a mostly deﬁned role
+that can be seen as separate from the role of the recording engineer or performer. The taskat hand is not to recreate a soundscape in the most realistic way, but to enhance and alter
+the sounds to meet the audience’s expectations. For instance, even the softest vocal is madeaudible throughout and positioned front and center, and various components of the drum
+set are spread across the stereo spectrum – cymbals wide and spacious, and kick drum close
+and tight.
+Of course, this division is not rigid. Many examples of modern music include electronic
+and acoustic elements, and some electronic music features traditional pop music templatesincluding a bass instrument, kick and snare drum, and vocal.
+3.3.4 Approaches and Subjectivity
+A ﬁnal obstacle in the creation of intelligent music production systems is the wide variety of
+mixing approaches and styles preferred by producers or consumers [ 144]. This strengthens
+the argument for customization of otherwise automatic tools, so that a template can bechosen to correspond to the desired aesthetic or paradigm. At the same time, it is a commonand justiﬁed criticism of some IMP tools, the results of which are very limited in variety,
+where professional engineers would achieve a rich diversity of outputs. This is therefore an
+important consideration when tools are meant to produce a technically accurate result, that
+is also aesthetically pleasing and generates interest.
+
+
+--- PAGE 12 ---
+
+Taylor & Francis 
+Taylor & Francis Group 
+http://taylorandfrancis.com 
+
+--- PAGE 13 ---
+
+CHAPTER 8
+3D Sound Processors and Surround Sound Mixing
+It is important to note that aurally, we are not very good at precise placement of
+sounds that are behind us. Therefore, the visual framework is very useful in displayingprecise placement throughout a room.
+This chapter might have been placed under “Panning” in Chapter 4. However, since this type of
+mixing is such a different animal we are devoting an entire chapter to it. The visual framework isespecially useful when discussing the possibilities of 3D sound processors and surround soundmixing.
+As discussed in Chapter 2, “Visual Representations of ‘Imaging’,” there is a limited space where
+a mix occurs between the speakers. When using a 3D sound processor or mixing in surround sound,this limited space is much larger.
+A 3D sound processor uses phase cancellation and equalization cues to simulate the placement
+of sounds out in front of the speakers. Instead of the 3D space being here (as in normal stereo),
+Visual 231.
+Normal Stereo Field
+
+
+--- PAGE 14 ---
+
+it is expanded to here:232 3D Sound Processors and Surround Sound Mixing
+Visual 232.
+3D Sound Processor Stereo Field
+Visual 233.
+Surround Sound: Stereo FieldWith a 3D sound processor, the sound ﬁeld will actually get larger as you step back from the
+speakers. The rear limit is always just about you! With a 3D sound processor, the illusion that is
+created only works when you are almost right between the speakers. If you are off to the side morethan a few feet, you will not get the illusion. There are about ﬁve well-known companies thatcurrently make 3D sound processors.
+Surround sound normally uses ﬁve speakers and a subwoofer (which is why it is called 5.1
+surround sound). Three speakers are placed up front and two in the back. With a surround soundsetup, the world of imaging is expanded to here:
+
+
+--- PAGE 15 ---
+
+The obvious point with both 3D sound processors and surround sound mixing is that you have
+more space to work with. If you have a busy mix, you’ve got it made. In fact, I commonly utilize a
+3D sound processor whenever I am working with a large number of instruments.
+Since you have so much more space to work with, the density of the mix becomes a very
+important consideration. In a sparse mix with very few instruments, the amount of space betweensounds can be overwhelming.233
+3D Sound Processors and Surround Sound Mixing
+Visual 234.
+Surround Sound: Sparse Mix
+In a denser mix with a large number of sounds, you simply spread things out more.
+Whether you are using a 3D sound processor or mixing in surround, many of the general
+considerations are the same. Since somewhat of a new ﬁeld, the traditions have not crystallized asmuch, although there are some trends that are becoming pretty serious.
+A 3D sound processor is commonly used on a lead vocal to bring it more out front; Bonnie Raitt
+even used it on one album. It is also used on guitars to make them more in your face. I especiallylike using it when I have two or more guitars that are partially masking each other. You can bringone way out front and leave the other in the background to get almost total separation and still beable to hear both of them equally. I commonly bring out keyboards and strings as well.
+One of my favorite effects is to put fattening on a sound, then send the fattening to the 3D sound
+processor and bring it out front. It makes it especially present. Then to create some serious spatiality,I send a stereo reverb to the 3D processor and pan it all around you.
+One of the most effective uses of the unit is to take sounds and pan them around the room in
+real time. It is especially fun to take a repeating delay and swing it around your head.
+When mixing in surround sound, all of these ideas translate perfectly; however, you have much
+more space to work with. With surround mixing, there are two types of mixes. The ﬁrst attempts topreserve the normal traditions of stereo mixing and simply expands the stereo ﬁeld. In this case, therear half of the mix is normally reserved for (1) unusual special effects, (2) reverb (especially in a liverecording), and (3) live audience miking.
+
+
+--- PAGE 16 ---
+
+The ﬁrst type of surround mix is most commonly created in the front of the room with the rest
+of the room used for special effects or ambience. It normally extends out into the room from 1/4 of
+the entire space . . .234 3D Sound Processors and Surround Sound Mixing
+Visual 235.
+Surround Sound: Mix in the Front 1/4 to1/2 of the Entire Space
+Visual 236.
+Surround Sound: Mix in the Front 1/2
+On rare occasions it will be extended to 3/4 of the room.
+
+
+--- PAGE 17 ---
+
+The second type of surround mix utilizes the entire space. This is quite common with dance music.235 3D Sound Processors and Surround Sound Mixing
+Visual 237.
+Surround Sound: Mix Throughout theRoom
+Visual 238.
+Surround Sound: A Cappella MixIn this case, there may not even be a front part of the mix. The entire space is considered to 
+be a stage for sounds. Instead of the mix being mostly in front of you, you are completely im-
+mersed in it. This is especially the case when mixing for dance music, since the listeners might beanywhere, facing any direction in the room. A cappella music is often panned equally around theroom.
+
+
+--- PAGE 18 ---
+
+Effects
+Stereo placement of effects in a 3D world take on a whole new level of possibilities.
+Following are some of the possibilities for fattening.236 3D Sound Processors and Surround Sound Mixing
+Visual 239.
+Surround Sound:Fattening Panned Left to Right
+Visual 240.
+Surround Sound:Fattening Panned Front to Back
+
+
+--- PAGE 19 ---
+
+Flanging, chorusing, and phasing may be panned in the same way as fattening. The possibilities
+for panning of reverb are also expansive.237 3D Sound Processors and Surround Sound Mixing
+Visual 242.
+Surround Sound: Reverb PannedEverywhere
+Visual 241.
+Surround Sound:Fattening PannedEverywhere
+
+
+--- PAGE 20 ---
+
+You can also get effects that are in 3D. In the reverb effects, each of the delays in the reverb is
+panned to a different spot in the room. When recording a live concert, it is especially effective to
+place mics throughout the room to pick up the natural reverb and pan the mics to the same positionsin the surround mix. This gives the illusion of being at an actual concert.238
+3D Sound Processors and Surround Sound Mixing
+Visual 243.
+Surround Sound: Reverb Panned in theRear with a Predelay onthe Original Sound
+Visual 244.
+Surround Sound: Two Reverbs PannedLeft and Right
+
+
+--- PAGE 21 ---
+
+Obviously, panning movement takes on a whole new level of excitement.239 3D Sound Processors and Surround Sound Mixing
+Visual 245.
+Surround Sound:Panning Movement
+Visual 246.
+Surround Sound: Lead Vocal Out FrontLet’s take a look at how different instruments might be placed in the mix.
+Vocals
+Lead vocals are still most commonly placed front and center. There is an option to place the lead vocal
+in the center-front speaker, or to place it in both the front left and right speakers. Putting it in thefront center speaker often makes it even more present; however, some listeners don’t have a centerspeaker! As mentioned previously, if there is more than one vocal, they might be spread evenlythroughout the room. Occasionally, a lead vocal is brought forward to make it feel more intimate.
+
+
+--- PAGE 22 ---
+
+Background Vocals
+Background vocals are often placed left and right in the front speakers, but it is often a nice effect
+to bring them forward on the left and right.
+Drums
+Most engineers try to keep a live drum kit as cohesive as possible.240 3D Sound Processors and Surround Sound Mixing
+Visual 247.
+Surround Sound: Cohesive Drum Kit
+Of course, this is not the case in any type of dance music.
+
+
+--- PAGE 23 ---
+
+Bass
+As in a stereo mix, the bass is still mostly front and center, unless it is a high-end lead bass sound
+or performance. For dance music, it is most effective to place the bass in the center so all speakersare carrying the sound.241
+3D Sound Processors and Surround Sound Mixing
+Visual 248.
+Surround Sound: Bass in the Center
+Again, there are not as many traditions in surround sound mixing, so there is a lot of room for
+experimentation.
+
+
+--- PAGE 24 ---
+
+53Mixing and 
+the brain
+Psychology and cognitive science have been subject to some exciting breakthroughs in
+the last few decades, perhaps most notable of which is the emergence and widespreadacceptance of the theory covered in this chapter. 
+Dual process theory has been immensely
+fertile, providing coherent explanations to both individual and social phenomena, and settlingmillennia-long debates. And all of this is done while carrying the hallmark of a great theory—great simplicity.
+Being useful to many disciplines, the theory can also be used to explain some important
+aspects related to mixing. This chapter is centered around psychology and is largelyconceptual, so readers more interested in hands-on mixing can safely skip it and read itlater.
+Dual process theory
+We generally have a strong sense that we’re in control, that we know what is going inour heads, why we act how we act, why we choose what we choose. Yet, we all some -
+times shed a tear without quite planning to, feel down for no apparent reason, shout atour computer screens, or buy things we don’t really need.
+As far as historians can trace it, human beings have suspected that part of our mind—part
+of us—is not within our control. This raises an intriguing question: Who or what is sharingthe driver’s seat with our conscious mind, and to what extent does it affect our thoughtsand behavior?
+From Plato to Freud, this question has kept philosophers and thinkers up at night. It shaped
+early Hindu thinking, fashioned into the biblical Satan, and is the subject matter of countlessﬁctional works, such as 
+The Strange Case of Dr Jekyll and Mr Hyde .
+In the latter half of the twentieth century, scientists set sail to unravel the mystery, andby the new millennium a body of research was all pointing the ﬁnger at one thing. It wasn’tspirits, the soul, or Satan; it was our very own brain. More speciﬁcally, a multitude of theoriescombined with mounting empirical evidence have made a convincing case that processeswithin our brain can be classiﬁed into two categories, each with unique characteristics:
+•Unconscious—automatic, fast, effortless, involuntary, emotional, and intuitive pro -
+cesses.
+•Conscious—controlled, slow, effortful, voluntary, rational, and analytical processes.6
+
+
+--- PAGE 25 ---
+
+54 Concepts and practices
+In a research paper from 2000, Keith Stanovich and Richard West summarized a multitude of
+theories dealing with these two types of processes. In order not to commit to this adjective oranother, they intentionally used the generic term system 1 to describe unconscious processes,and system 2 to describe conscious ones. The scientiﬁc world adapted these terms, whichbecome popular among the general public with Daniel Kahneman’s publication of his best-sellingbook Thinking, Fast and Slow in 2011. But with consciousness being better deﬁned and under -
+stood today than in 2000, like many recent publications this book uses the terms unconsciousand conscious together with processes or mind.
+Figure 6.1 Something.Let’s get to know these two types of processes better.
+Two process types
+What do you see in Figure 6.1?
+54You saw a face. If asked how do you know it is a face, your answer may be along the
+lines of: “It has two eyes, a nose, and a mouth so it must be a face.” But such an answeris really retrospective reasoning—a theory you’ve made up. Can you tell whether it is amale or a female? A baby or an adult? How do you know? You just do.
+In fact, as soon as your eyes landed on this page, you immediately knew it was a face of
+a young adult female. I’d even venture to suggest you classiﬁed her as pretty. There wasno 
+conscious thinking process involved in all of this; rather, it was all worked out by your
+unconscious mind. The recognition process was fast, effortless, and involuntary—you simplycouldn’t help seeing it is a face.
+Now allow yourself 30 seconds to try to ﬁll the missing number in the following sequence:
+0, 3, 8, ?, 24
+
+
+--- PAGE 26 ---
+
+In this case, your unconscious mind is clueless. You’d have to work this out, probably while
+attempting various strategies, before these words may echo in your head: “Take 1–5, square each number, and subtract one.” A process that is conscious, effortful, and slow.
+From conscious to unconscious
+Many unconscious processes are innate. The most inner part of our brain—called thereptilian brain as we share it with reptiles—is the host for the processes that keep us alive,such as those regulating our heartbeat and body temperature. Other processes we wereprogrammed to acquire involuntary very early in life; these typically give us an evolutionaryadvantage, such as face recognition, which is crucial for the formation of functional humansocieties.
+But other kinds of unconscious processes have nothing to do with survival or evolution—
+we acquire them later in life, and do so through conscious, effortful practice. The mostpopular example is that of driving a car. Initially we expand great conscious effort to executethe sequence of actions driving involves. But with practice, driving becomes an automaticaffair—we no longer think of when to press the clutch, shift the gear, or release the break.The same transition of conscious to unconscious processes can be observed with manyabilities, such as tracing a line, reading, playing an instrument, or . . . mixing.
+When I was teaching undergraduates compression, I used to start the set of lectures with
+an experiment. After providing some background on levels, dynamics, and compres -
+sion, I played the class three masters in random order. One had no compression, the other moderate compression, and another was 
+Death Magnetic style—”squashed to
+death,” so to speak. Students were asked to rank the three masters based on howcompressed they are. For one with trained ears, the differences were glaring. But thosewith no experience with compressors or musical dynamics could not tell the difference.This is much like how people with no experience in photography cannot identify an over -
+exposed photograph. When a similar experiment was conducted after students had spent 20 hours with compressors, virtually everyone in the class got the ranking right, and did so easily. When asked, “How could you tell?” the reply was always the same:“You just hear it.”
+The same can be said of many aspects of mixing, such as hearing the room on a recording,
+identifying resonating frequencies, getting gating right, or the operation of various tools.What at the start requires concentration and conscious effort with practice becomes easyand automatic.
+The power of the unconscious
+The human brain is the most powerful and efﬁcient processor in the universe. Despitebeing the size of a large grapefruit and consuming the energy of an energy-saving lightbulb, compared with the most powerful supercomputer in the world—
+Tianhe-2 —our brain
+is roughly 2,400 times faster. So how exactly is such vast processing power distributedbetween the conscious and unconscious minds?
+It turns out that our unconsciousness is by far the more powerful one of the two. There
+are a few key reasons for this. First, reasoning—a conscious process—is normally carriedMixing and the brain 55
+55
+
+
+--- PAGE 27 ---
+
+out in verbal form, so there’s a limit to how fast the voice in our head can “speak.” Second,
+it was shown that conscious thinking (as opposed to awareness ) is the result of back-and-
+forth communication with the unconscious, with each cycle taking up to 200 ms; if ourthought process requires feedback from the world around us, another 300 ms are lost(300 ms is roughly the time it takes information to reach from our senses to ourconsciousness). Third, our brain can only have one conscious process at a time, whereasunconscious processes are many and run in parallel.
+Our unconscious brain is capable of truly phenomenal feats. How long does it take to solve
+a Rubik’s Cube? For people with no experience, who will do so purely consciously, it wouldtake roughly 5 minutes given the instructions are right in front of them. The current worldrecord is less than 5 seconds. How is it possible? Rubik’s masters rehearse the processuntil the rules settle in the unconscious mind like the rules of grammar (which nativespeakers follow without any conscious thought), the algorithms become as native as words,the moves as letters, and the whole execution is done using muscle memory—completelybypassing consciousness. All of this is the workings of the unconscious, with the consciousmind nearly exclusively dedicated to “look ahead”—ﬁguring out the next algorithm.
+Similarly, chess masters don’t quite consciously analyze future move paths—even for ﬁve
+turns, the amount of possible board combinations is upward of a billion. They doconsciously employ strategies and heuristics, but most of the game is based on an uncon -
+scious “sense” of the board. Adding up 15 three-digit numbers when these are ﬂashedin less then 2 seconds? No problem for those in Japan who practice mental abacus—participants can hardly recall any of the numbers, but still get the answer right.
+All these and many other wowing skills would not be possible had it not been for our
+unconsciousness, and—in the cases above—countless hours of practice. Rubik’s Cube,chess, and mental abacus masters practice for years, often more than 4 hours a day.
+The literature on mixing is full of recipes—do this, use that. But recipes are followed by
+the conscious mind. There is no doubt conscious thinking is an important part of mixing—everyone has their procedures, techniques, and reasons. But unlike the instructions onhow to solve the Rubik’s Cube, no one on this planet can give you a set of instructionsensuring a great mix—should such a set ever exist, we could simply feed it into acomputer and spend more time making Spanish tortillas. Much of mixing is the workingsof the unconsciousness—the real powerhouse of the brain. To harness its power is relativelyeasy and fun—mix.
+Exercising the unconscious
+Conscious processes turn unconscious with practice. But not all practice is equally fertile—fairly early on, driving a car doesn’t make one a better driver anymore, unless one is aracing driver. Once a process turns automatic, it hardly improves with repetition, if at all.Although our unconscious mind changes even without interaction with the conscious mind,experiments have shown that the conscious process—a massive and powerful activationevent in our brain—has far greater capacity shaping unconsciousness. This links to a famoustheory called 
+levels of processing ; it asserts that the more (conscious) effort we expend
+processing information, the higher the likelihood of understanding and retention. This iswhy solving a problem yourself will teach you more than seeing how it is solved, why youare more likely to remember material by summarizing it before an exam rather than just56 Concepts and practices
+56
+
+
+--- PAGE 28 ---
+
+reading it, and why reading about mixing has only a slight chance of improving your skills
+without applying hands-on what you’ve read about.
+So improving our unconscious requires a conscious effort. But what level of effort is
+optimal? The answer to this originated through the eyes of a 10-year-old boy ﬂeeing thedeadliest war in history.
+Warm guns
+Had you been the president or prime minister, would you rather the people of your countrybe rich or happy?
+It is 1944; Bulgaria; World War II is raging. On the last outgoing train to cross the Danube
+River sat a 10-year-old boy called Mihaly Csikszentmihaly (pronounced MEE-high CHEECH-sent-mee-highee). The boy had a nagging thought—he observed that, given their circum -
+stances, some people who are supposed to be unhappy are happy, and some who aresupposed to be happy aren’t. This observation led that boy to later conceive and dedicatehis life to a new science—the science of happiness. After years of research, he presentedhis ﬁndings and theories in a book called 
+Flow: The Psychology of Optimal Experience .
+Before visiting the tip of the iceberg of the ﬂow theory, a bean from psychology’s secondcousin—neuroscience.
+Whenever we conquer a challenge, a feel-good chemical is released in our brain—a simple
+reward mechanism. Brain damage, dysfunction, or drug intervention can impair thismechanism, resulting in apathy and misery. Generally speaking, the harder the challenge,the higher the reward. Back to ﬂow theory now.
+Is doing the dishes enjoyable? Most people will see it as a burden. But ﬂow theory asserts
+that it can be enjoyable so long as some achievable challenge is set. Can you do it faster?Can you better coordinate your moves? Add some bartender-like ﬂairs? Use less water?
+There are two theories that best explain the physical universe. But general relativity and
+quantum mechanics disagree with one another beyond repair. For nearly a century now,some of the best scholars of our time have attempted the formulation of a single consistenttheory that combines the two, but to no avail. Had you managed, you’d be ranked in historybooks higher than Einstein. A challenge all right. But can you do it?
+In accord with the reward mechanism described above, ﬂow theory asserts that hard
+challenges are more rewarding than easy ones. But ﬂow theory also accounts for our skills.A challenge too easy for our skills will result in apathy. A challenge too hard, which isbeyond our skills, will result in anxiety rather than reward. Csikszentmihaly’s ﬂow modelis shown in Figure 6.2. Of particular interest is the state of ﬂow—a state reported by manyartists, professionals, and scientists–which involves complete immersion in the task at hand,a lost sense of time, mental elevation, and a great sense of fulﬁllment. Csikszentmihalyhas shown that such a state is the result of a high challenge combined with high skill, andthat it can be maintained over time if the challenge involves small and manageableincrements in difﬁculty.
+Cognitive science offers much support to the ﬂow theory—posing a high challenge to the
+conscious mind but ensuring our skills (our unconsciousness) can manage it, thus gainingMixing and the brain 57
+57
+
+
+--- PAGE 29 ---
+
+58 Concepts and practices
+high reward. As the consciousness and unconsciousness dance together in the process,
+skills form and strengthen in our unconsciousness, allowing even harder challenges to beconquered. And the cycle continues.
+There are two main takeaways from this with relation to mixing. First, if you have only
+recently entered the world of mixing, do not delve into despair if your mixes do not panout to be world-class at ﬁrst. World-class mixes require many unconscious skills that taketime to acquire. It is hard enough to understand how compressors work, an understandingthat is largely the outcome of conscious effort. But the ﬁne ability to hear dynamicvariations, their characteristics, and how each control on a compressor might affect themis largely an unconscious skill.
+Second, structure your practice so it involves manageable challenges that gradually
+increase in difﬁculty. Well-recorded and -arranged productions are easier to mix. The sameis often the case with sparse arrangements. It is easier to start with material of limiteddiversity and utilize a few, rather than many, tools. There is no need to browse all the 256reverb presets—short-term memory limits would only allow you to properly survey aroundﬁve at a time (and even ﬁve might be a bit of a stretch). You may just as well limit yourchoice to three presets: the default hall, room, and plate. Only once you are proﬁcientwith the characteristics and utilization of this triplet, venture to increase your reverb arsenal.
+Intuition
+I sometimes had to mix in front of students, sessions that involved thinking aloud. Forsure, part of the process involved a conscious analytical approach that can easily bereported—”bass varies in levels and has resonating notes, it needs compression, possiblya multi-band one” or “a spring reverb would probably work with this vocal, giving it a bitmore vintage feel.” But more often than not, especially when twiddling knobs, I have foundmyself incapable of explaining why I’m doing what I’m doing, even to myself. It is as if
+58Figure 6.2 The ﬂow model.
+
+
+--- PAGE 30 ---
+
+some internal agent is guiding you, telling you what’s right and what’s wrong. Psychologists
+call such an agent intuition , and needless to say it’s completely unconscious.
+When one says, “I feel she dislikes me,” one means that his or her impression is based onintuition, rather than reason. Interpersonal communication is hugely intricate and relies on many subliminal cues, so no wonder we often base our assessment on intuition. Butas we all know—and as scientists have proven—intuitions are sometimes wrong.Combined with the fact that Western philosophy is obsessed with reason, intuition hassomewhat of a bad reputation, more so in the West. Eastern philosophy is far more forgiv -
+ing to intuition; internal feelings, unexplained as they are, are not as easily dismissed.Interestingly, it is Western scientists that have shown that intuition, while terribly imperfect,is also of considerable capabilities.
+The psychologist Gary Klein has studied decision-making under pressure. In a famous case
+he studied, a commander instructed his ﬁreﬁghters to evacuate a burning house forseemingly no apparent reason. Soon after the ﬁreﬁghters escaped, the ﬂoor they stoodon collapsed. When asked why he made the call, the commander had no immediate expla -
+nation other than the feeling something was wrong. Only after the event, a coherentexplanation was devised—a massive ﬁre in the basement atop which the ﬁreﬁghters stoodmade the room they were in atypically hot for the ﬁre noise within. It is the unconsciousof that commander, trained through experience, that saved the ﬁreﬁghters’ lives.
+The same intuition, or “sixth sense” if you wish, is evident in many cases where parents
+feeltheir child is unwell, yet struggle to tell why. Behavior is also intricate.
+A paradigm emerges here. Problems that can be solved by algorithms are ﬁt for the
+conscious mind. But problems involving high complexity—too many variables that cannotbe easily captured, coded, and reasoned about—are better left to the unconscious.Respectively, what computers can and cannot do.
+So where is mixing in all this? Again, parts of it clearly call for conscious thinking. But if
+we run the same mathematical analysis that chess games are subject to, one can easilyshow that given the amount of possible input states (the board conﬁguration in chess,what we hear in mixing) and possible moves (e.g., which frequency to boost and by howmuch), at any given point in mixing one has more options than the amount of electronsin the universe. Mixing has inherent complexity that calls for the participation of theunconscious mind.
+A frequent advice in mixing is, “If it sounds good, it’s good.” As far as a logical argument
+goes, it is complete nonsense: what sounds good is subjective; within a society, peoplewill disagree on subjective matters (otherwise these will be objective); even a singleindividual constantly changes so what sounds good now may not sound as good in anhour time. But the slogan isn’t really a rational argument. Instead, it captures a particularwisdom related to the unconsciousness—”trust your intuitions.”
+The two modes of mixing
+When it comes to mixing, dual process theory has it that each of us can employ two principalmodes. The ﬁrst involves rational conscious thought: “I hear X, therefore I should do Y”;we’ll term this mode 
+mixing-by-reason . The second involves listening to your intuition, what
+your unconscious mind tells you: “It sounds good”; we’ll call it mixing-by-intuition .Mixing and the brain 59
+59
+
+
+--- PAGE 31 ---
+
+People who learn about mixing, like you do by reading this book, tend to rely more on
+mixing-by-reason. After all, new knowledge is acquired by conscious means and has tobe recalled and put to the test through the same channel. When starting to mix, mixingintuition is hardly developed to reliably inform decisions. But the latter statement overlookssomething. After all, most of us acknowledge that hi-ﬁ speakers sound better than thoseof mobile phones, and we seem to exhibit a preference for singing in the bath than in anopen ﬁeld. Even people who don’t even know what mixing is often pass judgment on thesound of a song or a gig as great or terrible. This explains the many stories aboutprofessional engineers who lack fundamental theoretical knowledge, such as what decibelsare, the Q control on an equalizer, or the attack and release on a compressor. So evenwithout mixing experience, one can, to quite an impressive extent it seems, mix-by-intuition.
+But the mixing intuition each of us seems to inherently possess grows as we mix, waiting
+to be employed as a powerful guide, if only we choose to “go with our feelings.” Thedanger is to overlook its powers and be forever stuck in a mix-by-reason mode. There area few good reasons why people show a tendency to get stuck this way. One of them isthat reason itself serves us with reasons as to why we do what we do; a form of securitythat we are doing the right thing. You don’t quite know what your intuition will tell you orhow to explain your actions afterwards—basing our decisions on something we have nointrospection on or control over is somewhat risky.
+Some of us are more rational, while others are more connected with their intuitions (or
+emotions). This manifests itself in many walks of our life. To give one example, whenvisiting a restaurant for the ﬁrst time, how do you choose a dish from the menu? Do younarrow down the choices, then semi-systematically compare the remaining candidates bysubscribing fors and againsts to each option? Or do you quickly spot one or two dishesthat seem attractive and go with your feelings—”This looks good, I’ll go with that”?
+As far as mixing advice goes, be aware that we are all susceptible to a disproportionate
+time spent mixing-by-reason while neglecting mixing-by-intuition. The latter can be ofimmense power, more so with experience.
+Before moving on, something we’ll come back to later. There isn’t a right or wrong answer
+here, just whatever ﬁrst pops into your head. Complete the missing letter as you see ﬁt:
+SO_P
+Thinking without thinking
+Recent studies attribute even greater power to the unconscious mind. It has beentheorized that our brain has two modes of operation—the 
+executive mode is when our
+cognitive processes are controlled by our consciousness, dealing with whatever task orthought is most important at the moment. The second mode is 
+dreaming —when our
+consciousness lets go, leaving the brain to roam in the realm of seemingly randomthoughts. We all know we dream at night, but recently it was shown that we momentarytoggle into daydreaming far more than we realize.
+A few days of sleep deprivation and one’s mental function is reduced to a level that would
+label one insane. The jury is still out on the particulars of why we sleep. But few contest60 Concepts and practices
+60
+
+
+--- PAGE 32 ---
+
+that while dreaming, the day’s experiences, with all the memories and knowledge they
+encompass, are integrated within our brain. In a way, a dreaming brain thinks: “I have allthese new things from the last 18 hours, let’s order and make long-term sense out ofthem now.” Long-term memory is largely gained while dreaming, and part of the processinvolves the formulation and strengthening of links between existing and new concepts.Odd as it may seem, such process partly constitutes thinking, which in turn yields newor clearer understandings. Based on these very ideas, science ﬁnally has a fairly reasonableexplanation to a previously unexplained phenomenon reported by many—Eureka moments,where novel ideas or solutions seem to pop when we 
+don’t think about them.
+Well before these theories crystallized in psychology, thinkers and researchers in the ﬁeldof creativity and problem-solving already had a concept known as the 
+incubation phase —
+after consciously collecting related information (the preparation phase), one should let goof the problem at hand by attempting relaxation and restrain from deliberate thinking.Hopefully, such an incubation phase will lead to an illumination phase, which in turn willrequire a veriﬁcation phase. Nowadays, the incubation phase idea has a strong cognitivebacking—practically inciting daydreaming mode to allow unconscious processes to carryout valuable work.
+As paradoxical as it may sound, this suggests that in an attempt to succeed in something
+that requires conscious effort, one could beneﬁt from 
+stopping making such effort
+periodically. When mixing, perhaps sometimes just letting go, sitting back while imaginingsweet Mother Nature, and just letting the mind wander is the best thing to do. It is anotherway to let our powerful unconscious take its course.
+Emotions
+There isn’t an agreement on the deﬁnition of the term emotions . But it is agreed that their
+triggering is uncontrolled—they stem from our unconsciousness.
+What makes a great song or a great mix? If you ask the critics, you’ll get an array of answers
+in reply. Critics typically have vast knowledge in their ﬁeld and understand musical workswithin both historical and cultural contexts. They have an arsenal of analytical tools allowingthem to see deep into each work. So, at least in part, their critique is based on consciousthought.
+But critics are humans, and all human judgment can be heavily swayed by the uncon -
+sciousness, to a surprising extent sometimes. Countless experiments have demonstrated
+that. Asking someone to hold your cup of hot coffee would make you in their eyes a warmerperson. In the absence of others, a mere glance on an image of a face will make indivi -
+duals act more honestly; a famous study has shown that judges are far more likely to grantparole after their lunch, compared with before it. If we are already on the topic of food—shortly after being exposed to words such as restaurant, food, or dishes, people are morelikely to complete SO_P as SOUP rather than SOAP. After all of these experiments end,and their nature and ﬁndings are revealed to the participants, they often dismiss them:“That cup of coffee had no effect—he 
+was a warm person!” But statistics tell a different
+story. So whether they acknowledge it or not, critics base their critique on uncontrolledemotions, to some extent at least.Mixing and the brain 61
+61
+
+
+--- PAGE 33 ---
+
+The majority of the consumers that listen to the music we mix hardly respond to it by
+conscious means. Their response is largely, if not wholly, emotional. This, in fact, is oneof the reasons we listen to music—it has this ability to provoke emotions and alter ourmood in seemingly magical ways. A 
+mental drug , if you wish.
+If listeners’ response is largely emotional, as mixing engineers shouldn’t we make an effortto understand the emotional offerings a production has? And shouldn’t we let our ownemotions guide us in the process?
+Change
+Change and attention
+How often do you wake up in the morning surprised by the fact you are exactly whereyou went to bed the night before? And while reading this book, did the thought occur to you at any point that whatever object you are reading it from hasn’t disappeared? Inboth cases, our consciousness is aware, but not attentive (you are aware you woke upwhere you went to bed, but you don’t spend a second thinking about it).
+We sometimes feel we are living in a chaotic world, but such chaos is of immense order
+compared with true chaos—where you wake up, not where you went to bed, and whereobjects just disappear and appear at random. For life to emerge and survive, order isimperative. People who suffer from schizophrenia—a mental disorder affecting 1 percentof the population—may experience hallucinations and report disordered reality. An orderlyworld is not enough—one needs to perceive it as such.
+Pattern recognition is a fundamental brain faculty. As we are exposed to the world, our
+unconscious mind constantly maintains and updates a representation of what’s normal—how things 
+should be. So long as things are normal, it’s business as usual. But when
+something changes, if the change is noticeable or important enough, our unconsciousnessraises an alarm bell, asking our consciousness to attend to the change.
+This mechanism solves the old paradox known as the 
+cocktail party effect —how can one
+notice what someone else says without listening? (Oddly, the cocktail party effect has
+another deﬁnition, as we’ll see later in the book.) You may stand at a party with manypeople chatting around you. Being engaged in a conversation yourself, you are not pay -
+ing attention to anything said around you—the noise is there, but if asked what peoplearound you were talking about you’d have no clue. But the moment someone mentionsyour name, you hear it and your attention is drawn.
+The cocktail party effect is an example of a change drawing our attention. It works the
+opposite way as well—the lack of change withdraws attention. Mechanical clocks maketicking sounds. If we share enough time in the same room with a mechanical clock, westop hearing it. In fact, if you attend to the sounds in your environment right now, youmay hear a noise you didn’t hear a few seconds ago.
+The fact that a change draws and maintains attention manifests itself in many ways in
+music. Nearly all productions have a structure consisting of varying sections; there are62 Concepts and practices
+62
+
+
+--- PAGE 34 ---
+
+chord and key changes, and even a drum ﬁll can be considered as an attention elicitor.
+Without changes, people are more likely to tune out. While mixing, we can eitheremphasize existing changes (say, by automation), or we can add them—changing effects,adding distortions, or removing frequencies as the song progresses.
+So far, we have discussed change at a micro-scale—individuals and short time periods.
+But change is also a huge factor on a macro-scale—when dealing with society and longperiods of time.
+Change is progress
+I could hardly believe it was 2006 when I saw Slayer playing at Reading Festival. The groupmembers had aged a bit all right, but how they dressed and moved, the riffs, the sound,and pretty much everything else could easily make one believe that it was 1986. Nostalgiais great. But I’ve found more thrill, fresh sound, and creative leads in a live set by Vitalic.
+Trends come and go, artists rise and fall, musical genres pop and pop. Why? Why is music
+in constant ﬂux? To begin with, society changes—few deny a casual link between WorldWar II and the explosion of rock ‘n’ roll that followed; how our generation feels defersfrom how previous generations felt. Technology changes as well—the Moog Modular, MPC,and Ableton Live are a mere few examples of innovations that broadened our productionarsenal and changed the music we listened to. But our brain plays a part as well—too longlistening to the same musical ideas and we lose interest. Music would be in dire straitsif 30 years on our charts were ﬁlled with “Sunday Bloody Sunday” soundalikes. We thriveon change.
+If we could travel back in time to 1969, take a copy of Beyoncé’s “Single Ladies” and play
+it to people, the likelihood is they would ﬁnd it hard to digest and would probably categorizeit as experimental. When a change is too big, the little that is left of the familiar may beinsufﬁcient for people to connect with the music—audiences may ﬁnd the music difﬁcultto “understand” and enjoy (in cognitive terms, such a situation can be branded as
+insufﬁcient pattern matching ).
+Change is often evolutionary rather than revolutionary . But we are often misled to think
+the opposite, since only a few of us are experts enough to be conversant with the smallsteps that led to seemingly super-innovative works. Take, for example, Charles Darwin’stheory of natural selection. Did he single-handedly come up with it out of the blue? At thetime, Scottish philosophers led by Adam Smith came up with a new exciting theory abouthow people optimize gains within society, effectively erecting a new discipline we nowcall 
+economics . Historians argue that Darwin merely applied the same economic principles
+within a different context. (As imperative in science, a wealth of work is still required totweak and prove a theory, and Darwin fully deserves the credit for the unprecedentedwork he has carried; it’s just that the idea itself wasn’t as original as many believe.) Theproduction of Beyoncé’s “Single Ladies,” hailed for its creativity by many, can be seen asan evolution from a previous single she released—”Get Me Bodied”; the choreographyin the video clip was inspired by a 1969 dance routine from 
+The Ed Sullivan Show , and
+the clip shares some visual signatures with that of Claude François’s 1966 “J’Attendrai”—the French version for “Reach Out (I’ll Be There).”Mixing and the brain 63
+63
+
+
+--- PAGE 35 ---
+
+64 Concepts and practices
+Creativity
+Creativity is deﬁned as the ability to produce new ideas that are of value . Scientists are
+unanimous that everyone is creative—whenever you come up with a possible solution to
+any problem you face, you have generated a new idea that is of value. Even when comingup with a way to remember where you leave your house keys constitutes creativity. Butsuch an idea may be original and of high value for you, but not so for mankind. To beconsidered creative within society, an idea needs to be new and of value for many. Withfair ease, a scientist that has a new idea can ﬁnd out if anyone has had such an idea before—scientiﬁc publications are searchable and incorporate systematic referencing. We don’thave such privilege in the arts. Yet, years of exposure to music, especially if scoped to aparticular area (say either a genre or a practice such as mixing), can give us a fair clue asto what is the norm and what will constitute a deviation from it. People sometimes fail tosee how historical and cultural knowledge of their ﬁeld is pivotal to their creative potential—a crazy idea for you will be a mundane one if many thought of it before you without youknowing it. The assertion that new ideas need to have a value simply comes to guardagainst new things that are pure nonsense. If you are to mix purely by dice throwing, youmay end up with something extremely new, but unpleasantly so. Some sonic aestheticmust be maintained.
+Many associate creativity with a spark of genius. But research on creativity has shown
+that it can be successfully pursued systematically. Analogy, randomness, opposites, orcombination are all central to various creative techniques meant to aid generating newideas. A random choice of an effect on a random mix element may work. Will beat-likesounding drums on a country song never work? And what might it sound like if you invert
+64The theory proposed by Adam Smith and his peers, now termed classical economics, has gone
+little challenged for more than a century. But throughout the twentieth century, cracks havestarted to appear.
+One of the key assumptions of classical economics is that people are rational. Based on this
+premise, Apple should have never succeeded. This is not to say that people who buy Appleproducts are irrational. Instead, Apple’s reliance on emotional design, and its focus on highusability and aesthetics, should have had no effect on consumers based on classical economicstheory. Apple’s ﬁnancial reports tell a different story.
+Within the framework of dual process theory, Daniel Kahneman and Amos Tversky have spent
+decades of research to show that people’s behavior, judgment, and decisions are highlyaffected by a multitude of biases that stem from the unconscious. These biases are so strongthat even knowing about them is often insufﬁcient to override them through conscious effort.Within today’s scientiﬁc community, one will be mocked for claiming that people are rational—we are simply not.
+Despite being psychologists, Kahneman and Tversky would have gone on to win a Nobel Prize
+in Economics in 2002, had it not been for Tversky dying eight years earlier. Being alive, it wasonly Kahneman who was awarded the prize. Their work—offering robust validation of dual processtheory—founded what is now called behavioral economics, and it does well to explain Apple’ssuccess.
+
+
+--- PAGE 36 ---
+
+the order of processors treating the vocal track? I’m sure you can come up with many 
+more ideas.
+Creativity, or the la ck of it, is something that music industry people readily identify, 
+whether they be A&R, radio editors, journalists, or the like. Aspects such as songwriting 
+ability, musicianship, performance, arrangement, production, and sound  are all considered. 
+Those who go down in the history books are often the pioneers (The Beatles), not the 
+copycats (The Monkees).
+If you study the development of artists, you may identify three phases:
+•Intuition: As we are just starting, we have little knowledge so we act primarily on
+intuition. When I ﬁrst used compressors, I had little idea how they work; I justexperimented and stopped when it sounded fair.
+•Education: When one deliberately takes on some form of education, say thoughreading a book or taking a course. For me, having read about compressors in 
+Sound
+On Sound meant I could reach more musical results faster.
+•Creativity: Once one learns the rules, it is time to break them. Venture into unfamiliarterritories of new sounds and original techniques.
+Some jump straight into the second phase; a few never bother with it. But it’s the thirdphase that separates the best from the rest of us. If you are just starting to mix, your mainconcern is probably to get your mixes on par with what’s out there. But once competentenough, remember that for music to move forward, it needs people fueling it with newideas.Mixing and the brain 65
+65
+
+
+--- PAGE 37 ---
+
+Advanced T echniques
+Exploring the Boundaries
+This chapter is about the boundaries of your mix. What happens in the 
+lowest and highest frequency ranges, for example? How can you use 
+these frequencies to manipulate the size of your mix? And how can you 
+control annoying frequency peaks that draw your attention away from 
+the music? What determines the size of the stereo image, and how can
+ 
+you make sure it’s both focused and wide? And to what extent does this 
+change when your listeners use headphones?
+11.1 The Floor: Keeping Low Frequencies 
+in Check
+There is something elusive about low frequencies. If they behave well, 
+they can make huge crowds dance, but if they don’t, they will flood your 
+mix in no time. It can be pretty difficult to control them, not least because 
+the low end sounds different everywhere, due to the influence of acoustics 
+and speakers. If only you could ignore the bass region altogether, then at
+ 
+least you would be sure your mix sounds roughly the same everywhere. 
+But even in a mix in which none of the instruments play low notes, the 
+low end is important. If you remove the frequencies below the lowest 
+fundamental, the rhythm loses its power, the sense of spaciousness and 
+size disappears, and—though you might expect otherwise—the midrange 
+often ends up sounding restricted as well. So there is no getting around 
+it: you will need to look for ways to control the low end.
+In Balance
+Some of your listeners have their subwoofer placed in the corner of the 
+room, resulting in overemphasized lows. Others can’t even perceive cer -
+tain frequencies in the middle of their perfectly square house, due to its 
+acoustics. So it’s quite a challenge to satisfy both of these extremes, and 
+you’ll never fully succeed at this. What you can do is make sure that the 
+lows in your mix are so well balanced that they won’t ex- or implode inChapter 11
+
+
+--- PAGE 38 ---
+
+188 Advanced Techniques
+these situations. But what does it mean to have a well-balanced low end?
+One mix might need more lows than the other, depending on the genreand arrangement. Therefore, there’s no absolute measure for the amountof low end, and a spectrum analyzer won’t help you either. The key is inthe relative proportioning of the lows: what’s on the other end of thespectrum to keep them in balance? These proportions are musical ratherthan technical. For example, turning up the vocals can also be a goodway to make the lows less dominant. If your own acoustics aren’t reliableenough to judge the low end, it can help to assess the musical proportionson speakers that don’t reproduce low frequencies. If you create a goodbalance this way and refrain from using extreme EQ in the low end whiledoing so, chances are that your mix will translate quite well to othersituations.
+Spreading Your Chances
+Acoustics are the largest variable when it comes to low-range repro -
+duction, but also the least predictable one. In the car, one frequency is
+emphasized, at home another. This isn’t necessarily the end of the world,except when your mix is heavily based on a single frequency. For instance,if you use your synthesizer to program a kick with one particular funda -
+mental, it can completely disappear in one space and strongly resonatein the other. But if you connect an envelope generator to the pitch of theoscillator you’re using, you can create a kick that’s spread across morefrequencies. For example, by bending the pitch slightly downward aftereach hit, the kick will no longer have a single fundamental, but an entirerange of tones (see Figure 11.1). If these pitch bends are too extreme, theresult won’t always be musically desirable (although they will hardlystand out as something tonal in the sub-bass range—many acoustic drumsexhibit a similar fall in pitch when their notes decay). Another way toAm I Hearing This Right?
+If you often find yourself using narrow filters to dip the same
+resonance, there’s a significant risk that you’re correcting your ownacoustics and not the source sound. This is because these kinds ofextreme problems in your source material are pretty rare. If you’renot sure, a minor correction with a wide filter is a safer choice totame the lows a bit, as this will result in less phase distortion thanwhen you use narrow filters. Checking your mix in another roomor on headphones can also help to get a better idea of the problem.
+
+
+--- PAGE 39 ---
+
+enhance the sound is by combining multiple kick samples. This wider
+distribution of low frequencies is a way of spreading your chances: insteadof relying too much on one particular frequency, you use an entire range.The result is that there will be something useful in the sound for nearlyall acoustic situations: if one frequency is attenuated, there’s alwaysanother one to take over.
+Overtones
+But what do you do if stacking sounds is not an option, for example if
+you recorded a double bass that should still sound like a double bass? In these cases, you can try to enhance the harmonics of the sound byemphasizing its overtones. Nearly all acoustic tonal instruments—including the human voice—have a series of overtones at fixed intervalsabove the fundamental (see Figure 11.2). You’re so used to the sound ofthese intervals that if you only hear a part of a series, your brain auto -
+matically fills in the rest. A result of this is that instruments with relativelystrong overtones are much easier to perceive in a mix than a sine bass,for example. However, you can help this sine wave a bit by running itthrough a tube amplifier or tape recorder, thus adding some harmonicdistortion (which also consists of overtones). This will make the bassmore easily audible, even at low monitoring levels. The result is thatAdvanced Techniques  189
+sound level (dB)
+100Hz 47Hz 100Hz 47Hz-80-70-60-50-40-30-20-10
+-80-70-60-50-40-30-20-10
+frequency
+Figure 11.1 If you use a dynamic pitch shifter to add a slight pitch progression to 
+the blue ‘sine kick,’ the newly generated red frequencies will make 
+sure there’s always something to be heard, regardless of the acoustics in different listening rooms.
+
+
+--- PAGE 40 ---
+
+you can turn it down in the mix, leaving you room for other sounds. Plus
+there’s another advantage: overtones help to make the low end moreaudible on small speakers. They suggest the presence of a fundamentalthat’s too low to be reproduced by the small speaker.
+Processors like MaxxBass by Waves are also based on this principle,
+but only add overtones to the deepest frequencies. Unlike an overdriventube amplifier that distorts the entire spectrum, the sound remainsunaffected in the mid and high ranges, while the low end does becomeharmonically richer. A similar effect can be created by running the outputof a tube amplifier through a low-pass filter, and combining the resultwith the original signal. This is a very useful method to keep the deepestfrequencies sufficiently ‘connected’ with the rest of the frequencyspectrum, plus it’s a way to make sure that when you listen on headphonesor on a television, you’ll still feel there’s something impressive going onin the low end.
+But there are drawbacks as well: the overtones can take up too much
+space in the lower midrange, which is usually already densely packed,since most instruments have their fundamentals in that area. On top of this, adding harmonic distortion to generate overtones reduces thedynamics of the signal. Technically, the process is nothing more than(level-dependent) soft clipping, and you need a lot of it to also affect thesoft notes. Adding the distortion parallel to the original signal can help toretain some of the dynamics. Especially if you first even out the parallelsignal with a compressor before you distort it, it’s easier to give each notethe same amount of distortion (see section 9.1 for more on this topic).190 Advanced Techniques
+1 = fundamental
+x2 = octave
+x3 = octave + ﬁfth
+x4 = 2 octaves
+x5 = 2 octaves 
++ major third
+x6 = 2 octaves + ﬁfth
+Figure 11.2 A natural series of overtones, as produced by a string instrument or
+vocal cord. If you heard this series without the fundamental, you would
+automatically add it in your head.
+
+
+--- PAGE 41 ---
+
+Undertones
+With some productions you just get lucky, and the low end automatic -
+ally falls into place. Maybe the key helps, or the type of sounds or 
+the arrangement, but somehow everything fits together. However, theopposite is just as likely to occur: busy kick patterns, sounds with a lot of overlapping frequencies, parts that don’t always have their centerof gravity in the octave you were hoping for, and so on. This doesn’tnecessarily mean the arrangement or instruments were badly chosen. A mix like this can also pose a technical challenge, and the result cansound very special if you manage to give everything its own place. Indoing so, you may need to rely on more drastic measures than EQ alone.
+Sometimes you want to make an instrument play a completely different
+role in the low end. In these cases, you can use a subharmonic synthesizerto generate energy below the fundamental. This way, you can take a basspart that consists of relatively high notes and make it feel a bit heavier.Or you can position the center of gravity of a busy kick fairly high upthe spectrum to make it sound energetic and tight, but at the same timeadd some extra depth below. It’s like combining the best of a high- anda low-pitched kick. Thanks to this approach, instruments that normallydon’t function as a bass can still take care of the low end. But, just likewith other artificial tricks, a little goes a long way. Too much will makethe sound sluggish, plus it will use up the energy you badly need for therest of your mix.Advanced Techniques  191
+sound level (dB)
+100Hz 47Hz 470Hz 220Hz-80-70-60-50-40-30-20-10
+frequency
+Figure 11.3 The original blue sine bass has been manipulated with Waves MaxxBass,
+resulting in harmonic overtones according to the series in Figure 11.2.
+
+
+--- PAGE 42 ---
+
+Filters
+So far I’ve mainly described how you can enhance the sound of the low
+end, but it just as often happens that there’s too much going on in thelow range. When this is the case, some elements will have to make wayfor others. A common misconception in this process is that the lows inyour mix should only come from the bass instruments. Some tutorialseven recommend you to use high-pass filters on all the other instrumentsby default, to reserve the low end for the bass instruments. Of course it’strue that a double bass has more low-range energy than a trumpet, butthis doesn’t mean that the bit of low end in the trumpet is unnecessary.So ‘if it ain’t broke, don’t fix it’ would be a better approach to using high-pass filters. And if something does get in the way, a minor correctionwith a shelf or bell filter is often enough to fix the problem, instead ofcutting out entire frequency ranges. This focused approach is a bit moreof a puzzle and it requires some listening skills, but it prevents the soundof your mix from gradually becoming smaller and flatter.
+Are high-pass filters completely unnecessary then? No, absolutely not.
+Sometimes there really is a lot of unnecessary low-frequency rumblecluttering up your mix. Live mixers know all about this problem. Andbesides as a tool for cleaning up this mess, some filters can also be usedto ‘focus’ the low end. This requires a filter that produces an amplification(caused by resonance in the filter) right above its cutoff frequency. Thisresonance bump—which a lot of filters have—was originally a technicalimperfection, but it has proven to be surprisingly useful in practice. Thesefilters seem to make instruments larger or smaller. Almost physically so,because the resonance they produce resembles a soundbox or speaker192 Advanced Techniques
+B
+A
+BAA
+switch
+switch 
+signalconverter 
+to square 
+wavelow-pass 
+ﬁlterin out-1 octave source frequency
+frequency 
+divider 1/2
+Figure 11.4 A subharmonic synthesizer can generate a signal that’s exactly an octave
+below the input signal’s fundamental. The low-pass filter at the input is
+necessary to distill the fundamental from the input signal, and then turnit into a switch signal. If the fundamental makes large interval jumps, itwon’t always pass through the filter so well, and the synthesizer can’ttrack it anymore. But with fixed-pitch source sounds like bass drums,the synthesizer’s response is usually very reliable.
+
+
+--- PAGE 43 ---
+
+cabinet. Instruments that take up too much space can get more low-range
+focus and definition this way, as you choose one important frequencyrange and attenuate everything below this range. An example would bewhen a bass drum has the aforementioned pitch bend, but lacks a clearcenter of gravity. By making the filter resonate at the frequency whereyou want the center of gravity to be, the bass drum will excite thisresonance with every hit. Again, this is not an effect you will need on allof the instruments in your mix, but sometimes it can add a lot of definitionand impact, while still sounding pretty natural.
+11.2 The Ceiling: Creating Clear Mixes
+High frequencies make sounds feel clear, close, intimate and detailed, aslong as they sound good and work together. Making a single soundclearer is not so difficult: you just amplify some high frequencies with anequalizer, and voilà. But creating a clear mix is another story. If you justadd highs to your entire mix—or to the sounds it’s made up of—you willmake it clearer, but not necessarily more defined. This is the result ofmasking: certain high frequencies in one sound push parts of anothersound away. By nature, everyone is familiar with the effects of low-frequency masking: resonating tones, a swampy sound, entire instrumentsthat become inaudible. In the high end the effect is more subtle, buteventually just as annoying. You won’t easily lose entire instruments, but your mix will be tiring to listen to, and in spite of its clear sound, it will still seem to be missing focus and perspective.Advanced Techniques  193
+resonanceintensity
+frequency
+Figure 11.5 A filter with resonance can help to focus the low end: below the cutoff
+frequency it removes energy, but around the cutoff frequency it adds
+energy.
+
+
+--- PAGE 44 ---
+
+So our enemy is high-frequency masking. But there’s an important
+warning that comes with this statement: it can be difficult to hear which
+frequency area causes the perceived masking. Sometimes the problemappears to be in the high end, but there’s actually something going onaround 300 Hz that makes the mix sound dull. A quick scan with anequalizer can provide a decisive answer. A nice test when you’re halfwaythrough the mixing process is to try the ‘easy route’ by putting a singleequalizer on the entire mix and make everything clearer. Sometimes you’relucky, but it’s more likely that certain problems will come to light. Forexample, a voice suddenly seems to have a lisp, or a hi-hat part turns outto be too loud. By solving these problems at the source, you can makethe entire mix brighter while keeping it balanced. And who knows: after194 Advanced Techniques
+frequencymix B: bright with a lot of EQ for researchintensityfrequencymix A: dull originalintensity
+frequencymix C: clear with de-essing and less EQintensitykick
+synth
+vocals
+kick
+synth
+vocals
+kick
+synth
+vocals
+Figure 11.6 Boosting the high end of your entire mix can help to reveal problems
+that wouldn’t stand out otherwise. Thanks to the research conducted in
+mix B, mix C is much better balanced than mix A, even though theoriginal mix didn’t seem to have any notable problems at first.
+
+
+--- PAGE 45 ---
+
+you’re done, you might decide that the mix doesn’t need extra highs after
+all. Even then, it often still helps to solve a few individual problems thatwould otherwise have stayed under the radar: your mix will be easier tolisten to, and it will have a more open sound (see Figure 11.6).
+An Upside-Down World
+Nowadays it’s quite common for sounds to already be very clear-sounding
+at the source. Digital systems can perfectly capture minute transients, anda lot of recording is done in small (home) studios, where the microphonesare often placed close to the source, picking up a lot of detail. And samplelibrary manufacturers usually do everything they can to make theirsamples sound crystal-clear and impressive right out of the box. The samegoes for a lot of synthesizer presets. Surrounded by all that super-definedsource material, you’ll need to make a choice as a mixer. Some soundswill have to become less defined and more muffled if you want to savethe mix. This process can feel pretty illogical, as brighter almost alwaysseems better, and removing definition feels counterproductive.
+The best solution is to equalize in the context of the mix. This way,
+you’ll hear the effect on the mix as a whole, and not just the disappearingdefinition of the sound you’re working on. You can imagine how differentthe thought process would have been in a production of forty years ago.Due to the recording method and equipment, the source material waswoolly-sounding, rather than over-detailed. You had to choose whichsounds you wanted to emphasize in the high end. This process feels verydifferent than choosing which sound you want to make duller, and it’sone of the reasons why some engineers dislike the ‘cold sound’ of digital.
+In the worlds of classical music and jazz, few people complain about
+the sound of digital. On the contrary: the verdict on modern audio equip -
+ment is generally very positive: it’s quiet, the resolution is high and it haslittle distortion. These are all features that come in handy if you want tomake a realistic recording of an existing sound image. All of the (spatial)characteristics the final mix needs to have are already contained in thesource. Unless you close-mic all the instruments, the mix is actuallyalready made in the recording space. This couldn’t be more different inpop music, where you try to compile a brand new sound image out of avariety of separate sources. You’ll have to create all the depth and per -
+spective yourself. A good starting point for this is drawing up a prioritylist for all the sounds in your mix. Is a sound important? Then it can beclear. But if a sound only plays a minor role, it can be duller. You createthis role division by trimming the high frequencies. All you need is someexperience to know where, when and to what extent you should applythese high cuts. Sometimes this technique doesn’t work at all: it alwaysdepends on the music and the source material.Advanced Techniques  195
+
+
+--- PAGE 46 ---
+
+Interestingly, a couple of dull elements don’t necessarily make a dull
+mix. In fact, one or two distinctly clear and defined elements can make
+the entire mix sound clear. An extreme example would be to completelycut the highs above 10 kHz of all the elements in your mix (except thecymbals and vocals). The result can still sound surprisingly ‘hi-fi.’ Ifyou listen closely to energetic pop music (a genre that forces you tomake pronounced mixing choices due to the high density in the soundimage), you’ll find that the voice often has more energy in the high endthan the electric guitars or synths. In the more alternative genres, it’soften the other way around: sometimes the lead vocals are downrightdull, to the benefit of the rest of the instruments. It’s not so much aboutwhich element is foregrounded, as long as there’s some kind of a hierarchy.
+Premeditated Recording
+The easiest way to control the high frequencies is by already considering
+during recording where a sound will be placed in the mix. For example,when you’re recording background vocals, you can try to place themicrophone a bit further away from the singer than when you recordedthe lead vocals. This will automatically make the highs sound milder—andthe vocals seem further away. Recording it right will sound much moreconvincing than placing the microphone close and then cutting the highsin the mix. With the latter approach, you don’t just attenuate the highs inthe direct sound, but also in the acoustics. As a result, the direct sound willstill seem closer than if you place the microphone at a distance. On top ofthis, you naturally pick up more of the acoustics when the microphone isfurther away, which makes the direct sound seem even less close. With a lot of effort, this effect can be simulated with short ambiance reverbs,but recording the real thing always sounds more natural.
+The problem is that not every recording space is suitable for this
+purpose. Especially in small studios, things will quickly start to sound‘boxy’ if you move the microphone further away from the source. If thisis the case, you can also choose to use a microphone that doesn’t em pha -
+size the highs, and then place it close to the source. A dynamic microphonemight very well be the best choice for close-miking sounds that you wantto place in the background of the mix. It’s no coincidence that ribbonmicrophones are currently making a huge comeback. Due to their lackof high-frequency resonances, they sound more natural than condensermicrophones with the highs filtered off, if you’re looking for a mildsound. This way, your microphone choices can already shape the soundimage to a large extent. For example, if you record everything withdynamic microphones and only the vocals with a condenser micro-phone, this will almost automatically create a lot of room for the vocalsin the mix.196 Advanced Techniques
+
+
+--- PAGE 47 ---
+
+Length
+The ratio between short peaks and long sounds largely determines whether
+the highs in your mix will sound open. This is what makes some syn -
+thesizers or heavily distorted electric guitars so hard to balance, as theseinstruments can produce an almost continuous stream of high frequen -
+cies. Shakers and tambourines that play busy rhythms aren’t much better.It’s not easy to make the details of other instruments cut through and fillthe gaps without everything becoming shrill and hectic. The longer thedecay, the denser the rhythm and the flatter the dynamics of a sound, thesofter you have to place it in the mix it to avoid masking other sounds.But placing heavy guitars softly in the mix is usually not what the music calls for.
+A bus compressor can help by only allowing the guitars to sound loud
+in the gaps between other sounds (see Chapter 12), but this method alsohas its limits. Once this limit has been reached, a low-pass filter on theguitars can provide the solution. There are all kinds of low-pass andshelving filters that can work wonders. But just like in the low end, filterswith a boost just below the cutoff frequency are particularly useful forthis. The boost gives a sound a slight emphasis in that frequency range,and makes it less apparent that everything above the cutoff frequency isno longer there.
+Very steep filters can work well to cut high frequencies, but the results
+tend to sound unnatural. A less steep filter (6 or 12 dB per octave) usuallycuts too much off the midrange before the highs are sufficiently attenuated.However, if you compensate this with a bell boost in the midrange, theresult can sound better than a steep filter with resonance. In addition,this method allows you to independently control the attenuation of thehighs and the amplification in the range below (see Figure 11.8).Advanced Techniques  197
+sound level (dB)
+100 200 500 50 20 1k 2k 5k 10k 20k-20
+-30-100dB+10+20
+frequency (Hz)
+Figure 11.7 A ribbon microphone like this Beyerdynamic M 130 can already make
+high frequencies a bit milder during recording.
+
+
+--- PAGE 48 ---
+
+198 Advanced Techniques
+frequencyintensityattenuation with low-pass ﬁlter + ampliﬁcation with bell ﬁlter
+= resulting frequency response
+Figure 11.8 A low-pass filter with a mild slope (the orange curve) sounds most
+natural, but it usually removes more of the midrange than you want.
+You can compensate this with a bell boost (the blue curve). This
+approach gives you a lot of control over the resulting filter response
+(the red curve).
+Damage Control
+You can only make a clearly defined mix if there aren’t any major
+problems in the music. With a good arrangement, the parts andinstruments will already work together without any mixing. Andnot unimportantly of course: they should be well played orprogrammed. Especially timing is crucial: peaks that are supposedto coincide, only add up when they’re perfectly aligned. Otherwise,you won’t hear a joint rhythm, but a weak addition of transientsand a lot of clutter. When this happens, you can mix all you want,but you won’t make it come together. In that case, there’s no othersolution than to start cutting, shifting and pasting. But if this is notan option—due to time, money or other restraints—you can pickone rhythmic part as the lead. You can make this instrument clear,loud and powerful, while you attenuate the peaks and muffle thesound of the other parts. This way, at least you won’t notice therhythmically shaky performance so much.
+
+
+--- PAGE 49 ---
+
+Making Sound . . .
+Some pieces of equipment—apart from their function—have a particular
+sound that affects the high end. This nearly always concerns devices that have a limited frequency response (the highs are rolled off above acertain frequency) or that start to distort above a certain level. In itself,a limited frequency response is not so interesting. It might sound a bitdifferent than a simple low-pass filter, but usually an equalizer also workswell for this purpose, plus it’s more flexible. So distortion is moreinteresting in this regard. A tape recorder that saturates high fre quencies
+(if you record them at a high level) can be very useful as an alternativeto shrill-sounding peak limiting or conspicuous de-essing. Other usefultools are devices that only distort a specific frequency range, like exciters.The Aphex Aural Exciter is the archetype of this category of proces-sors that add overtones to the high frequencies that you send through.The result sounds very different from using an equalizer: you actuallygenerate frequencies that weren’t originally part of the source material.Plus there are some vintage devices with transformers that can’t copewith extremely fast peaks, which can help to make sounds less ‘harsh-sounding.’
+. . . or Breaking It
+Besides using gear that adds a desirable discoloration to the sound, it’s
+even more important to prevent undesirable discoloration. MediocreAD/DA converters with timing fluctuations (jitter), harmonic—but mainlynon-harmonic—distortion, clipping, condenser microphones that wereintentionally made too shrill (because in a quick comparison, brighterusually sounds better), sample rate conversion and data compression can all throw a monkey wrench in the works. Therefore, it’s a good ideato work with a 24-bit resolution and a high sample rate, and to keep aneye on the peak meters on your plugins and in your digital mixer. A lotof plugins use upsampling to beef up their internal resolution, but if this isn’t done at a very high quality, it can also clutter up the high end.Some phase-linear equalizers have this tendency as well. The fewer ofthese plugins you need, the more open the highs in your mix will sound.Thorough comparison is very important: what does a particular pro -
+cessor do to the sound on top of its actual function? You’ll soon find out that not all equalizers are made equal. Before you know it, you’revery selective about which ones you do and don’t want to use to boostthe highs. More about the technical background of this can be found in Chapter 17.Advanced Techniques  199
+
+
+--- PAGE 50 ---
+
+200 Advanced Techniques
+11.3 Securing the House: Dynamic Interventions
+In section 5.4 you could read about what happens when an instrument
+suddenly gets too loud. Loud is often a great thing, but too loud means that the illusion of your mix is broken: the instrument that bursts out makes all the other instruments seem small. This problem caneasily be avoided with compression, but there’s a danger that you needso much of it to solve the problem that the instrument loses its impactand liveliness. Therefore, it helps to focus the compression as much as possible, so as to only affect the sound when it actually needs it. A standard compressor can recognize only one quality: intensity. Belowthe threshold, nothing happens, but as soon as the sound exceeds thethreshold, it’s compressed.
+This mechanism can be refined with a sidechain filter that makes the
+compressor respond more (or less) to specific frequency ranges. Thisalready helps a lot to focus the compression on a particular problem. For example, the loud peaks in a vocal track that you want to tempercontain a lot of midrange frequencies compared to the softer passages.This characteristic can be exaggerated with the sidechain filter, makingit even easier for the compressor to only respond to the peaks. In a way,you’re using EQ in the sidechain to tell the compressor what it shouldpay attention to.
+But what if the huge concentration of midrange frequencies in the
+peaks is in fact the problem? You can make the compressor turn thepeaks down as a whole, but this won’t get rid of their nasal sound quality.In this case, you actually only want to attenuate the midrange frequenciesduring the peaks, not the entire signal. There are mix engineers who solvethis problem by sending the vocals to two channels, the first with stand -
+ard EQ settings and the second with considerably reduced midrangefrequencies (and a bit more compression). By automating the level ratiobetween these two channels during the peaks, they can keep the soundof the voice balanced. Sometimes, however, the peaks are so unpredictable—or of such a short duration—that the very thought of automating themis enough to throw in the towel. Fortunately, there’s another way totackle this problem.
+Multiband
+There are two types of processors that can provide an automatic solution
+to these ‘dynamic frequency issues’: multiband compressors and dynamicequalizers. Both can be seen as compressors that only manipulate a partof the frequency spectrum. The difference between the two is that a multi -
+band compressor uses crossover filters to divide the frequency spectrum
+
+
+--- PAGE 51 ---
+
+into a series of adjacent bands, while a dynamic equalizer works like a
+para metric equalizer that gives you full control over the type of filter and
+the bandwidth.
+Usually, a multiband compressor can only attenuate frequency bands,
+while a dynamic equalizer can also amplify them (see Figure 11.9). Whichof these two processors is most suitable for you depends on the appli -
+cation. If it’s your goal to compress the entire signal, but for instancewith a lower ratio and faster timing for the higher frequencies, thenmultiband compression is the best solution. But if you want to focus ona specific problem, such as loud S sounds or acoustic resonances, adynamic equalizer is probably your best option. Some dynamic equal -
+izers allow you to perform pretty advanced tricks, because—unlike amultiband compressor—the filter’s sidechain doesn’t only have to containthe corresponding frequency band of that filter. For example, you canfeed the dynamic filter’s sidechain with the low frequencies of the signalwhile the filter itself is manipulating the highs. This way, you can boostor dip the highs in a drum mix every time the bass drum hits. Someprocessors also allow you to use an external sidechain signal. For example,you can attenuate the midrange of the guitar only when the vocals arepresent in the sidechain.Advanced Techniques  201
+frequencydynamic equalizer
+thresholdthreshold
+upward 
+(expansion)
+downward 
+(compression)intensityfrequencymultiband compressorintensitydownward 
+(compression)
+Figure 11.9 A multiband compressor always uses crossover filters to divide the
+audio into bands, regardless of whether compression occurs. Most
+dynamic equalizers use parametric filters, which only affect the audioduring compression or expansion.
+
+
+--- PAGE 52 ---
+
+202 Advanced Techniques
+Disclaimer
+Multiband compression is so flexible that you might think you want to
+use it all the time, but there are two reasons why that’s not a good idea.First of all, the use of crossover filters also has its drawbacks: it’sdetrimental to the integrity of the signal. But the second reason is evenmore important: the well-known adage ‘if it ain’t broke, don’t fix it.’ Theessence of mixing is the creation of musical relationships: the way differentinstruments relate to each other. Each of these instruments is part of thearrangement for a reason, and also played or programmed in a certainway for a reason. A cello playing staccato accents sounds much sharperthan the mild legato passage that preceded it, and so it should. Even ifyou decide to compress the cello because its dynamic range is too wideto place it in your mix, the mild and sharp parts will still sound verydifferent. Therefore, in spite of the reduced dynamics in terms of signallevel, you will still perceive a lot of musical dynamics. (This is also whyDe-essers
+De-essers are dynamic processors specifically designed to reduce
+excess S sounds in vocal recordings, but they also come in handyif you want to tackle high frequency peaks in various other sounds.There are two types of de-essers. The simplest version works likea compressor with a high-pass or band-pass filter in the sidechain.This de-esser attenuates the overall signal when an S sound triggersthe processor. This type generally sounds very pleasant (when usedlightly, of course). If more drastic measures are needed, the secondtype often works better. This is a dynamic equalizer with a singlefrequency band, which you can set to the problem frequency.Because only the problem frequency is attenuated, you can removethe excess sibilance from a sound, with the risk that the result willsound unnatural.
+The nicest variant of this design works independently of the
+incoming signal level. This means there’s no fixed threshold fromwhere the de-esser starts to work, but a kind of scale that measuresthe ratio between the high and low frequencies. As a result, thedevice only intervenes at moments when there are more high than low frequencies. This way, you can also tackle soft lisping,with out the de-esser overreacting if the singer suddenly bursts out
+afterwards.
+
+
+--- PAGE 53 ---
+
+Advanced Techniques  203
+it’s important to capture an almost exaggerated amount of expression in
+a recording, as this makes it easier for this recording to stand out in thebig picture; it can withstand some compression without losing the senseof dynamics.)
+However, if you use a multiband compressor to reduce the dynamics,
+the entire sound of the cello will be evened out. Harsh peaks become lessharsh, and mild passages less mild. So it’s important to be careful withmultiband processing: before you know it, you’re removing all the contrastand expression from your mix. Multiband compression can be a greatproblem-solver for individual sounds—better than any standard com -
+pressor or equalizer out there—but if you get to the point where you startapplying it to your entire mix, it’s time to stop and think about whatyou’re doing. Usually, it’s a better idea to individually analyze the prob -
+lems that brought you to that point, and solve them in their own respectivechannels. If you don’t do this, you can easily end up using multibandcompression to even out all the minute contrasts that actually made yourmix exciting. It takes a bit more research, but this focused approach willultimately result in a mix with more impact.
+Dynamics without a Threshold
+The attack and release setting on a compressor can be used to attenuate
+or emphasize the attack or sustain of a sound. It’s a great way to maneuversounds to the fore- or background of your mix, but if you want tocompletely change a sound’s character, you usually need so much com -
+pression that the sound is audibly ‘restrained’ and ends up soundingsmall. Therefore, the next step is a processor that doesn’t see dynamicsas the difference between loud and soft, but as the difference in the speedwith which the signal gets louder or softer. SPL were the first manufacturerto market such a device, and the name ‘transient designer’ has becomesynonymous with countless plugins and hardware based on this idea.
+It works like this: the signal is split into an attack part and a sustain
+part. This division is made based not on a fixed threshold—like a com -
+pressor would do—but on the change in signal level. This means that theprocess works independently of the absolute signal level (see Figure 11.10).After the split, you can amplify or attenuate the levels of the attack andsustain parts separately.
+But how can this be used in practice? In many ways. For example, you
+can only make the attack of a snare drum sharper, regardless of how loudit’s played. Or remove the sound of the room from a drum recording,without having to use a gate that only opens when the drummer playsloud enough. Or you can do the opposite, and boost the acoustics in arecording. You could also use heavy compression for this, but a transientdesigner can do it without squashing all the peaks. The effect works
+
+
+--- PAGE 54 ---
+
+particularly well with percussive material, but other sounds with a clear
+attack–sustain division (like pianos or acoustic guitars) also respond wellto this kind of manipulation. I’ve even managed to make hollow-soundingrecordings of string quartets dryer with a transient designer. Some tran -
+sient designers can perform their manipulations frequency-dependently.For example, they can only remove the low-frequency decay from a soundand leave the highs alone. It’s like you’re adjusting the acoustics of therecording room, but after the sound has already been recorded.
+Closing the Gates
+A significant part of the mixing process consists of removing unnecessary
+information. Besides certain frequency ranges that can get in the way,there are also a variety of noises to annoy you. For example, an instrumentmicrophone that has picked up a lot of spill from other instruments, butalso breathing and saliva sounds in a vocal recording, or electronic andambient noise. Back in the day when most music was still recorded ontape, it wasn’t as easy as it is now to simply turn off those unnecessarysounds. The visual feedback and precise non-destructive editing that hasbecome the norm didn’t exist yet. That’s why expanders and gates werevery popular tools.
+Expanders come in two flavors: upward and downward. An upward
+expander can be seen as a reverse compressor: signals that exceed thethreshold aren’t attenuated, but amplified according to an adjustableratio. Conversely, a downward expander attenuates the noise that remainsbelow the threshold according to an adjustable ratio (see Figure 11.11).A gate is a downward expander with a very high ratio, so it only allowssounds to pass through that exceed its adjustable threshold level. Thismakes it ideally suited to automatically mute the noise of a guitar amplifierat the moments when the guitarist doesn’t play. Just like compressors,204 Advanced Techniques
+attack
+attacksustain
+sustain
+sustain cut original sustain boost
+Figure 11.10 Using a transient designer to manipulate the sustain of a signal. The
+signal level doesn’t affect the process, as the processor only looks at
+the slope of the signal’s envelope.
+
+
+--- PAGE 55 ---
+
+gates and expanders have attack and release parameters to adjust their
+reaction speed. When you use a gate on drums, it should be able to openextremely fast, since you don’t want to attenuate the first transient. Thisis why some digital gates have a ‘look-ahead’ function, a short buffer thatallows them to look into the future and always open in time. To makethe triggering of the gate even more reliable, many gates have sidechainfilters to make them respond to a particular frequency range.
+A gate is a pretty uninteresting processor, except if you use it for less
+obvious purposes. Some gates open so suddenly that they can really addsome bite to the attack of a sound. Or the opposite: if the transients of asound are too sharp, a gate with a long attack time can round them offa bit. Especially if you want to shape the envelope of continuous soundsit’s necessary for a gate to have an adjustable attenuation range, as thesound would be completely switched off otherwise. An attenuation of 6 dB when the gate is closed is often effective enough, without soundingunnatural. If the effect still isn’t smooth enough, it’s better to use anexpander, so you can lower the ratio and maybe use a soft-knee setting.But unlike those of a transient designer, the manipulations you makewith an expander are still level-dependent.
+Perhaps the most fun applications for gates are those in which the
+opening of the gate isn’t controlled by the input signal, but by a completelydifferent signal. You can use a gate with an external sidechain inputAdvanced Techniques  205output level (dB)
+input level (dB)
+output level (dB)
+input level (dB)ratio 1:1ratio 1:3upward 
+expander
+loud parts proportionally louder weak parts proportionally weaker weak parts mutedthreshold threshold threshold
+thresholdratio 1:1
+ratio 1:3downward expander
+ratio 1:1ratio      :1
+bottom of rangeoo gateoutput level (dB)
+input level (dB)
+Figure 11.11 Typical response of expanders and gates. Some gates are also
+downward expanders, and vice versa: if the ratio is adjustable, 
+you can create both response curves.
+
+
+--- PAGE 56 ---
+
+206 Advanced Techniques
+(which is sometimes called ‘key’) to only turn on the room mic of a drum
+recording when the snare drum is hit. And if you don’t care so muchabout the sound being natural, you can also create all kinds of musicalconnections this way. The best-known example is a drum loop thattriggers a rhythmic stutter in a static pad sound (see section 9.5 for moreon sidechain triggering).
+Hard Work
+In spite of everything that automated processing has to offer, in many
+situations there’s still a strong case for old-fashioned handicraft. Using a de-esser to intervene at five annoying moments in a song can be detri -
+mental to the overall sound of the vocals. If you look at it this way, it’sa small effort to turn those five lisped S sounds down by hand (or locallyattenuate the highs) and leave the rest of the recording alone. The samething goes for gates: if a drummer only hits the toms during a couple offills, it’s much quicker and more reliable to single out these few hits, giveeach of them a natural-sounding fade in and out, and mute the rest ofthe audio.
+11.4 The Exterior Walls: Stereo Processing
+At first sight, mixing in stereo is much easier than in mono. You havemuch more room available to give each part its own place, so the soundsdon’t need to overlap so much. It’s easy to think you’re doing a good jobwhen you’re sitting in your ‘mixing lab,’ in a perfectly equilateral trianglewith two good speakers. But the result can be very disappointing whenyou hear it somewhere else. Sometimes your entire mix falls apart, whileon other stereos it sounds way too woolly and undefined. This is becauseyou rarely come across a good stereo arrangement ‘in the wild’ (see Figure11.12). But if you design your stereo image in such a way that it can
+BC A
+Figure 11.12 When it comes to stereo reproduction, there’s no place like the studio
+(A). On a laptop or docking station, the sound is almost mono (B),
+while in a car it’s too wide and lopsided (C).
+
+
+--- PAGE 57 ---
+
+withstand extreme conditions, you’ll have a higher chance of success than
+by starting a crusade against bad speaker placement.
+The most robust mix you can make is in mono, as this means that all
+the elements are equally reproduced by both speakers. Such a mix cannever be unbalanced if one speaker is closer or louder than the other. It won’t fall apart if the speakers are placed too far away from eachother, and it won’t clog up if they’re too close together. The only thingis that it will sound a bit one-dimensional. Still, it’s better to make surethat the important elements in your mix are (about equally) present inboth speakers. This way, at least these parts will always be heard clearly,regardless of the listening situation. Then you can use the remainingelements, various reverbs and any room microphones or effects to makethe overall sound more spacious. The result is that in locations withsubpar speaker placement you might lose the icing on the cake, but theessence of your mix will still be intact. And if you know what you’redoing, it can still sound very impressive and spacious through well-placedspeakers or on headphones.
+Sum and Difference
+What it comes down to is that there shouldn’t be too many differences
+between the left and right channels, but the few differences there areshould have a strong effect. This isn’t always easy to achieve, so it canhelp to manipulate the differences and the similarities separately. A mid/side (M/S) matrix can split a stereo sound, stereo group or your entiremix into sum and difference components. After this split, you can changethe levels of these individual components, or manipulate them with effectslike EQ or compression (see Figure 11.13).Advanced Techniques  207
+L
++
+R
+L
+-
+RM
++
+S
+M
+-
+Smanipulation 
+mid channel
+manipulation 
+side channelleft
+in
+right 
+inmid
+out
+side
+outleftout
+right
+outL
+MM
+R
+SSmonitor mid channel
+monitor side channel
+monitor 
+switch
+stereo to M/S encoding          > M/S manipulation > M/S to stereo decoding and monitoring
+Figure 11.13 An M/S matrix can be used to convert stereo to M/S. This allows you
+to manipulate and monitor the M and S channels separately (with the
+monitor switch) and then decode the result back to stereo.
+
+
+--- PAGE 58 ---
+
+208 Advanced Techniques
+Phantom Center
+There are also processors that—unlike M/S matrices—isolate only
+the sound that’s located straight in the middle of the mix (thephantom center). With these systems, hard-panned elements (whichare only present in one of the two channels) don’t end up in themid component. As a result, these processors are better suited formastering manipulations like turning the vocals up or down whileleaving the rest of the mix alone. This sounds like a dream cometrue for wedding planners who want to make karaoke versions ofold singalongs, but these processors also have their drawbacks.They affect the structure of the audio they manipulate much moredeeply than M/S matrices, and these structural changes can causesonic side effects. But sometimes they do offer a solution in caseswhere M/S is found lacking.Nowadays, many plugins already have an M/S matrix built in by default.
+But there are also separate plugin matrices that allow you to perform any
+kind of manipulation (digital or even analog through a DA/AD loop) inthe M/S domain. You place one of these matrices in encoder mode beforethe plugin or hardware that you want to use in M/S, and then anothermatrix in decoder mode to turn the manipulated sound into stereo again.Of course it’s important that your equipment can work in dual mono and not only in stereo link, since you want to manipulate the M channelindependently of the S channel. One warning though: manipulations thatcause phase shifts or delays can seriously disrupt the relationship betweenthe mid and side channels, which means that the decoder won’t be ableto reconstruct a decent stereo image. This is why you should use EQ spar -
+ingly, and make sure that you always compensate for any latency.
+The name mid/side is a bit unfortunate, since it’s not exactly a division
+into what’s in the middle and what’s on the outer edges of the mix. Inreality, the M component is a sum of left and right. This means that itcontains all the shared signals, but also the signals that are only presentin one of the two channels (like hard-panned mono sounds). The S com -
+ponent is created by subtracting the right channel from the left. This isdone by adding the right channel to the left, but in reverse polarity. Theresult contains all the differences between left and right, and again alsothe signals that are only present in one of the two channels. So the systemisn’t a perfect tool for separating mono and stereo information, but stillvery useful. Plus it can give you interesting insights into the structure of
+
+
+--- PAGE 59 ---
+
+your own mixes and your reference material. Once you’ve separated the
+M/S components, you can also listen to them individually. In Figure 11.13you can see there’s a monitor switch that lets you choose what is sent tothe outputs. Many M/S matrices have such a feature, which you can alsouse to analyze your music collection. By only listening to the M or Scomponent, you can learn a lot about the ‘DNA’ of a mix. You’ll especiallygain insight into the sonic material that produces the sense of size andstereo width—and how this material sounds exactly. If you then applythis knowledge to your next mix, chances are you won’t need any M/Smanipulation in the end.
+Manipulation
+Why would you go to the trouble of manipulating a stereo mix in M/S
+while mixing, if you can influence the stereo image much more accuratelyby panning individual components or manipulating their levels? Notnecessarily because one method leads to better results than the other. Thebiggest difference is that in M/S mode you can simultaneously controlvarious underlying parameters. It feels like you’re manipulating the overallspatial characteristics of the mix, rather than small aspects of it. You canimmediately hear the effect of your manipulations on the sound of theentire mix; it works intuitively. But you can’t make big changes, as thesound image would quickly fall apart. A nice compromise is to first drawthe big picture of the mix, and then use M/S processing for fine-tuning.
+When you reach the final phase of your mix, most of the time you’ll
+already have arranged all the elements in stereo groups. For instance, agroup with stereo drums and bass, a group with stereo chord instrumentsand a group with mono vocals. It often happens that at the last momentthere’s still some friction between frequency ranges, so the mix doesn’treally fit like a puzzle yet. For example, the chord instruments still get inthe way of the vocals too much around 2 kHz. But if you dip theseinstruments at 2 kHz, they will sound weak and lifeless.
+Since the vocals are in the center of the mix, they naturally clash the
+most with the chord instruments that also occupy that area. Therefore,you might be able to fix the problem by only attenuating 2 kHz in the Mcomponent of the chord instruments. This way, you will create morespace for the vocals, but without changing the overall sound of the chordgroup all that much (see Figure 11.15).
+Another possible solution is to simply turn down the chord group, 
+and at the same time use an M/S matrix to boost the S component a bit. This will make the entire group wider, so it will ‘wrap’ around thevocals more easily. Just make sure your mix doesn’t rely too heavily onthese constructions, as it won’t translate so well to places where the stereosetup is less than ideal.Advanced Techniques  209
+
+
+--- PAGE 60 ---
+
+210 Advanced Techniques
+Vinyl
+Initially, mid/side processing didn’t have a creative, but a purely
+technical function. In vinyl cutting, it was (and still is) importantthat the amount of stereo information in the signal isn’t too large.In other words: the left and right channels shouldn’t be too far outof phase. Otherwise, the two sides of the groove can move so closetoward each other that they push the stylus (needle) out of thegroove. In order to overcome this problem, vinyl cutting engineersused a limiter to separately restrict the M and S components of thesignal. This was called vertical/lateral processing, due to thedirection of the groove. This technology could also be used to filterthe lows out of the S channel, making sure that large low-frequencyamplitudes were confined to the M channel.
+L R L R
+L/R in phase (mono) L/R in antiphasehorizontal 
+movement stylusvertical movement styluscartridge cartridge
+groove groovemovement R
+movement Lmovement R
+movement L
+Figure 11.14 By separately registering the two movement directions of the
+stylus in the groove, the cartridge can distinguish between 
+the left and right channels. This works well, except when lowfrequencies (with large amplitudes) are in antiphase in bothchannels: the groove can then become so narrow that the stylusjumps out.
+
+
+--- PAGE 61 ---
+
+Widening
+A wide stereo image is impressive, so it’s hardly surprising that there are
+countless processors (unfortunately even in consumer electronics) thatcan stretch the stereo image to extreme widths with one push of thebutton. Most of these processors are based on M/S processing. Manysimply boost the S channel, but some amplify the highs in the S channelto highlight spatial details and/or the lows to make the mix seem muchbigger (this is also called shuffling). All of these manipulations can easilybe done in the mix as well, with an M/S matrix and an equalizer. But nomatter what devices or plugins you use, it’s a good idea to keep an eyeon the correlation between the left and right channels. You can do thisby checking the mix in mono every now and then, and by using acorrelation meter (see Figure 11.16). This meter indicates the extent towhich the left and right channels correspond (see section 7.1 for more onphase correlation). If it regularly displays negative values, you know youprobably went too far, making the translation of the mix unreliable.
+M/S isn’t the only technique that you can use to stretch the stereo
+image or turn a mono sound into stereo. Just think of all those modulationeffects (chorus, vibrato, flanging, phasing, tremolo) that apply slightlydifferent manipulations to the left and right channels. Or constructionswith panned short delays. Basically, any method to make a copy of asignal that sounds different from the original can be used to generatestereo information. One of the easiest techniques—which also sounds alot more natural than a ‘washing machine’ chorus or a ‘fighter jet’flanger—is filtering the left and right channels differently. For example,you can boost the highs a bit more on the dominant side of a sound tosubtly emphasize the placement. But you can also create complex cross -
+over patches that divide the sound into a number of frequency bands, andspread these across the stereo image. If the slopes of the filters you usearen’t too steep, the phase distortion will remain within bounds, and theresult will even be perfectly mono compatible.Advanced Techniques  211
+intensity at  2kHzA
+intensity at  2kHzB
+SS Mstereo distribution at 2kHz, original: 
+chords and vocals overlap2 kHz dip on M channel chords: less overlap with vocals
+SS M
+Figure 11.15 M/S filtering can be used to only EQ the mid component of the chord
+group, creating space for the vocals.
+
+
+--- PAGE 62 ---
+
+Have it Both Ways
+In EDM and many other electronic genres, the impact of the low end is
+paramount, so you don’t want to waste energy by allowing the twospeakers to reproduce different things. Only if they work together bybeing perfectly in phase, they can deliver the maximum amount of low-range energy to the listener. But what if the bass synth also takes the roleof the lead, which should preferably sound big and wide? In that case,you can use a crossover filter to split the sound in a low and a high part.The lows can then stay mono (or turned into mono if the sound wasalready stereo), while the midrange and high frequencies can bemanipulated as much as you want in terms of panning, widening, reverb,and so forth.
+It’s remarkable how much of a determining factor the higher range of
+the frequency spectrum is for stereo placement. If this range sounds wide,it will be much less apparent that the low end is mono. Only on head -
+phones you’ll notice that it doesn’t sound as massive as you had hoped,because you don’t perceive any low-range phase difference between left and right. You can solve this problem by keeping the core soundsmono in the low end, and then adding a short ambience reverb, or roommicrophones with amplified lows. This way, you’ll have a tight anddefined foundation that will still sound wide enough on headphones.212 Advanced Techniques
+-1
++10L
+R1
+R2
+R3
+Figure 11.16 A correlation meter indicates the degree of similarity between the left
+and right channels of your mix. If you often see it hovering around
+zero, or even going into the negative part, there’s work to be done.This figure shows three versions of a right channel measured against a fixed left channel, and the resulting correlation values.
+
+
+--- PAGE 63 ---
+
+11.5 Beyond the Exterior Walls: 3D Panning
+Stereo can sound great, but it’s still a kind of peephole diorama: you hear
+a scene taking place through a limited window. This isn’t very differentfrom going to a pop concert where everything also takes place on a stagein front of you (and sometimes even with mono sound). There’s onemajor difference though: at a concert, the acoustics of a large venue reachyour ears three-dimensionally, versus the two dimensions of listening toa stereo recording of the same concert. Plus you hear the acoustics of theliving room around you, which gives a whole new context to the sound.There’s nothing wrong with that—it even makes listening on speakers alot more natural and relaxing than on headphones—but it does conflictwith the image you’re trying to conjure up. It would be nice if you could project the recorded acoustics around you like a hologram, while the instruments stay between the speakers. Of course you can do this by recording and mixing in surround, but this will significantlylimit your audience. Since the majority of music fans listen in stereo(through speakers or on headphones), it pays to push this system to theextreme.
+Hearing in Three Dimensions
+It’s actually pretty strange that we only have two ears and not three. 
+A third ear would make it very easy to locate exactly where a soundcomes from. With two measurement points, you can only trace thehorizontal angle of a sound, whereas three points would allow you toalso distinguish the vertical angle, and make a distinction betweenfront/back and above/below. This is impossible with two measurementpoints: two mirrored sound sources placed at exactly the same distancefrom the listener, one in front and one behind, will be perceived as identical (see Figure 11.17). Still, your ears are hard to fool, becausetheir measurements are supplemented with additional information. Forexample, the acoustics of your auricle create a filter that sounds differentfor each angle. And our visual perception also helps to support what wehear. But one factor that shouldn’t be underestimated is movement: whenyou turn your head, the time shift and change of timbre between yourtwo ears immediately tell you if a sound is coming from above, below,in front or behind. For the same reason, moving sound sources are easierto locate than stationary ones.
+Binaural Sound
+Except for head movements, all aspects of three-dimensional sound can be
+captured in a recording with a dummy head with two pressure microphonesAdvanced Techniques  213
+
+
+--- PAGE 64 ---
+
+in the ear canals. If you listen to such a binaural recording on headphones,
+it’s like you’re experiencing the recording situation again. That is, untilyou turn your head, because then the sound image will simply turn along.This is why it’s difficult to distinguish between front/back and above/belowin these recordings. Especially with stationary sound sources, the effectwon’t be more than a general illusion of spaciousness, without a clearsense of placement (even though it already sounds much more realisticthan a normal stereo recording). The superlative of this is binaural syn -
+thesis. Combined with head tracking, this system can generate a binauralmix from a surround mix. This is done by superimposing the time andfrequency response of both ears for a particular angle of incidence (thehead-related transfer function, or HRTF) over the signal coming from thatangle. The system then keeps track of the listener’s head movements andadjusts the synthesis accordingly. This means you can turn your head allyou want, but the sound won’t move along with you!214 Advanced Techniques
+1. The perceived 
+difference in distance is identical for two sources that are at the same angle to the listener, one in front and one behind.2. A turn of the head changes the difference in distance. As a result, the listener now knows for sure which of the two possible sources is the real one.
+Figure 11.17 Just by moving their heads, listeners can reliably distinguish between
+front, back, above and below.
+
+
+--- PAGE 65 ---
+
+Attenuating Crosstalk . . .
+So, combined with the tricks of synthesis and head tracking, binaural
+sound is the key to recording and playing back three-dimensional sound.As long as you manage to deliver the exact right signal at the rightmoment to each ear, the illusion will be convincing. However, this is notso simple (if you can still call it that) if you want to use speakers insteadof headphones, especially when you only have two at your disposal. Thisis because the big difference with headphones is crosstalk: the sound ofthe left speaker also ends up in your right ear, and vice versa. On top ofthis, the timing and level ratio between left and right are distorted ifyou’re not exactly in the middle between the two speakers, which willblur the sound image even more.
+The first problem is pretty easy to solve with a crosstalk canceller,
+which sends an extra signal to the right speaker that’s in antiphase withthe left speaker signal, to attenuate the crosstalk of the left speaker to the right ear. And vice versa, of course (see Figure 11.18). This onlyworks for lower frequencies though, because the short wavelengths ofhigh frequencies require too much precision in terms of listener place -
+ment. In other words, it would only work if your head is stuck in a vise.Fortunately, your head is a pretty good barrier to high frequencies, so by nature, crosstalk isn’t as much of a problem in the high end of thespectrum.
+Still, this doesn’t solve the second problem: the distorted relationship
+between left and right when you’re not exactly in the middle. In fact, it’seven exacerbated by the filtering that’s added to the mix. You can clearlynotice this with systems like QSound, Roland’s RSS or binaural panningplugins. As soon as you move away from the sweet spot, the soundAdvanced Techniques  215
+left signal
+antiphase signal to attenuate crosstalk
+kcrosstalk right signal to left ear
+head blocks high frequencies; crosstalk is mainly a low-frequency problem
+Figure 11.18 The principle of crosstalk cancellation.
+
+
+--- PAGE 66 ---
+
+becomes unnatural: much worse than a regular stereo mix. The only 
+way to tackle this problem is with a signal that’s specially adjusted to thelistener’s movements. And though there are even systems that use web -
+cams to register what the listener does—and generate the necessary HRTF coding and crosstalk cancellation for this—it’s pretty discouragingto think that the acoustics will then heavily mangle these signals anyway.For this reason alone, truly realistic three-dimensional sound reproductionwith two speakers will probably remain an illusion.
+. . . or Not?
+Often, you don’t need realism to convey a musical message. Credibility
+is another story, but by using a pair of speakers to reproduce music, youaccept that you’re letting go of the reality of a live performance. If youlook at the problem of three-dimensional sound this way, it becomes lessimportant to create a perfect hologram, and instead it’s more about ageneral sense of spaciousness. By setting the bar a bit lower than thosemanufacturers who tried to reproduce ‘real 3D sound’ through speakers,your mix will sound much better when you’re not exactly at the sweetspot. Without crosstalk cancellation, and with much milder filtering than HRTF’s extreme (comb) filters, you can create a mix that will soundwide and deep through speakers and on headphones. This way, insteadof trying to make a real binaural mix (which only sounds good on216 Advanced Techniques
+source 1
+t = 0ﬁlter = offlevel = 0source 1t = +1msﬁlter = 1kHzlevel = -6
+source 2t = 0ﬁlter = offlevel = -3source 2t = 0ﬁlter = offlevel = -3
+source 3t = 0ﬁlter = offlevel = -2source 3t = +0,4msﬁlter = 5kHzlevel = -43D panning modulates arrival time, signal level and low-pass ﬁlter frequency
+source 1source 2
+source 3
+large time difference, 
+heavy ﬁlteringmedium time difference, 
+medium ﬁltering no time difference, no ﬁltering
+Figure 11.19 Through the use of time differences and low-pass filters, you can give
+sound sources a convincing place in the stereo image, even beyond the
+width of the speakers. However, it’s still difficult to transfer these timedifferences to the ears through speakers. Exaggerating the amount oftime difference, intensity difference and filtering helps to make theplacement a bit less dependent on the listener’s position.
+
+
+--- PAGE 67 ---
+
+headphones), you’re actually emulating a recording with two spaced
+microphones. Between these microphones, there’s a small barrier thatblocks some of the high frequencies (acoustically, this is called a Jecklindisk). This method, which is the simplest way to simulate a head, cancreate a pretty convincing illusion without coloring the sound too much(see Figure 11.19). If you’re curious how this might sound, take a lookat the discography of engineer Tchad Blake.
+By experimenting with the amount of time difference and filtering, you
+can find a balance between effective placement and a wide sweet spot.The more time difference and filtering, the more distinct the placementand the wider the sweet spot becomes. On top of this, big time differenceswill reduce the comb filter effect when you listen to the mix in mono.That is, until you reach the point where the time difference is so big thatleft and right are completely disconnected, and the phase difference that’ssupposed to ‘push’ the source sound outward from the other side isn’tthere anymore. Plus the center of the mix falls apart, an effect that’ssimilar to placing your stereo microphones too far apart during recording.
+Distinction
+With the panning method described in Figure 11.19 you can push sounds
+all the way to the side, and even place them beyond the width of thespeakers. This will create more room in the stereo image for sounds pos -
+itioned between those extremes. However, this method does cost moreenergy in the mix than simply panning a mono source hard to one side,as the delayed copy on the other side can also get in the way of othersounds over there. Therefore, it pays to make clear choices. For instance,take one or two elements that can be distinctly wide, and use regular pan -
+ning for the other sounds. A mix feels as wide as the widest element, so you won’t gain that much extra width by moving a whole bunch ofsounds to the extremes of the stereo image. Through selective panning,you can create very big contrasts in terms of placement, resulting in avery detailed mix.
+Acoustics
+If there’s one element that’s uniquely suited to be made extra wide, it’s
+acoustics (either recorded or subsequently added). Ideally, the listenerwould be surrounded by the acoustics, just like in a live situation. It’s acommon misconception that low frequencies are unnecessary in acoustics,because they would only get in the way of the instruments. Above allother things, it’s the phase differences between left and right that evokea sense of size and width, and the sweet spot for perceiving these is onlylarge for low frequencies. In the case of a loud bass guitar, these phaseAdvanced Techniques  217
+
+
+--- PAGE 68 ---
+
+differences should probably be avoided: it’s a waste of energy and it ruins
+the mono compatibility of your mix. But reverb takes place at a muchlower level in the mix, and it actually complements mono sources (seeFigure 11.20). Just give it a try, and turn off the high-pass filter on yourreverb. If this makes the sound muddy, don’t filter out the deepest fre -
+quencies, but rather trim the low midrange of the reverb and shorten thereverberation time.
+Once you get used to this method of adding size to your mix, you’re
+bound to discover the added value of short ambience reverbs. You’llimmediately understand why certain unrealistic-sounding devices are stillvery popular. A reverb that sounds unrealistically wide and hollow onsolo can actually work great in a mix. It’s no wonder that the designerof the classic Lexicon reverbs, David Griesinger, is such a strong advocateof stereo subwoofers: phase differences in the deepest lows are the key tothree-dimensional sounding stereo mixes. And if people end up listeningto your mix in mono on an iPhone speaker, only the spaciousness will belost, not the instruments: a pretty good compromise.
+Movement
+A moving sound source makes everything more convincing. As a listener,
+you don’t need to move your head to determine the direction a movingsound is coming from; this is only necessary for static sources. Move-ment is an application that HRTF panners excel in. With these panners, 218 Advanced Techniques
+reverb leftbass 
+drums 
+vocals
+guitar 1 
+synth leftguitar 2 synth right
+reverb 
+rig
+ht
+delayed copy of left reverbdelayed copy of right reverb
+delaying right channel 
+creates extra wide placementdelaying left channel 
+creates extra wide placementrange of standard panning, 
+no phase difference 
+between left / right
+Figure 11.20 A compromise between standard panning for the source sounds and
+3D panning for the reverb. This can produce a very convincing illusion
+if you’re in the sweet spot or listening on headphones, and the mixwon’t fall apart if you hear it on a laptop, for example. Not all reverbsneed widening using the illustrated cross-panned delay, some arealready designed to sound outside the speakers by default.
+
+
+--- PAGE 69 ---
+
+Advanced Techniques  219
+Stereo for Headphones
+Whether you use headphones when mixing or not, you can be sure
+that people are going to listen to your final product this way. I personally like the idea that my work is heard on headphones,because it means that listeners will hear a lot of the details that I heard in the studio. The stereo image will be different of course(it is ‘stretched’ in a way, and the elements in the center are a bittoo loud), but usually this isn’t really a problem. In any case, I tryto keep the stereo image balanced and not make the panning soextreme that it starts to distract. Often this is enough to make amix sound good on headphones. Technically, this could be the endof the story: you’ve created something that works well on speakers,and it’s also suitable for listening on headphones. But can’t you dosomething extra to enhance the experience, especially for all thoseheadphone users?
+The Devil Is in the Detail
+Even if you’re not going for a headphone-specific binaural mix 
+for the reasons mentioned above, there are some garden-varietytricks that you can use to create effects that work particularly wellon headphones. For example, it’s never a good idea to send twohalves of an important sound with opposite polarities to the leftand right channels of the mix, but this rule doesn’t apply to effectsand other soft, supplementary sounds. Turning one channel downand reversing its polarity will give such a sound a huge width andmove it outside the stereo image, leaving more room for otherelements in the mix.
+And since we’re talking about turning things down: the advantage
+of headphones is that you can hear so much detail. But this alsomeans that the detail should be there, otherwise your mix willsound too empty. If there’s not enough detail in the sound, you canalso add some hidden elements to keep the mix interesting. Justthink of short echoes or other effects. As long as you turn themdown enough, you can often get away with the craziest things thatsubconsciously add a certain atmosphere to the sound, or that keepthe mix moving. This extra ‘ear candy’ also helps to compensate forthe lack of impact on headphones, compared to speakers with thevolume turned up.
+
+
+--- PAGE 70 ---
+
+you’re not listening to a static filter effect—the success of which depends
+heavily on your listening position—but to a modulating filter, so theillusion is much clearer. In a way, the sound change draws your atten -
+tion to what’s going on, while the effect can also remain unnoticed if it’s stationary. Plus a moving comb filter is much less recognizable asunwanted coloration than a stationary one—which clearly affects thecharacter of the sound. If you really want to go overboard with this, you can even emulate the Doppler effect. The combination of a pitchbend, a filter sweep and volume automation can suggest a spectacularmovement. The only problem is that a pitch bend is usually out of thequestion with tonal material, unless you manage to turn it into a musicallyuseful glissando of course!220 Advanced Techniques

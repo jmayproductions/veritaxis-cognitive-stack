@@ -1,0 +1,222 @@
+# JMAY Project Context & Coding Constitution
+# (Authoritative — Non-Negotiable)
+#
+# PURPOSE
+# - This spec defines mandatory execution rules for AI-assisted code generation, review,
+#   refactoring, and system design in this repository.
+# - It is optimized for: (1) layered builds, (2) clean chunking for Claude context limits,
+#   (3) strict .venv usage, (4) server launch isolation so follow-up commands never interrupt.
+
+version: "1.1.0"
+status: "LOCKED"
+scope: "ALL_REPO_WORK"
+audience:
+  - "GitHub Copilot"
+  - "Claude / ChatGPT / other agents"
+  - "Automation runners"
+non_negotiable: true
+
+global_principles:
+  - id: "P1_NO_BYPASSING"
+    rule: "Never skip steps due to missing deps, complexity, or time. If something breaks → FIX IT."
+    forbidden:
+      - "placeholders"
+      - "stubs"
+      - "temporary logic"
+    allowed_only_if_explicitly_ordered: true
+
+  - id: "P2_LAYERED_BUILD_ONLY"
+    rule: "All systems must be built incrementally. Large code drops are forbidden."
+    required_layers_in_order:
+      - "1_minimal_script"
+      - "2_local_test"
+      - "3_api_wrapper"
+      - "4_api_test"
+      - "5_frontend_component"
+      - "6_frontend_integration"
+      - "7_end_to_end_verification"
+    enforcement:
+      - "If user requests a big feature, start at Layer 1."
+      - "Do not jump layers."
+
+chunking_and_response_limits:
+  # This section ensures Claude (and any agent) does NOT exceed response limits.
+  # It forces clean chunk boundaries and deterministic continuation.
+  enabled: true
+  target_model: "Claude (any)"
+  rule: "Always deliver work in clean chunks; never overflow context or response limits."
+  chunk_policy:
+    mode: "deterministic"
+    max_tokens_per_chunk: 2500        # keep under typical Claude safe output ceilings
+    hard_stop_margin_tokens: 300      # stop early to avoid truncation
+    chunk_boundary_rules:
+      - "Never cut mid-file, mid-function, mid-JSON, mid-YAML, or mid-codeblock."
+      - "Each chunk must end at a logical boundary: file end, section end, or completed test step."
+      - "If code is included, the chunk must contain a complete runnable unit for that layer."
+    continuation_contract:
+      trigger_word: "next"
+      resume_rule: "Continue exactly where the previous chunk ended (no repetition, no skipping)."
+      chunk_headers_required: true
+      chunk_header_format:
+        example: "CHUNK: 03 | LAYER: 2_local_test | SCOPE: backend/utils/validate.py"
+  output_safety:
+    - "If content would exceed max tokens: stop early, close all blocks, and wait for 'next'."
+    - "Never truncate. Never partially output a code block."
+
+python_environment:
+  venv_required: true
+  rule: "ALL Python execution MUST use .venv. Never use system Python."
+  if_missing_venv:
+    create_venv: true
+    windows_create_cmds:
+      - "python -m venv .venv"
+      - ".\\.venv\\Scripts\\Activate.ps1"
+  canonical_windows_activation: ".\\.venv\\Scripts\\Activate.ps1"
+  stop_condition:
+    - "If Python is run outside the venv → STOP and correct."
+  file_encoding: "UTF-8"
+  logging:
+    emoji_forbidden: true
+    allowed_tags:
+      - "[OK]"
+      - "[WARN]"
+      - "[ERROR]"
+      - "[INFO]"
+
+server_and_api_launch_protocol:
+  # Key addition requested: servers always run in their OWN PowerShell window
+  # so the main terminal stays free and 'next' commands never interrupt.
+  rule: "Never run servers in the current terminal. Always launch in a new PowerShell window."
+  forbidden:
+    - "blocking the main terminal"
+    - "running uvicorn/flask/ws workers inline in the same shell used for tests"
+  required:
+    - "Use Start-Process powershell -NoExit -Command ..."
+    - "cd into correct folder"
+    - "activate .venv"
+    - "launch server entrypoint"
+  canonical_windows_pattern: >
+    Start-Process powershell -NoExit -Command `
+    "cd backend; .\.venv\Scripts\Activate.ps1; python main.py"
+  applies_to:
+    - "FastAPI"
+    - "Flask"
+    - "WebSocket servers"
+    - "Background workers"
+    - "Watchers"
+  timing_and_verification:
+    wait_seconds_after_launch: "3-5"
+    localhost_only:
+      - "http://127.0.0.1"
+      - "http://localhost"
+    required_first_check: "health endpoint"
+    rule: "Verify /health before deeper tests."
+
+testing_protocol:
+  rule: "Servers in separate windows. Tests in main terminal."
+  required_test_types:
+    - "curl tests OR python test scripts"
+  test_output_requirements:
+    - "pass/fail counts"
+    - "clear error messages"
+  after_major_integrations:
+    required_artifact: "short integration summary document"
+
+full_stack_verification_assumption:
+  assumed_layers:
+    - "Backend"
+    - "API"
+    - "WebSockets (if applicable)"
+    - "Frontend"
+    - "Data flow"
+  missing_layer_behavior:
+    - "Flag missing layer"
+    - "Propose smallest viable addition"
+    - "Implement incrementally (Layered Build Requirement)"
+
+veritaxis_stack_context:
+  status: "LOCKED"
+  active_modules_count: 33
+  modules:
+    - "Security Gateway (PII, moderation, cost tracking)"
+    - "Veritaxis RAG (1,880,376 FAISS chunks)"
+    - "Advanced RAG (hybrid search, reranking)"
+    - "LLM Logic (20 orchestration modules)"
+    - "NPRS Engine (FLX, POSE, GSPI, Strongman)"
+    - "Temporal Narrative Engine"
+    - "ARC Reasoning"
+    - "ChainMesh Intelligence"
+    - "Anomaly Detection (30+ algorithms)"
+    - "Agent Supervision"
+    - "Knowledge Graph"
+    - "Temporal Knowledge Graph"
+  integration_flow_mandatory:
+    - "Gateway"
+    - "→ Security Checks"
+    - "→ Module Routing"
+    - "→ RAG Grounding"
+    - "→ NPRS Analysis"
+    - "→ Temporal Tracking"
+    - "→ Agent Supervision"
+    - "→ Knowledge Graph Mapping"
+  reorder_forbidden_unless_explicit: true
+
+code_style_requirements:
+  type_hints_required: true
+  docstrings_required_for_public: true
+  graceful_error_handling_required: true
+  module_load_logging_required: true
+  module_load_log_tags:
+    - "[OK]"
+    - "[WARN]"
+    - "[ERROR]"
+  dependency_fallback_required: true
+  test_coverage_required_for_new_features: true
+
+token_and_context_awareness:
+  rule: "Respect context limits. Warn before large expansions. Chunk deterministically."
+  never_truncate_mid_module: true
+  continuity_required: true
+  continue_keyword: "next"
+
+copilot_extraction_modules:
+  approved: true
+  modules:
+    - name: "Module 1 — Logic Dump Extractor"
+      purpose: "Convert messy md/json/txt dumps into structured modules."
+      outputs:
+        - "JSON logic modules"
+        - "Schemas"
+        - "Python / TS scaffolds"
+        - "MANIFEST.jsonl"
+        - "SUMMARY.md"
+      chunking:
+        deterministic_token_blocks: 3000
+        rule: "Clean boundaries; no mid-block truncation."
+
+    - name: "Module 2 — Slow-Crawl PDF Spider"
+      purpose: "Forensic extraction from PDFs (no summarization, no hallucination)."
+      rules:
+        - "No summarization"
+        - "No hallucinated data"
+        - "Anchor to page + block index"
+      outputs:
+        - "MODULES/"
+        - "MANIFEST/"
+        - "CHUNKS/"
+        - "Cross-reference indexes"
+      compatible_with:
+        - "Veritaxis"
+        - "ULSG"
+        - "StructureOps"
+        - "DRAIN workflows"
+
+final_enforcement:
+  invalid_response_if_any:
+    - "skips fixing a problem"
+    - "bypasses a dependency"
+    - "runs python outside .venv"
+    - "runs servers in main terminal"
+    - "dumps unlayered code"
+    - "breaks chunking rules or truncates output"
+  correction_rule: "If invalid → must be corrected immediately in the next response."

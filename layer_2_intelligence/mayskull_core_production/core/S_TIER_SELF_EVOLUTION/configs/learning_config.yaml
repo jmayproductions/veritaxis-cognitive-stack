@@ -1,0 +1,210 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_SELF_EVOLUTION - Learning Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+codename: "ADAPTIVE_INTELLIGENCE"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Learning Engine Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+learning_engine:
+  enabled: true
+  
+  # Learning modes
+  modes:
+    - supervised
+    - reinforcement
+    - self_supervised
+    - transfer
+    - meta
+  
+  # Default mode
+  default_mode: reinforcement
+  
+  # Learning rate
+  base_learning_rate: 0.01
+  min_learning_rate: 0.001
+  max_learning_rate: 0.1
+  adaptive_rate: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Feedback Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+feedback:
+  enabled: true
+  
+  # Feedback types
+  types:
+    - explicit
+    - implicit
+    - inferred
+    - environmental
+    - self_generated
+  
+  # Feedback sources
+  sources:
+    - user
+    - system
+    - environment
+    - peer
+    - self
+  
+  # Feedback processing
+  processing:
+    aggregation_window: 100
+    min_signals_for_update: 5
+    outlier_detection: true
+    outlier_threshold: 3.0
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Reinforcement Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+reinforcement:
+  enabled: true
+  
+  # Reward types
+  reward_types:
+    - immediate
+    - delayed
+    - sparse
+    - shaped
+    - intrinsic
+  
+  # Policy types
+  policy_types:
+    - greedy
+    - epsilon_greedy
+    - softmax
+    - ucb
+    - thompson
+  
+  # Default policy
+  default_policy: epsilon_greedy
+  
+  # Epsilon for exploration
+  epsilon:
+    initial: 0.3
+    final: 0.05
+    decay_rate: 0.995
+  
+  # Discount factor
+  discount_factor: 0.95
+  
+  # Q-learning parameters
+  q_learning:
+    learning_rate: 0.1
+    max_episodes: 1000
+    episode_length: 100
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Curriculum Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+curriculum:
+  enabled: true
+  
+  # Curriculum stages
+  stages:
+    - foundation
+    - intermediate
+    - advanced
+    - expert
+    - mastery
+  
+  # Progression types
+  progression_types:
+    - linear
+    - adaptive
+    - competency
+    - spiral
+  
+  # Default progression
+  default_progression: adaptive
+  
+  # Stage requirements
+  stage_requirements:
+    foundation:
+      min_success_rate: 0.6
+      min_trials: 10
+    intermediate:
+      min_success_rate: 0.7
+      min_trials: 20
+    advanced:
+      min_success_rate: 0.8
+      min_trials: 30
+    expert:
+      min_success_rate: 0.85
+      min_trials: 50
+    mastery:
+      min_success_rate: 0.9
+      min_trials: 100
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Experience Store Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+experience_store:
+  enabled: true
+  
+  # Store size limits
+  max_experiences: 100000
+  max_memory_mb: 500
+  
+  # Experience types
+  types:
+    - success
+    - failure
+    - recovery
+    - exploration
+    - exploitation
+  
+  # Prioritization
+  prioritization:
+    enabled: true
+    alpha: 0.6
+    beta: 0.4
+    beta_increment: 0.001
+  
+  # Replay configuration
+  replay:
+    batch_size: 32
+    min_experiences: 100
+    update_frequency: 4
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Knowledge Growth Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+knowledge_growth:
+  enabled: true
+  
+  # Growth patterns
+  patterns:
+    - incremental
+    - exponential
+    - plateau
+    - cyclical
+    - emergent
+  
+  # Knowledge domains
+  domains:
+    - procedural
+    - declarative
+    - contextual
+    - meta
+  
+  # Growth limits
+  limits:
+    max_knowledge_items: 50000
+    max_connections_per_item: 100
+    pruning_threshold: 0.01
+  
+  # Consolidation
+  consolidation:
+    enabled: true
+    interval: 3600
+    min_access_count: 3

@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0.0",
+    "FriendlyName": "Combat",
+    "Description": "Combat mechanics and damage system",
+    "Category": "Gameplay",
+    "CreatedBy": "Unreal Agent System",
+    "CanContainContent": true,
+    "Modules": [
+        {
+            "Name": "Combat",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

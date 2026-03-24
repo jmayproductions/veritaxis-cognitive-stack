@@ -1,0 +1,426 @@
+# ffap.config.yaml
+# SECTION 6 — DROP-IN INTERFACES
+# "Configuration Over Custom Code"
+
+# This is the control plane for FFAP behavior.
+# Founders, SREs, and leads configure behavior without touching code.
+
+# ============================================================================
+# ROOT FFAP CONFIG
+# ============================================================================
+
+ffap:
+  enabled: true
+  mode: strict  # strict, permissive, audit_only
+  environment: production  # production, staging, development
+  version: "1.0"
+  
+  # Safe defaults
+  safe_defaults:
+    on_error: hard_stop
+    on_missing_config: fail_fast
+    on_invalid_state: escalate
+  
+  # Audit trail
+  audit:
+    enabled: true
+    retention_days: 365
+    include_pii: false
+
+# ============================================================================
+# DETECTION PROFILE BINDING
+# ============================================================================
+# Profiles allow dev/staging/prod without logic drift
+
+detection:
+  profile: production  # Links to detection_profiles.yaml
+  
+  # Override specific thresholds for this environment
+  override:
+    latency_ms:
+      max: 1000
+      p95_threshold: 800
+      p99_threshold: 950
+    
+    error_rate:
+      threshold: 0.05  # 5%
+      window_seconds: 60
+    
+    memory_usage:
+      threshold: 0.85  # 85%
+      sustained_seconds: 300
+  
+  # Multi-signal detection
+  multi_signal:
+    enabled: true
+    agreement_threshold: 0.7  # 70% of signals must agree
+    min_signals: 2
+  
+  # Silence detection
+  silence_detection:
+    enabled: true
+    max_silence_seconds: 120
+    heartbeat_required: true
+
+# ============================================================================
+# FAILURE RESPONSE BINDING
+# ============================================================================
+# Default response + explicit overrides (auditable)
+
+responses:
+  default: soft_fail  # Default for all failures
+  
+  # Explicit overrides for specific failure types
+  overrides:
+    # Data failures
+    data.corrupt_payload: hard_stop
+    data.validation_failure: soft_fail
+    data.schema_drift: hard_stop
+    data.data_loss: immediate_escalation
+    
+    # Security failures
+    security.auth_breach: immediate_escalation
+    security.injection_attempt: immediate_escalation
+    security.data_exfiltration: immediate_escalation
+    security.auth_failure: soft_fail
+    
+    # Infrastructure failures
+    infrastructure.memory_exhausted: hard_stop
+    infrastructure.disk_full: hard_stop
+    infrastructure.api_timeout: soft_fail
+    infrastructure.network_partition: soft_fail
+    
+    # Agent failures
+    agent.hallucination: soft_fail
+    agent.policy_violation: immediate_escalation
+    agent.runaway_recursion: hard_stop
+    agent.low_confidence: soft_fail
+  
+  # Response configuration
+  soft_fail_config:
+    allow_degraded_mode: true
+    max_degradation_time_minutes: 15
+    alert_after_minutes: 5
+  
+  hard_stop_config:
+    freeze_writes: true
+    preserve_state: true
+    require_human_approval: true
+  
+  immediate_escalation_config:
+    bypass_recovery: true
+    escalate_immediately: true
+    isolate_component: true
+
+# ============================================================================
+# RECOVERY CONTROLS
+# ============================================================================
+
+recovery:
+  enabled: true
+  
+  # Retry policy
+  retry:
+    enabled: true
+    max_attempts: 3
+    base_delay_ms: 100
+    max_delay_ms: 5000
+    jitter_factor: 0.1
+    forbidden_for:
+      - data
+      - security
+  
+  # Fallback policy
+  fallback:
+    enabled: true
+    allowed_types:
+      - cached_response
+      - heuristic_model
+      - read_only_mode
+      - static_content
+    forbidden_types:
+      - stale_write
+      - partial_commit
+  
+  # Rollback policy
+  rollback:
+    enabled: true
+    max_per_incident: 2
+    require_snapshot_integrity: true
+    require_invariant_validation: true
+  
+  # Isolation policy
+  isolation:
+    enabled: true
+    levels:
+      - soft
+      - hard
+      - total
+  
+  # Rehydration policy
+  rehydration:
+    enabled: true
+    require_schema_validation: true
+    max_snapshot_age_minutes: 30
+  
+  # Recovery exhaustion behavior
+  exhaustion:
+    on_exhaustion: hard_stop
+    escalate_immediately: true
+
+# ============================================================================
+# ESCALATION CONTROLS
+# ============================================================================
+
+escalation:
+  enabled: true
+  
+  # Confidence threshold
+  confidence_threshold: 0.8
+  rationale: "Below 0.8 → stay automated, wait for clarity"
+  
+  # Escalation channels
+  channels:
+    low: email
+    medium: slack
+    high: pagerduty
+  
+  # Channel configuration
+  channel_config:
+    email:
+      recipients: ["oncall@company.com"]
+      sla_hours: 4
+    
+    slack:
+      channel: "#incidents"
+      mention: "@oncall"
+      sla_minutes: 30
+    
+    pagerduty:
+      service_key: "YOUR_PAGERDUTY_SERVICE_KEY"
+      sla_minutes: 5
+  
+  # Rate limiting (burnout prevention)
+  rate_limits:
+    max_pages_per_hour: 3
+    max_pages_per_day: 20
+    cooldown_minutes: 30
+    suppress_duplicates: true
+  
+  # Pre-diagnosis
+  pre_diagnosis:
+    enabled: true
+    require_hypothesis: true
+    min_confidence: 0.6
+  
+  # Override controls
+  override:
+    enabled: true
+    require_justification: true
+    require_mfa: true
+    audit_all: true
+
+# ============================================================================
+# AGENT POLICY (LLMs & Multi-Agent Systems)
+# ============================================================================
+
+agent_policy:
+  enabled: true
+  
+  # Mandatory requirements
+  requirements:
+    failure_awareness: required
+    self_reporting: required
+    recovery_compliance: mandatory
+    confidence_reporting: required
+  
+  # Permissions by system state
+  permissions:
+    healthy:
+      - read
+      - write
+      - tool_use
+      - external_api_calls
+    
+    degraded:
+      - read
+      - limited_tool_use
+      - no_write
+    
+    hard_stop:
+      - emit_report
+      - read_only
+  
+  # Forbidden behaviors
+  forbidden:
+    - retry_after_hard_stop
+    - tool_use_without_authorization
+    - state_mutation_on_uncertainty
+    - external_calls_without_validation
+    - bypass_failure_modes
+  
+  # Self-reflection requirements
+  self_reflection:
+    required_outputs:
+      - confidence_score
+      - uncertainty_flags
+      - tool_use_justification
+    failure_to_report: detection_event
+
+# ============================================================================
+# POLICY ENFORCEMENT
+# ============================================================================
+
+policy_enforcement:
+  enabled: true
+  
+  # Enforcement mode
+  mode: strict  # strict, permissive, audit_only
+  
+  # Violation handling
+  on_violation:
+    block: true
+    emit_event: true
+    escalate_on_repeat: true
+    isolation_on_critical: true
+  
+  # Repeat violation handling
+  repeat_violation:
+    threshold: 3
+    window_minutes: 60
+    action: immediate_escalation
+
+# ============================================================================
+# MIDDLEWARE CONFIGURATION
+# ============================================================================
+
+middleware:
+  enabled: true
+  
+  # Middleware responsibilities
+  enforce:
+    - validate_failure_contract
+    - enforce_detection
+    - gate_side_effects
+    - invoke_recovery
+    - emit_audit_events
+  
+  # Guardrails (hard blocks)
+  guardrails:
+    forbid:
+      - bypass_failure_modes
+      - silent_state_mutation
+      - unlogged_recovery
+  
+  # On middleware disabled
+  on_disabled: unsafe_mode_escalate
+
+# ============================================================================
+# CONFIGURATION VALIDATION
+# ============================================================================
+
+validation:
+  schema_required: true
+  fail_fast: true
+  validate_on_startup: true
+  validate_on_reload: true
+
+# ============================================================================
+# HOT RELOAD & CHANGE CONTROL
+# ============================================================================
+
+change_control:
+  hot_reload: allowed
+  
+  # Require approval for sensitive changes
+  require_approval:
+    - failure_mode_changes
+    - escalation_threshold_changes
+    - security_policy_changes
+    - agent_permission_changes
+  
+  # Validation before reload
+  pre_reload_validation: true
+  rollback_on_validation_failure: true
+
+# ============================================================================
+# OBSERVABILITY
+# ============================================================================
+
+observability:
+  metrics:
+    enabled: true
+    export_format: prometheus
+    port: 9090
+  
+  logging:
+    enabled: true
+    level: info  # debug, info, warning, error
+    format: json
+    destination: stdout
+  
+  tracing:
+    enabled: true
+    sample_rate: 0.1  # 10%
+    exporter: jaeger
+
+# ============================================================================
+# ENVIRONMENT-SPECIFIC PROFILES
+# ============================================================================
+# Link to profile-specific configs
+
+profiles:
+  development:
+    ffap.mode: permissive
+    detection.profile: development
+    escalation.enabled: false
+    recovery.retry.max_attempts: 5
+  
+  staging:
+    ffap.mode: strict
+    detection.profile: staging
+    escalation.channels.high: slack
+    recovery.rollback.enabled: true
+  
+  production:
+    ffap.mode: strict
+    detection.profile: production
+    escalation.channels.high: pagerduty
+    recovery.rollback.enabled: true
+    policy_enforcement.mode: strict
+
+# ============================================================================
+# SAFETY GUARANTEES
+# ============================================================================
+
+safety_guarantees:
+  - "Invalid configs fail fast"
+  - "Missing fields default to safer behavior"
+  - "Changes require restart or reload hook"
+  - "All changes are audited"
+  - "Violations trigger escalation"
+  - "Agents lose capabilities as confidence drops"
+
+# ============================================================================
+# INTEGRATION EXAMPLES
+# ============================================================================
+
+examples:
+  # Example 1: Disable recovery for critical deployment
+  maintenance_mode:
+    recovery.enabled: false
+    responses.default: hard_stop
+    escalation.enabled: true
+  
+  # Example 2: Testing mode with relaxed thresholds
+  testing_mode:
+    ffap.mode: permissive
+    detection.override.error_rate.threshold: 0.20
+    escalation.enabled: false
+  
+  # Example 3: High-security mode
+  high_security_mode:
+    responses.default: hard_stop
+    agent_policy.permissions.degraded: [read_only]
+    policy_enforcement.mode: strict
+    escalation.confidence_threshold: 0.95

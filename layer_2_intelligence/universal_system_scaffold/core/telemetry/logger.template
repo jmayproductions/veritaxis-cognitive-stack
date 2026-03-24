@@ -1,0 +1,146 @@
+# LOGGER TEMPLATE
+# Adapt to your language: Python, JavaScript, Go, Rust, etc.
+
+# INTERFACE DEFINITION
+"""
+function log(level, message, context):
+    input: level (string), message (string), context (object)
+    output: void (writes to log destination)
+    
+    structure:
+        {
+            timestamp: ISO8601,
+            level: string,
+            message: string,
+            correlation_id: string,
+            service: string,
+            context: object
+        }
+"""
+
+# PSEUDO-CODE EXAMPLE
+class StructuredLogger:
+    service_name = 'system-service'
+    
+    def log(level, message, context={}):
+        log_entry = {
+            'timestamp': iso_timestamp(),
+            'level': level,
+            'message': message,
+            'correlation_id': get_correlation_id(),
+            'service': service_name,
+            'context': sanitize(context)
+        }
+        
+        # Write to destination (stdout, file, service)
+        write_log(to_json(log_entry))
+    
+    def debug(message, context={}):
+        log('DEBUG', message, context)
+    
+    def info(message, context={}):
+        log('INFO', message, context)
+    
+    def warn(message, context={}):
+        log('WARN', message, context)
+    
+    def error(message, context={}):
+        log('ERROR', message, context)
+    
+    def sanitize(context):
+        # Remove sensitive fields
+        filtered = copy(context)
+        remove_fields(filtered, ['password', 'token', 'api_key', 'secret'])
+        truncate_large_fields(filtered, max_size=1000)
+        return filtered
+
+# METRICS COLLECTOR
+class MetricsCollector:
+    def counter(name, value=1, tags={}):
+        metric = {
+            'type': 'counter',
+            'name': name,
+            'value': value,
+            'tags': tags,
+            'timestamp': iso_timestamp()
+        }
+        send_metric(metric)
+    
+    def gauge(name, value, tags={}):
+        metric = {
+            'type': 'gauge',
+            'name': name,
+            'value': value,
+            'tags': tags,
+            'timestamp': iso_timestamp()
+        }
+        send_metric(metric)
+    
+    def timer(name, duration_ms, tags={}):
+        metric = {
+            'type': 'timer',
+            'name': name,
+            'duration_ms': duration_ms,
+            'tags': tags,
+            'timestamp': iso_timestamp()
+        }
+        send_metric(metric)
+
+# TRACING
+class Tracer:
+    def start_span(operation_name, parent_span_id=null):
+        span = {
+            'span_id': generate_span_id(),
+            'parent_span_id': parent_span_id,
+            'operation_name': operation_name,
+            'start_time': now(),
+            'tags': {}
+        }
+        return span
+    
+    def end_span(span, status='success', error=null):
+        span['end_time'] = now()
+        span['duration_ms'] = span.end_time - span.start_time
+        span['status'] = status
+        if error:
+            span['error'] = error
+        
+        send_span(span)
+
+# USAGE EXAMPLE
+def process_request(request):
+    # Start span
+    span = tracer.start_span('process_request')
+    
+    # Log request
+    logger.info('Processing request', {
+        'request_id': request.id,
+        'user_id': request.user_id,
+        'endpoint': request.path
+    })
+    
+    # Record metric
+    metrics.counter('requests.received', 1, {
+        'endpoint': request.path,
+        'method': request.method
+    })
+    
+    # Execute logic
+    start_time = now()
+    result = execute_business_logic(request)
+    duration = now() - start_time
+    
+    # Record timing
+    metrics.timer('request.duration', duration, {
+        'endpoint': request.path
+    })
+    
+    # End span
+    tracer.end_span(span, 'success')
+    
+    return result
+
+# IMPLEMENT IN YOUR LANGUAGE
+# - Use native logging libraries
+# - Integrate with APM tools (Datadog, New Relic, etc.)
+# - Add environment-specific configuration

@@ -1,0 +1,277 @@
+{
+  "modules_tested": 35,
+  "modules_passed": 4,
+  "modules_failed": 31,
+  "total_systems": 0,
+  "issues_found": [
+    {
+      "module": "unity_advanced_mechanics",
+      "issues": [
+        "Missing __init__.py",
+        "Missing BUILD_COMPLETE.py",
+        "Missing engine file (*_engine.py)",
+        "Missing generators/__init__.py",
+        "No generated output directory found",
+        "README missing 'Installation' section",
+        "__init__.py missing"
+      ]
+    },
+    {
+      "module": "unity_ai",
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unity_ai_pathfinding",
+      "issues": [
+        "Missing __init__.py",
+        "No generated output directory found",
+        "README missing 'Overview' section",
+        "README missing 'Installation' section",
+        "__init__.py missing"
+      ]
+    },
+    {
+      "module": "unity_animation_ik",
+      "issues": [
+        "Missing __init__.py",
+        "No generated output directory found",
+        "README missing 'Overview' section",
+        "README missing 'Installation' section",
+        "__init__.py missing"
+      ]
+    },
+    {
+      "module": "unity_arvr_intelligence",
+      "issues": [
+        "Missing __init__.py",
+        "Missing BUILD_COMPLETE.py",
+        "Missing engine file (*_engine.py)",
+        "Missing generators/__init__.py",
+        "Only 1 generator files found (expected 3-4)",
+        "No generated output directory found",
+        "README missing 'Installation' section",
+        "__init__.py missing"
+      ]
+    },
+    {
+      "module": "unity_asset_pipeline",
+      "issues": [
+        "Missing __init__.py",
+        "Missing BUILD_COMPLETE.py",
+        "Missing engine file (*_engine.py)",
+        "Missing generators/__init__.py",
+        "No generated output directory found",
+        "__init__.py missing"
+      ]
+    },
+    {
+      "module": "unity_audio",
+      "issues": [
+        "No generated output directory found",
+        "README missing 'Installation' section",
+        "README missing 'Usage' section"
+      ]
+    },
+    {
+      "module": "unity_build_automation",
+      "issues": [
+        "Missing engine file (*_engine.py)",
+        "Only 0 C# files in Generated_Build_Automation (expected 9-15)"
+      ]
+    },
+    {
+      "module": "unity_cloud_services",
+      "issues": [
+        "Missing engine file (*_engine.py)",
+        "Only 0 C# files in Generated_Cloud_Services (expected 9-15)",
+        "README missing 'Installation' section",
+        "README is too short (955 chars, expected 1000+)"
+      ]
+    },
+    {
+      "module": "unity_combat",
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unity_core_infrastructure",
+      "issues": [
+        "Only 0 C# files in Generated_Infrastructure_Systems (expected 9-15)"
+      ]
+    },
+    {
+      "module": "unity_dialogue",
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unity_implementation_intelligence",
+      "issues": [
+        "Missing BUILD_COMPLETE.py",
+        "Missing engine file (*_engine.py)",
+        "Missing generators/__init__.py",
+        "Only 2 generator files found (expected 3-4)",
+        "No generated output directory found",
+        "README missing 'Installation' section",
+        "README missing 'Usage' section"
+      ]
+    },
+    {
+      "module": "unity_input",
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unity_inventory",
+      "issues": [
+        "No generated output directory found",
+        "README missing 'Usage' section"
+      ]
+    },
+    {
+      "module": "unity_localization",
+      "issues": [
+        "README missing 'Overview' section",
+        "README missing 'Installation' section"
+      ]
+    },
+    {
+      "module": "unity_mobile",
+      "issues": [
+        "No generated output directory found",
+        "README missing 'Installation' section"
+      ]
+    },
+    {
+      "module": "unity_multiplayer_intelligence",
+      "issues": [
+        "Missing BUILD_COMPLETE.py",
+        "Missing engine file (*_engine.py)",
+        "Only 1 generator files found (expected 3-4)",
+        "No generated output directory found",
+        "README missing 'Overview' section"
+      ]
+    },
+    {
+      "module": "unity_patterns",
+      "issues": [
+        "No generated output directory found",
+        "README missing 'Features' section",
+        "README missing 'Installation' section",
+        "README missing 'Systems' section"
+      ]
+    },
+    {
+      "module": "unity_performance_optimization",
+      "issues": [
+        "Missing __init__.py",
+        "Missing BUILD_COMPLETE.py",
+        "Missing engine file (*_engine.py)",
+        "Missing generators/__init__.py",
+        "No generated output directory found",
+        "__init__.py missing"
+      ]
+    },
+    {
+      "module": "unity_physics",
+      "issues": [
+        "No generated output directory found",
+        "README missing 'Installation' section"
+      ]
+    },
+    {
+      "module": "unity_procedural",
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unity_quest",
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unity_rendering",
+      "issues": [
+        "No generated output directory found",
+        "README missing 'Installation' section"
+      ]
+    },
+    {
+      "module": "unity_rts_intelligence",
+      "issues": [
+        "Missing __init__.py",
+        "Missing BUILD_COMPLETE.py",
+        "Missing generators/ directory",
+        "Missing engine file (*_engine.py)",
+        "Generators directory missing",
+        "No generated output directory found",
+        "README missing 'Installation' section",
+        "README missing 'Usage' section",
+        "__init__.py missing"
+      ]
+    },
+    {
+      "module": "unity_save",
+      "issues": [
+        "No generated output directory found"
+      ]
+    },
+    {
+      "module": "unity_security",
+      "issues": [
+        "Missing engine file (*_engine.py)",
+        "Only 0 C# files in Generated_Security (expected 9-15)",
+        "README missing 'Installation' section",
+        "README is too short (766 chars, expected 1000+)"
+      ]
+    },
+    {
+      "module": "unity_social",
+      "issues": [
+        "Missing __init__.py",
+        "Missing README.md",
+        "Missing BUILD_COMPLETE.py",
+        "Missing engine file (*_engine.py)",
+        "Missing generators/__init__.py",
+        "Only 0 generator files found (expected 3-4)",
+        "No generated output directory found",
+        "README.md missing",
+        "__init__.py missing"
+      ]
+    },
+    {
+      "module": "unity_testing",
+      "issues": [
+        "Only 0 C# files in Generated_Testing_Systems (expected 9-15)",
+        "README missing 'Usage' section"
+      ]
+    },
+    {
+      "module": "unity_ui",
+      "issues": [
+        "No generated output directory found",
+        "README missing 'Installation' section",
+        "README missing 'Usage' section"
+      ]
+    },
+    {
+      "module": "unity_vfx",
+      "issues": [
+        "No generated output directory found"
+      ]
+    }
+  ],
+  "recommendations": [
+    "Update README files to include all required sections",
+    "Ensure all modules have 3-4 generator files",
+    "Run BUILD_COMPLETE.py for modules with missing output"
+  ],
+  "timestamp": "2026-01-03T22:07:14.710261"
+}

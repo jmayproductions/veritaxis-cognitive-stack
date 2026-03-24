@@ -1,0 +1,16 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "UObject/NoExportTypes.h"
+#include "System06.generated.h"
+
+UCLASS(BlueprintType)
+class ACHIEVEMENTSYSTEM_API USystem06 : public UObject
+{
+    GENERATED_BODY()
+
+public:
+    USystem06();
+    
+    UFUNCTION(BlueprintCallable, Category = "AchievementSystem")
+    void Initialize();
+};

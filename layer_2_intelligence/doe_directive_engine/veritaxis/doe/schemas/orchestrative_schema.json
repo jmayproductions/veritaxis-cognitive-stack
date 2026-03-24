@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Orchestrative Layer Schema",
+  "description": "Schema for Orchestrative layer that builds DAG execution plans",
+  "definitions": {
+    "orchestrative_input": {
+      "type": "object",
+      "required": ["directive_output"],
+      "properties": {
+        "directive_output": {
+          "$ref": "directive_schema.json#/definitions/directive_output"
+        },
+        "agent_pool": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Available agents from /veritaxis/agents/"
+        },
+        "resource_constraints": {
+          "type": "object",
+          "properties": {
+            "max_cpu_per_agent": {"type": "number", "default": 0.40},
+            "max_memory_per_agent_mb": {"type": "integer", "default": 300},
+            "timeout_per_module_sec": {"type": "number", "default": 2.5},
+            "max_total_time_sec": {"type": "number", "default": 9.0}
+          }
+        }
+      }
+    },
+    "dag_node": {
+      "type": "object",
+      "required": ["node_id", "module_name", "agent_assignment"],
+      "properties": {
+        "node_id": {"type": "string"},
+        "module_name": {"type": "string"},
+        "agent_assignment": {"type": "string"},
+        "dependencies": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "List of node_ids that must complete before this node"
+        },
+        "estimated_time_sec": {"type": "number"},
+        "resource_allocation": {
+          "type": "object",
+          "properties": {
+            "cpu_limit": {"type": "number"},
+            "memory_limit_mb": {"type": "integer"}
+          }
+        }
+      }
+    },
+    "orchestrative_plan": {
+      "type": "object",
+      "required": ["plan_id", "dag_nodes", "execution_order", "cache_strategy"],
+      "properties": {
+        "plan_id": {"type": "string", "format": "uuid"},
+        "plan_hash": {"type": "string", "description": "SHA256 hash of plan for caching"},
+        "dag_nodes": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/dag_node"}
+        },
+        "execution_order": {
+          "type": "array",
+          "items": {"type": "array", "items": {"type": "string"}},
+          "description": "Topologically sorted execution layers"
+        },
+        "cache_strategy": {
+          "type": "object",
+          "properties": {
+            "reuse_threshold": {"type": "number", "default": 0.88},
+            "cache_dir": {"type": "string", "default": "/veritaxis/cache/doe/"},
+            "enable_caching": {"type": "boolean", "default": true}
+          }
+        },
+        "merge_operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "operation": {"type": "string", "enum": ["merge", "union", "intersect", "weighted_sum"]},
+              "input_nodes": {"type": "array", "items": {"type": "string"}},
+              "output_node": {"type": "string"},
+              "weights": {"type": "object"}
+            }
+          }
+        },
+        "estimated_total_time": {"type": "number"},
+        "critical_path": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

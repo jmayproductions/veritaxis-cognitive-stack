@@ -1,0 +1,378 @@
+# Vertical Intelligence Pack Template Specification
+# SKU-Ready Configuration Schema
+
+# This YAML file defines the complete structure for creating new vertical packs
+# Use this as a blueprint when designing domain-specific intelligence packs
+
+pack_template:
+  # Core Identification
+  pack_id: "string"  # Unique identifier (e.g., "healthcare_enterprise_v1")
+  pack_name: "string"  # Human-readable name
+  version: "string"  # Semantic version (e.g., "1.0.0")
+  description: "string"  # Detailed pack description
+  
+  # SKU Configuration (Product-Ready)
+  sku: "string"  # Product SKU (e.g., "VIP-HEALTH-ENT-001")
+  pricing_tier: "enterprise"  # Options: free | starter | professional | enterprise
+  license_type: "proprietary"  # Options: proprietary | open-source | commercial | custom
+  
+  # Market Positioning
+  target_industries:
+    - "Industry 1"
+    - "Industry 2"
+  
+  use_cases:
+    - "Use case 1"
+    - "Use case 2"
+  
+  # Domain Ontology
+  ontology:
+    domain_id: "string"
+    domain_name: "string"
+    version: "string"
+    description: "string"
+    
+    # Entity Definitions
+    entities:
+      EntityName:
+        properties:
+          - "property1"
+          - "property2"
+        required:
+          - "property1"
+        pii_fields:  # Personal Identifiable Information
+          - "sensitive_field"
+        validation_rules:
+          - "rule description"
+    
+    # Relationships
+    relationships:
+      - from: "Entity1"
+        to: "Entity2"
+        type: "relationship_type"
+        cardinality: "one_to_many"  # one_to_one | one_to_many | many_to_many
+        properties: {}
+    
+    # Taxonomies
+    taxonomies:
+      category_name:
+        - "item1"
+        - "item2"
+    
+    # Domain Terminology
+    terminology:
+      ACRONYM: "Full expansion"
+      TERM: "Definition"
+    
+    abbreviations:
+      ABBR: "Full form"
+    
+    synonyms:
+      term:
+        - "synonym1"
+        - "synonym2"
+  
+  # Prompt Library
+  prompt_library:
+    prompt_id:
+      template_id: "string"
+      name: "string"
+      description: "string"
+      template: |
+        Multi-line prompt template with {variables}
+        
+        Instructions here.
+      
+      variables:
+        - "variable1"
+        - "variable2"
+      
+      required_context:
+        - "context1"
+        - "context2"
+      
+      output_format: "structured_json"  # text | structured_json | markdown | code
+      
+      # Quality Controls
+      token_estimate: 1000
+      temperature: 0.7
+      max_tokens: 2000
+      
+      # Metadata
+      use_cases:
+        - "use_case1"
+      tags:
+        - "tag1"
+        - "tag2"
+      
+      # Testing
+      example_inputs:
+        variable1: "example value"
+      expected_output_pattern: "string"
+  
+  # Agent Roles
+  agent_roles:
+    agent_id:
+      role_id: "string"
+      role_name: "string"
+      description: "string"
+      
+      # Capabilities
+      capabilities:
+        - "analysis"  # Options: analysis | generation | validation | routing | monitoring | extraction | synthesis | compliance_check
+      
+      system_prompt: |
+        You are a specialized agent for this domain.
+        Your capabilities include...
+      
+      # Operational Constraints
+      max_iterations: 10
+      requires_human_approval: true
+      timeout_seconds: 30
+      
+      # Tool Access
+      allowed_tools:
+        - "tool1"
+        - "tool2"
+      forbidden_actions:
+        - "action1"
+        - "action2"
+      
+      # Integration
+      upstream_agents:
+        - "agent1"
+      downstream_agents:
+        - "agent2"
+      
+      # Performance
+      expected_latency_ms: 2000
+      quality_threshold: 0.85
+      
+      # Error Handling
+      retry_policy:
+        max_retries: 3
+        backoff_multiplier: 2
+  
+  # RAG Schemas
+  rag_schemas:
+    schema_id:
+      schema_id: "string"
+      schema_name: "string"
+      description: "string"
+      
+      # Document Structure
+      document_fields:
+        field_name: "data_type"  # string | number | boolean | array | object | datetime
+      
+      metadata_fields:
+        field_name: "data_type"
+      
+      # Chunking Strategy
+      chunk_size: 512
+      chunk_overlap: 50
+      chunking_method: "sliding_window"  # Options: sliding_window | semantic_sections | document_structure | fixed_tokens
+      
+      # Embedding Configuration
+      embedding_model: "text-embedding-ada-002"
+      embedding_dimensions: 1536
+      embedding_batch_size: 100
+      
+      # Retrieval Configuration
+      retrieval_method: "hybrid"  # Options: semantic | keyword | hybrid | multi_vector
+      top_k: 5
+      similarity_threshold: 0.7
+      reranking_enabled: true
+      reranker_model: "cross-encoder"
+      
+      # Index Configuration
+      index_type: "faiss"  # Options: faiss | pinecone | weaviate | qdrant | elasticsearch
+      index_params:
+        metric: "cosine"  # cosine | euclidean | dot_product
+        nlist: 100
+        nprobe: 10
+      
+      # Advanced Features
+      hybrid_fusion_method: "rrf"  # reciprocal_rank_fusion | linear_combination
+      query_expansion: true
+      query_rewriting: true
+  
+  # Compliance Rules
+  compliance_rules:
+    rule_id:
+      rule_id: "string"
+      rule_name: "string"
+      description: "string"
+      
+      # Classification
+      level: "critical"  # Options: critical | high | medium | low | informational
+      category: "privacy"  # Options: privacy | security | safety | regulatory | ethical
+      
+      # Rule Logic
+      condition: "Expression or description"
+      validation_method: "function_name_or_code_reference"
+      
+      # Regulatory Context
+      regulations:
+        - "REGULATION_NAME"
+      jurisdiction:
+        - "COUNTRY/REGION"
+      
+      # Violation Handling
+      violation_message: "Description of violation"
+      violation_severity: "blocking"  # blocking | warning | logging
+      remediation_steps:
+        - "Step 1"
+        - "Step 2"
+      auto_remediate: false
+      
+      # Monitoring
+      continuous_monitoring: true
+      monitoring_frequency: "real_time"  # real_time | hourly | daily | on_demand
+      alert_threshold: 1
+      alert_channels:
+        - "email"
+        - "slack"
+        - "pagerduty"
+  
+  # Evaluation Benchmarks
+  benchmarks:
+    benchmark_id:
+      benchmark_id: "string"
+      benchmark_name: "string"
+      description: "string"
+      
+      # Test Suite
+      test_cases:
+        - case_id: "test_001"
+          description: "Test case description"
+          input: {}
+          expected_output: {}
+          evaluation_criteria: "criteria"
+          weight: 1.0
+      
+      # Metrics
+      metrics:
+        - "accuracy"
+        - "precision"
+        - "recall"
+        - "f1_score"
+        - "latency"
+        - "cost"
+      
+      # Quality Gates
+      quality_gates:
+        accuracy: 0.90
+        latency_p95_ms: 5000
+      
+      # Dataset References
+      dataset_ids:
+        - "dataset1"
+      ground_truth_source: "string"
+      
+      # Execution
+      execution_mode: "automated"  # automated | manual | hybrid
+      time_budget_minutes: 60
+      cost_budget_usd: 100
+      
+      # Reporting
+      report_format: "json"  # json | html | pdf | markdown
+      report_destination: "s3://bucket/path"
+  
+  # Integration Requirements
+  integration_requirements:
+    - "Requirement 1"
+    - "API integration needed"
+    - "Database access required"
+  
+  # Dependencies
+  required_models:
+    - "gpt-4"
+    - "text-embedding-ada-002"
+  
+  required_packages:
+    - "package-name>=version"
+  
+  required_apis:
+    - api_name: "API Name"
+      endpoint: "https://api.example.com"
+      authentication: "api_key"  # api_key | oauth2 | jwt | basic
+  
+  # Documentation
+  documentation_url: "https://docs.example.com/pack-name"
+  support_url: "https://support.example.com"
+  api_reference_url: "https://api-docs.example.com"
+  
+  # Deployment
+  deployment_targets:
+    - "cloud"  # cloud | on-premise | hybrid | edge
+  
+  deployment_requirements:
+    min_ram_gb: 8
+    min_cpu_cores: 4
+    gpu_required: false
+    storage_gb: 100
+  
+  # Monitoring & Observability
+  monitoring:
+    metrics_endpoint: "/metrics"
+    health_check_endpoint: "/health"
+    log_level: "INFO"  # DEBUG | INFO | WARN | ERROR
+    tracing_enabled: true
+    
+  # Security
+  security:
+    encryption_at_rest: true
+    encryption_in_transit: true
+    access_control: "rbac"  # rbac | abac | acl
+    audit_logging: true
+    pii_detection: true
+    data_retention_days: 90
+
+# Example Usage Notes:
+# 1. Copy this template to create new vertical packs
+# 2. Fill in all required fields with domain-specific content
+# 3. Validate against the VerticalPack schema
+# 4. Test with benchmark suite
+# 5. Package for distribution
+
+# Pricing Model Template:
+pricing_model:
+  tiers:
+    free:
+      monthly_price_usd: 0
+      features:
+        - "Basic pack components"
+        - "Community support"
+      limits:
+        api_calls_per_month: 1000
+        max_users: 5
+    
+    starter:
+      monthly_price_usd: 299
+      features:
+        - "Full pack access"
+        - "Email support"
+      limits:
+        api_calls_per_month: 50000
+        max_users: 25
+    
+    professional:
+      monthly_price_usd: 999
+      features:
+        - "Full pack access"
+        - "Priority support"
+        - "Custom configurations"
+      limits:
+        api_calls_per_month: 500000
+        max_users: 100
+    
+    enterprise:
+      monthly_price_usd: "custom"
+      features:
+        - "Full pack access"
+        - "Dedicated support"
+        - "Custom development"
+        - "SLA guarantees"
+      limits:
+        api_calls_per_month: "unlimited"
+        max_users: "unlimited"

@@ -1,0 +1,201 @@
+# Universal Logic System Generator (ULSG) v2.0
+
+**Status**: EXECUTION LOCKED - Production-Ready Logic Compiler
+
+## 🎯 What is ULSG?
+
+ULSG transforms **any logic specification** into **production-ready, executable systems** with:
+
+✅ **Algorithms** (explicit, step-by-step)  
+✅ **Schemas** (JSON Schema + validation)  
+✅ **Formulas** (mathematical definitions)  
+✅ **Python Code** (runnable, tested)  
+✅ **Logic Recipes** (deployment procedures)  
+✅ **Gap Analysis** (identifies missing logic)  
+✅ **Test Cases** (including adversarial)  
+✅ **API Contracts** (OpenAPI specs)
+
+## 🚀 Quick Start
+
+### Installation
+
+```bash
+cd "S:\Stack Template\Modules\ULSG"
+pip install -e .
+```
+
+### Basic Usage
+
+```python
+from ulsg import ULSGCompiler
+
+# Initialize compiler
+compiler = ULSGCompiler()
+
+# Load specification
+document = compiler.load_document("spec.md")
+
+# Compile (7-phase pipeline)
+compiled_system = compiler.compile(document)
+
+# Generate artifacts
+compiled_system.generate_code()
+compiled_system.generate_schemas()
+compiled_system.generate_tests()
+
+# Deploy
+compiled_system.deploy()
+```
+
+### Command Line
+
+```bash
+# Compile a specification
+python -m ulsg input.md -o ./output
+
+# With options
+python -m ulsg spec.txt --strict --format all -v
+```
+
+## 📁 Project Structure
+
+```
+ULSG/
+├── core/                    # Core compilation engine
+│   ├── compiler.py         # Main ULSGCompiler
+│   ├── extractor.py        # Logic extraction
+│   ├── validator.py        # Validation
+│   └── executor.py         # Runtime execution
+├── phases/                  # 7-Phase pipeline
+│   ├── phase1_ingestion.py    # Document ingestion
+│   ├── phase2_compilation.py  # Logic compilation
+│   ├── phase3_analysis.py     # Gap analysis
+│   ├── phase4_graph.py        # Graph assembly
+│   ├── phase5_algorithms.py   # Algorithm definition
+│   ├── phase6_codegen.py      # Code generation
+│   └── phase7_integration.py  # Integration artifacts
+├── schemas/                 # JSON Schema definitions
+├── examples/                # Usage examples
+└── tests/                   # Test suite
+```
+
+## 🔄 7-Phase Compilation Pipeline
+
+### Phase 1: Document Ingestion
+Extract rules, constraints, entities, signals, metrics, ambiguities
+
+### Phase 2: Logic Compilation
+Convert to ITT rules, scoring logic, state machines, DAG graphs
+
+### Phase 3: Assumption & Risk Analysis
+Detect negative space, adversarial vectors, implicit assumptions
+
+### Phase 4: System Graph Assembly
+Define execution order, detect cycles, enforce priorities
+
+### Phase 5: Algorithmic Definition
+Provide formulas, thresholds, confidence math
+
+### Phase 6: Code Generation
+Generate Python scripts for evaluation, testing, fail-safes
+
+### Phase 7: Integration Artifacts
+Emit JSON schemas, API contracts, deployment recipes
+
+## 📝 Example Specification
+
+```markdown
+# Ethical Scoring System
+
+## Rules
+- IF user action violates policy THEN assign penalty 0.2
+- IF high compliance history THEN boost score 0.1
+
+## Constraints
+- Score MUST be [0, 1]
+- All violations MUST be logged
+
+## Metrics
+- Compliance threshold: 0.7
+- Review threshold: 0.5
+```
+
+## 🧪 Running Tests
+
+```bash
+# Run demo
+python examples/demo_compilation.py
+
+# Run generated tests
+python -m pytest output/test_generated_system.py
+```
+
+## 🎯 Core Principles
+
+1. **NO ABSTRACTIONS** - Every concept is executable
+2. **EXPLICIT ALGORITHMS** - Step-by-step procedures
+3. **MATHEMATICAL RIGOR** - Formulas for all operations
+4. **GAP DETECTION** - Identify missing logic
+5. **ADVERSARIAL HARDENING** - Tested against hostile input
+6. **INTEGRATION READY** - Direct deployment artifacts
+
+## 📚 Features
+
+### Logic Types Supported
+- **Cognitive Logic** (belief, knowledge, inference)
+- **Emotional Logic** (affect states, reactions)
+- **Game Logic** (strategy, decision-making)
+- **Narrative Logic** (story structure, coherence)
+- **Behavioral Economics** (nudges, biases)
+- **Temporal Logic** (time reasoning, forecasting)
+- **Identity Logic** (persona consistency)
+- **Influence Logic** (propaganda detection)
+- **Intent Recognition** (goal inference)
+
+### Mathematical Operations
+- Weighted scoring with decay
+- Confidence propagation (RMS)
+- Exponential/linear decay
+- Sigmoid normalization
+- Min-max normalization
+- Adaptive thresholds
+- Conflict resolution algorithms
+
+### Integration Options
+- REST API (FastAPI)
+- Docker containers
+- AWS Lambda
+- GraphQL
+- LLM prompts
+- WebSocket streams
+
+## 🔒 Security & Safety
+
+- Input validation & sanitization
+- Fail-safe mechanisms
+- Circuit breakers
+- Timeout protection
+- Rate limiting
+- Audit trails
+- Adversarial testing
+
+## 📖 Documentation
+
+See extracted PDF content: [ulsg_extracted_content.txt](ulsg_extracted_content.txt)
+
+## 🤝 Contributing
+
+This is a compiler system. To extend:
+
+1. Add logic types in `phases/phase2_compilation.py`
+2. Add algorithms in `phases/phase5_algorithms.py`
+3. Add integrations in `phases/phase7_integration.py`
+
+## 📄 License
+
+Generated by ULSG Compiler v2.0 - Execution Locked
+
+## 🔗 References
+
+Based on: Universal Logic System Generator (GPT-Compatible Scaffold) v2.0
+Original PDF: `S:\Stack Template\Modules\UNIVERSAL LOGIC SYSTEM GENERATOR (GPT-Compatible Scaffold).pdf`

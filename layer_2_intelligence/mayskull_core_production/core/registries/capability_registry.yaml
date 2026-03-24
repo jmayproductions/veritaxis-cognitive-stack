@@ -1,0 +1,396 @@
+# Capability Registry Configuration
+# Tracks system capabilities, feature flags, and runtime configuration
+
+capabilities:
+  # Core Capabilities
+  - capability_id: llm_completion
+    type: core
+    name: LLM Completion
+    description: Basic LLM text completion capability
+    status: enabled
+    version: "1.0.0"
+    performance:
+      level: moderate
+      avg_latency_ms: 500
+      cpu_intensive: false
+      io_intensive: true
+    config:
+      default_max_tokens: 2048
+      default_temperature: 0.7
+    tags: ["core", "llm"]
+    enabled_by_default: true
+  
+  - capability_id: structured_output
+    type: core
+    name: Structured Output
+    description: JSON/structured output generation
+    status: enabled
+    version: "1.0.0"
+    dependencies:
+      - capability_id: llm_completion
+        required: true
+    performance:
+      level: moderate
+      avg_latency_ms: 600
+    config:
+      validation_enabled: true
+    tags: ["core", "structured"]
+    enabled_by_default: true
+  
+  - capability_id: function_calling
+    type: core
+    name: Function Calling
+    description: LLM function/tool calling support
+    status: enabled
+    version: "1.0.0"
+    dependencies:
+      - capability_id: llm_completion
+        required: true
+      - capability_id: structured_output
+        required: true
+    performance:
+      level: moderate
+      avg_latency_ms: 700
+    tags: ["core", "tools"]
+    enabled_by_default: true
+  
+  # Optimization Capabilities
+  - capability_id: semantic_cache
+    type: optimization
+    name: Semantic Cache
+    description: Cache similar queries with semantic matching
+    status: enabled
+    version: "1.0.0"
+    performance:
+      level: fast
+      avg_latency_ms: 50
+      memory_usage_mb: 100
+    config:
+      similarity_threshold: 0.95
+      max_cache_size: 1000
+      ttl_seconds: 3600
+    tags: ["optimization", "caching", "cost-reduction"]
+    enabled_by_default: true
+  
+  - capability_id: prompt_compression
+    type: optimization
+    name: Prompt Compression
+    description: Compress prompts to reduce token usage
+    status: experimental
+    version: "0.9.0"
+    performance:
+      level: fast
+      avg_latency_ms: 100
+    config:
+      compression_ratio: 0.7
+    tags: ["optimization", "experimental"]
+    enabled_by_default: false
+  
+  - capability_id: batch_processing
+    type: optimization
+    name: Batch Processing
+    description: Process multiple requests in batches
+    status: enabled
+    version: "1.0.0"
+    performance:
+      level: slow
+      avg_latency_ms: 2000
+    config:
+      max_batch_size: 10
+      batch_timeout_ms: 5000
+    tags: ["optimization", "batching"]
+    enabled_by_default: false
+  
+  # Reasoning Capabilities
+  - capability_id: chain_of_thought
+    type: reasoning
+    name: Chain of Thought
+    description: Step-by-step reasoning
+    status: enabled
+    version: "1.0.0"
+    dependencies:
+      - capability_id: llm_completion
+        required: true
+    performance:
+      level: slow
+      avg_latency_ms: 3000
+    config:
+      max_steps: 5
+      show_thinking: true
+    tags: ["reasoning", "cot"]
+    enabled_by_default: true
+  
+  - capability_id: tree_of_thought
+    type: reasoning
+    name: Tree of Thought
+    description: Multi-path reasoning exploration
+    status: enabled
+    version: "1.0.0"
+    dependencies:
+      - capability_id: llm_completion
+        required: true
+    performance:
+      level: very_slow
+      avg_latency_ms: 8000
+      cpu_intensive: true
+    config:
+      max_branches: 3
+      max_depth: 4
+    tags: ["reasoning", "tot", "advanced"]
+    enabled_by_default: true
+  
+  - capability_id: bayesian_confidence
+    type: reasoning
+    name: Bayesian Confidence
+    description: Probabilistic confidence estimation
+    status: enabled
+    version: "1.0.0"
+    dependencies:
+      - capability_id: llm_completion
+        required: true
+    performance:
+      level: moderate
+      avg_latency_ms: 1000
+    config:
+      num_samples: 5
+      confidence_threshold: 0.8
+    tags: ["reasoning", "confidence", "bayesian"]
+    enabled_by_default: true
+  
+  - capability_id: neuro_symbolic
+    type: reasoning
+    name: Neuro-Symbolic Reasoning
+    description: Hybrid neural-symbolic reasoning
+    status: enabled
+    version: "1.0.0"
+    dependencies:
+      - capability_id: llm_completion
+        required: true
+    performance:
+      level: slow
+      avg_latency_ms: 4000
+    config:
+      symbolic_solver: "z3"
+      fallback_to_neural: true
+    tags: ["reasoning", "hybrid", "symbolic"]
+    enabled_by_default: true
+  
+  - capability_id: causal_reasoning
+    type: reasoning
+    name: Causal Reasoning
+    description: Causal inference and reasoning
+    status: enabled
+    version: "1.0.0"
+    dependencies:
+      - capability_id: llm_completion
+        required: true
+    performance:
+      level: slow
+      avg_latency_ms: 3500
+    config:
+      max_causal_depth: 3
+    tags: ["reasoning", "causal", "advanced"]
+    enabled_by_default: true
+  
+  # Adapter Capabilities
+  - capability_id: openai_adapter
+    type: adapter
+    name: OpenAI Adapter
+    description: OpenAI API adapter
+    status: enabled
+    version: "1.0.0"
+    dependencies:
+      - capability_id: llm_completion
+        required: true
+    config:
+      api_base: "https://api.openai.com/v1"
+      models: ["gpt-4o", "gpt-4o-mini"]
+    tags: ["adapter", "openai"]
+    enabled_by_default: true
+  
+  - capability_id: anthropic_adapter
+    type: adapter
+    name: Anthropic Adapter
+    description: Anthropic Claude API adapter
+    status: enabled
+    version: "1.0.0"
+    dependencies:
+      - capability_id: llm_completion
+        required: true
+    config:
+      api_base: "https://api.anthropic.com/v1"
+      models: ["claude-3-5-sonnet-20241022"]
+    tags: ["adapter", "anthropic"]
+    enabled_by_default: true
+  
+  - capability_id: local_llm_adapter
+    type: adapter
+    name: Local LLM Adapter
+    description: Local model inference (Ollama, etc.)
+    status: enabled
+    version: "1.0.0"
+    dependencies:
+      - capability_id: llm_completion
+        required: true
+    config:
+      api_base: "http://localhost:11434"
+      models: ["llama2", "mistral"]
+    tags: ["adapter", "local"]
+    enabled_by_default: false
+  
+  # Safety Capabilities
+  - capability_id: content_moderation
+    type: safety
+    name: Content Moderation
+    description: Filter harmful content
+    status: enabled
+    version: "1.0.0"
+    performance:
+      level: fast
+      avg_latency_ms: 200
+    config:
+      block_hate_speech: true
+      block_violence: true
+      block_sexual: true
+    tags: ["safety", "moderation"]
+    enabled_by_default: true
+  
+  - capability_id: pii_detection
+    type: safety
+    name: PII Detection
+    description: Detect and redact personally identifiable information
+    status: enabled
+    version: "1.0.0"
+    performance:
+      level: fast
+      avg_latency_ms: 150
+    config:
+      redact_emails: true
+      redact_phone_numbers: true
+      redact_ssn: true
+    tags: ["safety", "privacy", "pii"]
+    enabled_by_default: true
+  
+  # Observability Capabilities
+  - capability_id: request_tracing
+    type: observability
+    name: Request Tracing
+    description: Trace requests through the system
+    status: enabled
+    version: "1.0.0"
+    performance:
+      level: fast
+      avg_latency_ms: 10
+    config:
+      trace_all_requests: true
+      sample_rate: 1.0
+    tags: ["observability", "tracing"]
+    enabled_by_default: true
+  
+  - capability_id: metrics_collection
+    type: observability
+    name: Metrics Collection
+    description: Collect performance metrics
+    status: enabled
+    version: "1.0.0"
+    performance:
+      level: fast
+      avg_latency_ms: 5
+    config:
+      collect_latency: true
+      collect_token_usage: true
+      collect_cost: true
+    tags: ["observability", "metrics"]
+    enabled_by_default: true
+  
+  # Integration Capabilities
+  - capability_id: vector_store
+    type: integration
+    name: Vector Store
+    description: Vector database integration
+    status: enabled
+    version: "1.0.0"
+    performance:
+      level: moderate
+      avg_latency_ms: 300
+      io_intensive: true
+    config:
+      provider: "chromadb"
+      embedding_model: "text-embedding-3-small"
+    tags: ["integration", "vector", "rag"]
+    enabled_by_default: false
+  
+  - capability_id: knowledge_graph
+    type: integration
+    name: Knowledge Graph
+    description: Knowledge graph integration
+    status: enabled
+    version: "1.0.0"
+    dependencies:
+      - capability_id: llm_completion
+        required: true
+    performance:
+      level: moderate
+      avg_latency_ms: 400
+    config:
+      graph_database: "neo4j"
+    tags: ["integration", "knowledge", "graph"]
+    enabled_by_default: false
+  
+  # Feature Flags
+  - capability_id: multi_agent
+    type: feature
+    name: Multi-Agent Orchestration
+    description: Multiple agents working together
+    status: enabled
+    version: "1.0.0"
+    dependencies:
+      - capability_id: llm_completion
+        required: true
+      - capability_id: function_calling
+        required: true
+    performance:
+      level: very_slow
+      avg_latency_ms: 10000
+      cpu_intensive: true
+    config:
+      max_agents: 5
+      coordination_strategy: "hierarchical"
+    tags: ["feature", "multi-agent", "orchestration"]
+    enabled_by_default: false
+  
+  - capability_id: streaming_output
+    type: feature
+    name: Streaming Output
+    description: Stream tokens as they're generated
+    status: enabled
+    version: "1.0.0"
+    dependencies:
+      - capability_id: llm_completion
+        required: true
+    performance:
+      level: fast
+      avg_latency_ms: 100
+    config:
+      buffer_size: 10
+    tags: ["feature", "streaming"]
+    enabled_by_default: true
+  
+  # Planned Capabilities
+  - capability_id: quantum_reasoning
+    type: reasoning
+    name: Quantum-Inspired Reasoning
+    description: Quantum algorithm-inspired reasoning patterns
+    status: planned
+    version: "0.1.0"
+    tags: ["reasoning", "planned", "experimental"]
+    enabled_by_default: false
+  
+  - capability_id: federated_learning
+    type: optimization
+    name: Federated Learning
+    description: Distributed model training without central data
+    status: planned
+    version: "0.1.0"
+    tags: ["optimization", "planned", "distributed"]
+    enabled_by_default: false

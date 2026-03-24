@@ -1,0 +1,339 @@
+# FFAP Section 4: Recovery Strategies
+# Defines the five recovery strategies (closed set)
+
+recovery_strategies:
+  retry:
+    name: "Retry"
+    description: "Attempt operation again with exponential backoff"
+    type: "transient_recovery"
+    eligibility:
+      - failure_mode: soft_fail
+      - reversibility: true
+      - failure_class:
+          not_in: [data, security]
+    
+    policy:
+      max_attempts: 3
+      backoff: exponential
+      base_delay_ms: 100
+      max_delay_ms: 5000
+      jitter: true
+      jitter_factor: 0.1
+    
+    forbidden_if:
+      - failure_class == "data"  # Data integrity failures cannot be retried
+      - failure_class == "security"  # Security incidents require escalation
+      - state_integrity == false  # Corrupted state cannot be retried
+    
+    execution_steps:
+      - validate_retry_eligibility
+      - calculate_backoff_delay
+      - apply_jitter
+      - wait_for_delay
+      - attempt_operation
+      - verify_result
+    
+    failure_handling:
+      on_max_attempts: escalate_to_fallback
+      on_continued_failure: hard_stop
+    
+    examples:
+      allowed:
+        - api_timeout
+        - network_transient
+        - rate_limit_hit
+        - connection_refused
+      forbidden:
+        - data_corruption
+        - schema_drift
+        - auth_breach
+        - payment_processed
+
+  fallback:
+    name: "Fallback"
+    description: "Switch to degraded but safe alternative"
+    type: "degraded_continuity"
+    eligibility:
+      - failure_mode: soft_fail
+      - fallback_option_available: true
+    
+    allowed_fallbacks:
+      - cached_response:
+          description: "Return previously cached valid response"
+          max_age_seconds: 300
+          requires_validation: true
+      
+      - heuristic_model:
+          description: "Use simpler, safer model"
+          confidence_threshold: 0.7
+          disable_features: [advanced_reasoning, external_calls]
+      
+      - read_only_mode:
+          description: "Allow reads, block writes"
+          allowed_operations: [read, query, view]
+          forbidden_operations: [write, mutate, delete]
+      
+      - static_content:
+          description: "Serve pre-generated static responses"
+          content_source: snapshot
+          dynamic_features_disabled: true
+    
+    forbidden_fallbacks:
+      - stale_write:
+          reason: "Writing stale data corrupts state"
+      - partial_commit:
+          reason: "Partial transactions violate atomicity"
+      - silent_substitution:
+          reason: "Must explicitly declare fallback mode"
+      - outdated_schema:
+          reason: "Schema drift causes cascading failures"
+    
+    execution_steps:
+      - identify_fallback_option
+      - validate_fallback_safety
+      - declare_degraded_mode
+      - switch_to_fallback
+      - monitor_fallback_health
+    
+    monitoring:
+      alert_if_active_longer_than: 300  # seconds
+      require_human_review_after: 900  # 15 minutes
+    
+    examples:
+      allowed:
+        - dependency_unavailable → cached_response
+        - agent_hallucination → heuristic_model
+        - infra_overload → read_only_mode
+      forbidden:
+        - data_loss → stale_cache
+        - schema_change → old_parser
+
+  rollback:
+    name: "Rollback"
+    description: "Revert to last known good state"
+    type: "state_reversal"
+    danger_level: "high"
+    eligibility:
+      - snapshot_available: true
+      - reversibility: true
+      - state_integrity_verified: true
+    
+    snapshot_requirements:
+      enabled: true
+      frequency: per_transaction
+      retention:
+        count: 10
+        max_age_hours: 24
+      
+      integrity:
+        checksum: required
+        signature: required
+        verification: mandatory
+    
+    execution_steps:
+      - verify_snapshot_integrity
+      - freeze_all_mutations
+      - checkpoint_current_state  # For rollback-of-rollback
+      - revert_to_snapshot
+      - validate_invariants
+      - verify_system_health
+      - unfreeze_mutations
+    
+    rollback_limits:
+      max_rollbacks_per_incident: 2
+      escalate_on_exhaustion: true
+      reason: "Infinite rollback loops are an outage pattern"
+    
+    validation_requirements:
+      - schema_compatible: true
+      - invariants_hold: true
+      - referential_integrity: true
+      - business_rules: true
+    
+    forbidden_if:
+      - no_snapshot_available
+      - snapshot_integrity_failed
+      - irreversible_side_effects  # E.g., payment processed
+      - external_state_changed  # E.g., third-party API called
+    
+    failure_handling:
+      on_rollback_failure: hard_stop
+      on_invariant_violation: escalate
+      on_max_attempts: immediate_escalation
+    
+    examples:
+      allowed:
+        - logic_error → last_good_state
+        - agent_recursion → pre_recursion_state
+      forbidden:
+        - payment_failure → undo_payment  # Cannot rollback money
+        - email_sent → unsend_email  # Cannot rollback external actions
+
+  isolate:
+    name: "Isolate"
+    description: "Quarantine component to prevent blast radius expansion"
+    type: "containment"
+    eligibility:
+      - repeated_failure: true
+        OR:
+      - unknown_failure: true
+        OR:
+      - cascading_risk: detected
+    
+    isolation_actions:
+      network_cut:
+        description: "Disconnect from network to prevent contagion"
+        allowed_connections: [monitoring, logging]
+        forbidden_connections: [external_apis, user_traffic, peer_services]
+      
+      permission_strip:
+        description: "Revoke all non-essential permissions"
+        retained: [read_access, logging, monitoring]
+        revoked: [write_access, external_calls, state_mutation, privileged_operations]
+      
+      workload_pause:
+        description: "Stop processing new requests"
+        queue_behavior: preserve  # Don't drop requests
+        existing_requests: drain  # Finish in-flight, accept no new
+    
+    isolation_levels:
+      level_1_soft:
+        - rate_limit_traffic
+        - disable_writes
+        - alert_on_call
+      
+      level_2_hard:
+        - pause_workload
+        - network_cut
+        - permission_strip
+      
+      level_3_total:
+        - shutdown_component
+        - preserve_forensics
+        - immediate_escalation
+    
+    monitoring_during_isolation:
+      health_checks: enabled
+      metrics_export: enabled
+      log_streaming: enabled
+      remote_debugging: enabled_with_approval
+    
+    recovery_from_isolation:
+      requires:
+        - manual_inspection
+        - root_cause_identified
+        - fix_applied_and_tested
+        - approval_obtained
+      
+      steps:
+        - validate_fix
+        - restore_permissions
+        - reconnect_network
+        - resume_workload
+        - monitor_closely
+    
+    examples:
+      - repeated_api_failures → isolate_component
+      - unknown_error_storm → level_2_isolation
+      - cascading_failures → level_3_isolation
+
+  rehydrate:
+    name: "Rehydrate"
+    description: "Rebuild state from durable storage after cold start"
+    type: "cold_recovery"
+    use_cases:
+      - process_restart
+      - memory_loss
+      - container_migration
+      - crash_recovery
+    
+    rehydration_sources:
+      last_known_good_snapshot:
+        description: "Most recent verified snapshot"
+        verification: mandatory
+        age_limit_minutes: 30
+      
+      event_log:
+        description: "Replay events from persistent log"
+        starting_from: last_snapshot_id
+        verification: checksum_per_event
+        max_events: 10000
+      
+      durable_storage:
+        description: "Database or key-value store"
+        consistency_level: strong
+        staleness_tolerance: 0
+    
+    execution_steps:
+      - identify_rehydration_source
+      - verify_source_integrity
+      - load_base_state
+      - replay_events_if_needed
+      - validate_schema
+      - validate_invariants
+      - verify_completeness
+      - mark_ready
+    
+    validation:
+      schema_check:
+        required: true
+        version_match: exact
+      
+      invariants_check:
+        required: true
+        all_must_pass: true
+      
+      completeness_check:
+        required: true
+        missing_data_action: escalate
+    
+    failure_handling:
+      on_rehydration_failure: hard_stop
+      on_schema_mismatch: immediate_escalation
+      on_invariant_violation: hard_stop
+    
+    examples:
+      - container_restart → rehydrate_from_snapshot
+      - process_crash → replay_event_log
+      - memory_cleared → load_from_database
+
+# Recovery Strategy Selection Matrix
+strategy_selection:
+  decision_tree:
+    - if:
+        condition: failure_class in [data, security]
+        action: isolate  # Never retry data/security failures
+    
+    - if:
+        condition: reversibility == false
+        action: escalate  # Cannot recover irreversible failures
+    
+    - if:
+        condition: snapshot_available == true AND rollback_count < 2
+        action: rollback  # Try rollback first if possible
+    
+    - if:
+        condition: transient_failure == true AND retry_count < 3
+        action: retry  # Retry transient failures
+    
+    - if:
+        condition: fallback_available == true
+        action: fallback  # Fallback for degraded continuity
+    
+    - if:
+        condition: cold_start == true
+        action: rehydrate  # Rehydrate after restart
+    
+    - if:
+        condition: repeated_failure == true OR unknown_failure == true
+        action: isolate  # Isolate repeated/unknown failures
+    
+    - default:
+        action: escalate  # When in doubt, escalate
+
+# Metadata
+metadata:
+  version: "4.0.0"
+  last_updated: "2026-01-05"
+  change_control: required
+  audit_trail: mandatory

@@ -1,0 +1,8 @@
+{
+    "name": "com.stacktemplate.audio",
+    "version": "1.0.0",
+    "displayName": "Audio",
+    "description": "Audio management",
+    "unity": "2021.3",
+    "dependencies": {}
+}

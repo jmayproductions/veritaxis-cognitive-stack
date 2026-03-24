@@ -1,0 +1,116 @@
+# CognitiveRouter Configuration
+# ============================
+
+# Core features
+enabled: true
+mode: intelligence  # 'intelligence' or 'classic'
+fallback_mode: classic  # Fallback to classic routing if cognitive fails
+learning_enabled: true  # Enable learning from routing decisions
+
+# Routing weights (must sum to 1.0)
+weights:
+  risk: 0.20
+  reasoning: 0.30
+  cost: 0.15
+  latency: 0.15
+  safety: 0.20
+
+# Classification settings
+classification:
+  enabled: true
+  confidence_threshold: 0.70  # Minimum confidence to use classification
+  cache_enabled: true
+  cache_ttl_seconds: 300
+
+# Cognitive load analysis
+load_analysis:
+  enabled: true
+  complexity_weight: 0.40
+  reasoning_weight: 0.30
+  creativity_weight: 0.15
+  memory_weight: 0.10
+  execution_weight: 0.05
+
+# Risk analysis
+risk_analysis:
+  enabled: true
+  hallucination_weight: 0.30
+  safety_weight: 0.25
+  compliance_weight: 0.20
+  reliability_weight: 0.15
+  security_weight: 0.10
+  auto_escalate_critical: true  # Auto-escalate critical risk tasks
+
+# Reasoning estimation
+reasoning:
+  chain_of_thought_threshold: 0.60  # Load threshold for COT
+  max_steps_shallow: 2
+  max_steps_medium: 5
+  max_steps_deep: 10
+  max_steps_extreme: 20
+
+# Memory dependency
+memory:
+  stateless_max_tokens: 2048
+  short_term_max_tokens: 8192
+  long_term_max_tokens: 32768
+  episodic_max_tokens: 16384
+  semantic_max_tokens: 4096
+
+# Time sensitivity
+time:
+  realtime_target_ms: 100
+  near_realtime_target_ms: 1000
+  batch_target_ms: 5000
+  async_target_ms: 30000
+
+# Safety classification
+safety:
+  content_filtering_default: true
+  pii_redaction_auto: true
+  bias_detection_threshold: 0.70
+
+# Economic analysis
+economic:
+  base_cost_per_1k_tokens: 0.01
+  cost_sensitivity_default: 0.50
+  budget_tracking_enabled: true
+
+# Orchestration
+orchestration:
+  enabled: true
+  ensemble_min_models: 3
+  ensemble_max_models: 5
+  cascade_max_steps: 3
+  debate_rounds: 2
+  verification_required_risk: high  # Risk level requiring verification
+
+# Integration with ModelIntelligenceCore
+model_intelligence:
+  enabled: true
+  registry_required: true
+  fallback_to_default: true
+  default_model: "gpt-4o"
+
+# Integration with existing systems
+integration:
+  inject_into_gateway: true  # Integrate with ProviderGateway
+  override_classic_router: false  # Keep classic router as fallback
+  diagnostics_enabled: true
+  metrics_enabled: true
+  audit_trail_enabled: true
+
+# Monitoring
+monitoring:
+  track_cognitive_classes: true
+  track_model_selection: true
+  track_orchestration: true
+  export_statistics: true
+  statistics_window_hours: 24
+
+# Performance
+performance:
+  async_classification: true
+  batch_classification_size: 10
+  max_concurrent_routes: 100
+  timeout_seconds: 30

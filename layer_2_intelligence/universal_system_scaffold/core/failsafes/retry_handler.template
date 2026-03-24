@@ -1,0 +1,113 @@
+# RETRY HANDLER TEMPLATE
+# Adapt to your language: Python, JavaScript, Go, Rust, etc.
+
+# INTERFACE DEFINITION
+"""
+function retry_with_backoff(operation, config):
+    input: operation (function), config (retry settings)
+    output: result | final_error
+    
+    config:
+        - max_attempts: int (default: 3)
+        - initial_delay_ms: int (default: 100)
+        - max_delay_ms: int (default: 5000)
+        - backoff_multiplier: float (default: 2.0)
+        - retryable_errors: list (which errors to retry)
+"""
+
+# PSEUDO-CODE EXAMPLE
+def retry_with_exponential_backoff(operation, max_attempts=3):
+    attempt = 0
+    delay_ms = 100
+    
+    while attempt < max_attempts:
+        try:
+            # Execute operation
+            result = operation()
+            return { success: true, result: result, attempts: attempt + 1 }
+            
+        except RetryableError as error:
+            attempt += 1
+            
+            if attempt >= max_attempts:
+                return { 
+                    success: false, 
+                    error: error, 
+                    attempts: attempt,
+                    message: 'Max retry attempts reached'
+                }
+            
+            # Log retry attempt
+            log_retry(operation_name, attempt, delay_ms)
+            
+            # Wait with exponential backoff
+            sleep(delay_ms)
+            delay_ms = min(delay_ms * 2, 5000)  # Cap at 5 seconds
+            
+        except NonRetryableError as error:
+            # Don't retry
+            return { success: false, error: error, attempts: attempt + 1 }
+
+# CIRCUIT BREAKER PATTERN
+class CircuitBreaker:
+    state = 'CLOSED'  # CLOSED | OPEN | HALF_OPEN
+    failure_count = 0
+    success_count = 0
+    last_failure_time = null
+    
+    config = {
+        failure_threshold: 5,
+        success_threshold: 2,
+        timeout_ms: 60000  # 1 minute
+    }
+    
+    def execute(operation):
+        if state == 'OPEN':
+            if time_since(last_failure_time) > config.timeout_ms:
+                state = 'HALF_OPEN'
+            else:
+                return { success: false, error: 'Circuit breaker is OPEN' }
+        
+        try:
+            result = operation()
+            handle_success()
+            return { success: true, result: result }
+            
+        except Error as error:
+            handle_failure()
+            return { success: false, error: error }
+    
+    def handle_success():
+        failure_count = 0
+        if state == 'HALF_OPEN':
+            success_count += 1
+            if success_count >= config.success_threshold:
+                state = 'CLOSED'
+                success_count = 0
+    
+    def handle_failure():
+        failure_count += 1
+        last_failure_time = now()
+        if failure_count >= config.failure_threshold:
+            state = 'OPEN'
+
+# TIMEOUT WRAPPER
+def with_timeout(operation, timeout_ms):
+    start_time = now()
+    
+    # Start operation in background
+    result_future = async_execute(operation)
+    
+    # Wait with timeout
+    while not result_future.done():
+        if elapsed_time(start_time) > timeout_ms:
+            cancel(result_future)
+            return { success: false, error: 'Operation timed out' }
+        sleep(10)
+    
+    return { success: true, result: result_future.value() }
+
+# IMPLEMENT IN YOUR LANGUAGE
+# - Use native async/await or threading
+# - Add language-specific exception handling
+# - Integrate with telemetry for monitoring

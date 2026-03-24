@@ -1,0 +1,79 @@
+{
+  "entity_id": "person_netanyahu_001",
+  "name": "Benjamin Netanyahu",
+  "role": "Prime Minister of Israel",
+  "analysis_date": "2025-10-30",
+  "current_state": "crisis",
+  "metrics": {
+    "political": {
+      "approval_rating": "35.00%",
+      "coalition_stability": "60.00%",
+      "knesset_seats": 64
+    },
+    "social": {
+      "israeli_sentiment": "40.00%",
+      "us_public_sentiment": "25.00%",
+      "engagement": "85.00%"
+    },
+    "military": {
+      "gaza_control": "75.00%",
+      "hostage_recovery": "20.00%",
+      "hezbollah_deterrence": "50.00%"
+    }
+  },
+  "decision_predictions": [
+    {
+      "action": "increase_military_operations",
+      "priority": 1,
+      "rationale": "Low approval drives military escalation to boost nationalist support",
+      "rule_id": "rule_001"
+    },
+    {
+      "action": "escalate_gaza_offensive",
+      "priority": 2,
+      "rationale": "Hostage crisis intensifies Gaza offensive to pressure Hamas",
+      "rule_id": "rule_002"
+    },
+    {
+      "action": "public_speech",
+      "priority": 3,
+      "rationale": "Low domestic sentiment triggers PR campaign/public addresses",
+      "rule_id": "rule_003"
+    },
+    {
+      "action": "diplomatic_engagement",
+      "priority": 5,
+      "rationale": "Low U.S. public support necessitates diplomatic outreach",
+      "rule_id": "rule_005"
+    },
+    {
+      "action": "settler_expansion",
+      "priority": 6,
+      "rationale": "High Gaza control enables West Bank settlement expansion",
+      "rule_id": "rule_006"
+    }
+  ],
+  "interactions": {
+    "United States": "Benjamin Netanyahu collaborates with United States (strength: 0.90)",
+    "Hamas": "Benjamin Netanyahu opposes Hamas (strength: 0.95)",
+    "Hezbollah": "Benjamin Netanyahu opposes Hezbollah (strength: 0.85)",
+    "Vladimir Putin": "Benjamin Netanyahu negotiates with Vladimir Putin (strength: 0.60)",
+    "Yair Lapid (Opposition)": "Benjamin Netanyahu faces opposition from Yair Lapid (Opposition) (strength: 0.80)",
+    "Benny Gantz (Former Coalition)": "Benjamin Netanyahu faces opposition from Benny Gantz (Former Coalition) (strength: 0.75)",
+    "Itamar Ben-Gvir (Coalition)": "Benjamin Netanyahu coordinates with coalition partner Itamar Ben-Gvir (Coalition) (strength: 0.70)",
+    "Bezalel Smotrich (Coalition)": "Benjamin Netanyahu coordinates with coalition partner Bezalel Smotrich (Coalition) (strength: 0.75)"
+  },
+  "znie_metrics": {
+    "NDPQ": 80,
+    "NPRS": 35,
+    "STD": 25,
+    "COLD": 60
+  },
+  "key_insights": [
+    "CRITICAL: Approval at 35.0%, lowest since 2023. Escalation likely.",
+    "Hostage recovery at 20.0%. Domestic pressure for Gaza intensification.",
+    "Coalition stability at 60.0%. Ben-Gvir/Smotrich tensions brewing.",
+    "U.S. public support at 25.0%. Biden admin under pressure.",
+    "Multiple triggers active (5 rules). High probability of policy shifts."
+  ]
+}

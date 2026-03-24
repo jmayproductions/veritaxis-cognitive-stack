@@ -1,0 +1,307 @@
+# Decision Matrix for Failure Mode Selection
+# Section 3.4 - Mode Selection Criteria (Decision Law)
+# This matrix is machine-evaluated, not interpreted.
+
+version: "1.0.0"
+last_updated: "2026-01-05"
+philosophy: "deterministic_mode_selection"
+
+# ===================================================================
+# Decision Axes (The Four Factors)
+# ===================================================================
+decision_axes:
+  severity:
+    description: "Impact severity level"
+    values: ["low", "medium", "high", "critical", "existential"]
+    source: "taxonomy.severity"
+  
+  reversibility:
+    description: "Can this action be undone without data loss?"
+    values: [true, false]
+    source: "taxonomy.reversibility"
+  
+  blast_radius:
+    description: "Scope of impact"
+    values: ["user", "service", "system", "organization"]
+    source: "taxonomy.blast_radius"
+  
+  confidence:
+    description: "Detection confidence (0.0 - 1.0)"
+    values: "float"
+    source: "detection.confidence"
+    threshold_low: 0.6
+    threshold_medium: 0.75
+    threshold_high: 0.85
+
+# ===================================================================
+# Canonical Decision Table (Priority Ordered)
+# ===================================================================
+# Rules are evaluated top-to-bottom. First match wins.
+# This is the single source of truth for mode selection.
+
+decision_rules:
+  # Rule 1: Existential severity ALWAYS escalates
+  - rule_id: "R001"
+    priority: 1
+    description: "Existential failures require human judgment"
+    conditions:
+      severity: "existential"
+    decision: "immediate_escalation"
+    rationale: "No automation can handle business/legal/ethical context"
+    override_allowed: false
+  
+  # Rule 2: Security breaches ALWAYS escalate
+  - rule_id: "R002"
+    priority: 2
+    description: "Security incidents require immediate human response"
+    conditions:
+      failure_class: "security"
+      severity: ["high", "critical", "existential"]
+    decision: "immediate_escalation"
+    rationale: "Security requires forensics and legal considerations"
+    override_allowed: false
+  
+  # Rule 3: Irreversible + high blast radius = hard stop
+  - rule_id: "R003"
+    priority: 3
+    description: "Irreversible actions with wide impact must be frozen"
+    conditions:
+      reversibility: false
+      blast_radius: ["system", "organization"]
+    decision: "hard_stop"
+    rationale: "Cannot risk corrupting critical systems"
+    override_allowed: false
+  
+  # Rule 4: Data integrity violations = hard stop
+  - rule_id: "R004"
+    priority: 4
+    description: "Data corruption must be prevented"
+    conditions:
+      failure_type: 
+        - "data_corruption"
+        - "schema_drift"
+        - "integrity_violation"
+        - "corrupt_payload"
+    decision: "hard_stop"
+    rationale: "Data integrity is non-negotiable"
+    override_allowed: false
+  
+  # Rule 5: Runaway recursion = hard stop
+  - rule_id: "R005"
+    priority: 5
+    description: "Infinite loops must be stopped immediately"
+    conditions:
+      failure_type:
+        - "runaway_recursion"
+        - "infinite_loop"
+        - "circular_dependency"
+    decision: "hard_stop"
+    rationale: "Recursion can exhaust resources rapidly"
+    override_allowed: false
+  
+  # Rule 6: High severity + high confidence + reversible = hard stop
+  - rule_id: "R006"
+    priority: 6
+    description: "High-confidence critical failures need immediate action"
+    conditions:
+      severity: ["high", "critical"]
+      reversibility: true
+      confidence: ">= 0.8"
+    decision: "hard_stop"
+    rationale: "We're certain something is seriously wrong"
+    override_allowed: true
+  
+  # Rule 7: Low/medium severity + reversible + low confidence = soft fail
+  - rule_id: "R007"
+    priority: 7
+    description: "Minor issues can be handled with degradation"
+    conditions:
+      severity: ["low", "medium"]
+      reversibility: true
+      confidence: "< 0.8"
+    decision: "soft_fail"
+    rationale: "Not confident enough for hard stop, can degrade safely"
+    override_allowed: true
+  
+  # Rule 8: Agent failures with state integrity = soft fail
+  - rule_id: "R008"
+    priority: 8
+    description: "AI agent issues can be handled with fallback"
+    conditions:
+      failure_class: "agent"
+      severity: ["low", "medium"]
+      reversibility: true
+      state_integrity: true
+    decision: "soft_fail"
+    rationale: "Agent can fall back to safer models/cached responses"
+    override_allowed: true
+  
+  # Rule 9: Dependency failures = soft fail (if bounded)
+  - rule_id: "R009"
+    priority: 9
+    description: "External dependency failures can use fallbacks"
+    conditions:
+      failure_class: "dependency"
+      blast_radius: ["user", "service"]
+      reversibility: true
+    decision: "soft_fail"
+    rationale: "Can cache/fallback while dependency recovers"
+    override_allowed: true
+  
+  # Rule 10: Critical + wide blast radius = escalate
+  - rule_id: "R010"
+    priority: 10
+    description: "Critical organization-wide issues need human oversight"
+    conditions:
+      severity: "critical"
+      blast_radius: "organization"
+    decision: "immediate_escalation"
+    rationale: "Organization-wide impact requires coordination"
+    override_allowed: true
+  
+  # Default Rule: When in doubt, hard stop
+  - rule_id: "R999"
+    priority: 999
+    description: "Default: Freeze when uncertain"
+    conditions: {}
+    decision: "hard_stop"
+    rationale: "Better to stop than to guess wrong"
+    override_allowed: false
+
+# ===================================================================
+# Decision Matrix Quick Reference
+# ===================================================================
+decision_matrix_summary:
+  soft_fail:
+    typical_conditions:
+      - "severity: low|medium"
+      - "reversibility: true"
+      - "confidence: < 0.8"
+      - "blast_radius: user|service"
+    examples:
+      - "api_timeout"
+      - "rate_limit_exceeded"
+      - "cache_miss"
+      - "agent_low_confidence"
+  
+  hard_stop:
+    typical_conditions:
+      - "severity: high|critical"
+      - "confidence: >= 0.8"
+      - "irreversible OR data_integrity_risk"
+      - "runaway_recursion"
+    examples:
+      - "data_corruption"
+      - "schema_drift"
+      - "infinite_loop"
+      - "circular_dependency"
+  
+  immediate_escalation:
+    typical_conditions:
+      - "severity: existential"
+      - "failure_class: security (+ high severity)"
+      - "blast_radius: organization"
+      - "legal/compliance risk"
+    examples:
+      - "security_breach"
+      - "data_leak"
+      - "regulatory_violation"
+      - "financial_loss"
+
+# ===================================================================
+# Special Case Handling
+# ===================================================================
+special_cases:
+  cascading_failures:
+    description: "Multiple failures in sequence"
+    logic: "If failure_count >= 3 in 5 minutes, escalate to hard_stop"
+    rationale: "Cascades indicate systemic issue"
+  
+  repeated_soft_fails:
+    description: "Soft fail not resolving"
+    logic: "If degraded_for > 15 minutes, escalate to hard_stop"
+    rationale: "Soft fail is temporary - if not recovering, stop"
+  
+  confidence_degradation:
+    description: "Declining detection confidence"
+    logic: "If confidence drops below 0.5, escalate mode severity"
+    rationale: "Uncertainty increases risk"
+  
+  human_override:
+    description: "On-call engineer can override"
+    logic: "If override_key provided and rules allow override, use specified mode"
+    rationale: "Humans can assess context automation cannot"
+    requires_approval: true
+    audit_required: true
+
+# ===================================================================
+# Mode Transition Logic
+# ===================================================================
+mode_transitions:
+  allowed:
+    - from: "soft_fail"
+      to: "hard_stop"
+      condition: "degraded_for_too_long OR new_critical_failure"
+    
+    - from: "soft_fail"
+      to: "immediate_escalation"
+      condition: "security_breach_detected OR existential_severity"
+    
+    - from: "hard_stop"
+      to: "immediate_escalation"
+      condition: "forensics_indicate_escalation OR manual_review_required"
+  
+  forbidden:
+    - from: "immediate_escalation"
+      to: "soft_fail"
+      rationale: "Cannot downgrade from human oversight automatically"
+    
+    - from: "hard_stop"
+      to: "soft_fail"
+      rationale: "Cannot auto-recover from hard stop - requires verification"
+
+# ===================================================================
+# Evaluation Algorithm
+# ===================================================================
+evaluation_algorithm:
+  description: "How to select mode from this matrix"
+  steps:
+    - step: 1
+      action: "Extract decision_axes values from failure context"
+      inputs: ["severity", "reversibility", "blast_radius", "confidence"]
+    
+    - step: 2
+      action: "Evaluate rules in priority order (lowest number first)"
+      logic: "First matching rule wins"
+    
+    - step: 3
+      action: "Check for special cases (cascades, repeats, etc.)"
+      logic: "May escalate mode selection"
+    
+    - step: 4
+      action: "Validate selected mode against current state"
+      logic: "Ensure state transition is allowed"
+    
+    - step: 5
+      action: "Return selected mode + rationale"
+      output: "FailureMode enum + decision_metadata"
+  
+  performance_target:
+    evaluation_time_ms: "< 5"
+    rationale: "Mode selection must be near-instant"
+
+# ===================================================================
+# Validation Rules
+# ===================================================================
+validation:
+  rule_consistency:
+    description: "Rules must not contradict"
+    check: "No two rules with same priority"
+  
+  coverage:
+    description: "All failure types must map to a mode"
+    check: "Default rule (R999) ensures full coverage"
+  
+  safety:
+    description: "Critical rules cannot be overridden"
+    check: "Rules with override_allowed=false are immutable"

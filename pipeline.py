@@ -2354,6 +2354,70 @@ class DomainIntelligenceStage(PipelineStage):
         "conflict escalation", "regime violence risk",
     ])
 
+    _BD_KEYWORDS = frozenset([
+        # GWSG — Global World State Generator
+        "gwsg", "global world state", "conflict trigger", "trigger score",
+        "escalation rate", "node profile", "wcr score", "gpi importance",
+        "military posture", "war footing", "tension score", "alliance cascade",
+        "cascade event", "destabilization", "strategic rival", "hostile relation",
+        "conflict stage", "proxy conflict", "limited direct", "full war state",
+        "world state simulation", "geopolitical simulation", "destabilization result",
+        "escalation engine", "conflict pair", "next conflict stage",
+        # CyberWarfare — attack attribution & impact
+        "cyber attribution", "attack attribution", "cyber incident assessment",
+        "sovereignty violation", "ethical cyber", "cyber impact assessment",
+        "escalation risk cyber", "cyber operation assessment",
+        "nation state cyber", "non state cyber actor",
+        "ddos attribution", "sabotage cyber", "espionage attribution",
+        "data theft attribution", "cyber ethical score",
+        "international law cyber", "diplomatic cyber",
+        "cyber warfare assessment", "future cyber trends",
+        # GCC aggregate
+        "gcc score", "global conflict cyber", "conflict cyber index",
+        "geopolitical cyber risk", "world state cyber",
+    ])
+
+    _BE_KEYWORDS = frozenset([
+        # NarrativeClassifier — frame detection
+        "narrative frame", "narrative classification", "frame detection",
+        "narrative cluster", "frame score", "narrative frame score",
+        "escalation narrative", "blame attribution narrative", "victimhood framing",
+        "whataboutism", "historical revisionism narrative", "economic coercion framing",
+        "legitimacy challenge narrative", "propaganda framing", "conspiracy narrative",
+        "zero-shot classification", "zero-shot narrative", "narrative label",
+        "primary frame", "narrative confidence", "de-escalation narrative",
+        # EventExtractor — structured event extraction
+        "event extraction", "event extractor", "raw event", "event type",
+        "military action event", "diplomatic event", "political event",
+        "humanitarian event", "event deduplication", "event graph",
+        "temporal event", "event actor", "event location",
+        "event trigger", "structured event", "event record",
+        # NEI aggregate
+        "nei score", "narrative event intelligence", "event density",
+        "narrative risk score", "event intelligence index",
+        "narrative discovery", "event discovery",
+    ])
+
+    _BF_KEYWORDS = frozenset([
+        # TPINS — Transnational Power & Influence Network System
+        "tpins", "transnational power network", "influence network", "influence graph",
+        "entity network", "network topology", "network centrality", "entity centrality",
+        "power network", "node centrality", "network mapping", "entity mapping",
+        "cross-domain influence", "power influence network", "influence node",
+        "geopolitical network", "network influence", "influence chain",
+        "coalition network", "entity graph", "power graph", "actor network",
+        "influence score", "centrality score", "network analysis",
+        # SLPPS — Strategic Leverage & Power Projection System
+        "slpps", "strategic leverage", "leverage discovery", "leverage index",
+        "leverage score", "composite leverage", "cascade amplification",
+        "leverage point", "power leverage", "influence leverage",
+        "strategic power projection", "network leverage", "leverage target",
+        "power projection network", "leverage discovery engine",
+        # NIL aggregate
+        "nil score", "network influence index", "influence leverage index",
+        "network power score", "leverage network score",
+    ])
+
     def _classify_domain(self, query: str) -> str:
         """Return 'AA'–'AP' or 'general' based on query keywords."""
         q = query.lower()
@@ -2387,11 +2451,14 @@ class DomainIntelligenceStage(PipelineStage):
             "BA": sum(1 for kw in self._BA_KEYWORDS if kw in q),
             "BB": sum(1 for kw in self._BB_KEYWORDS if kw in q),
             "BC": sum(1 for kw in self._BC_KEYWORDS if kw in q),
+            "BD": sum(1 for kw in self._BD_KEYWORDS if kw in q),
+            "BE": sum(1 for kw in self._BE_KEYWORDS if kw in q),
+            "BF": sum(1 for kw in self._BF_KEYWORDS if kw in q),
         }
         best_score = max(scores.values())
         if best_score == 0:
             return "general"
-        for stack in ("BC", "BB", "BA", "AZ", "AY", "AX", "AW", "AV", "AU", "AT", "AS", "AR", "AQ", "AP", "AO", "AN", "AM", "AL", "AK", "AJ", "AI", "AH", "AA", "AG", "AF", "AB", "AE", "AD", "AC"):
+        for stack in ("BF", "BE", "BD", "BC", "BB", "BA", "AZ", "AY", "AX", "AW", "AV", "AU", "AT", "AS", "AR", "AQ", "AP", "AO", "AN", "AM", "AL", "AK", "AJ", "AI", "AH", "AA", "AG", "AF", "AB", "AE", "AD", "AC"):
             if scores[stack] == best_score:
                 return stack
         return "general"
@@ -6734,6 +6801,414 @@ class DomainIntelligenceStage(PipelineStage):
 
         return results
 
+    def _run_stack_bd(self, query: str) -> Dict[str, Any]:
+        """GWSG → CYBERWAR  (Global Conflict & Cyber Operations domain)"""
+        results: Dict[str, Any] = {"stack": "BD", "stages": []}
+        q_lo = query.lower()
+
+        _trigger_score    = 0.0
+        _escalation_rate  = 0.0
+        _attribution      = 0.0
+        _severity         = 0.0
+
+        # ── Stage 1: GWSG — Global World State Conflict Trigger ───────────────
+        try:
+            from layer_2_intelligence.gwsg import ConflictTriggerEngine, EscalationEngine
+            from layer_2_intelligence.gwsg.models import (
+                NodeProfile, EdgeRelationship, ActiveConflict,
+                RelationType, MilitaryPosture, ConflictStage,
+            )
+
+            # ── Nation pair detection ────────────────────────────────────────
+            _NATION_PROFILES = {
+                "russia":  dict(iso="RUS", wcr=0.75, gpi_i=0.8, gpi_d=0.7, gpi_o=0.7, aggr=0.7, econ=0.5, coh=0.5, ideo=0.6, nuke=True),
+                "china":   dict(iso="CHN", wcr=0.80, gpi_i=0.9, gpi_d=0.8, gpi_o=0.75, aggr=0.6, econ=0.8, coh=0.7, ideo=0.7, nuke=True),
+                "usa":     dict(iso="USA", wcr=0.85, gpi_i=0.9, gpi_d=0.85, gpi_o=0.85, aggr=0.5, econ=0.9, coh=0.6, ideo=0.5, nuke=True),
+                "ukraine": dict(iso="UKR", wcr=0.40, gpi_i=0.5, gpi_d=0.5, gpi_o=0.4, aggr=0.3, econ=0.3, coh=0.7, ideo=0.4, nuke=False),
+                "iran":    dict(iso="IRN", wcr=0.45, gpi_i=0.6, gpi_d=0.5, gpi_o=0.5, aggr=0.65, econ=0.3, coh=0.5, ideo=0.7, nuke=False),
+                "israel":  dict(iso="ISR", wcr=0.60, gpi_i=0.6, gpi_d=0.65, gpi_o=0.6, aggr=0.55, econ=0.6, coh=0.7, ideo=0.5, nuke=True),
+                "north korea": dict(iso="PRK", wcr=0.30, gpi_i=0.4, gpi_d=0.5, gpi_o=0.4, aggr=0.8, econ=0.1, coh=0.6, ideo=0.9, nuke=True),
+                "taiwan":  dict(iso="TWN", wcr=0.45, gpi_i=0.5, gpi_d=0.5, gpi_o=0.3, aggr=0.2, econ=0.7, coh=0.8, ideo=0.3, nuke=False),
+            }
+            _DEFAULT = dict(iso="UNK", wcr=0.5, gpi_i=0.5, gpi_d=0.5, gpi_o=0.5, aggr=0.5, econ=0.5, coh=0.5, ideo=0.5, nuke=False)
+
+            def _make_node(name: str, data: dict) -> NodeProfile:
+                return NodeProfile(
+                    country_name=name, iso_code=data["iso"],
+                    wcr_score=data["wcr"], gpi_importance=data["gpi_i"],
+                    gpi_defense=data["gpi_d"], gpi_offense=data["gpi_o"],
+                    aggression_bias=data["aggr"], economic_strength=data["econ"],
+                    internal_cohesion=data["coh"], ideology_score=data["ideo"],
+                    nuclear_capable=data["nuke"],
+                )
+
+            detected = [n for n in _NATION_PROFILES if n in q_lo]
+            if len(detected) >= 2:
+                a_name, b_name = detected[0], detected[1]
+            elif len(detected) == 1:
+                a_name, b_name = detected[0], "usa"
+            else:
+                a_name, b_name = "russia", "ukraine"
+
+            node_a = _make_node(a_name.title(), _NATION_PROFILES.get(a_name, _DEFAULT))
+            node_b = _make_node(b_name.title(), _NATION_PROFILES.get(b_name, _DEFAULT))
+
+            # Relation type from query
+            _rel = (
+                RelationType.HOSTILE   if any(w in q_lo for w in ("hostile", "war", "conflict", "invasion", "attack")) else
+                RelationType.STRATEGIC_RIVAL if any(w in q_lo for w in ("rival", "competition", "tension", "rivalry")) else
+                RelationType.NEUTRAL
+            )
+            _posture = (
+                MilitaryPosture.WAR_FOOTING  if any(w in q_lo for w in ("war footing", "mobilization", "invasion", "strike")) else
+                MilitaryPosture.THREATENING  if any(w in q_lo for w in ("threatening", "hostile", "escalat", "confrontation")) else
+                MilitaryPosture.COMPETITIVE
+            )
+            _tension = (
+                0.9 if any(w in q_lo for w in ("high tension", "imminent", "war footing", "invasion")) else
+                0.7 if any(w in q_lo for w in ("escalat", "conflict", "hostile", "tension")) else
+                0.4
+            )
+            _hist = (
+                3 if any(w in q_lo for w in ("historical conflict", "repeated", "century", "wars")) else
+                1
+            )
+
+            edge = EdgeRelationship(
+                country_a=a_name.title(), country_b=b_name.title(),
+                relation_type=_rel, tension_score=_tension,
+                economic_dependency=0.3, military_posture=_posture,
+                historical_conflicts=_hist,
+            )
+
+            te = ConflictTriggerEngine()
+            tr = te.calculate_trigger_score(node_a, node_b, edge)
+            _trigger_score = tr.trigger_score
+
+            ac = ActiveConflict(
+                country_a=a_name.title(), country_b=b_name.title(),
+                conflict_type="geopolitical_standoff",
+                trigger_score=_trigger_score,
+                escalation_level=2 if _tension > 0.6 else 1,
+                current_stage=ConflictStage.PROXY_CONFLICT if _tension > 0.6 else ConflictStage.NARRATIVE_WAR,
+                victory_odds={a_name.title(): 0.5, b_name.title(): 0.5},
+            )
+            ee = EscalationEngine()
+            er = ee.calculate_escalation(ac, node_a, node_b, edge)
+            _escalation_rate = er.escalation_rate
+
+            results["gwsg"] = {
+                "country_pair":       [a_name.title(), b_name.title()],
+                "trigger_score":      round(_trigger_score, 3),
+                "is_triggered":       tr.is_triggered,
+                "stability_status":   tr.stability_status,
+                "tension_contrib":    round(tr.tension_contribution, 3),
+                "escalation_rate":    round(_escalation_rate, 3),
+                "can_escalate":       er.can_escalate,
+                "current_stage":      er.current_stage.value,
+                "next_stage":         er.next_stage.value if er.next_stage else None,
+                "relation_type":      _rel.value,
+                "military_posture":   _posture.value,
+            }
+            results["stages"].append("GWSG")
+        except Exception as exc:
+            results["gwsg_error"] = str(exc)
+
+        # ── Stage 2: CYBERWAR — Cyber Warfare Assessment ─────────────────────
+        try:
+            from layer_2_intelligence.cyber_warfare.CyberWarfareAssessment import (
+                CyberWarfareAssessor,
+            )
+
+            # Derive cyber incident attributes from query
+            _actor = next((n.title() for n in ("russia", "china", "iran", "north korea", "usa") if n in q_lo), "UnknownActor")
+            _actor_type = "nation_state" if any(w in q_lo for w in ("nation state", "state actor", "apt", "gru", "fsb", "mss")) else "nation_state"
+            _attack_type = (
+                "sabotage"    if any(w in q_lo for w in ("sabotage", "destruction", "wiper", "industroyer")) else
+                "espionage"   if any(w in q_lo for w in ("espionage", "spy", "intelligence collection", "apt")) else
+                "ddos"        if any(w in q_lo for w in ("ddos", "denial of service", "overload")) else
+                "data_theft"  if any(w in q_lo for w in ("data theft", "stolen data", "exfiltration")) else
+                "ransomware"
+            )
+            _target = (
+                "critical_infrastructure" if any(w in q_lo for w in ("infrastructure", "power", "grid", "pipeline", "water")) else
+                "government"              if any(w in q_lo for w in ("government", "ministry", "agency", "parliament")) else
+                "private_sector"          if any(w in q_lo for w in ("bank", "corporate", "company", "industry")) else
+                "critical_infrastructure"
+            )
+
+            cwa = CyberWarfareAssessor()
+            cr = cwa.assess_cyber_incident(
+                actor=_actor,
+                actor_type=_actor_type,
+                attack_type=_attack_type,
+                target=_target,
+                technical_evidence={"method": "query_derived", "source": "pipeline"},
+                geopolitical_context={"tension": str(round(_tension if "_tension" in dir() else 0.5, 2))},
+            )
+            _attribution = cr.attribution_score
+            _severity    = cr.impact_assessment.severity_score
+
+            results["cyberwar"] = {
+                "actor":              _actor,
+                "attack_type":        _attack_type,
+                "target":             _target,
+                "attribution_score":  round(cr.attribution_score, 3),
+                "severity_score":     round(cr.impact_assessment.severity_score, 3),
+                "economic_impact":    round(cr.impact_assessment.economic_impact, 3),
+                "geopolitical_impact": round(cr.impact_assessment.geopolitical_impact, 3),
+                "ethical_score":      round(cr.ethical_score.total_score, 3),
+                "escalation_risk":    round(cr.response_strategy.escalation_risk, 3),
+                "sovereignty_violation": round(cr.ethical_score.sovereignty_violation, 3),
+            }
+            results["stages"].append("CYBERWAR")
+        except Exception as exc:
+            results["cyberwar_error"] = str(exc)
+
+        # ── GCC — Global Conflict & Cyber Index ──────────────────────────────
+        _gcc_score = round(
+            min(1.0, _trigger_score / 50.0) * 0.5 + _attribution * 0.5,
+            3,
+        )
+        results["global_conflict_cyber_index"] = {
+            "trigger_score":       round(_trigger_score, 3),
+            "trigger_score_norm":  round(min(1.0, _trigger_score / 50.0), 3),
+            "escalation_rate":     round(_escalation_rate, 3),
+            "attribution_score":   round(_attribution, 3),
+            "severity_score":      round(_severity, 3),
+            "gcc_score":           _gcc_score,
+        }
+
+        return results
+
+    def _run_stack_be(self, query: str) -> Dict[str, Any]:
+        """NARFR → EVEXT  (Narrative Discovery + Event Intelligence domain)"""
+        results: Dict[str, Any] = {"stack": "BE", "stages": []}
+        q_lo = query.lower()
+
+        _HIGH_RISK = {"escalation", "blame_attribution", "conspiracy", "propaganda", "victimhood"}
+        _narrative_risk = 0.0
+        _primary_frame  = "unknown"
+        _event_count    = 0
+
+        # ── Stage 1: NARFR — Narrative Frame Classifier ───────────────────────
+        try:
+            from layer_2_intelligence.narrative_discovery.narrative_classifier import (
+                NarrativeClassifier, NarrativeFrame,
+            )
+
+            # Derive keywords from query
+            _kw_hints = [w for w in q_lo.split() if len(w) > 3][:20]
+
+            nc = NarrativeClassifier()
+            clf = nc.classify_cluster(
+                representative_texts=[query],
+                keywords=_kw_hints,
+                topic_id=0,
+            )
+
+            _primary_frame  = clf.primary_frame.value
+            _frame_conf     = clf.confidence
+            # Narrative risk: high for adversarial frames, low for neutral/de-escalation
+            _narrative_risk = _frame_conf if _primary_frame in _HIGH_RISK else max(0.0, _frame_conf * 0.3)
+
+            results["narfr"] = {
+                "primary_frame":   _primary_frame,
+                "confidence":      round(_frame_conf, 3),
+                "narrative_risk":  round(_narrative_risk, 3),
+                "frame_scores":    {k: round(v, 3) for k, v in sorted(
+                                        clf.frame_scores.items(), key=lambda x: -x[1])[:5]},
+                "label":           clf.label,
+                "keywords_used":   clf.keywords[:8],
+            }
+            results["stages"].append("NARFR")
+        except Exception as exc:
+            results["narfr_error"] = str(exc)
+
+        # ── Stage 2: EVEXT — Event Extractor ─────────────────────────────────
+        try:
+            from layer_2_intelligence.event_intelligence.event_extractor import EventExtractor
+
+            ee = EventExtractor()
+            events = ee.extract(query, doc_id="be_pipeline", source_name="pipeline")
+            _event_count = len(events)
+
+            # Event type distribution
+            _type_counts: Dict[str, int] = {}
+            for ev in events:
+                _type_counts[ev.event_type] = _type_counts.get(ev.event_type, 0) + 1
+
+            _top_events = [
+                {
+                    "event_type":   ev.event_type,
+                    "description":  ev.description[:80],
+                    "actors":       ev.actors[:3],
+                    "confidence":   round(ev.confidence, 3),
+                }
+                for ev in events[:4]
+            ]
+
+            results["evext"] = {
+                "events_detected":   _event_count,
+                "event_types":       _type_counts,
+                "top_events":        _top_events,
+                "dominant_type":     max(_type_counts, key=_type_counts.get) if _type_counts else "none",
+            }
+            results["stages"].append("EVEXT")
+        except Exception as exc:
+            results["evext_error"] = str(exc)
+
+        # ── NEI — Narrative & Event Intelligence Index ────────────────────────
+        _event_density = round(min(1.0, _event_count / 5.0), 3)
+        _nei_score = round(_narrative_risk * 0.6 + _event_density * 0.4, 3)
+        results["narrative_event_intelligence_index"] = {
+            "primary_frame":   _primary_frame,
+            "narrative_risk":  round(_narrative_risk, 3),
+            "event_count":     _event_count,
+            "event_density":   _event_density,
+            "nei_score":       _nei_score,
+        }
+
+        return results
+
+    def _run_stack_bf(self, query: str) -> Dict[str, Any]:
+        """TPINS → SLPPS  (Network Influence & Strategic Leverage domain)"""
+        results: Dict[str, Any] = {"stack": "BF", "stages": []}
+        q_lo = query.lower()
+
+        _centrality_top  = 0.0
+        _leverage_cli    = 0.0
+        _top_entity      = "unknown"
+        _entity_count    = 0
+
+        # ── Stage 1: TPINS — Transnational Power & Influence Network ─────────
+        _g: Any = None
+        try:
+            from layer_2_intelligence.tpins.graph import TPINSGraph
+            from layer_2_intelligence.tpins.models import (
+                Entity, NodeType, Relationship, EdgeType,
+            )
+            from layer_2_intelligence.tpins.agents import CentralityAgent
+
+            _KNOWN = {
+                "russia":        ("RU", NodeType.SOVEREIGN,     0.80),
+                "china":         ("CN", NodeType.SOVEREIGN,     0.85),
+                "usa":           ("US", NodeType.SOVEREIGN,     0.90),
+                "united states": ("US", NodeType.SOVEREIGN,     0.90),
+                "ukraine":       ("UA", NodeType.SOVEREIGN,     0.45),
+                "nato":          ("",   NodeType.INSTITUTIONAL, 0.75),
+                "israel":        ("IL", NodeType.SOVEREIGN,     0.60),
+                "iran":          ("IR", NodeType.SOVEREIGN,     0.55),
+                "saudi":         ("SA", NodeType.SOVEREIGN,     0.65),
+                "eu":            ("EU", NodeType.INSTITUTIONAL, 0.70),
+                "europe":        ("EU", NodeType.INSTITUTIONAL, 0.70),
+                "un":            ("UN", NodeType.INSTITUTIONAL, 0.65),
+                "imf":           ("",   NodeType.FINANCIAL,     0.70),
+                "world bank":    ("",   NodeType.FINANCIAL,     0.65),
+                "blackrock":     ("",   NodeType.FINANCIAL,     0.75),
+                "north korea":   ("KP", NodeType.SOVEREIGN,     0.40),
+                "taiwan":        ("TW", NodeType.SOVEREIGN,     0.50),
+            }
+
+            _g = TPINSGraph()
+            _added: list = []
+            for name, (iso, ntype, infl) in _KNOWN.items():
+                if name in q_lo:
+                    eid = name.replace(" ", "_")
+                    _g.add_entity(Entity(eid, name.title(), ntype, country=iso, influence_score=infl))
+                    _added.append(eid)
+
+            if len(_added) < 2:
+                _g.add_entity(Entity("actor_a", "ActorA", NodeType.SOVEREIGN,     influence_score=0.5))
+                _g.add_entity(Entity("actor_b", "ActorB", NodeType.INSTITUTIONAL, influence_score=0.5))
+                _added = ["actor_a", "actor_b"]
+
+            _is_conflict = any(kw in q_lo for kw in ("conflict", "war", "hostile", "attack", "oppose", "rival", "sanction"))
+            _is_alliance = any(kw in q_lo for kw in ("alliance", "partner", "ally", "aligned", "cooperat", "coalition"))
+            _edge_type   = (EdgeType.CONFLICT_WITH if _is_conflict
+                            else (EdgeType.ALIGNED_WITH if _is_alliance else EdgeType.INFLUENCES))
+            _strength    = 80.0 if _is_conflict else 70.0
+
+            _g.add_relationship(Relationship(_added[0], _added[1], _edge_type, strength=_strength))
+            for eid in _added[2:]:
+                _g.add_relationship(Relationship(_added[0], eid, EdgeType.INFLUENCES, strength=50.0))
+
+            ca       = CentralityAgent(_g)
+            c_scores = ca.run(iterations=30)
+
+            _entity_count  = len(_added)
+            _max_c = max(c_scores.values()) if c_scores else 0.0
+            _min_c = min(c_scores.values()) if c_scores else 0.0
+            _top_entity    = max(c_scores, key=c_scores.get) if c_scores else "unknown"
+            _centrality_top = round(_max_c / 100.0, 3)
+
+            results["tpins"] = {
+                "entity_count":            _entity_count,
+                "entities":                list(c_scores.keys()),
+                "centrality_scores":       {k: round(v / 100.0, 3) for k, v in c_scores.items()},
+                "top_entity":              _top_entity,
+                "centrality_concentration": round((_max_c - _min_c) / 100.0, 3),
+            }
+            results["stages"].append("TPINS")
+
+        except Exception as _e:
+            results["tpins_error"] = str(_e)
+
+        # ── Stage 2: SLPPS — Strategic Leverage & Power Projection ───────────
+        try:
+            from layer_2_intelligence.gecsp.engine import PropagationEngine
+            from layer_2_intelligence.slpps import LeverageEngine
+
+            if _g is None:
+                from layer_2_intelligence.tpins.graph import TPINSGraph as _TG
+                from layer_2_intelligence.tpins.models import (
+                    Entity as _Ent, NodeType as _NT, Relationship as _Rel, EdgeType as _ET,
+                )
+                _g = _TG()
+                _g.add_entity(_Ent("actor_a", "ActorA", _NT.SOVEREIGN,     influence_score=0.5))
+                _g.add_entity(_Ent("actor_b", "ActorB", _NT.INSTITUTIONAL, influence_score=0.5))
+                from layer_2_intelligence.tpins.models import Relationship as _Rel2, EdgeType as _ET2
+                _g.add_relationship(_Rel2("actor_a", "actor_b", _ET2.INFLUENCES, strength=60.0))
+
+            prop        = PropagationEngine(_g)
+            le          = LeverageEngine(_g, prop)
+            lev_results = le.discover_leverage(top_candidates=3, time_steps=5)
+
+            _top_lev    = lev_results[0] if lev_results else None
+            _leverage_cli = (_top_lev.composite_leverage_index / 100.0) if _top_lev else 0.0
+
+            results["slpps"] = {
+                "leverage_targets": [
+                    {
+                        "id":                      r.target_id,
+                        "name":                    r.target_name,
+                        "composite_leverage_index": round(r.composite_leverage_index, 3),
+                        "leverage_score":          round(r.leverage_score, 3),
+                        "efficiency_score":        round(r.efficiency_score, 3),
+                        "cascade_amplification":   round(r.cascade_amplification, 3),
+                    }
+                    for r in lev_results
+                ],
+                "top_leverage_target": _top_lev.target_id if _top_lev else "unknown",
+            }
+            results["stages"].append("SLPPS")
+
+        except Exception as _e:
+            results["slpps_error"] = str(_e)
+
+        # ── NIL aggregate ─────────────────────────────────────────────────────
+        _nil_score = round(_centrality_top * 0.5 + min(1.0, _leverage_cli) * 0.5, 3)
+
+        results["network_influence_leverage_index"] = {
+            "entity_count":     _entity_count,
+            "top_entity":       _top_entity,
+            "centrality_norm":  round(_centrality_top, 3),
+            "leverage_cli_norm": round(min(1.0, _leverage_cli), 3),
+            "nil_score":        _nil_score,
+        }
+
+        return results
+
     def _run_stack_ar(self, query: str) -> Dict[str, Any]:
         """FCD → SSIAS → VIAS  (Financial Coup / Institutional Capture domain)"""
         results: Dict[str, Any] = {"stack": "AR", "stages": []}
@@ -6908,6 +7383,12 @@ class DomainIntelligenceStage(PipelineStage):
             di_result = self._run_stack_bb(ctx.query)
         elif domain == "BC":
             di_result = self._run_stack_bc(ctx.query)
+        elif domain == "BD":
+            di_result = self._run_stack_bd(ctx.query)
+        elif domain == "BE":
+            di_result = self._run_stack_be(ctx.query)
+        elif domain == "BF":
+            di_result = self._run_stack_bf(ctx.query)
         else:
             di_result = {"stack": "general", "stages": [], "note": "No domain match; skipped specialist stacks"}
 

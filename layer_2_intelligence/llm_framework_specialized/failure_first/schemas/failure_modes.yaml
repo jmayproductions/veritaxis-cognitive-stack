@@ -1,0 +1,307 @@
+# Failure Modes Configuration
+# Section 3.3 - The Three Failure Modes (Closed Set)
+# Every failure resolves to exactly ONE primary response mode.
+
+version: "1.0.0"
+last_updated: "2026-01-05"
+philosophy: "deterministic_failure_responses"
+
+# ===================================================================
+# CORE RULE: Exactly three modes, no exceptions
+# ===================================================================
+# No ambiguity. No "we'll see what happens."
+
+failure_modes:
+  soft_fail:
+    name: "Soft Fail"
+    description: "Degrade safely, preserve continuity"
+    philosophy: "Degrade, don't die"
+    state_impact: "degraded"
+    automation_allowed: true
+    human_involvement: false
+    rationale: "System can continue with reduced capability"
+    
+  hard_stop:
+    name: "Hard Stop"
+    description: "Freeze, isolate, protect integrity"
+    philosophy: "Protect integrity at all costs"
+    state_impact: "failed"
+    automation_allowed: false
+    human_involvement: false
+    rationale: "Controlled quarantine to prevent corruption"
+    
+  immediate_escalation:
+    name: "Immediate Escalation"
+    description: "Bypass automation, involve humans now"
+    philosophy: "Skip automation - this is dangerous"
+    state_impact: "isolated"
+    automation_allowed: false
+    human_involvement: true
+    rationale: "Situation requires human judgment"
+
+# ===================================================================
+# SOFT FAIL MODE - Degrade, Don't Die
+# ===================================================================
+soft_fail:
+  eligibility:
+    description: "Soft fail is permitted only if all conditions are met"
+    requires:
+      state_integrity: true
+      reversible: true
+      blast_radius_bounded: true
+    forbidden_if:
+      blast_radius: "organization"
+      data_corruption_risk: true
+      security_boundary_crossed: true
+  
+  capabilities:
+    description: "What soft fail is allowed to do"
+    retry:
+      enabled: true
+      max_attempts: 3
+      backoff_strategy: "exponential"
+      base_delay_ms: 100
+      max_delay_ms: 5000
+      jitter: true
+    
+    degrade:
+      enabled: true
+      disable:
+        - "non_critical_features"
+        - "optional_agents"
+        - "analytics"
+        - "background_jobs"
+      preserve:
+        - "core_functionality"
+        - "data_integrity"
+        - "security_boundaries"
+    
+    fallback:
+      enabled: true
+      allow:
+        - "cached_response"
+        - "heuristic_model"
+        - "read_only_mode"
+        - "default_values"
+      rationale: "Better degraded service than no service"
+  
+  permission_reductions:
+    description: "Soft fail removes power - survival mode, not business as usual"
+    revoke:
+      - "write_access"
+      - "external_calls"
+      - "irreversible_actions"
+      - "state_mutation"
+      - "privileged_operations"
+    
+    retain:
+      - "read_access"
+      - "internal_queries"
+      - "logging"
+      - "monitoring"
+    
+    rationale: "Soft fail is not 'everything works but slower' - it's restricted operation"
+  
+  monitoring:
+    emit_metrics: true
+    log_degradation: true
+    alert_threshold: "degraded_for_more_than_5_minutes"
+    auto_escalate_after_minutes: 15
+
+# ===================================================================
+# HARD STOP MODE - Protect Integrity at All Costs
+# ===================================================================
+hard_stop:
+  triggers:
+    description: "Hard stop is mandatory if ANY of these are true"
+    required_if:
+      - "data_integrity_violation"
+      - "irreversible_state_risk"
+      - "recursive_failure_depth > 2"
+      - "security_boundary_crossed"
+      - "schema_corruption_detected"
+      - "circular_dependency_detected"
+      - "infinite_loop_detected"
+    
+    rationale: "Better to stop than to corrupt"
+  
+  behavior:
+    description: "Hard stop is NOT a crash - it's controlled quarantine"
+    freeze_state: true
+    isolate_component: true
+    disable_side_effects: true
+    preserve_forensics: true
+    snapshot_state: true
+    block_external_calls: true
+    
+    what_continues:
+      - "health_check_endpoint"
+      - "metrics_emission"
+      - "audit_logging"
+      - "state_snapshot"
+    
+    what_stops:
+      - "request_processing"
+      - "state_mutation"
+      - "external_integrations"
+      - "background_jobs"
+  
+  explicitly_forbidden:
+    description: "Hard stop without discipline = data corruption"
+    forbidden_actions:
+      - "retries"
+      - "state_mutation"
+      - "silent_restart"
+      - "external_calls"
+      - "recovery_attempts"
+      - "assume_success"
+    
+    rationale: "Hard stop means STOP. Not 'try again.'"
+  
+  forensics:
+    capture:
+      - "current_state_snapshot"
+      - "recent_transitions"
+      - "failed_operation_context"
+      - "stack_trace"
+      - "recent_audit_log"
+    
+    preserve_duration_hours: 72
+  
+  recovery:
+    manual_intervention_required: true
+    auto_recovery_forbidden: true
+    requires_runbook: true
+    checklist:
+      - "identify_root_cause"
+      - "verify_data_integrity"
+      - "test_recovery_path"
+      - "obtain_approval"
+      - "execute_recovery"
+      - "verify_success"
+
+# ===================================================================
+# IMMEDIATE ESCALATION - Skip Automation, This Is Dangerous
+# ===================================================================
+immediate_escalation:
+  triggers:
+    description: "Automation must stand down immediately"
+    required_if:
+      - "existential_severity"
+      - "legal_or_compliance_risk"
+      - "security_breach"
+      - "financial_loss_detected"
+      - "data_breach_suspected"
+      - "regulatory_violation"
+      - "customer_data_at_risk"
+    
+    rationale: "Some situations require human judgment, not automation"
+  
+  automation_behavior:
+    description: "System prepares humans, it does not act unilaterally"
+    allowed:
+      - "isolate"
+      - "snapshot_state"
+      - "generate_diagnosis"
+      - "preserve_evidence"
+      - "notify_stakeholders"
+      - "create_incident_ticket"
+    
+    forbidden:
+      - "recovery_attempts"
+      - "retries"
+      - "decision_making"
+      - "state_mutation"
+      - "autonomous_remediation"
+    
+    rationale: "Automation cannot understand business/legal/ethical context"
+  
+  notification:
+    channels:
+      - "pagerduty"
+      - "slack_critical"
+      - "email_executives"
+      - "sms_oncall"
+    
+    include_in_alert:
+      - "severity: EXISTENTIAL"
+      - "failure_type"
+      - "affected_components"
+      - "blast_radius"
+      - "detected_at"
+      - "state_snapshot_location"
+      - "suggested_runbook"
+      - "incident_ticket_url"
+    
+    response_sla_minutes: 5
+  
+  human_decision_required:
+    description: "Humans must explicitly choose next action"
+    options:
+      - "approve_rollback"
+      - "initiate_disaster_recovery"
+      - "contact_legal"
+      - "notify_customers"
+      - "engage_vendor_support"
+    
+    no_default_action: true
+    rationale: "Existential failures have no safe automation path"
+
+# ===================================================================
+# Mode Comparison Matrix
+# ===================================================================
+mode_comparison:
+  dimensions:
+    - name: "automation"
+      soft_fail: "reduced"
+      hard_stop: "forbidden"
+      immediate_escalation: "forbidden"
+    
+    - name: "human_involvement"
+      soft_fail: "optional"
+      hard_stop: "eventual"
+      immediate_escalation: "immediate"
+    
+    - name: "state_mutation"
+      soft_fail: "restricted"
+      hard_stop: "frozen"
+      immediate_escalation: "frozen"
+    
+    - name: "recovery_attempts"
+      soft_fail: "automated"
+      hard_stop: "manual"
+      immediate_escalation: "human_decision"
+    
+    - name: "blast_radius"
+      soft_fail: "contained"
+      hard_stop: "isolated"
+      immediate_escalation: "organization"
+
+# ===================================================================
+# Integration Points
+# ===================================================================
+integration:
+  state_machine:
+    soft_fail_transitions:
+      - "healthy -> degraded"
+      - "degraded -> degraded"  # Can stay degraded
+    
+    hard_stop_transitions:
+      - "unstable -> failed"
+      - "degraded -> failed"
+    
+    immediate_escalation_transitions:
+      - "* -> isolated"  # Can escalate from any state
+  
+  detection_layer:
+    confidence_threshold:
+      soft_fail: ">= 0.6"
+      hard_stop: ">= 0.8"
+      immediate_escalation: ">= 0.9"
+  
+  taxonomy:
+    mode_hints:
+      description: "Taxonomy can suggest mode, but decision_matrix has final say"
+      agent_hallucination: "soft_fail"
+      data_corruption: "hard_stop"
+      security_breach: "immediate_escalation"

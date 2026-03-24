@@ -1,0 +1,353 @@
+{
+  "$schema": "../itt_engine.schema.json",
+  "context": {
+    "signals": {
+      "content.toxicity": {
+        "name": "content.toxicity",
+        "value": 0.92,
+        "signal_type": "number",
+        "confidence": 0.88,
+        "source": "ml_model",
+        "timestamp": "2026-01-05T14:30:00Z"
+      },
+      "content.text": {
+        "name": "content.text",
+        "value": "This is a sample message that triggered high toxicity.",
+        "signal_type": "string",
+        "confidence": 1.0,
+        "source": "input",
+        "timestamp": "2026-01-05T14:30:00Z"
+      },
+      "content.length": {
+        "name": "content.length",
+        "value": 54,
+        "signal_type": "number",
+        "confidence": 1.0,
+        "source": "derived",
+        "timestamp": "2026-01-05T14:30:00Z"
+      },
+      "user.id": {
+        "name": "user.id",
+        "value": "usr_12345",
+        "signal_type": "string",
+        "confidence": 1.0,
+        "source": "input",
+        "timestamp": "2026-01-05T14:30:00Z"
+      },
+      "user.reputation": {
+        "name": "user.reputation",
+        "value": 0.95,
+        "signal_type": "number",
+        "confidence": 1.0,
+        "source": "database",
+        "timestamp": "2026-01-05T14:30:00Z"
+      },
+      "user.account_age_days": {
+        "name": "user.account_age_days",
+        "value": 365,
+        "signal_type": "number",
+        "confidence": 1.0,
+        "source": "database",
+        "timestamp": "2026-01-05T14:30:00Z"
+      },
+      "user.tier": {
+        "name": "user.tier",
+        "value": "premium",
+        "signal_type": "enum",
+        "confidence": 1.0,
+        "source": "database",
+        "timestamp": "2026-01-05T14:30:00Z"
+      },
+      "user.ip_reputation": {
+        "name": "user.ip_reputation",
+        "value": 0.97,
+        "signal_type": "number",
+        "confidence": 0.85,
+        "source": "external_api",
+        "timestamp": "2026-01-05T14:30:00Z"
+      }
+    },
+    "rules": [
+      {
+        "id": "block_toxic_content",
+        "name": "Block Toxic Content",
+        "priority": 200,
+        "priority_group": "safety",
+        "condition_set": {
+          "conditions": [
+            {
+              "signal_name": "content.toxicity",
+              "operator": ">",
+              "threshold": 0.8,
+              "weight": 1.0,
+              "is_soft": false,
+              "fallback": "fail"
+            }
+          ],
+          "logic": "AND"
+        },
+        "decision_template": {
+          "type": "block",
+          "action": "reject",
+          "reason": "High toxicity detected in content"
+        },
+        "conflict_strategy": "priority_wins",
+        "metadata": {
+          "author": "moderation-team@example.com",
+          "version": "1.2.0",
+          "created_at": "2025-06-01T00:00:00Z",
+          "updated_at": "2025-12-15T00:00:00Z",
+          "tags": ["safety", "toxicity", "auto-moderation"],
+          "rationale": "Content with toxicity > 0.8 poses high risk and should be blocked immediately.",
+          "enabled": true
+        }
+      },
+      {
+        "id": "approve_high_reputation",
+        "name": "Approve High Reputation User",
+        "priority": 100,
+        "priority_group": "ux",
+        "condition_set": {
+          "conditions": [
+            {
+              "signal_name": "user.reputation",
+              "operator": ">=",
+              "threshold": 0.9,
+              "weight": 1.0,
+              "is_soft": false,
+              "fallback": "fail"
+            },
+            {
+              "signal_name": "user.account_age_days",
+              "operator": ">",
+              "threshold": 30,
+              "weight": 0.5,
+              "is_soft": true,
+              "fallback": "default",
+              "default_value": 0
+            }
+          ],
+          "logic": "AND"
+        },
+        "decision_template": {
+          "type": "allow",
+          "action": "approve",
+          "reason": "User has high reputation score"
+        },
+        "conflict_strategy": "priority_wins",
+        "metadata": {
+          "author": "trust-safety@example.com",
+          "version": "1.0.0",
+          "created_at": "2025-03-15T00:00:00Z",
+          "tags": ["reputation", "trust"],
+          "rationale": "High-reputation users have earned trust through positive history.",
+          "enabled": true
+        }
+      },
+      {
+        "id": "review_new_accounts",
+        "name": "Review New Account Content",
+        "priority": 80,
+        "priority_group": "compliance",
+        "condition_set": {
+          "conditions": [
+            {
+              "signal_name": "user.account_age_days",
+              "operator": "<",
+              "threshold": 7,
+              "weight": 1.0,
+              "is_soft": false,
+              "fallback": "fail"
+            }
+          ],
+          "logic": "AND"
+        },
+        "decision_template": {
+          "type": "review",
+          "action": "queue_for_review",
+          "reason": "Account is less than 7 days old"
+        },
+        "conflict_strategy": "priority_wins",
+        "metadata": {
+          "author": "compliance@example.com",
+          "version": "1.1.0",
+          "created_at": "2025-01-01T00:00:00Z",
+          "tags": ["new-users", "compliance", "review"],
+          "rationale": "New accounts have unknown risk profile and require human review.",
+          "enabled": true
+        }
+      },
+      {
+        "id": "premium_fast_track",
+        "name": "Fast Track Premium Users",
+        "priority": 90,
+        "priority_group": "monetization",
+        "condition_set": {
+          "conditions": [
+            {
+              "signal_name": "user.tier",
+              "operator": "==",
+              "threshold": "premium",
+              "weight": 1.0,
+              "is_soft": false,
+              "fallback": "fail"
+            },
+            {
+              "signal_name": "content.toxicity",
+              "operator": "<",
+              "threshold": 0.5,
+              "weight": 1.0,
+              "is_soft": false,
+              "fallback": "fail"
+            }
+          ],
+          "logic": "AND"
+        },
+        "decision_template": {
+          "type": "allow",
+          "action": "fast_track",
+          "reason": "Premium user with clean content"
+        },
+        "conflict_strategy": "priority_wins",
+        "metadata": {
+          "author": "product@example.com",
+          "version": "1.0.0",
+          "created_at": "2025-08-01T00:00:00Z",
+          "tags": ["premium", "monetization"],
+          "rationale": "Premium users pay for expedited processing on low-risk content.",
+          "enabled": true
+        }
+      },
+      {
+        "id": "block_low_ip_reputation",
+        "name": "Block Low IP Reputation",
+        "priority": 150,
+        "priority_group": "safety",
+        "condition_set": {
+          "conditions": [
+            {
+              "signal_name": "user.ip_reputation",
+              "operator": "<",
+              "threshold": 0.3,
+              "weight": 1.0,
+              "is_soft": false,
+              "fallback": "skip"
+            }
+          ],
+          "logic": "AND"
+        },
+        "decision_template": {
+          "type": "block",
+          "action": "reject",
+          "reason": "IP address has low reputation score"
+        },
+        "conflict_strategy": "priority_wins",
+        "metadata": {
+          "author": "security@example.com",
+          "version": "1.0.0",
+          "created_at": "2025-09-01T00:00:00Z",
+          "tags": ["security", "ip-reputation"],
+          "rationale": "Low IP reputation indicates potential abuse or compromised network.",
+          "enabled": true
+        }
+      }
+    ],
+    "overrides": [],
+    "metadata": {
+      "session_id": "sess_abc123",
+      "request_id": "req_xyz789",
+      "client_version": "2.1.0"
+    },
+    "timestamp": "2026-01-05T14:30:00Z"
+  },
+  "result": {
+    "decisions": [
+      {
+        "decision_type": "block",
+        "payload": {
+          "type": "block",
+          "action": "reject",
+          "reason": "High toxicity detected in content"
+        },
+        "confidence": 0.88,
+        "rule_id": "block_toxic_content",
+        "rule_name": "Block Toxic Content",
+        "timestamp": "2026-01-05T14:30:00Z"
+      }
+    ],
+    "conflicts_detected": [
+      {
+        "rules": ["block_toxic_content", "approve_high_reputation"],
+        "resolution_strategy": "priority_wins",
+        "winner": "block_toxic_content",
+        "suppressed": ["approve_high_reputation"]
+      }
+    ],
+    "rules_triggered": [
+      "block_toxic_content",
+      "approve_high_reputation"
+    ],
+    "rules_suppressed": [
+      {
+        "rule_id": "approve_high_reputation",
+        "rule_name": "Approve High Reputation User",
+        "decision_type": "allow",
+        "confidence": 0.95,
+        "suppression_reason": "Lost conflict resolution (priority_wins). Priority group SAFETY (1000) outranks UX (600)."
+      }
+    ],
+    "signals_used": [
+      {
+        "name": "content.toxicity",
+        "value": 0.92,
+        "confidence": 0.88,
+        "source": "ml_model"
+      },
+      {
+        "name": "content.text",
+        "value": "This is a sample message that triggered high toxicity.",
+        "confidence": 1.0,
+        "source": "input"
+      },
+      {
+        "name": "content.length",
+        "value": 54,
+        "confidence": 1.0,
+        "source": "derived"
+      },
+      {
+        "name": "user.id",
+        "value": "usr_12345",
+        "confidence": 1.0,
+        "source": "database"
+      },
+      {
+        "name": "user.reputation",
+        "value": 0.95,
+        "confidence": 1.0,
+        "source": "database"
+      },
+      {
+        "name": "user.account_age_days",
+        "value": 365,
+        "confidence": 1.0,
+        "source": "database"
+      },
+      {
+        "name": "user.tier",
+        "value": "premium",
+        "confidence": 1.0,
+        "source": "database"
+      },
+      {
+        "name": "user.ip_reputation",
+        "value": 0.97,
+        "confidence": 0.85,
+        "source": "external_api"
+      }
+    ],
+    "override_applied": null,
+    "evaluation_time_ms": 12.45,
+    "timestamp": "2026-01-05T14:30:00Z"
+  }
+}

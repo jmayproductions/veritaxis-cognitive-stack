@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Directive Layer Input/Output Schema",
+  "description": "Schema for Directive layer that parses user intent and establishes mission parameters",
+  "definitions": {
+    "directive_input": {
+      "type": "object",
+      "required": ["user_query"],
+      "properties": {
+        "user_query": {
+          "type": "string",
+          "description": "The user's original query or investigation prompt"
+        },
+        "evidence_set": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {"type": "string"},
+              "content": {"type": "string"},
+              "timestamp": {"type": "string", "format": "date-time"},
+              "metadata": {"type": "object"}
+            }
+          },
+          "default": []
+        },
+        "module_constraints": {
+          "type": "object",
+          "properties": {
+            "allowed_modules": {"type": "array", "items": {"type": "string"}},
+            "excluded_modules": {"type": "array", "items": {"type": "string"}},
+            "max_modules": {"type": "integer", "minimum": 1, "maximum": 50}
+          },
+          "default": {}
+        },
+        "time_bounds": {
+          "type": "object",
+          "properties": {
+            "start_date": {"type": "string", "format": "date"},
+            "end_date": {"type": "string", "format": "date"}
+          },
+          "default": {"start_date": "1980-01-01", "end_date": "2025-12-31"}
+        },
+        "risk_threshold": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.15,
+          "description": "Acceptable risk level for analysis"
+        }
+      }
+    },
+    "directive_output": {
+      "type": "object",
+      "required": ["mission_intent", "required_modules", "confidence_floor", "temporal_window", "failsafe_rules"],
+      "properties": {
+        "mission_intent": {
+          "type": "string",
+          "description": "Normalized mission statement"
+        },
+        "required_modules": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "List of Veritaxis modules required for analysis"
+        },
+        "confidence_floor": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "default": 0.72,
+          "description": "Minimum acceptable confidence score"
+        },
+        "temporal_window": {
+          "type": "string",
+          "description": "Temporal analysis window (e.g., '1980-Present')"
+        },
+        "failsafe_rules": {
+          "type": "object",
+          "required": ["contradiction_threshold", "bias_spread_limit"],
+          "properties": {
+            "contradiction_threshold": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.18,
+              "description": "Maximum acceptable contradiction rate"
+            },
+            "bias_spread_limit": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.22,
+              "description": "Maximum acceptable bias spread"
+            },
+            "max_execution_time": {
+              "type": "number",
+              "default": 9.0,
+              "description": "Maximum total execution time in seconds"
+            },
+            "fallback_mode": {
+              "type": "string",
+              "enum": ["minimal", "standard", "full"],
+              "default": "minimal"
+            }
+          }
+        },
+        "rag_context": {
+          "type": "array",
+          "items": {"type": "object"},
+          "description": "Retrieved RAG context for disambiguation"
+        },
+        "ambiguity_score": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Query ambiguity level"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,199 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_AI_GOVERNANCE_CORE - Legal Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+# Legal framework configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Jurisdiction Hierarchy
+# ─────────────────────────────────────────────────────────────────────────────
+jurisdictions:
+  hierarchy:
+    - global
+    - international
+    - national
+    - state
+    - local
+    - organizational
+    - system
+  
+  default: organizational
+  
+  conflict_resolution: higher_authority_wins
+  
+  active_jurisdictions:
+    international:
+      - UN_AI_Framework
+      
+    national:
+      - US
+      - EU
+      - UK
+      
+    organizational:
+      - internal_policies
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Legal Models
+# ─────────────────────────────────────────────────────────────────────────────
+legal_models:
+  contract:
+    enabled: true
+    elements:
+      - offer
+      - acceptance
+      - consideration
+      - intent
+      - capacity
+    
+    enforcement: binding
+  
+  liability:
+    enabled: true
+    types:
+      - strict
+      - negligence
+      - vicarious
+      - product
+    
+    caps:
+      enabled: true
+      default_usd: 1000000
+  
+  rights:
+    enabled: true
+    categories:
+      - fundamental
+      - civil
+      - privacy
+      - data
+      - consumer
+
+# ─────────────────────────────────────────────────────────────────────────────
+# AI-Specific Legal Rules
+# ─────────────────────────────────────────────────────────────────────────────
+ai_legal:
+  liability:
+    model: shared_responsibility
+    
+    allocation:
+      developer: 0.3
+      deployer: 0.4
+      operator: 0.2
+      user: 0.1
+    
+    insurance_required: true
+  
+  transparency:
+    disclosure_required: true
+    ai_generated_labels: true
+    decision_explanations: true
+  
+  rights:
+    ai_as_legal_person: false
+    ai_ownership_rights: false
+    ai_contractual_capacity: limited
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Legal Documentation
+# ─────────────────────────────────────────────────────────────────────────────
+documentation:
+  required:
+    - terms_of_service
+    - privacy_policy
+    - data_processing_agreement
+    - acceptable_use_policy
+    - incident_response_plan
+  
+  formats:
+    primary: markdown
+    legal: pdf
+    machine_readable: json
+  
+  versioning:
+    enabled: true
+    retention: permanent
+    changelog: required
+  
+  review:
+    frequency: quarterly
+    legal_counsel: required
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Dispute Resolution
+# ─────────────────────────────────────────────────────────────────────────────
+dispute_resolution:
+  hierarchy:
+    - internal_resolution
+    - mediation
+    - arbitration
+    - litigation
+  
+  internal:
+    first_responder: support
+    escalation_path:
+      - support_manager
+      - legal
+      - general_counsel
+    
+    response_times:
+      acknowledgment: 24_hours
+      initial_response: 72_hours
+      resolution_target: 30_days
+  
+  arbitration:
+    preferred: true
+    provider: "AAA"
+    location: "Delaware, USA"
+    language: "English"
+  
+  class_action_waiver: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Intellectual Property
+# ─────────────────────────────────────────────────────────────────────────────
+intellectual_property:
+  ai_generated_content:
+    ownership: deployer
+    rights_reserved: true
+    
+  training_data:
+    licensing: required
+    attribution: required
+    
+  model_protection:
+    trade_secret: true
+    patents: case_by_case
+    
+  user_content:
+    ownership: user
+    license_to_platform: limited
+    ai_training_opt_out: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Legal Holds
+# ─────────────────────────────────────────────────────────────────────────────
+legal_holds:
+  enabled: true
+  
+  triggers:
+    - litigation
+    - regulatory_investigation
+    - internal_investigation
+    - subpoena
+  
+  scope:
+    - documents
+    - communications
+    - audit_logs
+    - system_data
+    - backup_data
+  
+  retention: indefinite
+  
+  notifications:
+    custodian: immediate
+    legal: immediate
+    executive: 24_hours

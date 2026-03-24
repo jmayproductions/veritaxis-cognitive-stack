@@ -1,0 +1,43 @@
+{
+  "name": "apparel_Magic Johnson_legends_series_9743",
+  "description": "apparel design - 1990s",
+  "image": "output/apparel_Magic Johnson_legends_series_9743_preview_rgb_72dpi.jpg",
+  "attributes": [
+    {
+      "trait_type": "Era",
+      "value": "1990s"
+    },
+    {
+      "trait_type": "Design Type",
+      "value": "apparel"
+    },
+    {
+      "trait_type": "Colorway",
+      "value": "metallic_jewel"
+    },
+    {
+      "trait_type": "Material",
+      "value": "cotton"
+    },
+    {
+      "trait_type": "Style Confidence",
+      "value": 0.92
+    },
+    {
+      "trait_type": "Color Count",
+      "value": 5
+    },
+    {
+      "trait_type": "Athlete",
+      "value": "Magic Johnson"
+    },
+    {
+      "trait_type": "Drop Series",
+      "value": "legends_series"
+    },
+    {
+      "trait_type": "Emotional Tone",
+      "value": "nostalgia"
+    }
+  ]
+}

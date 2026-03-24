@@ -1,0 +1,528 @@
+# escalation_payload.schema.yaml
+# SECTION 5 — HUMAN ESCALATION & INCIDENT CONTEXT
+# "Humans receive decision-grade context, never raw logs"
+
+schema_version: "1.0"
+description: "Mandatory structure for all human escalations"
+
+core_principle: "Humans never receive raw logs. They receive decision-grade context."
+
+# ============================================================================
+# REQUIRED FIELDS (All must be present or escalation is blocked)
+# ============================================================================
+
+required_fields:
+  incident_id:
+    type: "uuid"
+    description: "Unique identifier for this incident"
+    format: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    example: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+    indexed: true
+  
+  failure_class:
+    type: "enum"
+    description: "Primary failure classification"
+    allowed_values:
+      - infrastructure
+      - dependency
+      - data
+      - logic
+      - agent
+      - security
+      - human
+      - unknown
+    example: "dependency"
+    rationale: "Humans need to know what type of problem they're facing"
+  
+  failure_type:
+    type: "string"
+    description: "Specific failure type within the class"
+    examples:
+      - "api_timeout"
+      - "memory_exhausted"
+      - "authentication_breach"
+      - "hallucination_detected"
+    constraints:
+      max_length: 100
+  
+  severity:
+    type: "enum"
+    description: "Impact severity level"
+    allowed_values:
+      - critical
+      - high
+      - medium
+      - low
+    example: "high"
+    rationale: "Sets human urgency expectations"
+  
+  blast_radius:
+    type: "enum"
+    description: "Scope of impact"
+    allowed_values:
+      - global
+      - regional
+      - user_specific
+      - isolated
+    example: "regional"
+    rationale: "Humans need to understand impact scope immediately"
+  
+  confidence_score:
+    type: "float"
+    description: "Confidence in the diagnosis (0.0 to 1.0)"
+    range: [0.0, 1.0]
+    minimum_for_escalation: 0.8
+    example: 0.92
+    rationale: "Low confidence → stay automated"
+  
+  current_system_state:
+    type: "object"
+    description: "Snapshot of system health at escalation time"
+    required_properties:
+      state:
+        type: "enum"
+        values: [healthy, degraded, failing, hard_stop, isolated]
+        example: "hard_stop"
+      
+      health_score:
+        type: "float"
+        range: [0.0, 1.0]
+        example: 0.15
+      
+      active_failures:
+        type: "integer"
+        minimum: 0
+        example: 3
+      
+      services_affected:
+        type: "array"
+        items: "string"
+        example: ["payment_api", "user_session_manager"]
+      
+      uptime_seconds:
+        type: "integer"
+        example: 86400
+      
+      last_healthy_timestamp:
+        type: "iso8601"
+        example: "2026-01-05T14:23:45Z"
+    
+    example:
+      state: "hard_stop"
+      health_score: 0.15
+      active_failures: 3
+      services_affected: ["payment_api"]
+      uptime_seconds: 86400
+      last_healthy_timestamp: "2026-01-05T14:23:45Z"
+  
+  actions_attempted:
+    type: "array"
+    description: "All recovery actions already tried by automation"
+    items:
+      type: "object"
+      required_properties:
+        strategy:
+          type: "enum"
+          values: [retry, fallback, rollback, isolate, rehydrate]
+        
+        timestamp:
+          type: "iso8601"
+        
+        result:
+          type: "enum"
+          values: [recovered_fully, recovered_degraded, recovery_failed, recovery_aborted, recovery_exhausted]
+        
+        details:
+          type: "string"
+    
+    rationale: "Humans must see what was already tried to avoid repeating failed attempts"
+    
+    example:
+      - strategy: "retry"
+        timestamp: "2026-01-05T14:25:12Z"
+        result: "recovery_failed"
+        details: "Max retry attempts (3) exceeded"
+      - strategy: "fallback"
+        timestamp: "2026-01-05T14:25:45Z"
+        result: "recovered_degraded"
+        details: "Fallback to cached_response, age 300s"
+      - strategy: "rollback"
+        timestamp: "2026-01-05T14:26:20Z"
+        result: "recovery_aborted"
+        details: "Snapshot integrity verification failed"
+  
+  actions_blocked:
+    type: "array"
+    description: "Recovery actions that were considered but blocked"
+    items:
+      type: "object"
+      required_properties:
+        strategy:
+          type: "enum"
+          values: [retry, fallback, rollback, isolate, rehydrate]
+        
+        reason:
+          type: "string"
+        
+        blocked_at:
+          type: "iso8601"
+    
+    rationale: "Shows humans what the system refused to do (safety boundaries)"
+    
+    example:
+      - strategy: "rollback"
+        reason: "No verified snapshot available"
+        blocked_at: "2026-01-05T14:25:30Z"
+      - strategy: "retry"
+        reason: "Retry forbidden for data integrity failures"
+        blocked_at: "2026-01-05T14:25:35Z"
+  
+  recommended_next_steps:
+    type: "array"
+    description: "System-generated recommendations for human action"
+    items:
+      type: "object"
+      required_properties:
+        action:
+          type: "string"
+          description: "Specific action to consider"
+        
+        safety_level:
+          type: "enum"
+          values: [safe, caution, forbidden]
+          description: "Safety classification of the action"
+        
+        rationale:
+          type: "string"
+          description: "Why this action is recommended or forbidden"
+        
+        estimated_impact:
+          type: "string"
+          description: "Expected outcome if action is taken"
+    
+    rationale: "Guide humans, don't command them"
+    
+    example:
+      - action: "Approve manual rollback to snapshot_v3"
+        safety_level: "safe"
+        rationale: "Snapshot verified, invariants validated"
+        estimated_impact: "Service restored to 14:20 state, 5min downtime"
+      - action: "Restart payment service"
+        safety_level: "caution"
+        rationale: "May clear transient state but loses forensic data"
+        estimated_impact: "50% chance of recovery, evidence lost"
+      - action: "Edit database state manually"
+        safety_level: "forbidden"
+        rationale: "Bypass invariants, high corruption risk"
+        estimated_impact: "Likely cascading failure, data loss"
+
+# ============================================================================
+# OPTIONAL FIELDS (Highly recommended but not blocking)
+# ============================================================================
+
+optional_fields:
+  pre_diagnosis:
+    type: "object"
+    description: "System's hypothesis about root cause"
+    properties:
+      probable_cause:
+        type: "string"
+        example: "Upstream API timeout due to network partition"
+      
+      alternative_causes:
+        type: "array"
+        items: "string"
+        example:
+          - "Memory leak in API client"
+          - "Database connection pool exhausted"
+      
+      confidence:
+        type: "float"
+        range: [0.0, 1.0]
+        example: 0.85
+      
+      supporting_evidence:
+        type: "array"
+        items: "string"
+        example:
+          - "95th percentile latency: 5000ms (baseline: 100ms)"
+          - "Network errors: 47 in last 60 seconds"
+          - "Similar pattern in incident INC-2024-1203"
+  
+  timeline:
+    type: "array"
+    description: "Chronological event sequence"
+    items:
+      type: "object"
+      properties:
+        timestamp:
+          type: "iso8601"
+        event:
+          type: "string"
+        impact:
+          type: "string"
+    example:
+      - timestamp: "2026-01-05T14:23:45Z"
+        event: "First API timeout detected"
+        impact: "Single request failed"
+      - timestamp: "2026-01-05T14:24:12Z"
+        event: "Timeout rate exceeded threshold (10%)"
+        impact: "Soft fail activated"
+      - timestamp: "2026-01-05T14:25:12Z"
+        event: "Retry exhausted"
+        impact: "Service degraded"
+  
+  related_incidents:
+    type: "array"
+    description: "Historical incidents with similar patterns"
+    items:
+      type: "object"
+      properties:
+        incident_id:
+          type: "uuid"
+        similarity_score:
+          type: "float"
+          range: [0.0, 1.0]
+        resolution:
+          type: "string"
+        resolved_by:
+          type: "string"
+    example:
+      - incident_id: "a3f2c10b-58cc-4372-a567-0e02b2c3d123"
+        similarity_score: 0.87
+        resolution: "Restarted API gateway, network partition resolved"
+        resolved_by: "human"
+  
+  forensic_data:
+    type: "object"
+    description: "Links to preserved evidence"
+    properties:
+      logs_location:
+        type: "string"
+        example: "s3://forensics/incidents/f47ac10b/logs.gz"
+      
+      metrics_snapshot:
+        type: "string"
+        example: "s3://forensics/incidents/f47ac10b/metrics.json"
+      
+      state_snapshots:
+        type: "array"
+        items: "string"
+        example:
+          - "s3://forensics/incidents/f47ac10b/snapshot_pre.json"
+          - "s3://forensics/incidents/f47ac10b/snapshot_post.json"
+      
+      traces:
+        type: "array"
+        items: "string"
+        example:
+          - "trace_id: abc123xyz"
+          - "trace_id: def456uvw"
+  
+  escalation_metadata:
+    type: "object"
+    description: "Metadata about the escalation itself"
+    properties:
+      escalation_trigger:
+        type: "enum"
+        values:
+          - hard_stop_activated
+          - immediate_escalation_mode
+          - recovery_exhausted
+          - legal_or_financial_risk_detected
+      
+      channel:
+        type: "enum"
+        values: [low, medium, high]
+      
+      escalated_at:
+        type: "iso8601"
+      
+      escalated_by:
+        type: "string"
+        example: "automation_engine"
+      
+      override_used:
+        type: "boolean"
+      
+      rate_limit_bypassed:
+        type: "boolean"
+
+# ============================================================================
+# VALIDATION RULES
+# ============================================================================
+
+validation:
+  required_field_enforcement: "hard"
+  rationale: "Missing required field → escalation is blocked, no exceptions"
+  
+  confidence_threshold:
+    check: "confidence_score >= 0.8"
+    action_on_failure: "block_escalation"
+  
+  payload_size_limits:
+    max_total_size_kb: 500
+    rationale: "Payloads must be human-readable, not data dumps"
+    action_on_exceed: "truncate_optional_fields"
+  
+  timestamp_validation:
+    all_timestamps_must_be: "iso8601_utc"
+    clock_skew_tolerance_seconds: 60
+  
+  integrity:
+    checksum_required: true
+    algorithm: "sha256"
+    rationale: "Ensure payload was not tampered during delivery"
+
+# ============================================================================
+# HUMAN-READABLE FORMATTING REQUIREMENTS
+# ============================================================================
+
+formatting:
+  summary_section:
+    required: true
+    format: "Plain English, 2-3 sentences"
+    example: "Payment API is in hard_stop after retry and rollback failed. Root cause likely network partition to upstream provider. Manual approval needed for rollback to 14:20 snapshot."
+  
+  visual_hierarchy:
+    critical_info_first: true
+    order:
+      1: "Summary"
+      2: "Severity + Blast Radius"
+      3: "Current System State"
+      4: "Recommended Actions (safe first)"
+      5: "Actions Already Attempted"
+      6: "Pre-Diagnosis"
+      7: "Timeline"
+      8: "Forensic Links"
+  
+  color_coding:
+    safe_actions: "green"
+    caution_actions: "yellow"
+    forbidden_actions: "red"
+    hard_stop_state: "red"
+    degraded_state: "yellow"
+    healthy_state: "green"
+
+# ============================================================================
+# DELIVERY GUARANTEES
+# ============================================================================
+
+delivery:
+  idempotency:
+    escalation_id_required: true
+    duplicate_detection: "enabled"
+    duplicate_window_minutes: 30
+  
+  retry_policy:
+    max_attempts: 3
+    backoff_seconds: [30, 60, 120]
+  
+  acknowledgment:
+    required: true
+    timeout_minutes: 15
+
+# ============================================================================
+# EXAMPLE COMPLETE PAYLOAD
+# ============================================================================
+
+example_payload:
+  incident_id: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+  failure_class: "dependency"
+  failure_type: "api_timeout"
+  severity: "high"
+  blast_radius: "regional"
+  confidence_score: 0.92
+  
+  current_system_state:
+    state: "hard_stop"
+    health_score: 0.15
+    active_failures: 3
+    services_affected: ["payment_api", "order_service"]
+    uptime_seconds: 86400
+    last_healthy_timestamp: "2026-01-05T14:23:45Z"
+  
+  actions_attempted:
+    - strategy: "retry"
+      timestamp: "2026-01-05T14:25:12Z"
+      result: "recovery_failed"
+      details: "Max retry attempts (3) exceeded, timeouts persist"
+    - strategy: "fallback"
+      timestamp: "2026-01-05T14:25:45Z"
+      result: "recovered_degraded"
+      details: "Fallback to cached_response succeeded, quality degraded"
+    - strategy: "rollback"
+      timestamp: "2026-01-05T14:26:20Z"
+      result: "recovery_aborted"
+      details: "Snapshot integrity verification failed, rollback blocked"
+  
+  actions_blocked:
+    - strategy: "rollback"
+      reason: "Snapshot checksum mismatch detected"
+      blocked_at: "2026-01-05T14:26:18Z"
+    - strategy: "retry"
+      reason: "Max retry limit (3) already reached"
+      blocked_at: "2026-01-05T14:27:00Z"
+  
+  recommended_next_steps:
+    - action: "Investigate upstream API provider status"
+      safety_level: "safe"
+      rationale: "Root cause likely external, non-invasive check"
+      estimated_impact: "May identify external outage, no system risk"
+    - action: "Approve service restart with traffic drain"
+      safety_level: "caution"
+      rationale: "May clear transient state, loses in-flight requests"
+      estimated_impact: "2-5 minute downtime, 50-70% recovery chance"
+    - action: "Manually edit payment transaction state"
+      safety_level: "forbidden"
+      rationale: "Bypasses invariants, high corruption risk"
+      estimated_impact: "Data integrity violation, cascading failures likely"
+  
+  pre_diagnosis:
+    probable_cause: "Network partition to upstream payment provider API"
+    alternative_causes:
+      - "Memory leak in API client library"
+      - "Database connection pool exhaustion"
+    confidence: 0.85
+    supporting_evidence:
+      - "95th percentile latency: 5000ms (baseline: 100ms)"
+      - "Network connection errors: 47 in last 60 seconds"
+      - "Similar pattern in incident INC-2024-1203 (resolved by provider)"
+  
+  timeline:
+    - timestamp: "2026-01-05T14:23:45Z"
+      event: "First API timeout detected"
+      impact: "Single payment request failed"
+    - timestamp: "2026-01-05T14:24:12Z"
+      event: "Timeout rate exceeded threshold (10%)"
+      impact: "Soft fail mode activated"
+    - timestamp: "2026-01-05T14:25:12Z"
+      event: "Retry strategy exhausted"
+      impact: "Service degraded, fallback active"
+    - timestamp: "2026-01-05T14:26:20Z"
+      event: "Rollback aborted due to snapshot corruption"
+      impact: "Hard stop triggered, escalation initiated"
+  
+  related_incidents:
+    - incident_id: "a3f2c10b-58cc-4372-a567-0e02b2c3d123"
+      similarity_score: 0.87
+      resolution: "Provider network partition, resolved in 15 minutes"
+      resolved_by: "external_provider"
+  
+  forensic_data:
+    logs_location: "s3://forensics/incidents/f47ac10b/logs.gz"
+    metrics_snapshot: "s3://forensics/incidents/f47ac10b/metrics.json"
+    state_snapshots:
+      - "s3://forensics/incidents/f47ac10b/snapshot_14_23_45.json"
+      - "s3://forensics/incidents/f47ac10b/snapshot_14_26_20.json"
+    traces:
+      - "trace_id: abc123xyz789"
+      - "trace_id: def456uvw012"
+  
+  escalation_metadata:
+    escalation_trigger: "hard_stop_activated"
+    channel: "high"
+    escalated_at: "2026-01-05T14:27:00Z"
+    escalated_by: "automation_engine"
+    override_used: false
+    rate_limit_bypassed: false

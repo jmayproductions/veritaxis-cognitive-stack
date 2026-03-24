@@ -1,0 +1,454 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Core Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+environment: development  # development, staging, production
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# RUNTIME CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+runtime:
+  mode: async  # sync, async, hybrid
+  max_workers: 8
+  thread_pool_size: 16
+  process_pool_size: 4
+  event_loop: uvloop  # asyncio, uvloop
+  
+  timeouts:
+    default: 30.0
+    llm_call: 120.0
+    tool_execution: 60.0
+    memory_operation: 10.0
+    
+  limits:
+    max_concurrent_requests: 100
+    max_queue_size: 1000
+    max_memory_mb: 4096
+    max_execution_depth: 100
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PROVIDER CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+providers:
+  default: openai
+  
+  openai:
+    enabled: true
+    api_key: ${OPENAI_API_KEY}
+    organization: ${OPENAI_ORG_ID}
+    base_url: https://api.openai.com/v1
+    default_model: gpt-4o
+    timeout: 60.0
+    max_retries: 3
+    
+  anthropic:
+    enabled: true
+    api_key: ${ANTHROPIC_API_KEY}
+    base_url: https://api.anthropic.com
+    default_model: claude-3-opus-20240229
+    timeout: 60.0
+    max_retries: 3
+    
+  google:
+    enabled: false
+    api_key: ${GOOGLE_API_KEY}
+    default_model: gemini-pro
+    timeout: 60.0
+    max_retries: 3
+    
+  local:
+    enabled: false
+    base_url: http://localhost:8000/v1
+    default_model: local-model
+    timeout: 120.0
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MEMORY CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+memory:
+  default_backend: sqlite
+  
+  backends:
+    sqlite:
+      path: ./data/memory.db
+      
+    postgres:
+      host: ${POSTGRES_HOST}
+      port: 5432
+      database: s_tier_llm
+      user: ${POSTGRES_USER}
+      password: ${POSTGRES_PASSWORD}
+      
+    redis:
+      host: ${REDIS_HOST}
+      port: 6379
+      db: 0
+      password: ${REDIS_PASSWORD}
+      
+  vector:
+    backend: faiss  # faiss, chroma, pinecone, weaviate
+    embedding_model: text-embedding-3-small
+    embedding_dimensions: 1536
+    similarity_metric: cosine
+    
+  cache:
+    enabled: true
+    ttl: 3600
+    max_size: 10000
+    backend: redis
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# COGNITION CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+cognition:
+  reasoning:
+    default_mode: hybrid  # symbolic, neural, hybrid
+    max_inference_steps: 50
+    confidence_threshold: 0.7
+    
+  reflection:
+    enabled: true
+    max_iterations: 3
+    convergence_threshold: 0.85
+    
+  causal:
+    enabled: true
+    max_graph_depth: 10
+    
+  neuro_symbolic:
+    enabled: true
+    symbolic_weight: 0.5
+    neural_weight: 0.5
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# AGENT CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+agents:
+  max_concurrent_agents: 10
+  default_timeout: 300.0
+  
+  supervision:
+    enabled: true
+    escalation_threshold: 0.3
+    human_in_the_loop: false
+    
+  coordination:
+    mode: centralized  # centralized, distributed, hierarchical
+    consensus_threshold: 0.6
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# RAG CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+rag:
+  retrieval:
+    top_k: 5
+    min_relevance: 0.3
+    reranking: true
+    
+  chunking:
+    strategy: semantic  # fixed, semantic, recursive
+    chunk_size: 512
+    chunk_overlap: 50
+    
+  synthesis:
+    include_citations: true
+    max_context_tokens: 4000
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SECURITY CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+security:
+  authentication:
+    enabled: true
+    provider: jwt  # jwt, oauth2, api_key
+    
+  authorization:
+    enabled: true
+    model: rbac  # rbac, abac
+    
+  injection_defense:
+    enabled: true
+    sensitivity: high  # low, medium, high
+    block_on_critical: true
+    
+  pii_detection:
+    enabled: true
+    auto_redact: true
+    
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 60
+    burst_size: 10
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# OBSERVABILITY CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+observability:
+  logging:
+    level: INFO  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+    format: json  # text, json
+    output: stdout  # stdout, file, both
+    file_path: ./logs/s_tier_llm.log
+    
+  tracing:
+    enabled: true
+    exporter: otlp  # console, otlp, jaeger, zipkin
+    endpoint: ${OTLP_ENDPOINT}
+    sample_rate: 1.0
+    
+  metrics:
+    enabled: true
+    exporter: prometheus  # prometheus, otlp
+    port: 9090
+    
+  alerting:
+    enabled: true
+    backends:
+      - slack
+      - pagerduty
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MODEL INTELLIGENCE CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+model_intelligence:
+  enabled: true
+  auto_profile: true          # Automatically build profiles for new models
+  dynamic_learning: true      # Update profiles from runtime observations
+  
+  # Scoring weights (must sum to 1.0)
+  safety_weight: 0.25
+  cost_weight: 0.20
+  latency_weight: 0.15
+  reasoning_weight: 0.25
+  reliability_weight: 0.15
+  
+  # Selection behavior
+  selection:
+    cache_enabled: true
+    cache_ttl_seconds: 300
+    require_exact_capability_match: false
+    prefer_same_provider: false
+  
+  # Profiling
+  profiling:
+    static_confidence: 0.95
+    dynamic_min_observations: 10
+    observation_window_hours: 24
+  
+  # Integration
+  integration:
+    inject_into_gateway: true
+    override_router: false
+    expose_metrics: true
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# COGNITIVE ROUTER CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+cognitive_router:
+  enabled: true
+  mode: intelligence          # 'intelligence' or 'classic'
+  fallback_mode: classic      # Fallback to classic routing if cognitive fails
+  learning_enabled: true      # Enable learning from routing decisions
+  
+  # Routing weights (must sum to 1.0)
+  risk_weight: 0.20
+  reasoning_weight: 0.30
+  cost_weight: 0.15
+  latency_weight: 0.15
+  safety_weight: 0.20
+  
+  # Classification
+  classification:
+    enabled: true
+    confidence_threshold: 0.70
+    cache_enabled: true
+    cache_ttl_seconds: 300
+  
+  # Orchestration
+  orchestration:
+    enabled: true
+    ensemble_min_models: 3
+    cascade_max_steps: 3
+    verification_required_risk: high
+  
+  # Integration
+  integration:
+    inject_into_gateway: true
+    override_classic_router: false
+    diagnostics_enabled: true
+    audit_trail_enabled: true
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MEMORY CORE CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+memory_core:
+  enabled: true
+  mode: hybrid                # memory-only, persistent-only, hybrid
+  
+  # Short-term memory
+  short_term:
+    ttl_seconds: 3600
+    max_size: 10000
+    cleanup_interval: 60
+  
+  # Long-term memory
+  long_term:
+    backend: hybrid            # sqlite, postgres, hybrid
+    encryption: true
+    compression: true
+  
+  # Episodic memory
+  episodic:
+    enabled: true
+    max_events: 50000
+  
+  # Semantic memory
+  semantic:
+    enabled: true
+    max_concepts: 100000
+  
+  # Vector memory
+  vector:
+    enabled: true
+    embedding_model: text-embedding-ada-002
+    dimension: 1536
+    max_entries: 100000
+    similarity_threshold: 0.7
+  
+  # Task memory
+  task:
+    enabled: true
+    ttl_hours: 24
+  
+  # Agent memory
+  agent:
+    enabled: true
+    isolation_level: strict
+  
+  # System memory
+  system:
+    enabled: true
+    auto_backup: true
+  
+  # Decay strategy
+  decay:
+    strategy: adaptive         # none, ttl, lru, lfu, adaptive
+    protect_critical: true
+    protect_high: true
+  
+  # Permissions
+  permissions:
+    enabled: true
+    audit_log: true
+  
+  # Synchronization
+  sync:
+    enabled: false             # Enable for distributed deployments
+    strategy: eventual         # eventual, strong, bounded
+  
+  # Integration
+  integration:
+    cognitive_router: true     # Integrate with CognitiveRouter
+    model_intelligence: true   # Integrate with ModelIntelligenceCore
+    diagnostics: true
+    metrics: true
+
+# ───────────────────────────────────────────────────────────────────────────────
+# GOVERNANCE_CORE: AI Governance & Trust Architecture
+# ───────────────────────────────────────────────────────────────────────────────
+
+governance_core:
+  enabled: true
+  mode: full                  # minimal, standard, full
+  
+  # Audit trail
+  audit_trail:
+    enabled: true
+    retention_days: 2555      # 7 years
+    chain_verification: true
+    immutable_logs: true
+  
+  # Lineage tracking
+  lineage_tracking:
+    enabled: true
+    max_depth: 50
+    track_request: true
+    track_prompt: true
+    track_model: true
+    track_memory: true
+    track_context: true
+    track_output: true
+    track_decision: true
+  
+  # Policy engine
+  policy_engine:
+    enabled: true
+    default_action: review    # allow, deny, review
+  
+  # Compliance
+  compliance:
+    enabled: true
+    frameworks:
+      - soc2
+      - gdpr
+      - iso27001
+    auto_check: true
+    reporting_enabled: true
+  
+  # Trust scoring
+  trust_scoring:
+    enabled: true
+    confidence_threshold: 0.7
+    reliability_threshold: 0.8
+  
+  # Explainability
+  explainability:
+    enabled: true
+    default_method: detailed  # basic, detailed, causal, technical
+  
+  # Forensics
+  forensics:
+    enabled: true
+    reconstruction_depth: unlimited
+    tamper_detection: true
+  
+  # Risk management
+  risk:
+    default_tolerance: medium
+    auto_escalation: true
+    escalation_threshold: high
+  
+  # Integration
+  integration:
+    cognitive_router: true
+    model_intelligence: true
+    memory_core: true
+    diagnostics: true
+    metrics: true
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# PLUGIN CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+plugins:
+  enabled: true
+  auto_discover: true
+  plugin_dirs:
+    - ./plugins
+    - ./custom_plugins
+  allowed_tiers:
+    - free
+    - starter
+    - pro

@@ -1,0 +1,172 @@
+{
+  "$schema": "../itt_engine.schema.json",
+  "context": {
+    "signals": {
+      "content.toxicity": {
+        "name": "content.toxicity",
+        "value": 0.15,
+        "signal_type": "number",
+        "confidence": 0.92,
+        "source": "ml_model",
+        "timestamp": "2026-01-05T14:35:00Z"
+      },
+      "content.text": {
+        "name": "content.text",
+        "value": "Just wanted to say hello to everyone!",
+        "signal_type": "string",
+        "confidence": 1.0,
+        "source": "input",
+        "timestamp": "2026-01-05T14:35:00Z"
+      },
+      "user.id": {
+        "name": "user.id",
+        "value": "usr_vip_001",
+        "signal_type": "string",
+        "confidence": 1.0,
+        "source": "input",
+        "timestamp": "2026-01-05T14:35:00Z"
+      },
+      "user.reputation": {
+        "name": "user.reputation",
+        "value": 0.75,
+        "signal_type": "number",
+        "confidence": 1.0,
+        "source": "database",
+        "timestamp": "2026-01-05T14:35:00Z"
+      }
+    },
+    "rules": [
+      {
+        "id": "block_toxic_content",
+        "name": "Block Toxic Content",
+        "priority": 200,
+        "priority_group": "safety",
+        "condition_set": {
+          "conditions": [
+            {
+              "signal_name": "content.toxicity",
+              "operator": ">",
+              "threshold": 0.8,
+              "weight": 1.0,
+              "is_soft": false,
+              "fallback": "fail"
+            }
+          ],
+          "logic": "AND"
+        },
+        "decision_template": {
+          "type": "block",
+          "action": "reject",
+          "reason": "High toxicity detected in content"
+        },
+        "conflict_strategy": "priority_wins"
+      },
+      {
+        "id": "default_allow",
+        "name": "Default Allow Clean Content",
+        "priority": 10,
+        "priority_group": "other",
+        "condition_set": {
+          "conditions": [
+            {
+              "signal_name": "content.toxicity",
+              "operator": "<",
+              "threshold": 0.5,
+              "weight": 1.0,
+              "is_soft": false,
+              "fallback": "fail"
+            }
+          ],
+          "logic": "AND"
+        },
+        "decision_template": {
+          "type": "allow",
+          "action": "approve",
+          "reason": "Content passed toxicity check"
+        },
+        "conflict_strategy": "priority_wins"
+      }
+    ],
+    "overrides": [
+      {
+        "id": "vip_override_001",
+        "override_type": "manual",
+        "scope": {
+          "user.id": "usr_vip_001"
+        },
+        "decision": {
+          "type": "allow",
+          "action": "fast_track",
+          "reason": "VIP user - executive override"
+        },
+        "reason": "CEO personal account - bypass all moderation per executive order",
+        "author": "admin@example.com",
+        "valid_from": "2026-01-01T00:00:00Z",
+        "valid_until": "2026-12-31T23:59:59Z"
+      }
+    ],
+    "metadata": {
+      "session_id": "sess_override_demo",
+      "request_id": "req_override_001"
+    },
+    "timestamp": "2026-01-05T14:35:00Z"
+  },
+  "result": {
+    "decisions": [
+      {
+        "decision_type": "allow",
+        "payload": {
+          "type": "allow",
+          "action": "fast_track",
+          "reason": "VIP user - executive override"
+        },
+        "confidence": 1.0,
+        "rule_id": "override_vip_override_001",
+        "rule_name": "Override: CEO personal account - bypass all moderation per executive order",
+        "timestamp": "2026-01-05T14:35:00Z"
+      }
+    ],
+    "conflicts_detected": [],
+    "rules_triggered": [],
+    "rules_suppressed": [
+      {
+        "rule_id": "all_rules",
+        "suppression_reason": "Override applied - all normal rule evaluation bypassed"
+      }
+    ],
+    "signals_used": [
+      {
+        "name": "content.toxicity",
+        "value": 0.15,
+        "confidence": 0.92,
+        "source": "ml_model"
+      },
+      {
+        "name": "content.text",
+        "value": "Just wanted to say hello to everyone!",
+        "confidence": 1.0,
+        "source": "input"
+      },
+      {
+        "name": "user.id",
+        "value": "usr_vip_001",
+        "confidence": 1.0,
+        "source": "input"
+      },
+      {
+        "name": "user.reputation",
+        "value": 0.75,
+        "confidence": 1.0,
+        "source": "database"
+      }
+    ],
+    "override_applied": {
+      "type": "manual",
+      "reason": "CEO personal account - bypass all moderation per executive order",
+      "author": "admin@example.com",
+      "override_id": "vip_override_001"
+    },
+    "evaluation_time_ms": 3.21,
+    "timestamp": "2026-01-05T14:35:00Z"
+  }
+}

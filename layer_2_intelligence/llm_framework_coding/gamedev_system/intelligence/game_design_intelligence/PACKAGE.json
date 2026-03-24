@@ -1,0 +1,36 @@
+{
+  "package_id": "game_design_intelligence",
+  "name": "Game Design Intelligence Suite",
+  "version": "1.0.0",
+  "price_usd": 997,
+  "license": "commercial",
+  "marketing": {
+    "tagline": "AI-powered game design system for all engines",
+    "description": "Cross-engine design intelligence that analyzes genres, balances mechanics, and provides expert recommendations for game systems across Unreal, Unity, Godot, and GameMaker.",
+    "target_audience": "Game designers, developers, studios seeking design expertise",
+    "skill_level": "all_levels"
+  },
+  "contents": {
+    "agents": ["genre_analyzer", "mechanics_designer", "balance_optimizer", "progression_architect"],
+    "knowledge_bases": ["game_mechanics_library", "genre_patterns", "player_psychology", "balancing_formulas"],
+    "core_modules": ["design_validator", "concept_generator", "feature_prioritizer"]
+  },
+  "features": [
+    "AI-driven game design recommendations",
+    "Genre-specific pattern analysis",
+    "Mechanics balancing algorithms",
+    "Progression curve optimization",
+    "Cross-engine compatibility",
+    "Design documentation generation",
+    "Competitive analysis tools",
+    "Player psychology insights",
+    "Monetization strategies",
+    "Difficulty curve balancing"
+  ],
+  "engine_compatibility": ["Unreal", "Unity", "Godot", "GameMaker", "Engine-agnostic"],
+  "bundle_discounts": {
+    "with_any_engine": 0.20,
+    "with_intelligence_suite": 0.35,
+    "with_ultimate_system": 0.62
+  }
+}

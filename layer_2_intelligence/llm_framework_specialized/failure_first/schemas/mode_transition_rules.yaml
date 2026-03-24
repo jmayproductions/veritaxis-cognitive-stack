@@ -1,0 +1,363 @@
+# Mode Transition Rules
+# Section 3.10 - State Discipline for Mode Changes
+# Illegal transitions cause automatic hard stop.
+
+version: "1.0.0"
+last_updated: "2026-01-05"
+philosophy: "state_discipline"
+
+# ===================================================================
+# Integration with State Machine (Section 0)
+# ===================================================================
+state_machine_integration:
+  description: "Failure modes drive state transitions"
+  mapping:
+    soft_fail:
+      target_state: "degraded"
+      rationale: "Soft fail = degraded operation"
+    
+    hard_stop:
+      target_state: "failed"
+      rationale: "Hard stop = frozen state"
+    
+    immediate_escalation:
+      target_state: "isolated"
+      rationale: "Escalation = quarantined pending human action"
+
+# ===================================================================
+# Allowed Transitions
+# ===================================================================
+allowed_transitions:
+  # From healthy
+  healthy_to_degraded:
+    trigger: "soft_fail activated"
+    guard: "state_integrity_intact"
+    action: "enable_degraded_mode"
+    
+  healthy_to_failed:
+    trigger: "hard_stop activated"
+    guard: "integrity_violation OR irreversible_risk"
+    action: "freeze_state"
+    
+  healthy_to_isolated:
+    trigger: "immediate_escalation activated"
+    guard: "existential_severity OR security_breach"
+    action: "isolate_and_alert"
+  
+  # From degraded
+  degraded_to_healthy:
+    trigger: "recovery_successful"
+    guard: "all_checks_pass AND stability_proven"
+    action: "restore_full_capability"
+    requires_verification: true
+    
+  degraded_to_unstable:
+    trigger: "repeated_soft_fail OR new_failure"
+    guard: "failure_count >= 3 in 5 minutes"
+    action: "escalate_monitoring"
+    
+  degraded_to_failed:
+    trigger: "hard_stop activated OR degradation_timeout"
+    guard: "degraded_for > 15 minutes OR critical_failure_detected"
+    action: "freeze_state"
+    
+  degraded_to_isolated:
+    trigger: "immediate_escalation activated"
+    guard: "severity_escalated OR security_breach"
+    action: "isolate_and_alert"
+  
+  # From unstable
+  unstable_to_healthy:
+    trigger: "recovery_successful AND stability_window_passed"
+    guard: "no_failures_for >= 10 minutes"
+    action: "restore_full_capability"
+    requires_verification: true
+    
+  unstable_to_degraded:
+    trigger: "partial_recovery"
+    guard: "some_functionality_restored"
+    action: "maintain_degraded_mode"
+    
+  unstable_to_failed:
+    trigger: "hard_stop activated"
+    guard: "recovery_exhausted OR cascading_failure"
+    action: "freeze_state"
+    
+  unstable_to_isolated:
+    trigger: "immediate_escalation activated"
+    guard: "blast_radius_expanding"
+    action: "isolate_and_alert"
+  
+  # From failed
+  failed_to_healthy:
+    trigger: "manual_recovery_successful"
+    guard: "integrity_verified AND approval_obtained"
+    action: "restore_full_capability"
+    requires_verification: true
+    requires_approval: true
+    
+  failed_to_isolated:
+    trigger: "immediate_escalation activated"
+    guard: "forensics_required OR compliance_issue"
+    action: "escalate_to_human"
+  
+  # From isolated
+  isolated_to_healthy:
+    trigger: "human_approved_recovery"
+    guard: "root_cause_resolved AND verification_complete"
+    action: "restore_full_capability"
+    requires_verification: true
+    requires_approval: true
+    requires_runbook: true
+
+# ===================================================================
+# Forbidden Transitions
+# ===================================================================
+forbidden_transitions:
+  # Cannot downgrade from escalation without human approval
+  isolated_to_degraded:
+    rationale: "Human oversight required before any recovery"
+    consequence: "transition_rejected"
+  
+  isolated_to_unstable:
+    rationale: "Must verify full recovery before leaving isolation"
+    consequence: "transition_rejected"
+  
+  isolated_to_failed:
+    rationale: "Isolation is higher priority than failed state"
+    consequence: "transition_rejected"
+  
+  # Cannot auto-recover from hard stop
+  failed_to_degraded:
+    rationale: "Must verify integrity before any operation"
+    consequence: "transition_rejected"
+  
+  failed_to_unstable:
+    rationale: "Cannot skip verification steps"
+    consequence: "transition_rejected"
+  
+  # Cannot bypass states
+  degraded_to_isolated:
+    allowed_exception: "immediate_escalation_triggered"
+    rationale: "Only escalation can skip states"
+  
+  healthy_to_unstable:
+    rationale: "Must degrade before becoming unstable"
+    consequence: "force_degraded_first"
+
+# ===================================================================
+# Transition Guards (Prerequisites)
+# ===================================================================
+transition_guards:
+  state_integrity_intact:
+    description: "No data corruption detected"
+    checks:
+      - "checksum_valid"
+      - "schema_consistent"
+      - "no_corruption_signals"
+  
+  integrity_verified:
+    description: "Comprehensive integrity check passed"
+    checks:
+      - "data_integrity_test"
+      - "state_machine_valid"
+      - "audit_log_consistent"
+      - "no_silent_errors"
+  
+  stability_proven:
+    description: "System stable for minimum duration"
+    checks:
+      - "no_failures_for >= 10 minutes"
+      - "metrics_normal"
+      - "no_error_spike"
+  
+  approval_obtained:
+    description: "Human approved this transition"
+    checks:
+      - "approval_ticket_exists"
+      - "approver_authorized"
+      - "approval_not_expired"
+  
+  all_checks_pass:
+    description: "All health checks passing"
+    checks:
+      - "health_check_ok"
+      - "dependencies_healthy"
+      - "resources_available"
+
+# ===================================================================
+# Transition Actions
+# ===================================================================
+transition_actions:
+  enable_degraded_mode:
+    steps:
+      - "revoke_write_permissions"
+      - "disable_non_critical_features"
+      - "enable_fallback_paths"
+      - "increase_monitoring"
+      - "emit_degradation_metric"
+  
+  freeze_state:
+    steps:
+      - "stop_request_processing"
+      - "snapshot_current_state"
+      - "preserve_forensics"
+      - "emit_hard_stop_alert"
+      - "enable_health_check_only"
+  
+  isolate_and_alert:
+    steps:
+      - "disconnect_from_dependencies"
+      - "block_external_calls"
+      - "snapshot_state"
+      - "trigger_pagerduty"
+      - "create_incident_ticket"
+      - "generate_diagnosis"
+  
+  restore_full_capability:
+    steps:
+      - "verify_integrity"
+      - "restore_permissions"
+      - "enable_all_features"
+      - "restore_dependencies"
+      - "emit_recovery_metric"
+      - "log_recovery_success"
+
+# ===================================================================
+# Transition Timing Rules
+# ===================================================================
+timing_rules:
+  degraded_to_healthy:
+    minimum_duration_seconds: 60
+    rationale: "Ensure stability before declaring healthy"
+  
+  degraded_timeout:
+    maximum_duration_minutes: 15
+    action: "escalate_to_hard_stop"
+    rationale: "Soft fail is temporary - if not recovering, stop"
+  
+  unstable_to_healthy:
+    minimum_duration_seconds: 600
+    rationale: "Unstable requires longer stability proof"
+  
+  failed_to_healthy:
+    minimum_duration_seconds: 0
+    rationale: "Manual recovery can be immediate if verified"
+    requires_verification: true
+  
+  isolated_to_healthy:
+    minimum_duration_seconds: 0
+    rationale: "Human-approved recovery can be immediate"
+    requires_approval: true
+
+# ===================================================================
+# Cascading Transition Rules
+# ===================================================================
+cascading_rules:
+  multiple_failures:
+    description: "3+ failures in 5 minutes"
+    action: "force_hard_stop"
+    rationale: "Cascade indicates systemic issue"
+  
+  oscillating_state:
+    description: "State changing every < 2 minutes"
+    action: "force_hard_stop"
+    rationale: "Instability indicates deeper problem"
+  
+  degradation_not_resolving:
+    description: "Degraded for > 15 minutes"
+    action: "escalate_to_hard_stop"
+    rationale: "Soft fail should be temporary"
+
+# ===================================================================
+# Emergency Overrides
+# ===================================================================
+emergency_overrides:
+  force_isolate:
+    description: "Human can force isolation from any state"
+    requires: "override_key"
+    audit: true
+    rationale: "Emergency situations require immediate action"
+  
+  force_recovery:
+    description: "Human can force recovery if verified safe"
+    requires: ["override_key", "approval", "verification"]
+    audit: true
+    rationale: "Humans can assess context automation cannot"
+
+# ===================================================================
+# Illegal Transition Handling
+# ===================================================================
+illegal_transition_handling:
+  on_illegal_attempt:
+    action: "reject_transition"
+    fallback: "maintain_current_state"
+    alert: "log_error_and_notify"
+  
+  on_forced_illegal:
+    action: "automatic_hard_stop"
+    rationale: "Attempted illegal transition indicates corruption"
+    audit: true
+  
+  recovery_from_illegal:
+    requires: "manual_intervention"
+    runbook_required: true
+
+# ===================================================================
+# Transition Audit Requirements
+# ===================================================================
+audit_requirements:
+  log_every_transition:
+    fields:
+      - "from_state"
+      - "to_state"
+      - "trigger"
+      - "mode_activated"
+      - "timestamp"
+      - "confidence"
+      - "guards_evaluated"
+      - "actions_executed"
+  
+  alert_on:
+    - "forbidden_transition_attempted"
+    - "failed_to_healthy (recovery)"
+    - "isolated_to_* (any exit from isolation)"
+    - "emergency_override_used"
+
+# ===================================================================
+# Integration with Failure Modes
+# ===================================================================
+mode_to_state_mapping:
+  soft_fail:
+    initial_state: "degraded"
+    allowed_next_states: ["healthy", "unstable", "failed", "isolated"]
+    timeout_action: "escalate_to_hard_stop"
+    timeout_minutes: 15
+  
+  hard_stop:
+    initial_state: "failed"
+    allowed_next_states: ["healthy", "isolated"]
+    auto_recovery: false
+    requires_manual: true
+  
+  immediate_escalation:
+    initial_state: "isolated"
+    allowed_next_states: ["healthy"]
+    auto_recovery: false
+    requires_human_decision: true
+
+# ===================================================================
+# Validation Rules
+# ===================================================================
+validation:
+  state_consistency:
+    description: "State machine must be consistent with mode"
+    check: "current_mode.target_state == state_machine.current_state"
+  
+  no_loops:
+    description: "Cannot loop through same states rapidly"
+    check: "state_change_frequency < 1 per minute"
+  
+  progression:
+    description: "Recovery must progress through states"
+    check: "cannot skip from failed to healthy without checks"

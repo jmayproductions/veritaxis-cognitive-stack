@@ -1,0 +1,243 @@
+# FAILSAFE POLICY: A-010
+# Terminal Error Handling (Fail Fast)
+# Severity: CRITICAL
+
+FAILURE_CASE_ID: A-010
+FAILURE_NAME: Terminal Error Being Retried
+CATEGORY: Error Classification
+
+# =============================================================================
+# DETECTION
+# =============================================================================
+DETECTION:
+  METHOD: error_classification
+  TRIGGER_CONDITIONS:
+    - error_type IN terminal_errors AND retry_scheduled = true
+    - resource_exhaustion_detected = true
+    - security_violation_detected = true
+    - data_corruption_detected = true
+  
+  TERMINAL_ERROR_TYPES:
+    RESOURCE:
+      - OutOfMemoryError
+      - DiskFullError
+      - FileDescriptorExhausted
+      - StackOverflowError
+    
+    SECURITY:
+      - AuthenticationRevoked
+      - CertificateExpired
+      - SecurityBreachDetected
+      - PermissionPermanentlyDenied
+    
+    DATA:
+      - DataCorruptionDetected
+      - SchemaVersionMismatch
+      - UnrecoverableStateError
+      - ChecksumValidationFailed
+    
+    SYSTEM:
+      - ProcessKilled
+      - ContainerOOMKilled
+      - KernelPanic
+      - HardwareFailure
+  
+  IMPLEMENTATION:
+    ON_ERROR:
+      - classify_error(error)
+      - check_terminal_error_list(error_type)
+      - validate_retry_safety(error)
+  
+  SIGNALS:
+    - is_terminal: boolean
+    - error_category: enum
+    - retry_safe: boolean
+    - requires_restart: boolean
+
+# =============================================================================
+# IMMEDIATE RESPONSE
+# =============================================================================
+RESPONSE:
+  AUTOMATIC:
+    IF is_terminal = true:
+      - cancel_all_pending_retries()
+      - log_critical(
+          level: CRITICAL,
+          message: "Terminal error - no retry",
+          error_type: error_type,
+          stack_trace: full
+        )
+      - emit_alert(channel: critical, pager: true)
+      - initiate_graceful_shutdown(if: resource_exhaustion)
+  
+  ACTIONS:
+    - status: TERMINAL_FAILURE
+    - retry: NEVER
+    - mode: FAIL_FAST
+    - notification: immediate
+
+# =============================================================================
+# DEGRADED MODE
+# =============================================================================
+DEGRADED_MODE:
+  ENABLED: false
+  REASON: "Terminal errors do not support degraded operation"
+  
+  BEHAVIOR:
+    - no_degraded_mode: true
+    - fail_fast_always: true
+    - preserve_state_if_possible: true
+    - clean_shutdown_preferred: true
+  
+  EXCEPTION:
+    IF error_type = OutOfMemory AND graceful_possible:
+      - release_non_critical_memory()
+      - attempt_gc()
+      - IF memory_recovered THEN resume_with_warning()
+      - ELSE shutdown_immediately()
+
+# =============================================================================
+# ESCALATION
+# =============================================================================
+ESCALATION:
+  IMMEDIATE:
+    CONDITION: terminal_error_detected
+    ACTION:
+      - emit_critical_alert()
+      - notify_on_call(pager: true)
+      - create_incident(severity: SEV1)
+  
+  LEVEL_1:
+    CONDITION: same_terminal_error_multiple_instances
+    ACTION:
+      - halt_deployments()
+      - rollback_consideration()
+      - infrastructure_review()
+  
+  LEVEL_2:
+    CONDITION: terminal_error_pattern_detected
+    ACTION:
+      - root_cause_investigation_mandatory()
+      - postmortem_required()
+      - preventive_measures_required()
+
+# =============================================================================
+# HUMAN INTERVENTION
+# =============================================================================
+HUMAN_TRIGGER:
+  REQUIRED_WHEN:
+    - always (terminal errors require human awareness)
+  
+  INTERVENTION:
+    ROLE: On-Call Engineer
+    ACTIONS:
+      RESOURCE_EXHAUSTION:
+        - verify_resource_state()
+        - scale_or_restart()
+        - investigate_memory_leak()
+        - validate_recovery()
+      
+      SECURITY:
+        - verify_security_state()
+        - rotate_credentials_if_needed()
+        - investigate_breach_scope()
+        - clear_for_restart()
+      
+      DATA:
+        - assess_data_integrity()
+        - restore_from_backup_if_needed()
+        - validate_data_state()
+        - approve_restart()
+  
+  SLA: 5 minutes acknowledgment (pager)
+
+# =============================================================================
+# RECOVERY PROTOCOL
+# =============================================================================
+RECOVERY:
+  AUTOMATIC:
+    DISABLED: true
+    REASON: "Terminal errors require human verification before recovery"
+  
+  MANUAL:
+    RESOURCE_EXHAUSTION:
+      STEPS:
+        1. verify_resource_availability()
+        2. scale_resources_if_needed()
+        3. investigate_root_cause()
+        4. restart_service()
+        5. monitor_for_recurrence(duration: 30 minutes)
+    
+    SECURITY:
+      STEPS:
+        1. verify_security_state()
+        2. rotate_compromised_credentials()
+        3. patch_vulnerability_if_known()
+        4. clear_security_review()
+        5. restart_with_monitoring()
+    
+    DATA:
+      STEPS:
+        1. assess_corruption_scope()
+        2. restore_from_last_known_good()
+        3. validate_data_integrity()
+        4. reconcile_if_needed()
+        5. resume_operations()
+
+# =============================================================================
+# ERROR CLASSIFICATION LOGIC
+# =============================================================================
+CLASSIFICATION:
+  FUNCTION: classify_error(error)
+  
+  PSEUDOCODE: |
+    def classify_error(error):
+        # Check explicit terminal types
+        if error.type in TERMINAL_ERROR_TYPES:
+            return { terminal: true, category: get_category(error.type) }
+        
+        # Check resource exhaustion signals
+        if error.message contains ["out of memory", "disk full", "too many open files"]:
+            return { terminal: true, category: "RESOURCE" }
+        
+        # Check security signals
+        if error.code in [401, 403] and error.permanent = true:
+            return { terminal: true, category: "SECURITY" }
+        
+        # Check data integrity signals
+        if error.message contains ["corrupt", "checksum", "integrity"]:
+            return { terminal: true, category: "DATA" }
+        
+        # Default: not terminal, retry allowed
+        return { terminal: false, category: "TRANSIENT" }
+
+# =============================================================================
+# ANTI-PATTERNS TO PREVENT
+# =============================================================================
+ANTI_PATTERNS:
+  NEVER_DO:
+    - retry_oom_errors: "Wastes resources, delays recovery"
+    - retry_auth_revoked: "Credentials won't magically work"
+    - retry_disk_full: "Need human to add capacity"
+    - catch_and_ignore_terminal: "Masks critical failures"
+    - log_and_continue_terminal: "System in undefined state"
+  
+  DETECTION:
+    - grep for "catch.*OutOfMemory" without rethrow
+    - grep for retry logic around terminal error types
+    - monitor for repeated terminal errors from same instance
+
+# =============================================================================
+# METRICS
+# =============================================================================
+METRICS:
+  TRACK:
+    - terminal_errors_by_type
+    - terminal_errors_by_service
+    - mean_time_to_recovery
+    - retry_attempts_on_terminal_blocked
+    - false_positive_terminal_classifications
+  
+  ALERT_THRESHOLDS:
+    terminal_error_count: 1 (immediate)
+    same_terminal_error_pattern: 2 per hour

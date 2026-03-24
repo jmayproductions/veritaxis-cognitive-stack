@@ -1,0 +1,26 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Enterprise Dependencies
+# ═══════════════════════════════════════════════════════════════════════════════
+# Dependencies for enterprise features (multi-tenancy, RBAC, SSO, compliance).
+# Install with: pip install -r requirements-enterprise.txt
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Core + providers
+-r requirements-providers.txt
+
+# System monitoring
+psutil>=5.9.0
+
+# Caching and session storage
+redis>=5.0.0,<6.0.0
+
+# Database support
+sqlalchemy>=2.0.0,<3.0.0
+
+# Memory and vectorization
+numpy>=1.24.0,<2.0.0
+
+# Observability
+opentelemetry-api>=1.20.0,<2.0.0
+opentelemetry-sdk>=1.20.0,<2.0.0
+prometheus-client>=0.17.0,<1.0.0

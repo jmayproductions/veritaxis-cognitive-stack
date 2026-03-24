@@ -1,0 +1,279 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Audit Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+description: Audit logging, compliance tracking, and forensic capabilities
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# AUDIT EVENTS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+events:
+  categories:
+    authentication:
+      description: Login and authentication events
+      retention_days: 365
+      events:
+        - auth.login
+        - auth.logout
+        - auth.failed
+        - auth.token_refresh
+        - auth.mfa_challenge
+        
+    authorization:
+      description: Permission and access control events
+      retention_days: 365
+      events:
+        - authz.granted
+        - authz.denied
+        - authz.role_changed
+        - authz.permission_changed
+        
+    llm_operations:
+      description: LLM API operations
+      retention_days: 90
+      events:
+        - llm.chat.request
+        - llm.chat.response
+        - llm.completion.request
+        - llm.completion.response
+        - llm.embedding.request
+        
+    agent_operations:
+      description: Agent execution events
+      retention_days: 90
+      events:
+        - agent.invoked
+        - agent.completed
+        - agent.failed
+        - agent.tool_called
+        - agent.decision_made
+        
+    tool_execution:
+      description: Tool and function execution
+      retention_days: 90
+      events:
+        - tool.invoked
+        - tool.completed
+        - tool.failed
+        - tool.sandboxed
+        
+    data_access:
+      description: Data access and modification
+      retention_days: 365
+      events:
+        - data.read
+        - data.write
+        - data.delete
+        - data.export
+        
+    security:
+      description: Security-related events
+      retention_days: 365
+      events:
+        - security.injection_detected
+        - security.pii_detected
+        - security.rate_limited
+        - security.blocked
+        
+    system:
+      description: System operations
+      retention_days: 90
+      events:
+        - system.startup
+        - system.shutdown
+        - system.config_changed
+        - system.plugin_loaded
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# AUDIT LOG SCHEMA
+# ═══════════════════════════════════════════════════════════════════════════════
+
+schema:
+  required_fields:
+    - timestamp
+    - event_type
+    - event_id
+    - correlation_id
+    - source
+    
+  optional_fields:
+    - user_id
+    - session_id
+    - ip_address
+    - user_agent
+    - request_id
+    - resource
+    - action
+    - outcome
+    - duration_ms
+    - metadata
+    
+  pii_fields:
+    - ip_address
+    - user_id
+    - email
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# STORAGE CONFIGURATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+storage:
+  primary:
+    type: elasticsearch
+    config:
+      hosts:
+        - ${ELASTICSEARCH_HOST}
+      index_prefix: audit-logs
+      index_rotation: daily
+      
+  backup:
+    type: s3
+    config:
+      bucket: ${S3_AUDIT_BUCKET}
+      region: ${AWS_REGION}
+      encryption: AES256
+      
+  local:
+    enabled: true
+    path: ./logs/audit
+    max_size_mb: 1000
+    rotation: daily
+    retention_days: 30
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# RETENTION POLICIES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+retention:
+  default_days: 90
+  
+  by_category:
+    authentication: 365
+    authorization: 365
+    security: 365
+    data_access: 365
+    llm_operations: 90
+    agent_operations: 90
+    tool_execution: 90
+    system: 90
+    
+  archive:
+    enabled: true
+    after_days: 90
+    storage: s3
+    compression: gzip
+    
+  deletion:
+    soft_delete: true
+    hard_delete_after_days: 730
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# COMPLIANCE FRAMEWORKS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+compliance:
+  frameworks:
+    soc2:
+      enabled: true
+      controls:
+        - access_control
+        - data_encryption
+        - audit_logging
+        - incident_response
+        
+    gdpr:
+      enabled: true
+      requirements:
+        - data_subject_access
+        - right_to_erasure
+        - data_portability
+        - breach_notification
+        
+    hipaa:
+      enabled: false
+      requirements:
+        - access_controls
+        - audit_controls
+        - integrity_controls
+        - transmission_security
+        
+  reports:
+    - name: daily_summary
+      schedule: "0 0 * * *"
+      format: json
+      
+    - name: weekly_security
+      schedule: "0 0 * * 0"
+      format: pdf
+      
+    - name: monthly_compliance
+      schedule: "0 0 1 * *"
+      format: pdf
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# ALERTING
+# ═══════════════════════════════════════════════════════════════════════════════
+
+alerting:
+  enabled: true
+  
+  rules:
+    - name: injection_attack
+      condition: event_type == "security.injection_detected"
+      severity: critical
+      channels: [pagerduty, slack]
+      
+    - name: auth_failures
+      condition: count(event_type == "auth.failed") > 5 in 5m
+      severity: high
+      channels: [slack]
+      
+    - name: rate_limit_exceeded
+      condition: event_type == "security.rate_limited"
+      severity: medium
+      channels: [slack]
+      
+    - name: data_export
+      condition: event_type == "data.export"
+      severity: info
+      channels: [email]
+      
+  channels:
+    slack:
+      webhook_url: ${SLACK_WEBHOOK_URL}
+      
+    pagerduty:
+      api_key: ${PAGERDUTY_API_KEY}
+      service_id: ${PAGERDUTY_SERVICE_ID}
+      
+    email:
+      smtp_host: ${SMTP_HOST}
+      recipients:
+        - security@example.com
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# FORENSICS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+forensics:
+  chain_of_custody:
+    enabled: true
+    hash_algorithm: sha256
+    
+  immutability:
+    enabled: true
+    write_once: true
+    
+  search:
+    enabled: true
+    full_text: true
+    aggregations: true
+    
+  export:
+    formats:
+      - json
+      - csv
+      - parquet
+    encryption_required: true

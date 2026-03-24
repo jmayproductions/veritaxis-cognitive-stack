@@ -1,0 +1,932 @@
+{
+  "metadata": {
+    "source_document": "Fundamentals of Musical Composition by Arnold Schoenberg",
+    "extraction_date": "2026-01-19T01:27:40.305432",
+    "extraction_method": "OCR (Tesseract 5.4 + Poppler 24.08)",
+    "pages_processed": 124,
+    "total_characters": 346764,
+    "generator": "Schoenberg Logic System Generator v1.0"
+  },
+  "document_structure": {
+    "chapters": [
+      {
+        "number": "XI",
+        "title": ", ‘Progressions for Various Compositional Purposes’. As a"
+      },
+      {
+        "number": "II",
+        "title": ","
+      },
+      {
+        "number": "XIV",
+        "title": "."
+      },
+      {
+        "number": "VII",
+        "title": "; Exs, 52-61 at end of Chapter VIII,"
+      },
+      {
+        "number": "VIII",
+        "title": ", pp. 63-81"
+      },
+      {
+        "number": "VII",
+        "title": ", pp. 32-57."
+      },
+      {
+        "number": "XV",
+        "title": "). Observe"
+      },
+      {
+        "number": "V",
+        "title": ") already includes repetition; hence, the"
+      },
+      {
+        "number": "V",
+        "title": ")."
+      },
+      {
+        "number": "XX",
+        "title": "). The harmony of a theme is often"
+      },
+      {
+        "number": "XI",
+        "title": "U, p. 126."
+      },
+      {
+        "number": "XVIII",
+        "title": "."
+      },
+      {
+        "number": "XVII",
+        "title": "."
+      },
+      {
+        "number": "XX",
+        "title": "."
+      },
+      {
+        "number": "XI",
+        "title": ") and the internal organization tends to be flexible and irregular, fore-"
+      },
+      {
+        "number": "XVIII",
+        "title": "."
+      },
+      {
+        "number": "XVII",
+        "title": ", The most important single factor is CONTRAST with the principal group: a"
+      },
+      {
+        "number": "XVI",
+        "title": "). It consists of a number of segments, passing systematically through a number"
+      },
+      {
+        "number": "XVIIL",
+        "title": ". Its application to the sonata~allegro form does not differ from its use in the"
+      }
+    ]
+  },
+  "key_concepts": [
+    {
+      "concept": "CONSTRUCTION",
+      "frequency": 93
+    },
+    {
+      "concept": "THEMES",
+      "frequency": 92
+    },
+    {
+      "concept": "FORMS",
+      "frequency": 68
+    },
+    {
+      "concept": "SMALL",
+      "frequency": 42
+    },
+    {
+      "concept": "SIMPLE",
+      "frequency": 38
+    },
+    {
+      "concept": "THEME",
+      "frequency": 28
+    },
+    {
+      "concept": "FORM",
+      "frequency": 19
+    },
+    {
+      "concept": "LARGE",
+      "frequency": 19
+    },
+    {
+      "concept": "MOTIVE",
+      "frequency": 17
+    },
+    {
+      "concept": "MELODY",
+      "frequency": 14
+    },
+    {
+      "concept": "VARIATIONS",
+      "frequency": 13
+    },
+    {
+      "concept": "TERNARY",
+      "frequency": 12
+    },
+    {
+      "concept": "SCHERZO",
+      "frequency": 12
+    },
+    {
+      "concept": "ACCOMPANIMENT",
+      "frequency": 11
+    },
+    {
+      "concept": "SONATA",
+      "frequency": 11
+    },
+    {
+      "concept": "ALLEGRO",
+      "frequency": 10
+    },
+    {
+      "concept": "INDEX",
+      "frequency": 10
+    },
+    {
+      "concept": "LARGER",
+      "frequency": 9
+    },
+    {
+      "concept": "RONDO",
+      "frequency": 9
+    },
+    {
+      "concept": "PARTS",
+      "frequency": 8
+    },
+    {
+      "concept": "MINUET",
+      "frequency": 7
+    },
+    {
+      "concept": "ABAB",
+      "frequency": 7
+    },
+    {
+      "concept": "COMMENT",
+      "frequency": 7
+    },
+    {
+      "concept": "SENTENCE",
+      "frequency": 6
+    },
+    {
+      "concept": "EXAMPLES",
+      "frequency": 6
+    },
+    {
+      "concept": "RECAPITULATION",
+      "frequency": 6
+    },
+    {
+      "concept": "ABABA",
+      "frequency": 6
+    },
+    {
+      "concept": "ABACA",
+      "frequency": 6
+    },
+    {
+      "concept": "SCHOENBERG",
+      "frequency": 5
+    },
+    {
+      "concept": "CONTENTS",
+      "frequency": 5
+    }
+  ],
+  "logic_modules": [
+    {
+      "id": "schoenberg_chapter_xi",
+      "name": "Chapter XI: , ‘Progressions for Various Compositional Purposes’. As a",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's , ‘Progressions for Various Compositional Purposes’. As a",
+      "algorithms": [
+        {
+          "name": ", ‘Progressions for Various Compositional Purposes’. As a_algorithm",
+          "description": "Core algorithm for , ‘progressions for various compositional purposes’. as a",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_ii",
+      "name": "Chapter II: ,",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's ,",
+      "algorithms": [
+        {
+          "name": ",_algorithm",
+          "description": "Core algorithm for ,",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_xiv",
+      "name": "Chapter XIV: .",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's .",
+      "algorithms": [
+        {
+          "name": "._algorithm",
+          "description": "Core algorithm for .",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_vii",
+      "name": "Chapter VII: ; Exs, 52-61 at end of Chapter VIII,",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's ; Exs, 52-61 at end of Chapter VIII,",
+      "algorithms": [
+        {
+          "name": "; Exs, 52-61 at end of Chapter VIII,_algorithm",
+          "description": "Core algorithm for ; exs, 52-61 at end of chapter viii,",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_viii",
+      "name": "Chapter VIII: , pp. 63-81",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's , pp. 63-81",
+      "algorithms": [
+        {
+          "name": ", pp. 63-81_algorithm",
+          "description": "Core algorithm for , pp. 63-81",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_vii",
+      "name": "Chapter VII: , pp. 32-57.",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's , pp. 32-57.",
+      "algorithms": [
+        {
+          "name": ", pp. 32-57._algorithm",
+          "description": "Core algorithm for , pp. 32-57.",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_xv",
+      "name": "Chapter XV: ). Observe",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's ). Observe",
+      "algorithms": [
+        {
+          "name": "). Observe_algorithm",
+          "description": "Core algorithm for ). observe",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_v",
+      "name": "Chapter V: ) already includes repetition; hence, the",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's ) already includes repetition; hence, the",
+      "algorithms": [
+        {
+          "name": ") already includes repetition; hence, the_algorithm",
+          "description": "Core algorithm for ) already includes repetition; hence, the",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_v",
+      "name": "Chapter V: ).",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's ).",
+      "algorithms": [
+        {
+          "name": ")._algorithm",
+          "description": "Core algorithm for ).",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_xx",
+      "name": "Chapter XX: ). The harmony of a theme is often",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's ). The harmony of a theme is often",
+      "algorithms": [
+        {
+          "name": "). The harmony of a theme is often_algorithm",
+          "description": "Core algorithm for ). the harmony of a theme is often",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_xi",
+      "name": "Chapter XI: U, p. 126.",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's U, p. 126.",
+      "algorithms": [
+        {
+          "name": "U, p. 126._algorithm",
+          "description": "Core algorithm for u, p. 126.",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_xviii",
+      "name": "Chapter XVIII: .",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's .",
+      "algorithms": [
+        {
+          "name": "._algorithm",
+          "description": "Core algorithm for .",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_xvii",
+      "name": "Chapter XVII: .",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's .",
+      "algorithms": [
+        {
+          "name": "._algorithm",
+          "description": "Core algorithm for .",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_xx",
+      "name": "Chapter XX: .",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's .",
+      "algorithms": [
+        {
+          "name": "._algorithm",
+          "description": "Core algorithm for .",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_xi",
+      "name": "Chapter XI: ) and the internal organization tends to be flexible and irregular, fore-",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's ) and the internal organization tends to be flexible and irregular, fore-",
+      "algorithms": [
+        {
+          "name": ") and the internal organization tends to be flexible and irregular, fore-_algorithm",
+          "description": "Core algorithm for ) and the internal organization tends to be flexible and irregular, fore-",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_xviii",
+      "name": "Chapter XVIII: .",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's .",
+      "algorithms": [
+        {
+          "name": "._algorithm",
+          "description": "Core algorithm for .",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_xvii",
+      "name": "Chapter XVII: , The most important single factor is CONTRAST with the principal group: a",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's , The most important single factor is CONTRAST with the principal group: a",
+      "algorithms": [
+        {
+          "name": ", The most important single factor is CONTRAST with the principal group: a_algorithm",
+          "description": "Core algorithm for , the most important single factor is contrast with the principal group: a",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_xvi",
+      "name": "Chapter XVI: ). It consists of a number of segments, passing systematically through a number",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's ). It consists of a number of segments, passing systematically through a number",
+      "algorithms": [
+        {
+          "name": "). It consists of a number of segments, passing systematically through a number_algorithm",
+          "description": "Core algorithm for ). it consists of a number of segments, passing systematically through a number",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "schoenberg_chapter_xviil",
+      "name": "Chapter XVIIL: . Its application to the sonata~allegro form does not differ from its use in the",
+      "type": "compositional_logic",
+      "category": "music_theory",
+      "description": "Logic system derived from Schoenberg's . Its application to the sonata~allegro form does not differ from its use in the",
+      "algorithms": [
+        {
+          "name": ". Its application to the sonata~allegro form does not differ from its use in the_algorithm",
+          "description": "Core algorithm for . its application to the sonata~allegro form does not differ from its use in the",
+          "input_schema": {
+            "motif": "string",
+            "rhythm": "array",
+            "harmony": "object"
+          },
+          "output_schema": {
+            "developed_theme": "string",
+            "variations": "array"
+          }
+        }
+      ],
+      "rules": [],
+      "dependencies": []
+    },
+    {
+      "id": "concept_construction",
+      "name": "CONSTRUCTION System",
+      "type": "theoretical_concept",
+      "category": "music_theory",
+      "description": "Logic related to CONSTRUCTION (mentioned 93 times)",
+      "frequency": 93,
+      "algorithms": []
+    },
+    {
+      "id": "concept_themes",
+      "name": "THEMES System",
+      "type": "theoretical_concept",
+      "category": "music_theory",
+      "description": "Logic related to THEMES (mentioned 92 times)",
+      "frequency": 92,
+      "algorithms": []
+    },
+    {
+      "id": "concept_forms",
+      "name": "FORMS System",
+      "type": "theoretical_concept",
+      "category": "music_theory",
+      "description": "Logic related to FORMS (mentioned 68 times)",
+      "frequency": 68,
+      "algorithms": []
+    },
+    {
+      "id": "concept_small",
+      "name": "SMALL System",
+      "type": "theoretical_concept",
+      "category": "music_theory",
+      "description": "Logic related to SMALL (mentioned 42 times)",
+      "frequency": 42,
+      "algorithms": []
+    },
+    {
+      "id": "concept_simple",
+      "name": "SIMPLE System",
+      "type": "theoretical_concept",
+      "category": "music_theory",
+      "description": "Logic related to SIMPLE (mentioned 38 times)",
+      "frequency": 38,
+      "algorithms": []
+    },
+    {
+      "id": "concept_theme",
+      "name": "THEME System",
+      "type": "theoretical_concept",
+      "category": "music_theory",
+      "description": "Logic related to THEME (mentioned 28 times)",
+      "frequency": 28,
+      "algorithms": []
+    },
+    {
+      "id": "concept_form",
+      "name": "FORM System",
+      "type": "theoretical_concept",
+      "category": "music_theory",
+      "description": "Logic related to FORM (mentioned 19 times)",
+      "frequency": 19,
+      "algorithms": []
+    },
+    {
+      "id": "concept_large",
+      "name": "LARGE System",
+      "type": "theoretical_concept",
+      "category": "music_theory",
+      "description": "Logic related to LARGE (mentioned 19 times)",
+      "frequency": 19,
+      "algorithms": []
+    },
+    {
+      "id": "concept_motive",
+      "name": "MOTIVE System",
+      "type": "theoretical_concept",
+      "category": "music_theory",
+      "description": "Logic related to MOTIVE (mentioned 17 times)",
+      "frequency": 17,
+      "algorithms": []
+    },
+    {
+      "id": "concept_melody",
+      "name": "MELODY System",
+      "type": "theoretical_concept",
+      "category": "music_theory",
+      "description": "Logic related to MELODY (mentioned 14 times)",
+      "frequency": 14,
+      "algorithms": []
+    }
+  ],
+  "compositional_schemas": [
+    {
+      "name": "SchoenbergCompositionalWorkflow",
+      "type": "process_schema",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Create initial motif",
+          "duration": "varies"
+        },
+        {
+          "step": 2,
+          "action": "Develop through variation",
+          "duration": "varies"
+        },
+        {
+          "step": 3,
+          "action": "Apply harmonic principles",
+          "duration": "varies"
+        },
+        {
+          "step": 4,
+          "action": "Structure into form",
+          "duration": "varies"
+        },
+        {
+          "step": 5,
+          "action": "Refine and elaborate",
+          "duration": "varies"
+        }
+      ]
+    },
+    {
+      "name": "CompositionalRule_1",
+      "type": "constraint",
+      "rule": "COMPLETION OF THE SENTENCE\n\nComment on Examples 54-56\nIllustrations from the literature\nExamples 52-61\n\nIX, THE ACCOMPANIMENT\nOmissibility of the Accompaniment\n‘The Motive of the Accompaniment\n‘Types of Accompaniment\nVoice Leading\nTreatment of the Bass Line\n‘Treatment of the Motive of the Accompaniment\nRequirements of Instruments\nExamples 62-67\n\nX.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_2",
+      "type": "constraint",
+      "rule": "In Fundamentals of Musical Composition, as in all of his manuals of musical\npractice dating back to his Harmonielehre (Universal Edition, 1911; abridged English\ntranslation, Theory of Harmony, Philosophical Library, 1948), Schoenberg's main\npedagogical approach is not just one of theoretical speculation—although one will\nalways find a basic theoretical foundation underlying his practical advice—but of\nexposing fundamental technical problems in composition and of showing how they\nmight be solved in a number of ways.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_3",
+      "type": "constraint",
+      "rule": "The final chapter was incomplete and required re-\norganization because much of its content had been anticipated in the earlier chapter\non ‘The Parts of Larger Forms’,\n\nFrom the very beginning the book was conceived in English, rather than in Schoen-\nberg’s native German, This created many problems of terminology and language\nstructure.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_4",
+      "type": "constraint",
+      "rule": "Schoenberg was convinced that the student of composition must master thoroughly\nthe traditional techniques and organizational methods, and possess a wide and inti-\nmate knowledge of musical literature if he wishes to solve the more difficult problems\nof contemporary music.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_5",
+      "type": "constraint",
+      "rule": "In this basic text there is little reference to music since 1900,\nthough the student is encouraged to make full use of the resources available up to\nthat time, Nevertheless, the principles stated here can be readily applied to a variety\nof styles and to contemporary musical materials.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_6",
+      "type": "constraint",
+      "rule": "Certain aesthetic essentials, such as\nclarity of statement, contrast, repetition, balance, variation, elaboration, proportion,\nconnexion, transition—these and many others are applicable regardless of style or\nidiom.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_7",
+      "type": "constraint",
+      "rule": "The first volume of the sonatas, at least, must be considered\na required supplement.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_8",
+      "type": "constraint",
+      "rule": "The distinction between a transient modulation and chromatic harmony is always\ntenuous.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_9",
+      "type": "constraint",
+      "rule": "The chief requirements for the creation of a comprehensible form are logic and\ncoherence.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_10",
+      "type": "constraint",
+      "rule": "The presentation, development and interconnexion of ideas must be based\non relationship, Ideas must be differentiated according to their importance and\nfunction.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_11",
+      "type": "constraint",
+      "rule": "The size and number of parts does not always depend on the size of a piece.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_12",
+      "type": "constraint",
+      "rule": "No beginner is capable of envisaging a composition in its entirety; hence he must\nproceed gradually, from the simpler to the more complex.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_13",
+      "type": "constraint",
+      "rule": "Simplified practice forms,\nwhich do not always correspond to art forms, help a student to acquire the sense of\nform and a knowledge of the essentials of construction.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_14",
+      "type": "constraint",
+      "rule": ") will provide the material for building\nlarger units of various kinds, according to the requirements of the structure.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_15",
+      "type": "constraint",
+      "rule": "In homophonic-harmonic music, the essential content is concentrated in one voice,\nthe principal voice, which implies an inherent harmony.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_16",
+      "type": "constraint",
+      "rule": "But the composer should never invent a\nmelody without being conscious of its harmony.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_17",
+      "type": "constraint",
+      "rule": "And nearly always the phrase crosses the metrical subdivisions, rather di stetag Quarteijopsiyeei )opse- 1 op.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_18",
+      "type": "constraint",
+      "rule": "Consciously used, the motive should produce unity, relation-\nship, coherence, logic, comprehensibility and fluency.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_19",
+      "type": "constraint",
+      "rule": "Use of the motive requires variation\n\nVariation means change.",
+      "enforcement": "must_follow"
+    },
+    {
+      "name": "CompositionalRule_20",
+      "type": "constraint",
+      "rule": "Accordingly, variation requires changing some of the less-important features and\npreserving some of the more-important ones.",
+      "enforcement": "must_follow"
+    }
+  ],
+  "implementation_notes": [
+    "Each chapter represents a distinct logic module",
+    "Algorithms are derived from compositional techniques described",
+    "Rules extracted using pattern matching for imperative language",
+    "Schemas provide workflow and constraint structures",
+    "System designed for programmatic music generation and analysis"
+  ],
+  "usage_examples": [
+    {
+      "example": "Theme Development",
+      "code": "from schoenberg_logic import develop_theme\nresult = develop_theme(motif='C-D-E', variation_type='rhythmic')",
+      "description": "Apply Schoenberg's variation principles to a motif"
+    },
+    {
+      "example": "Harmonic Analysis",
+      "code": "from schoenberg_logic import analyze_harmony\nanalysis = analyze_harmony(chord_progression=[...])",
+      "description": "Analyze chord progressions using Schoenberg's harmonic principles"
+    }
+  ]
+}

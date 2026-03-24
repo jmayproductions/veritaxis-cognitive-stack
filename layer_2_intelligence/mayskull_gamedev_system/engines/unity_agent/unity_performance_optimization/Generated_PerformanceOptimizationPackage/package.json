@@ -1,0 +1,8 @@
+{
+    "name": "com.stacktemplate.performance-optimization",
+    "version": "1.0.0",
+    "displayName": "Performance Optimization",
+    "description": "Performance tools",
+    "unity": "2021.3",
+    "dependencies": {}
+}

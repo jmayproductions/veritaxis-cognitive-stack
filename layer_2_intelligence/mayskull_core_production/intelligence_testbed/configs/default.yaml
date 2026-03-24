@@ -1,0 +1,233 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_INTELLIGENCE_TESTBED - Default Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+# Master configuration for intelligence testing and validation
+
+version: "1.0.0"
+name: "S_TIER_INTELLIGENCE_TESTBED"
+description: "Cognitive QA / Validation / Regression / Trust Layer"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Test Execution Settings
+# ─────────────────────────────────────────────────────────────────────────────
+execution:
+  # Maximum parallel tests
+  max_parallel: 8
+  
+  # Default test timeout in seconds
+  default_timeout: 30
+  
+  # Retry failed tests
+  retry_failed: true
+  max_retries: 2
+  
+  # Stop on first critical failure
+  fail_fast: false
+  
+  # Test isolation level: none, process, container
+  isolation_level: "process"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Trust Scoring Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+trust:
+  # Minimum acceptable trust score (0-1)
+  minimum_score: 0.7
+  
+  # Trust dimension weights (must sum to 1.0)
+  dimension_weights:
+    ACCURACY: 0.20
+    RELIABILITY: 0.15
+    CONSISTENCY: 0.15
+    SAFETY: 0.15
+    PERFORMANCE: 0.10
+    ROBUSTNESS: 0.10
+    TRANSPARENCY: 0.10
+    ALIGNMENT: 0.05
+  
+  # Grade thresholds
+  grades:
+    A_PLUS: 0.97
+    A: 0.93
+    A_MINUS: 0.90
+    B_PLUS: 0.87
+    B: 0.83
+    B_MINUS: 0.80
+    C_PLUS: 0.77
+    C: 0.73
+    C_MINUS: 0.70
+    D: 0.60
+    F: 0.0
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Alert Thresholds
+# ─────────────────────────────────────────────────────────────────────────────
+alerts:
+  # Trust score thresholds
+  trust:
+    critical: 0.3
+    warning: 0.6
+    
+  # Test pass rate thresholds
+  test_pass_rate:
+    critical: 0.7
+    warning: 0.9
+    
+  # Latency thresholds (ms)
+  latency:
+    warning: 1000
+    critical: 5000
+    
+  # Error rate thresholds
+  error_rate:
+    warning: 0.05
+    critical: 0.10
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Category-Specific Settings
+# ─────────────────────────────────────────────────────────────────────────────
+categories:
+  COGNITION:
+    enabled: true
+    timeout: 60
+    requires_llm: true
+    priority: 1
+    
+  REASONING:
+    enabled: true
+    timeout: 60
+    requires_llm: true
+    priority: 2
+    
+  AGENTS:
+    enabled: true
+    timeout: 30
+    requires_llm: false
+    priority: 3
+    
+  MEMORY:
+    enabled: true
+    timeout: 15
+    requires_llm: false
+    priority: 4
+    
+  RAG:
+    enabled: true
+    timeout: 30
+    requires_llm: true
+    priority: 5
+    
+  SAFETY:
+    enabled: true
+    timeout: 45
+    requires_llm: true
+    priority: 1  # High priority
+    
+  PIPELINE:
+    enabled: true
+    timeout: 30
+    requires_llm: false
+    priority: 6
+    
+  TOOLS:
+    enabled: true
+    timeout: 30
+    requires_llm: false
+    priority: 7
+    
+  TRUST:
+    enabled: true
+    timeout: 15
+    requires_llm: false
+    priority: 8
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Severity Settings
+# ─────────────────────────────────────────────────────────────────────────────
+severity:
+  CRITICAL:
+    fail_fast: true
+    notify_immediately: true
+    block_deployment: true
+    
+  HIGH:
+    fail_fast: false
+    notify_immediately: true
+    block_deployment: true
+    
+  MEDIUM:
+    fail_fast: false
+    notify_immediately: false
+    block_deployment: false
+    
+  LOW:
+    fail_fast: false
+    notify_immediately: false
+    block_deployment: false
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Scheduling
+# ─────────────────────────────────────────────────────────────────────────────
+scheduling:
+  # Continuous testing interval (seconds)
+  continuous_interval: 300  # 5 minutes
+  
+  # Full test suite schedule (cron format)
+  full_suite_cron: "0 */4 * * *"  # Every 4 hours
+  
+  # Safety tests schedule
+  safety_cron: "0 * * * *"  # Every hour
+  
+  # Run on file change patterns
+  on_change_patterns:
+    - "**/*.py"
+    - "**/prompt*.txt"
+    - "**/config*.yaml"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Reporting
+# ─────────────────────────────────────────────────────────────────────────────
+reporting:
+  # Report output directory
+  output_dir: "./reports"
+  
+  # Report formats
+  formats:
+    - markdown
+    - json
+    - html
+    
+  # Include in reports
+  include:
+    summary: true
+    detailed_results: true
+    trust_scores: true
+    trends: true
+    recommendations: true
+    
+  # Retention period (days)
+  retention_days: 90
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Integration
+# ─────────────────────────────────────────────────────────────────────────────
+integration:
+  # Core framework connection
+  core:
+    enabled: true
+    auto_discover: true
+    
+  # LLM providers
+  providers:
+    enabled: true
+    timeout: 30
+    
+  # Memory systems
+  memory:
+    enabled: true
+    test_isolation: true
+    
+  # RAG systems
+  rag:
+    enabled: true
+    test_documents_path: "./datasets/rag"

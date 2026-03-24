@@ -1,0 +1,158 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Executive Layer Schema",
+  "description": "Schema for Executive layer that executes modules and produces final analysis",
+  "definitions": {
+    "executive_input": {
+      "type": "object",
+      "required": ["orchestrative_plan", "directive_output"],
+      "properties": {
+        "orchestrative_plan": {
+          "$ref": "orchestrative_schema.json#/definitions/orchestrative_plan"
+        },
+        "directive_output": {
+          "$ref": "directive_schema.json#/definitions/directive_output"
+        }
+      }
+    },
+    "module_execution_result": {
+      "type": "object",
+      "required": ["node_id", "module_name", "status", "execution_time_sec"],
+      "properties": {
+        "node_id": {"type": "string"},
+        "module_name": {"type": "string"},
+        "status": {"type": "string", "enum": ["success", "failure", "timeout", "skipped"]},
+        "execution_time_sec": {"type": "number"},
+        "cpu_usage": {"type": "number"},
+        "memory_usage_mb": {"type": "integer"},
+        "output": {"type": "object"},
+        "error": {"type": "string"}
+      }
+    },
+    "bias_profile": {
+      "type": "object",
+      "properties": {
+        "overall_bias_score": {"type": "number", "minimum": -1.0, "maximum": 1.0},
+        "bias_spread": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "esa_corrections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "dimension": {"type": "string"},
+              "original_score": {"type": "number"},
+              "corrected_score": {"type": "number"},
+              "correction_magnitude": {"type": "number"}
+            }
+          }
+        },
+        "politigon_axes": {
+          "type": "object",
+          "properties": {
+            "left_right": {"type": "number", "minimum": -1.0, "maximum": 1.0},
+            "authoritarian_libertarian": {"type": "number", "minimum": -1.0, "maximum": 1.0},
+            "globalist_nationalist": {"type": "number", "minimum": -1.0, "maximum": 1.0}
+          }
+        }
+      }
+    },
+    "contradiction_map": {
+      "type": "object",
+      "properties": {
+        "contradiction_rate": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+        "detected_contradictions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "statement_a": {"type": "string"},
+              "statement_b": {"type": "string"},
+              "contradiction_score": {"type": "number"},
+              "source_modules": {"type": "array", "items": {"type": "string"}},
+              "resolution_strategy": {"type": "string"}
+            }
+          }
+        },
+        "nprs_penalties": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "technique": {"type": "string"},
+              "severity": {"type": "number"},
+              "penalty_applied": {"type": "number"}
+            }
+          }
+        }
+      }
+    },
+    "temporal_adjustments": {
+      "type": "object",
+      "properties": {
+        "temporal_normalization": {"type": "string"},
+        "sliding_timescale": {"type": "object"},
+        "temporal_drift_detected": {"type": "boolean"},
+        "adjustments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "timestamp": {"type": "string"},
+              "adjustment_factor": {"type": "number"},
+              "reason": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "executive_output": {
+      "type": "object",
+      "required": ["final_score", "bias_profile", "contradiction_map", "temporal_adjustments", "explainability_trace", "audit_trail_ref"],
+      "properties": {
+        "final_score": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Final confidence/quality score"
+        },
+        "bias_profile": {"$ref": "#/definitions/bias_profile"},
+        "contradiction_map": {"$ref": "#/definitions/contradiction_map"},
+        "temporal_adjustments": {"$ref": "#/definitions/temporal_adjustments"},
+        "explainability_trace": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "step": {"type": "integer"},
+              "module": {"type": "string"},
+              "operation": {"type": "string"},
+              "input_summary": {"type": "string"},
+              "output_summary": {"type": "string"},
+              "impact_on_score": {"type": "number"}
+            }
+          }
+        },
+        "audit_trail_ref": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Reference to full audit trail in /veritaxis/db/doe_results/"
+        },
+        "execution_summary": {
+          "type": "object",
+          "properties": {
+            "total_execution_time_sec": {"type": "number"},
+            "modules_executed": {"type": "integer"},
+            "modules_failed": {"type": "integer"},
+            "cache_hits": {"type": "integer"},
+            "failsafe_triggered": {"type": "boolean"},
+            "fallback_used": {"type": "boolean"}
+          }
+        },
+        "module_results": {
+          "type": "array",
+          "items": {"$ref": "#/definitions/module_execution_result"}
+        }
+      }
+    }
+  }
+}

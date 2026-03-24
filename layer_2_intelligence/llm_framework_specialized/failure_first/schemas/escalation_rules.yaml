@@ -1,0 +1,349 @@
+# escalation_rules.yaml
+# SECTION 5 — HUMAN ESCALATION & INCIDENT CONTEXT
+# "Wake Humans Only When It Matters — and Arm Them Properly"
+
+core_law:
+  principle: "Escalation is a failure of automation — not a success"
+  corollary: "If humans are paged, automation has already tried and stopped"
+
+# ============================================================================
+# ESCALATION ELIGIBILITY RULES
+# ============================================================================
+# Humans may ONLY be escalated if at least one trigger is true
+
+escalation_eligibility:
+  # At least one must be true
+  triggers:
+    hard_stop_activated:
+      description: "System has entered hard_stop state and cannot proceed"
+      confidence_required: 0.8
+      examples:
+        - "Invariant validation failed during rollback"
+        - "Data integrity compromised, writes frozen"
+        - "Security breach detected, system isolated"
+    
+    immediate_escalation_mode:
+      description: "Failure mode explicitly requires human intervention"
+      confidence_required: 0.9
+      examples:
+        - "Authentication breach detected"
+        - "Payment processing failure with financial impact"
+        - "Legal compliance violation detected"
+    
+    recovery_exhausted:
+      description: "All automated recovery strategies have failed"
+      confidence_required: 0.8
+      examples:
+        - "Retry → Fallback → Rollback all failed"
+        - "Max rollback limit (2) exceeded"
+        - "Isolation active but root cause unknown"
+    
+    legal_or_financial_risk_detected:
+      description: "Incident has legal, financial, or regulatory implications"
+      confidence_required: 0.95
+      examples:
+        - "Data breach with PII exposure"
+        - "Payment reconciliation failure"
+        - "Audit log corruption detected"
+  
+  # Eligibility logic
+  logic: "OR"  # Any single trigger is sufficient
+  
+  # Blocked conditions (even if triggered)
+  blocked_if:
+    - confidence_score_below_threshold
+    - duplicate_incident_suppressed
+    - rate_limit_exceeded
+    - outside_business_hours_for_low_severity
+
+# ============================================================================
+# ESCALATION CONFIDENCE SCORING
+# ============================================================================
+# To prevent false alarms, confidence must be calculated
+
+escalation_confidence:
+  minimum_score: 0.8
+  rationale: "Below 0.8 → stay automated, monitor, wait for clarity"
+  
+  factors:
+    signal_agreement:
+      weight: 0.3
+      description: "Multiple detection signals agree on failure class"
+      calculation: "agreeing_signals / total_signals"
+      example: "3 of 3 signals detect 'api_timeout' → 1.0"
+    
+    severity:
+      weight: 0.25
+      description: "Higher severity increases confidence need"
+      mapping:
+        critical: 1.0
+        high: 0.8
+        medium: 0.6
+        low: 0.4
+    
+    blast_radius:
+      weight: 0.25
+      description: "Impact scope affects escalation urgency"
+      mapping:
+        global: 1.0
+        regional: 0.75
+        user_specific: 0.5
+        isolated: 0.25
+    
+    historical_match:
+      weight: 0.2
+      description: "Pattern has been seen before with known resolution"
+      calculation: "1.0 if exact match, 0.5 if similar, 0.0 if novel"
+      example: "Incident matches 5 prior cases → 1.0"
+  
+  # Score calculation
+  formula: "weighted_sum(factors)"
+  threshold_enforcement: "hard"  # Score < 0.8 → escalation blocked
+
+# ============================================================================
+# ESCALATION CHANNELS (TIERED)
+# ============================================================================
+# Not all failures deserve the same interruption level
+
+escalation_channels:
+  low:
+    methods:
+      - email
+    response_time_sla: "4 hours"
+    use_when:
+      - severity: low
+      - blast_radius: isolated
+      - non_urgent_degradation
+    examples:
+      - "Cache miss rate elevated but fallback working"
+      - "Single user session timeout"
+      - "Non-critical dependency temporarily unavailable"
+  
+  medium:
+    methods:
+      - slack
+      - email
+    response_time_sla: "30 minutes"
+    use_when:
+      - severity: medium
+      - blast_radius: user_specific or regional
+      - degraded_service_quality
+    examples:
+      - "API response times elevated, some users affected"
+      - "Fallback mode active, reduced functionality"
+      - "Retry exhausted, service degraded"
+  
+  high:
+    methods:
+      - pagerduty
+      - slack
+      - sms
+    response_time_sla: "5 minutes"
+    use_when:
+      - severity: high or critical
+      - blast_radius: regional or global
+      - hard_stop_activated
+      - immediate_escalation_mode
+      - legal_or_financial_risk
+    examples:
+      - "Payment processing down"
+      - "Authentication breach detected"
+      - "Data corruption with integrity failure"
+      - "All recovery strategies exhausted"
+  
+  # Channel selection logic
+  selection:
+    priority_order:
+      1: "Check for immediate_escalation_mode → high"
+      2: "Check severity + blast_radius → high if both elevated"
+      3: "Check hard_stop or recovery_exhausted → high"
+      4: "Default to medium for soft_fail with degradation"
+      5: "Default to low for isolated issues with active fallback"
+
+# ============================================================================
+# ESCALATION RATE LIMITING (BURNOUT PREVENTION)
+# ============================================================================
+# Protect humans from pager fatigue and alert blindness
+
+escalation_limits:
+  max_pages_per_hour: 3
+  max_pages_per_day: 20
+  rationale: "Beyond these limits, humans become ineffective"
+  
+  suppress_duplicates:
+    enabled: true
+    window_minutes: 30
+    logic: "If same failure_class + similar context within window → suppress"
+    example: "api_timeout at 10:00 and 10:15 → only page once"
+  
+  cooldown:
+    duration_minutes: 30
+    applies_to: "same failure_class"
+    rationale: "Give automation time to stabilize before re-paging"
+    exceptions:
+      - immediate_escalation_mode
+      - severity_increase
+      - blast_radius_expansion
+  
+  override:
+    manual_escalation:
+      description: "Human operator can force escalation"
+      requires:
+        - authenticated_identity
+        - justification
+        - override_token
+      audit: "mandatory"
+    
+    critical_bypass:
+      description: "Certain triggers bypass all rate limits"
+      triggers:
+        - legal_or_financial_risk_detected
+        - security_breach_confirmed
+        - data_exfiltration_detected
+
+# ============================================================================
+# POST-ESCALATION STATE DISCIPLINE
+# ============================================================================
+# While humans are engaged, automation must behave
+
+post_escalation_rules:
+  automation:
+    continue_monitoring:
+      enabled: true
+      rationale: "Keep collecting signals, but don't act"
+      actions:
+        - log_all_events
+        - update_metrics
+        - track_state_changes
+    
+    forbidden:
+      recovery_attempts:
+        description: "No automated recovery while humans are working"
+        rationale: "Automation might interfere or hide root cause"
+        enforcement: "hard_block"
+        exceptions: []
+      
+      state_mutation:
+        description: "No automated state changes during human investigation"
+        rationale: "Preserve evidence, prevent confusion"
+        enforcement: "hard_block"
+        exceptions:
+          - human_approved_action
+          - safety_critical_shutdown
+  
+  # Human-approved actions only
+  allowed_with_approval:
+    - restart_component
+    - execute_rollback
+    - adjust_isolation_level
+    - drain_traffic
+    - force_fallback_mode
+
+# ============================================================================
+# ESCALATION RETRIES AND DELIVERY GUARANTEES
+# ============================================================================
+# Ensure humans actually receive the page
+
+delivery:
+  retry_policy:
+    max_attempts: 3
+    backoff_seconds: [30, 60, 120]
+    escalate_channel_on_failure: true
+    example: "Slack fails → retry → escalate to PagerDuty"
+  
+  acknowledgment:
+    required: true
+    timeout_minutes: 15
+    on_timeout:
+      - escalate_to_higher_channel
+      - page_secondary_oncall
+      - create_incident_ticket
+  
+  delivery_verification:
+    log_all_attempts: true
+    track_delivery_status: true
+    alert_on_delivery_failure: true
+
+# ============================================================================
+# ESCALATION METADATA AND TRACKING
+# ============================================================================
+
+escalation_metadata:
+  required_fields:
+    - escalation_id
+    - incident_id
+    - timestamp
+    - channel
+    - recipients
+    - delivery_status
+    - acknowledged_by
+    - acknowledged_at
+    - resolution_time
+  
+  optional_fields:
+    - escalation_reason
+    - override_used
+    - retry_count
+    - failed_delivery_attempts
+
+# ============================================================================
+# CONFIGURATION
+# ============================================================================
+
+configuration:
+  business_hours:
+    timezone: "UTC"
+    weekday_start: "09:00"
+    weekday_end: "17:00"
+    weekend_coverage: "high_severity_only"
+  
+  oncall_rotation:
+    primary: "required"
+    secondary: "required"
+    escalation_chain: "automatic"
+  
+  testing:
+    test_pages_allowed: true
+    test_pages_marked: true
+    test_pages_suppressed_from_metrics: true
+
+# ============================================================================
+# EXAMPLES
+# ============================================================================
+
+examples:
+  example_1:
+    scenario: "API timeout, retry exhausted, fallback active"
+    eligibility:
+      trigger: "recovery_exhausted"
+      confidence: 0.85
+    channel: "medium"  # Slack
+    rate_limit: "passes (first occurrence)"
+    outcome: "escalation_sent"
+  
+  example_2:
+    scenario: "Authentication breach detected"
+    eligibility:
+      trigger: "immediate_escalation_mode"
+      confidence: 0.98
+    channel: "high"  # PagerDuty
+    rate_limit: "bypassed (critical)"
+    outcome: "escalation_sent_immediately"
+  
+  example_3:
+    scenario: "Same API timeout 10 minutes later"
+    eligibility:
+      trigger: "recovery_exhausted"
+      confidence: 0.85
+    channel: "medium"
+    rate_limit: "blocked (duplicate within 30 min)"
+    outcome: "escalation_suppressed"
+  
+  example_4:
+    scenario: "Low confidence detection (0.65)"
+    eligibility:
+      trigger: "none"
+      confidence: 0.65
+    channel: "n/a"
+    rate_limit: "n/a"
+    outcome: "escalation_blocked_insufficient_confidence"

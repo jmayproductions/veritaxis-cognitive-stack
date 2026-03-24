@@ -1,0 +1,299 @@
+# FFAP Section 4: Rollback Rules
+# Strict rules for safe state reversal
+
+rollback_policy:
+  name: "Rollback Governance"
+  description: "Rollback is powerful and dangerous - strict control required"
+  danger_level: "high"
+  
+  core_principle: "No snapshot, no rollback. Period."
+
+# Snapshot Management
+snapshots:
+  enabled: true
+  mandatory: true
+  
+  frequency:
+    default: per_transaction
+    high_volume: per_batch
+    low_volume: per_operation
+  
+  retention:
+    count: 10
+    max_age_hours: 24
+    min_age_minutes: 1  # Keep at least recent snapshots
+  
+  integrity:
+    checksum:
+      algorithm: sha256
+      required: true
+      verify_on_load: mandatory
+    
+    signature:
+      algorithm: ed25519
+      required: true
+      key_rotation: 90_days
+    
+    verification:
+      before_save: mandatory
+      before_load: mandatory
+      after_rollback: mandatory
+
+  storage:
+    location: durable_storage
+    redundancy: 3
+    encryption: required
+    compression: optional
+
+# Rollback Eligibility
+eligibility:
+  requires_all:
+    - snapshot_available: true
+    - snapshot_integrity_verified: true
+    - reversibility: true
+    - state_integrity_intact: true
+    - no_irreversible_side_effects: true
+    - recovery_playbook_exists: true
+  
+  forbidden_if:
+    - failure_mode == "immediate_escalation"
+    - irreversible_actions_taken: true
+    - external_state_modified: true
+    - payment_processed: true
+    - data_sent_externally: true
+    - email_notifications_sent: true
+
+# Rollback Execution
+execution:
+  phases:
+    1_verify:
+      name: "Verify Snapshot Integrity"
+      steps:
+        - load_snapshot_metadata
+        - verify_checksum
+        - verify_signature
+        - check_schema_compatibility
+      abort_on_failure: true
+    
+    2_freeze:
+      name: "Freeze All Mutations"
+      steps:
+        - pause_write_operations
+        - block_state_changes
+        - preserve_current_state  # For rollback-of-rollback
+      abort_on_failure: true
+    
+    3_checkpoint:
+      name: "Checkpoint Current State"
+      steps:
+        - capture_current_state
+        - store_rollback_checkpoint
+        - verify_checkpoint_integrity
+      reason: "Enable rollback-of-rollback if revert fails"
+    
+    4_revert:
+      name: "Revert to Snapshot"
+      steps:
+        - load_snapshot_data
+        - apply_snapshot_state
+        - verify_state_applied
+      abort_on_failure: true
+      on_failure: restore_from_checkpoint
+    
+    5_validate:
+      name: "Validate Invariants"
+      steps:
+        - check_schema_invariants
+        - check_business_rules
+        - check_referential_integrity
+        - check_data_consistency
+      abort_on_failure: true
+      on_failure: restore_from_checkpoint
+    
+    6_verify:
+      name: "Verify System Health"
+      steps:
+        - run_health_checks
+        - verify_dependencies
+        - check_resource_usage
+      abort_on_failure: true
+    
+    7_unfreeze:
+      name: "Unfreeze Mutations"
+      steps:
+        - resume_write_operations
+        - enable_state_changes
+        - monitor_closely
+      only_if: all_validations_passed
+
+# Rollback Limits
+limits:
+  max_rollbacks_per_incident: 2
+  max_rollbacks_per_hour: 5
+  max_rollbacks_per_day: 20
+  
+  escalate_on_exhaustion: true
+  
+  rationale: |
+    Infinite rollback loops are a known outage pattern.
+    FFAP blocks them by design.
+    If 2 rollbacks don't fix it, stop and escalate.
+
+  backoff_between_rollbacks:
+    first_to_second: 60  # seconds
+    second_to_third: disabled  # Only 2 allowed
+
+# Invariant Validation
+invariants:
+  required: true
+  all_must_pass: true
+  
+  types:
+    schema_invariants:
+      description: "Data structure must match expected schema"
+      examples:
+        - field_types_correct
+        - required_fields_present
+        - foreign_keys_valid
+    
+    business_invariants:
+      description: "Business rules must hold"
+      examples:
+        - account_balance_non_negative
+        - order_total_matches_items
+        - user_email_unique
+    
+    referential_integrity:
+      description: "References between entities must be valid"
+      examples:
+        - foreign_keys_exist
+        - parent_child_relationships_intact
+        - no_dangling_references
+    
+    state_machine_invariants:
+      description: "State transitions must be valid"
+      examples:
+        - valid_state_values
+        - legal_state_transitions
+        - no_orphaned_states
+  
+  validation_failure_action: hard_stop
+
+# Rollback Failure Handling
+failure_handling:
+  on_snapshot_integrity_failure:
+    action: hard_stop
+    reason: "Cannot trust corrupted snapshot"
+    escalate: true
+  
+  on_rollback_failure:
+    action: restore_from_checkpoint
+    then: hard_stop
+    reason: "Rollback failed, system may be inconsistent"
+    escalate: true
+  
+  on_invariant_violation:
+    action: hard_stop
+    reason: "Post-rollback state violates invariants"
+    escalate: true
+  
+  on_max_attempts_exceeded:
+    action: immediate_escalation
+    reason: "Multiple rollback attempts failed"
+    human_intervention: mandatory
+
+# Forbidden Rollback Scenarios
+forbidden_scenarios:
+  irreversible_side_effects:
+    description: "External actions that cannot be undone"
+    examples:
+      - payment_processed
+      - email_sent
+      - sms_delivered
+      - api_call_made_to_third_party
+      - file_deleted_from_external_storage
+    action: block_rollback
+    reason: "Cannot undo external side effects"
+  
+  external_state_modified:
+    description: "State outside our control was changed"
+    examples:
+      - third_party_database_updated
+      - external_service_state_changed
+      - blockchain_transaction_committed
+    action: block_rollback
+    reason: "Cannot synchronize external state"
+  
+  critical_data_operations:
+    description: "Operations on critical data"
+    examples:
+      - payment_captured
+      - legal_document_signed
+      - audit_log_written
+      - compliance_record_created
+    action: block_rollback
+    reason: "Critical data operations are append-only"
+
+# Rollback Audit Trail
+audit:
+  required: true
+  log_all: true
+  
+  required_fields:
+    - rollback_id
+    - timestamp
+    - triggered_by
+    - failure_id
+    - snapshot_id
+    - state_before
+    - state_after
+    - duration_ms
+    - validation_results
+    - success
+    - reason
+  
+  retention:
+    audit_logs: 365_days
+    forensic_snapshots: 90_days
+
+# Safety Checks
+safety_checks:
+  pre_rollback:
+    - verify_snapshot_integrity
+    - check_rollback_eligibility
+    - validate_no_irreversible_side_effects
+    - confirm_no_external_state_changes
+  
+  during_rollback:
+    - monitor_system_health
+    - track_rollback_progress
+    - detect_anomalies
+  
+  post_rollback:
+    - validate_all_invariants
+    - verify_system_health
+    - check_data_consistency
+    - monitor_for_regressions
+
+# Rollback Success Criteria
+success_criteria:
+  all_required:
+    - snapshot_applied_successfully: true
+    - all_invariants_valid: true
+    - system_health_checks_passed: true
+    - no_data_loss: true
+    - no_corruption_detected: true
+    - performance_acceptable: true
+
+# Metadata
+metadata:
+  version: "4.0.0"
+  last_updated: "2026-01-05"
+  change_control: required
+  audit_trail: mandatory
+  
+  warning: |
+    Rollback is the most powerful and most dangerous recovery tool.
+    Use with extreme caution.
+    Always validate invariants after rollback.
+    Never rollback without a verified snapshot.

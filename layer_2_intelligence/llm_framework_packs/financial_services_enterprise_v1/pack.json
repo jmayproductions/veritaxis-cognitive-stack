@@ -1,0 +1,267 @@
+{
+  "pack_id": "financial_services_enterprise_v1",
+  "pack_name": "Financial Services Enterprise Pack",
+  "version": "1.0.0",
+  "description": "Banking and financial services AI pack with fraud detection, compliance, and risk management",
+  "ontology": {
+    "domain_id": "financial_services_v1",
+    "domain_name": "Financial Services & Banking",
+    "version": "1.0.0",
+    "description": "Comprehensive financial services domain covering banking, investments, risk, and compliance",
+    "entities": {
+      "Transaction": {
+        "properties": [
+          "id",
+          "amount",
+          "currency",
+          "timestamp",
+          "type",
+          "status"
+        ],
+        "required": [
+          "id",
+          "amount",
+          "timestamp"
+        ]
+      },
+      "Account": {
+        "properties": [
+          "account_number",
+          "type",
+          "balance",
+          "currency",
+          "owner"
+        ],
+        "pii_fields": [
+          "account_number",
+          "owner"
+        ],
+        "required": [
+          "account_number",
+          "type"
+        ]
+      },
+      "Customer": {
+        "properties": [
+          "id",
+          "name",
+          "kyc_status",
+          "risk_score",
+          "segment"
+        ],
+        "pii_fields": [
+          "id",
+          "name"
+        ],
+        "required": [
+          "id",
+          "kyc_status"
+        ]
+      }
+    },
+    "relationships": [
+      {
+        "from": "Customer",
+        "to": "Account",
+        "type": "owns",
+        "cardinality": "one_to_many"
+      },
+      {
+        "from": "Account",
+        "to": "Transaction",
+        "type": "executes",
+        "cardinality": "one_to_many"
+      }
+    ],
+    "taxonomies": {
+      "transaction_types": [
+        "deposit",
+        "withdrawal",
+        "transfer",
+        "payment",
+        "investment"
+      ],
+      "account_types": [
+        "checking",
+        "savings",
+        "investment",
+        "credit",
+        "loan"
+      ]
+    },
+    "constraints": [],
+    "terminology": {
+      "AML": "Anti-Money Laundering",
+      "KYC": "Know Your Customer",
+      "CTF": "Counter-Terrorism Financing",
+      "BSA": "Bank Secrecy Act"
+    },
+    "abbreviations": {},
+    "synonyms": {},
+    "created_at": "2026-01-10T07:51:08.076324",
+    "updated_at": "2026-01-10T07:51:08.076324"
+  },
+  "prompt_library": {
+    "fraud_detection": {
+      "template_id": "fraud_detection",
+      "name": "Fraud Pattern Analysis",
+      "description": "Analyze transaction patterns for potential fraud",
+      "template": "Analyze the following transaction for fraud indicators.\n\nTRANSACTION:\n{transaction_data}\n\nCUSTOMER PROFILE:\n{customer_profile}\n\nHISTORICAL PATTERNS:\n{historical_patterns}\n\nProvide:\n1. Fraud risk score (0-100)\n2. Specific red flags identified\n3. Recommended action\n4. Confidence level",
+      "variables": [
+        "transaction_data",
+        "customer_profile",
+        "historical_patterns"
+      ],
+      "required_context": [],
+      "output_format": "structured_json",
+      "token_estimate": null,
+      "temperature": 0.1,
+      "max_tokens": null,
+      "use_cases": [
+        "fraud_detection",
+        "risk_assessment"
+      ],
+      "tags": [
+        "fraud",
+        "risk",
+        "security"
+      ]
+    }
+  },
+  "agent_roles": {
+    "fraud_analyst": {
+      "role_id": "fraud_analyst",
+      "role_name": "Fraud Detection Agent",
+      "description": "Real-time fraud pattern detection and analysis",
+      "capabilities": [
+        "analysis",
+        "monitoring"
+      ],
+      "system_prompt": "You are a fraud detection specialist. Analyze transactions for suspicious patterns.",
+      "max_iterations": 10,
+      "requires_human_approval": true,
+      "allowed_tools": [],
+      "forbidden_actions": [],
+      "upstream_agents": [],
+      "downstream_agents": [],
+      "expected_latency_ms": 100,
+      "quality_threshold": 0.85
+    }
+  },
+  "rag_schemas": {
+    "regulatory_documents": {
+      "schema_id": "regulatory_docs",
+      "schema_name": "Financial Regulations Repository",
+      "description": "Banking and financial regulations database",
+      "document_fields": {
+        "regulation": "string",
+        "section": "string",
+        "content": "string",
+        "jurisdiction": "string"
+      },
+      "metadata_fields": {},
+      "chunk_size": 512,
+      "chunk_overlap": 50,
+      "chunking_method": "sliding_window",
+      "embedding_model": "text-embedding-ada-002",
+      "embedding_dimensions": 1536,
+      "retrieval_method": "hybrid",
+      "top_k": 5,
+      "similarity_threshold": 0.7,
+      "reranking_enabled": true,
+      "index_type": "faiss",
+      "index_params": {}
+    }
+  },
+  "compliance_rules": {
+    "aml_screening": {
+      "rule_id": "aml_screening",
+      "rule_name": "AML Transaction Screening",
+      "description": "Screen transactions against AML watchlists",
+      "level": "critical",
+      "category": "aml",
+      "condition": "",
+      "validation_method": "",
+      "regulations": [
+        "BSA",
+        "USA PATRIOT Act"
+      ],
+      "jurisdiction": [
+        "USA"
+      ],
+      "violation_message": "",
+      "remediation_steps": [],
+      "auto_remediate": false,
+      "continuous_monitoring": true,
+      "alert_threshold": 1
+    },
+    "kyc_verification": {
+      "rule_id": "kyc_verification",
+      "rule_name": "KYC Customer Verification",
+      "description": "Verify customer identity and background",
+      "level": "critical",
+      "category": "kyc",
+      "condition": "",
+      "validation_method": "",
+      "regulations": [
+        "BSA",
+        "FINRA Rules"
+      ],
+      "jurisdiction": [
+        "USA"
+      ],
+      "violation_message": "",
+      "remediation_steps": [],
+      "auto_remediate": false,
+      "continuous_monitoring": true,
+      "alert_threshold": 1
+    }
+  },
+  "benchmarks": {
+    "fraud_detection_accuracy": {
+      "benchmark_id": "fraud_accuracy",
+      "benchmark_name": "Fraud Detection Accuracy",
+      "description": "Evaluate fraud detection model performance",
+      "test_cases": [],
+      "metrics": [
+        "precision",
+        "recall",
+        "f1_score",
+        "false_positive_rate"
+      ],
+      "quality_gates": {
+        "precision": 0.9,
+        "recall": 0.85
+      },
+      "dataset_ids": [],
+      "ground_truth_source": null,
+      "execution_mode": "automated",
+      "time_budget_minutes": null
+    }
+  },
+  "sku": "VIP-FIN-ENT-001",
+  "pricing_tier": "enterprise",
+  "license_type": "proprietary",
+  "target_industries": [
+    "Banking",
+    "Investment",
+    "Insurance",
+    "Fintech"
+  ],
+  "use_cases": [
+    "Fraud Detection",
+    "AML Compliance",
+    "Risk Assessment",
+    "Customer Service"
+  ],
+  "integration_requirements": [],
+  "required_models": [
+    "gpt-4",
+    "text-embedding-ada-002"
+  ],
+  "required_packages": [],
+  "documentation_url": null,
+  "support_url": null,
+  "created_at": "2026-01-10T07:51:08.076324",
+  "updated_at": "2026-01-10T07:51:08.076324"
+}

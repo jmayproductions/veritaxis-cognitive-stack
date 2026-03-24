@@ -1,0 +1,256 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Tool Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+description: Tool definitions, schemas, and execution policies
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# TOOL CATEGORIES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+categories:
+  core:
+    description: Essential tools available to all agents
+    risk_level: low
+    
+  filesystem:
+    description: File system operations
+    risk_level: medium
+    
+  web:
+    description: Web and network operations
+    risk_level: medium
+    
+  code:
+    description: Code execution and development tools
+    risk_level: high
+    
+  system:
+    description: System-level operations
+    risk_level: critical
+    
+  external:
+    description: External service integrations
+    risk_level: medium
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# CORE TOOLS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+tools:
+  # Core Tools
+  calculator:
+    category: core
+    description: Evaluate mathematical expressions
+    handler: tools.core.calculator
+    parameters:
+      expression:
+        type: string
+        description: Mathematical expression to evaluate
+        required: true
+    returns:
+      type: number
+      description: Result of the calculation
+    examples:
+      - input: "2 + 2 * 3"
+        output: 8
+        
+  current_time:
+    category: core
+    description: Get current date and time
+    handler: tools.core.current_time
+    parameters:
+      timezone:
+        type: string
+        description: Timezone (e.g., 'UTC', 'America/New_York')
+        required: false
+        default: UTC
+    returns:
+      type: string
+      description: ISO formatted datetime
+      
+  # Filesystem Tools
+  read_file:
+    category: filesystem
+    description: Read contents of a file
+    handler: tools.filesystem.read_file
+    parameters:
+      path:
+        type: string
+        description: Path to the file
+        required: true
+      start_line:
+        type: integer
+        description: Starting line number (1-indexed)
+        required: false
+      end_line:
+        type: integer
+        description: Ending line number (1-indexed)
+        required: false
+    returns:
+      type: string
+      description: File contents
+    constraints:
+      max_file_size_mb: 10
+      
+  write_file:
+    category: filesystem
+    description: Write content to a file
+    handler: tools.filesystem.write_file
+    parameters:
+      path:
+        type: string
+        description: Path to the file
+        required: true
+      content:
+        type: string
+        description: Content to write
+        required: true
+      mode:
+        type: string
+        enum: [overwrite, append]
+        default: overwrite
+    returns:
+      type: boolean
+      description: Success status
+    requires_confirmation: true
+    
+  list_directory:
+    category: filesystem
+    description: List contents of a directory
+    handler: tools.filesystem.list_directory
+    parameters:
+      path:
+        type: string
+        description: Directory path
+        required: true
+      recursive:
+        type: boolean
+        default: false
+    returns:
+      type: array
+      items:
+        type: string
+        
+  # Web Tools
+  web_search:
+    category: web
+    description: Search the web for information
+    handler: tools.web.search
+    parameters:
+      query:
+        type: string
+        description: Search query
+        required: true
+      num_results:
+        type: integer
+        default: 5
+        maximum: 20
+    returns:
+      type: array
+      items:
+        type: object
+        properties:
+          title: { type: string }
+          url: { type: string }
+          snippet: { type: string }
+          
+  fetch_url:
+    category: web
+    description: Fetch content from a URL
+    handler: tools.web.fetch_url
+    parameters:
+      url:
+        type: string
+        description: URL to fetch
+        required: true
+      extract_text:
+        type: boolean
+        default: true
+    returns:
+      type: string
+      description: Page content
+    constraints:
+      timeout_seconds: 30
+      max_size_mb: 5
+      
+  # Code Tools
+  run_code:
+    category: code
+    description: Execute code in a sandboxed environment
+    handler: tools.code.run_code
+    parameters:
+      code:
+        type: string
+        description: Code to execute
+        required: true
+      language:
+        type: string
+        enum: [python, javascript, bash]
+        required: true
+      timeout:
+        type: integer
+        default: 30
+        maximum: 300
+    returns:
+      type: object
+      properties:
+        stdout: { type: string }
+        stderr: { type: string }
+        exit_code: { type: integer }
+    sandbox: true
+    requires_confirmation: true
+    
+  run_terminal:
+    category: code
+    description: Run a terminal command
+    handler: tools.code.run_terminal
+    parameters:
+      command:
+        type: string
+        description: Command to execute
+        required: true
+      working_directory:
+        type: string
+        required: false
+    returns:
+      type: object
+      properties:
+        stdout: { type: string }
+        stderr: { type: string }
+        exit_code: { type: integer }
+    sandbox: true
+    requires_confirmation: true
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# TOOL POLICIES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+policies:
+  execution:
+    default_timeout: 30
+    max_concurrent: 5
+    retry_on_failure: true
+    max_retries: 3
+    
+  confirmation:
+    require_for_categories:
+      - system
+    require_for_risk_levels:
+      - critical
+      - high
+    skip_for_trusted_agents: false
+    
+  sandbox:
+    enabled: true
+    network_access: restricted
+    filesystem_access: restricted
+    memory_limit_mb: 512
+    cpu_limit_percent: 50
+    
+  audit:
+    log_all_executions: true
+    log_parameters: true
+    log_results: true
+    redact_sensitive: true

@@ -1,0 +1,32 @@
+# MaySkull LLM Stack - Additional Dependencies
+
+# Audio processing
+torchaudio>=2.0.0
+librosa>=0.10.0
+
+# Transformers & fine-tuning
+transformers>=4.35.0
+peft>=0.6.0
+accelerate>=0.24.0
+
+# API framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+
+# System monitoring
+psutil>=5.9.0
+pynvml>=11.5.0
+
+# RAG & embeddings (optional)
+langchain>=0.1.0
+langchain-community>=0.0.10
+faiss-cpu>=1.7.4
+sentence-transformers>=2.2.2
+
+# Image processing
+pillow>=10.0.0
+
+# Utilities
+requests>=2.31.0
+python-dotenv>=1.0.0

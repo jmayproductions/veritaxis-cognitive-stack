@@ -1,0 +1,557 @@
+# ============================================================================
+# SECTION 7 — RECOVERY VERIFICATION SCHEMA
+# ============================================================================
+# Recovery Is Not "Successful" Unless Verified
+#
+# Purpose: Ensure recovery actually worked and system is truly healthy.
+# Core Law: Passing recovery without verification is forbidden.
+# ============================================================================
+
+$schema: "http://json-schema.org/draft-07/schema#"
+title: "Recovery Verification Schema"
+description: "Schema for verifying recovery attempts and ensuring system health"
+
+# ============================================================================
+# ROOT SCHEMA
+# ============================================================================
+
+type: object
+required:
+  - recovery_id
+  - failure_id
+  - strategy_executed
+  - verification_timestamp
+  - verification_checks
+  - overall_result
+properties:
+  recovery_id:
+    type: string
+    description: "Unique identifier for this recovery attempt"
+    pattern: "^rec-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+  
+  failure_id:
+    type: string
+    description: "Identifier of the failure being recovered from"
+  
+  strategy_executed:
+    type: string
+    enum: [retry, fallback, rollback, isolate, rehydrate]
+    description: "Recovery strategy that was executed"
+  
+  verification_timestamp:
+    type: string
+    format: date-time
+    description: "When verification was performed"
+  
+  duration_ms:
+    type: integer
+    minimum: 0
+    description: "Total recovery duration in milliseconds"
+  
+  verification_checks:
+    type: object
+    required:
+      - invariants_check
+      - no_new_failures_check
+      - confidence_restored_check
+    properties:
+      invariants_check:
+        $ref: "#/definitions/InvariantCheck"
+      
+      no_new_failures_check:
+        $ref: "#/definitions/NoNewFailuresCheck"
+      
+      confidence_restored_check:
+        $ref: "#/definitions/ConfidenceCheck"
+      
+      functional_verification:
+        $ref: "#/definitions/FunctionalVerification"
+      
+      performance_verification:
+        $ref: "#/definitions/PerformanceVerification"
+      
+      data_integrity_check:
+        $ref: "#/definitions/DataIntegrityCheck"
+  
+  overall_result:
+    type: string
+    enum: [verified_success, verified_failure, verification_incomplete]
+    description: "Overall verification result"
+  
+  failure_reasons:
+    type: array
+    items:
+      type: string
+    description: "Reasons why verification failed (if applicable)"
+  
+  metadata:
+    type: object
+    description: "Additional verification metadata"
+
+# ============================================================================
+# DEFINITIONS
+# ============================================================================
+
+definitions:
+  # Invariant Check
+  InvariantCheck:
+    type: object
+    required:
+      - passed
+      - invariants_validated
+    properties:
+      passed:
+        type: boolean
+        description: "Whether all invariants hold"
+      
+      invariants_validated:
+        type: array
+        items:
+          type: object
+          required:
+            - invariant_name
+            - status
+          properties:
+            invariant_name:
+              type: string
+              enum:
+                - state_integrity
+                - permission_consistency
+                - agent_policy_compliance
+                - recovery_limits_respected
+                - escalation_rate_limits_enforced
+                - audit_log_integrity
+            
+            status:
+              type: string
+              enum: [pass, fail, skip]
+            
+            details:
+              type: string
+              description: "Details about invariant check"
+            
+            evidence:
+              type: object
+              description: "Evidence supporting the check result"
+      
+      violations_found:
+        type: array
+        items:
+          type: string
+        description: "List of invariant violations detected"
+  
+  # No New Failures Check
+  NoNewFailuresCheck:
+    type: object
+    required:
+      - passed
+      - observation_window_seconds
+    properties:
+      passed:
+        type: boolean
+        description: "Whether no new failures occurred"
+      
+      observation_window_seconds:
+        type: integer
+        minimum: 30
+        default: 60
+        description: "How long to observe after recovery"
+      
+      failures_detected:
+        type: array
+        items:
+          type: object
+          properties:
+            failure_class:
+              type: string
+            failure_type:
+              type: string
+            detected_at:
+              type: string
+              format: date-time
+            severity:
+              type: string
+              enum: [low, medium, high, critical]
+        description: "Any new failures detected during observation"
+      
+      same_failure_recurred:
+        type: boolean
+        description: "Whether the same failure happened again"
+  
+  # Confidence Restored Check
+  ConfidenceCheck:
+    type: object
+    required:
+      - passed
+      - confidence_score
+      - threshold
+    properties:
+      passed:
+        type: boolean
+        description: "Whether confidence is restored"
+      
+      confidence_score:
+        type: number
+        minimum: 0.0
+        maximum: 1.0
+        description: "Current system confidence score"
+      
+      threshold:
+        type: number
+        minimum: 0.0
+        maximum: 1.0
+        default: 0.8
+        description: "Required confidence threshold"
+      
+      confidence_factors:
+        type: object
+        properties:
+          error_rate:
+            type: number
+            minimum: 0.0
+            maximum: 1.0
+          
+          latency_p95:
+            type: number
+            minimum: 0
+          
+          success_rate:
+            type: number
+            minimum: 0.0
+            maximum: 1.0
+          
+          agent_agreement:
+            type: number
+            minimum: 0.0
+            maximum: 1.0
+  
+  # Functional Verification
+  FunctionalVerification:
+    type: object
+    required:
+      - passed
+      - tests_executed
+    properties:
+      passed:
+        type: boolean
+        description: "Whether functional tests passed"
+      
+      tests_executed:
+        type: array
+        items:
+          type: object
+          required:
+            - test_name
+            - result
+          properties:
+            test_name:
+              type: string
+            
+            result:
+              type: string
+              enum: [pass, fail, skip, error]
+            
+            duration_ms:
+              type: integer
+              minimum: 0
+            
+            error_message:
+              type: string
+        minItems: 1
+      
+      pass_rate:
+        type: number
+        minimum: 0.0
+        maximum: 1.0
+        description: "Percentage of tests that passed"
+  
+  # Performance Verification
+  PerformanceVerification:
+    type: object
+    required:
+      - passed
+      - metrics
+    properties:
+      passed:
+        type: boolean
+        description: "Whether performance is within acceptable bounds"
+      
+      metrics:
+        type: object
+        required:
+          - latency_p50_ms
+          - latency_p95_ms
+          - latency_p99_ms
+          - error_rate
+        properties:
+          latency_p50_ms:
+            type: number
+            minimum: 0
+          
+          latency_p95_ms:
+            type: number
+            minimum: 0
+          
+          latency_p99_ms:
+            type: number
+            minimum: 0
+          
+          error_rate:
+            type: number
+            minimum: 0.0
+            maximum: 1.0
+          
+          throughput_rps:
+            type: number
+            minimum: 0
+      
+      thresholds:
+        type: object
+        properties:
+          max_latency_p95_ms:
+            type: number
+            default: 1000
+          
+          max_error_rate:
+            type: number
+            default: 0.05
+      
+      violations:
+        type: array
+        items:
+          type: string
+        description: "Performance thresholds violated"
+  
+  # Data Integrity Check
+  DataIntegrityCheck:
+    type: object
+    required:
+      - passed
+      - checks_performed
+    properties:
+      passed:
+        type: boolean
+        description: "Whether data integrity is maintained"
+      
+      checks_performed:
+        type: array
+        items:
+          type: object
+          required:
+            - check_name
+            - result
+          properties:
+            check_name:
+              type: string
+              enum:
+                - state_consistency
+                - referential_integrity
+                - constraint_validation
+                - no_data_loss
+                - no_data_corruption
+            
+            result:
+              type: string
+              enum: [pass, fail, skip]
+            
+            records_validated:
+              type: integer
+              minimum: 0
+            
+            violations_found:
+              type: integer
+              minimum: 0
+            
+            details:
+              type: string
+      
+      data_loss_detected:
+        type: boolean
+        description: "Whether any data loss was detected"
+      
+      corruption_detected:
+        type: boolean
+        description: "Whether any data corruption was detected"
+
+# ============================================================================
+# VERIFICATION REQUIREMENTS
+# ============================================================================
+
+verification_requirements:
+  description: "Requirements for recovery verification to pass"
+  
+  mandatory_checks:
+    - invariants_check.passed == true
+    - no_new_failures_check.passed == true
+    - confidence_restored_check.passed == true
+  
+  recommended_checks:
+    - functional_verification.passed == true
+    - performance_verification.passed == true
+    - data_integrity_check.passed == true
+  
+  verification_timeout:
+    max_duration_seconds: 300  # 5 minutes
+    on_timeout: verification_incomplete
+  
+  failure_handling:
+    on_verification_failure:
+      - log_verification_failure
+      - emit_detection_event
+      - escalate_to_human
+      - block_further_recovery
+      - preserve_forensics
+
+# ============================================================================
+# EXAMPLE: SUCCESSFUL VERIFICATION
+# ============================================================================
+
+example_success:
+  recovery_id: "rec-a1b2c3d4-1234-5678-9abc-def012345678"
+  failure_id: "fail-xyz789"
+  strategy_executed: "retry"
+  verification_timestamp: "2026-01-10T14:32:15Z"
+  duration_ms: 2500
+  
+  verification_checks:
+    invariants_check:
+      passed: true
+      invariants_validated:
+        - invariant_name: state_integrity
+          status: pass
+          details: "System state is healthy"
+        - invariant_name: permission_consistency
+          status: pass
+          details: "Permissions match system state"
+        - invariant_name: audit_log_integrity
+          status: pass
+          details: "Audit log chain is unbroken"
+      violations_found: []
+    
+    no_new_failures_check:
+      passed: true
+      observation_window_seconds: 60
+      failures_detected: []
+      same_failure_recurred: false
+    
+    confidence_restored_check:
+      passed: true
+      confidence_score: 0.92
+      threshold: 0.8
+      confidence_factors:
+        error_rate: 0.01
+        latency_p95: 250
+        success_rate: 0.99
+        agent_agreement: 0.95
+    
+    functional_verification:
+      passed: true
+      tests_executed:
+        - test_name: "api_health_check"
+          result: pass
+          duration_ms: 150
+        - test_name: "database_connectivity"
+          result: pass
+          duration_ms: 200
+        - test_name: "agent_policy_enforcement"
+          result: pass
+          duration_ms: 100
+      pass_rate: 1.0
+    
+    performance_verification:
+      passed: true
+      metrics:
+        latency_p50_ms: 120
+        latency_p95_ms: 250
+        latency_p99_ms: 400
+        error_rate: 0.01
+        throughput_rps: 500
+      thresholds:
+        max_latency_p95_ms: 1000
+        max_error_rate: 0.05
+      violations: []
+    
+    data_integrity_check:
+      passed: true
+      checks_performed:
+        - check_name: state_consistency
+          result: pass
+          records_validated: 1000
+          violations_found: 0
+        - check_name: no_data_loss
+          result: pass
+        - check_name: no_data_corruption
+          result: pass
+      data_loss_detected: false
+      corruption_detected: false
+  
+  overall_result: "verified_success"
+  failure_reasons: []
+
+# ============================================================================
+# EXAMPLE: FAILED VERIFICATION
+# ============================================================================
+
+example_failure:
+  recovery_id: "rec-b2c3d4e5-2345-6789-abcd-ef0123456789"
+  failure_id: "fail-abc123"
+  strategy_executed: "rollback"
+  verification_timestamp: "2026-01-10T15:45:30Z"
+  duration_ms: 8500
+  
+  verification_checks:
+    invariants_check:
+      passed: false
+      invariants_validated:
+        - invariant_name: state_integrity
+          status: fail
+          details: "State inconsistency detected: orphaned records"
+          evidence:
+            orphaned_records: 15
+        - invariant_name: permission_consistency
+          status: pass
+        - invariant_name: audit_log_integrity
+          status: pass
+      violations_found:
+        - "state_integrity: 15 orphaned records after rollback"
+    
+    no_new_failures_check:
+      passed: false
+      observation_window_seconds: 60
+      failures_detected:
+        - failure_class: "data"
+          failure_type: "constraint_violation"
+          detected_at: "2026-01-10T15:46:15Z"
+          severity: "high"
+      same_failure_recurred: false
+    
+    confidence_restored_check:
+      passed: false
+      confidence_score: 0.65
+      threshold: 0.8
+      confidence_factors:
+        error_rate: 0.08
+        latency_p95: 1200
+        success_rate: 0.92
+        agent_agreement: 0.70
+    
+    data_integrity_check:
+      passed: false
+      checks_performed:
+        - check_name: state_consistency
+          result: fail
+          records_validated: 1000
+          violations_found: 15
+          details: "Orphaned records after rollback"
+        - check_name: referential_integrity
+          result: fail
+          violations_found: 15
+      data_loss_detected: false
+      corruption_detected: true
+  
+  overall_result: "verified_failure"
+  failure_reasons:
+    - "Invariant violation: state_integrity failed"
+    - "New failures detected during observation"
+    - "Confidence not restored: 0.65 < 0.8"
+    - "Data corruption detected: 15 orphaned records"

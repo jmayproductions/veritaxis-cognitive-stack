@@ -1,0 +1,121 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_DETERMINISTIC_CORE - Rollback Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Rollback engine settings
+engine:
+  # Enable rollback system
+  enabled: true
+  
+  # Maximum rollback depth
+  max_depth: 100
+  
+  # Auto-checkpoint interval
+  auto_checkpoint_interval: 10
+  
+  # Rollback types
+  allowed_types:
+    - "FULL"
+    - "PARTIAL"
+    - "INCREMENTAL"
+
+# Checkpoint settings
+checkpoints:
+  # Enable automatic checkpoints
+  auto_create: true
+  
+  # Checkpoint triggers
+  triggers:
+    - "state_change"
+    - "execution_complete"
+    - "manual"
+  
+  # Maximum checkpoints
+  max_checkpoints: 50
+  
+  # Checkpoint naming
+  naming:
+    prefix: "checkpoint"
+    include_timestamp: true
+    include_hash: true
+
+# Policy settings
+policy:
+  # Default rollback policy
+  default_policy: "conservative"  # conservative, aggressive, custom
+  
+  # Trigger conditions
+  triggers:
+    on_error: true
+    on_threshold: true
+    on_timeout: true
+    on_condition: true
+  
+  # Error handling
+  error_handling:
+    retry_count: 3
+    retry_delay_ms: 1000
+    exponential_backoff: true
+
+# Validation settings
+validation:
+  # Enable validation before rollback
+  pre_rollback_validation: true
+  
+  # Enable validation after rollback
+  post_rollback_validation: true
+  
+  # Validation mode
+  mode: "STRICT"  # STRICT, STANDARD, LENIENT
+  
+  # Integrity checks
+  integrity_checks:
+    hash_verification: true
+    state_consistency: true
+    reference_integrity: true
+
+# Execution settings
+execution:
+  # Execution mode
+  mode: "atomic"  # atomic, staged, progressive
+  
+  # Hooks
+  hooks:
+    pre_rollback: true
+    post_rollback: true
+    on_failure: true
+  
+  # Timeout (seconds)
+  timeout: 300
+  
+  # Dry run mode
+  dry_run: false
+
+# State management
+state:
+  # State preservation
+  preserve_metadata: true
+  
+  # Deep copy for rollback
+  deep_copy: true
+  
+  # Exclude fields
+  exclude_fields:
+    - "_internal"
+    - "_cache"
+
+# Logging
+logging:
+  # Log rollback operations
+  enabled: true
+  
+  # Log level
+  level: "INFO"
+  
+  # Include state diffs
+  include_diffs: true
+  
+  # Log to file
+  file_logging:
+    enabled: false
+    path: "./logs/rollback.log"

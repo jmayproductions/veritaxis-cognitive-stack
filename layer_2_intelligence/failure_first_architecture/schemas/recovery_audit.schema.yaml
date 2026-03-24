@@ -1,0 +1,431 @@
+# FFAP Section 4: Recovery Audit Schema
+# Non-optional forensic record for every recovery attempt
+
+audit_schema:
+  name: "Recovery Audit Log"
+  description: "If it isn't logged, it didn't happen"
+  mandatory: true
+  
+  purpose: |
+    Every recovery attempt must emit a complete forensic record.
+    This enables:
+    - Post-mortem analysis
+    - Pattern detection
+    - Compliance verification
+    - Blame-free learning
+
+# Required Fields (Non-Negotiable)
+required_fields:
+  # Identity
+  recovery_id:
+    type: uuid
+    description: "Unique identifier for this recovery attempt"
+    required: true
+    indexed: true
+  
+  failure_id:
+    type: uuid
+    description: "Links to the failure that triggered recovery"
+    required: true
+    indexed: true
+    foreign_key: failures.failure_id
+  
+  # Timing
+  timestamp:
+    type: iso8601_datetime
+    description: "When recovery was initiated"
+    required: true
+    indexed: true
+    timezone: UTC
+  
+  duration_ms:
+    type: integer
+    description: "How long recovery took (milliseconds)"
+    required: true
+    min_value: 0
+  
+  # Strategy
+  strategy:
+    type: enum
+    description: "Which recovery strategy was used"
+    required: true
+    allowed_values: [retry, fallback, rollback, isolate, rehydrate]
+  
+  strategy_details:
+    type: object
+    description: "Strategy-specific details"
+    required: true
+    schema_varies_by_strategy: true
+  
+  # State
+  state_before:
+    type: object
+    description: "System state before recovery"
+    required: true
+    includes:
+      - component_health
+      - resource_usage
+      - active_connections
+      - pending_requests
+  
+  state_after:
+    type: object
+    description: "System state after recovery"
+    required: true
+    includes:
+      - component_health
+      - resource_usage
+      - active_connections
+      - pending_requests
+  
+  # Result
+  success:
+    type: boolean
+    description: "Did recovery succeed?"
+    required: true
+  
+  result_code:
+    type: enum
+    description: "Specific outcome of recovery"
+    required: true
+    allowed_values:
+      - recovered_fully
+      - recovered_degraded
+      - recovery_failed
+      - recovery_aborted
+      - recovery_exhausted
+  
+  # Context
+  triggered_by:
+    type: string
+    description: "What initiated recovery (automation/human/scheduled)"
+    required: true
+    allowed_values: [automation, human_operator, scheduled_check, external_trigger]
+  
+  failure_context:
+    type: object
+    description: "Context from the original failure"
+    required: true
+    includes:
+      - failure_class
+      - failure_type
+      - severity
+      - blast_radius
+      - detection_confidence
+
+# Optional But Recommended Fields
+optional_fields:
+  # Playbook
+  playbook_name:
+    type: string
+    description: "Name of recovery playbook used"
+    indexed: true
+  
+  playbook_version:
+    type: string
+    description: "Version of playbook (for change tracking)"
+  
+  # Attempts
+  attempt_number:
+    type: integer
+    description: "Which attempt this was (1, 2, 3...)"
+    min_value: 1
+  
+  max_attempts:
+    type: integer
+    description: "Maximum attempts allowed"
+    min_value: 1
+  
+  # Validation
+  validations_run:
+    type: array
+    description: "List of validations performed"
+    item_type: object
+    item_schema:
+      validation_name: string
+      result: boolean
+      details: string
+  
+  # Rollback-specific
+  snapshot_id:
+    type: uuid
+    description: "Snapshot ID used for rollback"
+    required_if: strategy == rollback
+  
+  snapshot_age_seconds:
+    type: integer
+    description: "How old the snapshot was"
+    required_if: strategy == rollback
+  
+  invariants_validated:
+    type: array
+    description: "Invariants checked after rollback"
+    required_if: strategy == rollback
+  
+  # Retry-specific
+  backoff_ms:
+    type: integer
+    description: "Backoff delay used"
+    required_if: strategy == retry
+  
+  jitter_applied:
+    type: boolean
+    description: "Was jitter applied to backoff?"
+    required_if: strategy == retry
+  
+  # Fallback-specific
+  fallback_type:
+    type: enum
+    description: "Type of fallback used"
+    required_if: strategy == fallback
+    allowed_values: [cached_response, heuristic_model, read_only_mode, static_content]
+  
+  fallback_quality:
+    type: enum
+    description: "Quality of fallback response"
+    required_if: strategy == fallback
+    allowed_values: [full_quality, degraded, minimal]
+  
+  # Isolation-specific
+  isolation_level:
+    type: enum
+    description: "Level of isolation applied"
+    required_if: strategy == isolate
+    allowed_values: [soft, hard, total]
+  
+  isolation_actions:
+    type: array
+    description: "Specific isolation actions taken"
+    required_if: strategy == isolate
+    item_type: string
+  
+  # Error Details
+  error_message:
+    type: string
+    description: "Error message if recovery failed"
+    required_if: success == false
+  
+  error_stack_trace:
+    type: string
+    description: "Stack trace if recovery failed"
+    required_if: success == false
+  
+  # Metrics
+  resource_usage:
+    type: object
+    description: "Resource usage during recovery"
+    includes:
+      cpu_percent: float
+      memory_mb: integer
+      network_kb: integer
+  
+  # Escalation
+  escalated:
+    type: boolean
+    description: "Was incident escalated?"
+    default: false
+  
+  escalation_reason:
+    type: string
+    description: "Why was it escalated?"
+    required_if: escalated == true
+  
+  escalation_channel:
+    type: enum
+    description: "How was it escalated?"
+    required_if: escalated == true
+    allowed_values: [pagerduty, slack, email, ticket]
+
+# Forensic Data (Preserve for Analysis)
+forensic_data:
+  logs_captured:
+    type: boolean
+    description: "Were logs preserved?"
+    required: true
+  
+  logs_location:
+    type: string
+    description: "Where logs are stored"
+    required_if: logs_captured == true
+  
+  metrics_snapshot:
+    type: object
+    description: "Metrics at time of recovery"
+    includes:
+      - latency_p50_ms
+      - latency_p99_ms
+      - error_rate
+      - request_rate
+  
+  traces_available:
+    type: boolean
+    description: "Are distributed traces available?"
+  
+  trace_ids:
+    type: array
+    description: "Relevant trace IDs"
+    item_type: string
+    required_if: traces_available == true
+
+# Compliance & Governance
+compliance:
+  retention_days:
+    type: integer
+    description: "How long to retain this audit record"
+    default: 365
+    min_value: 90
+  
+  pii_redacted:
+    type: boolean
+    description: "Was PII redacted from logs?"
+    required: true
+    default: true
+  
+  audit_reviewed:
+    type: boolean
+    description: "Has this been reviewed?"
+    default: false
+  
+  review_date:
+    type: iso8601_datetime
+    description: "When was it reviewed?"
+    required_if: audit_reviewed == true
+  
+  reviewer:
+    type: string
+    description: "Who reviewed it?"
+    required_if: audit_reviewed == true
+
+# Storage & Retrieval
+storage:
+  backend:
+    type: enum
+    description: "Where audit logs are stored"
+    allowed_values: [database, object_storage, log_service, data_warehouse]
+    recommended: database
+  
+  encryption:
+    required: true
+    algorithm: aes-256
+  
+  compression:
+    recommended: true
+    algorithm: gzip
+  
+  indexing:
+    required_indexes:
+      - recovery_id
+      - failure_id
+      - timestamp
+      - strategy
+      - success
+    
+    recommended_indexes:
+      - result_code
+      - playbook_name
+      - triggered_by
+      - escalated
+
+# Query Patterns
+query_patterns:
+  recent_failures:
+    description: "Find recent recovery attempts"
+    query: "WHERE timestamp > NOW() - INTERVAL '24 hours'"
+  
+  failed_recoveries:
+    description: "Find failed recovery attempts"
+    query: "WHERE success = false"
+  
+  exhausted_recoveries:
+    description: "Find exhausted recovery attempts"
+    query: "WHERE result_code = 'recovery_exhausted'"
+  
+  by_strategy:
+    description: "Group by recovery strategy"
+    query: "GROUP BY strategy"
+  
+  by_failure_type:
+    description: "Group by failure type"
+    query: "GROUP BY failure_context->>'failure_type'"
+  
+  escalation_rate:
+    description: "Calculate escalation rate"
+    query: "SELECT COUNT(*) FILTER (WHERE escalated) / COUNT(*) AS rate"
+
+# Validation Rules
+validation:
+  pre_write:
+    - all_required_fields_present
+    - field_types_correct
+    - enum_values_valid
+    - timestamps_in_utc
+    - foreign_keys_valid
+  
+  post_write:
+    - record_retrievable
+    - indexes_updated
+    - encryption_applied
+
+# Example Audit Record
+example:
+  recovery_id: "550e8400-e29b-41d4-a716-446655440000"
+  failure_id: "650e8400-e29b-41d4-a716-446655440001"
+  timestamp: "2026-01-05T10:30:45.123Z"
+  duration_ms: 1250
+  strategy: "retry"
+  strategy_details:
+    max_attempts: 3
+    attempt_number: 2
+    backoff_ms: 500
+    jitter_applied: true
+  state_before:
+    component_health: "degraded"
+    resource_usage:
+      cpu_percent: 45.2
+      memory_mb: 2048
+    active_connections: 150
+    pending_requests: 23
+  state_after:
+    component_health: "healthy"
+    resource_usage:
+      cpu_percent: 38.1
+      memory_mb: 1950
+    active_connections: 155
+    pending_requests: 5
+  success: true
+  result_code: "recovered_fully"
+  triggered_by: "automation"
+  failure_context:
+    failure_class: "dependency"
+    failure_type: "api_timeout"
+    severity: "medium"
+    blast_radius: "user"
+    detection_confidence: 0.85
+  playbook_name: "dependency.api_timeout"
+  playbook_version: "4.0.0"
+  attempt_number: 2
+  max_attempts: 3
+  backoff_ms: 500
+  jitter_applied: true
+  logs_captured: true
+  logs_location: "s3://ffap-audit/2026/01/05/550e8400.log.gz"
+  metrics_snapshot:
+    latency_p50_ms: 120
+    latency_p99_ms: 450
+    error_rate: 0.02
+    request_rate: 250
+  escalated: false
+  pii_redacted: true
+  audit_reviewed: false
+
+# Metadata
+metadata:
+  version: "4.0.0"
+  last_updated: "2026-01-05"
+  schema_evolution: supported
+  backward_compatible: true
+  
+  warning: |
+    This schema is mandatory for all recovery attempts.
+    Incomplete audit records will trigger alerts.
+    If it isn't logged, it didn't happen.

@@ -1,0 +1,136 @@
+# MemoryCore Configuration
+# ========================
+
+# Global settings
+enabled: true
+mode: "hybrid"  # hybrid, memory-only, persistent-only
+
+# Short-term memory
+short_term:
+  enabled: true
+  max_entries: 10000
+  default_ttl_seconds: 3600  # 1 hour
+  cleanup_interval_seconds: 60
+
+# Long-term memory
+long_term:
+  enabled: true
+  backend: "hybrid"  # sqlite, postgres, hybrid
+  db_path: "memory.db"
+  encryption: true
+  compression: true
+  full_text_search: true
+
+# Episodic memory
+episodic:
+  enabled: true
+  max_events: 50000
+  timeline_indexing: true
+  context_window_size: 10
+
+# Semantic memory
+semantic:
+  enabled: true
+  enable_inference: true
+  max_concepts: 100000
+  relationship_strength_threshold: 0.3
+
+# Vector memory
+vector:
+  enabled: true
+  dimension: 1536  # OpenAI ada-002
+  max_entries: 100000
+  similarity_threshold: 0.7
+  embedding_model: "text-embedding-ada-002"
+  index_type: "cosine"  # cosine, euclidean, dot
+
+# Task memory
+task:
+  enabled: true
+  default_ttl_hours: 24
+  auto_cleanup_completed: true
+  preserve_failed_tasks: true
+
+# Agent memory
+agent:
+  enabled: true
+  isolation_level: "strict"  # strict, shared, hybrid
+  enable_sharing: true
+  trust_boundaries: true
+
+# System memory
+system:
+  enabled: true
+  storage_path: "system_memory.json"
+  auto_backup: true
+  backup_interval_hours: 24
+
+# Memory decay
+decay:
+  strategy: "adaptive"  # none, ttl, lru, lfu, adaptive, semantic
+  default_ttl_seconds: 3600
+  decay_rate: 0.1
+  half_life_seconds: 3600
+  access_boost: 0.2
+  protect_critical: true
+  protect_high: true
+  max_memory_bytes: 104857600  # 100MB
+  prune_threshold: 0.9
+  prune_target: 0.7
+
+# Permissions
+permissions:
+  enabled: true
+  default_level: "read"
+  audit_log: true
+  audit_log_max_entries: 10000
+  ip_whitelist_enabled: false
+  time_restrictions_enabled: false
+
+# Synchronization
+sync:
+  enabled: false  # Enable for distributed deployments
+  strategy: "eventual"  # eventual, strong, bounded
+  instance_id: "default"
+  sync_interval_seconds: 60
+  conflict_resolution: "latest_wins"
+
+# Indexing
+indexing:
+  enabled: true
+  hash_index: true
+  btree_index: true
+  vector_index: true
+  temporal_index: true
+  semantic_index: true
+  rebuild_interval_hours: 24
+
+# Storage
+storage:
+  backend: "hybrid"  # memory, sqlite, postgres, redis, qdrant, hybrid
+  connection_string: null
+  pool_size: 10
+  timeout_seconds: 30
+
+# Integration
+integration:
+  cognitive_router: true  # Integrate with CognitiveRouter
+  model_intelligence: true  # Integrate with ModelIntelligenceCore
+  diagnostics: true
+  metrics: true
+  audit_trail: true
+
+# Performance
+performance:
+  async_operations: true
+  batch_size: 100
+  cache_enabled: true
+  cache_ttl_seconds: 300
+  connection_pooling: true
+
+# Monitoring
+monitoring:
+  track_statistics: true
+  export_metrics: true
+  metrics_interval_seconds: 60
+  log_level: "info"  # debug, info, warning, error

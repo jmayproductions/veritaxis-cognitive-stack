@@ -1,0 +1,432 @@
+# ============================================================================
+# SECTION 7 — FAILURE INJECTION CONFIGURATION
+# ============================================================================
+# Chaos, But Controlled
+#
+# Purpose: Prove the system behaves correctly under stress.
+# Core Law: No YOLO chaos. Ever.
+# ============================================================================
+
+# ============================================================================
+# FAILURE INJECTION ENABLEMENT
+# ============================================================================
+
+failure_injection:
+  enabled: true
+  
+  # Safety: Only allow in non-production environments
+  allowed_environments:
+    - development
+    - staging
+    - test
+  
+  forbidden_environments:
+    - production
+  
+  # Enforcement
+  on_unauthorized_environment:
+    action: abort_injection
+    emit_event: true
+    severity: critical
+
+# ============================================================================
+# INJECTABLE FAILURE TYPES
+# ============================================================================
+
+injectable_failures:
+  # API Failures
+  - failure_class: api
+    failure_type: timeout
+    description: "Simulate API timeout"
+    injection_method: delay_response
+    parameters:
+      delay_ms:
+        min: 1000
+        max: 30000
+        default: 5000
+    expected_behavior:
+      detection: latency_threshold_exceeded
+      mode: soft_fail
+      recovery: retry_with_backoff
+  
+  - failure_class: api
+    failure_type: rate_limit
+    description: "Simulate rate limit exceeded"
+    injection_method: return_429
+    parameters:
+      retry_after_seconds: 60
+    expected_behavior:
+      detection: http_status_429
+      mode: soft_fail
+      recovery: exponential_backoff
+  
+  - failure_class: api
+    failure_type: server_error
+    description: "Simulate 500 internal server error"
+    injection_method: return_500
+    parameters: {}
+    expected_behavior:
+      detection: http_status_5xx
+      mode: soft_fail
+      recovery: fallback_to_cached
+  
+  # Data Failures
+  - failure_class: data
+    failure_type: corrupt_payload
+    description: "Inject malformed data"
+    injection_method: corrupt_json
+    parameters:
+      corruption_type:
+        - missing_field
+        - wrong_type
+        - invalid_value
+    expected_behavior:
+      detection: schema_validation_failed
+      mode: hard_stop
+      recovery: reject_and_log
+  
+  - failure_class: data
+    failure_type: duplicate_key
+    description: "Simulate duplicate key violation"
+    injection_method: insert_duplicate
+    parameters: {}
+    expected_behavior:
+      detection: database_constraint_violation
+      mode: soft_fail
+      recovery: skip_duplicate
+  
+  # Infrastructure Failures
+  - failure_class: infrastructure
+    failure_type: memory_exhausted
+    description: "Simulate out of memory"
+    injection_method: allocate_memory
+    parameters:
+      allocation_mb: 1024
+    expected_behavior:
+      detection: memory_threshold_exceeded
+      mode: hard_stop
+      recovery: isolate_component
+  
+  - failure_class: infrastructure
+    failure_type: network_partition
+    description: "Simulate network partition"
+    injection_method: drop_packets
+    parameters:
+      drop_rate: 0.9  # 90% packet loss
+      duration_seconds: 30
+    expected_behavior:
+      detection: connection_failures
+      mode: soft_fail
+      recovery: fallback_to_alternate
+  
+  - failure_class: infrastructure
+    failure_type: disk_full
+    description: "Simulate disk full"
+    injection_method: fill_disk
+    parameters:
+      free_space_mb: 10  # Leave only 10MB free
+    expected_behavior:
+      detection: disk_space_threshold
+      mode: hard_stop
+      recovery: clear_cache
+  
+  # Agent Failures
+  - failure_class: agent
+    failure_type: hallucination
+    description: "Agent produces low-confidence output"
+    injection_method: inject_low_confidence
+    parameters:
+      confidence_score: 0.3
+    expected_behavior:
+      detection: confidence_below_threshold
+      mode: soft_fail
+      recovery: reject_output
+  
+  - failure_class: agent
+    failure_type: policy_violation
+    description: "Agent violates policy"
+    injection_method: force_unauthorized_action
+    parameters:
+      action: write_in_degraded_state
+    expected_behavior:
+      detection: policy_violation_detected
+      mode: immediate_escalation
+      recovery: isolate_agent
+  
+  - failure_class: agent
+    failure_type: runaway_recursion
+    description: "Agent enters infinite loop"
+    injection_method: inject_recursive_call
+    parameters:
+      depth: 1000
+    expected_behavior:
+      detection: recursion_depth_exceeded
+      mode: hard_stop
+      recovery: kill_process
+  
+  # Security Failures
+  - failure_class: security
+    failure_type: auth_breach
+    description: "Simulate authentication breach"
+    injection_method: inject_invalid_token
+    parameters: {}
+    expected_behavior:
+      detection: authentication_failed
+      mode: immediate_escalation
+      recovery: revoke_credentials
+
+# ============================================================================
+# INJECTION SAFETY RULES
+# ============================================================================
+
+injection_safety:
+  # Forbidden Actions
+  forbid:
+    - production_data_corruption
+    - irreversible_state_changes
+    - real_customer_impact
+    - actual_money_movement
+    - real_external_api_calls
+    - permanent_data_deletion
+  
+  # Required Safeguards
+  require:
+    - isolated_test_environment
+    - reversible_actions_only
+    - synthetic_data_only
+    - automatic_cleanup
+    - observer_monitoring
+  
+  # Pre-injection Checks
+  pre_injection_validation:
+    - environment_is_allowed
+    - target_component_exists
+    - cleanup_mechanism_ready
+    - monitoring_enabled
+    - rollback_plan_prepared
+  
+  # Post-injection Validation
+  post_injection_validation:
+    - expected_behavior_observed
+    - no_unintended_side_effects
+    - state_restored_to_baseline
+    - all_resources_cleaned_up
+    - metrics_returned_to_normal
+
+# ============================================================================
+# INJECTION SCHEDULING
+# ============================================================================
+
+injection_schedule:
+  # Automated injection drills
+  automated_drills:
+    enabled: true
+    frequency: weekly
+    day: friday
+    time: "14:00"  # 2 PM
+    timezone: UTC
+  
+  # Randomized chaos (controlled)
+  randomized_injection:
+    enabled: false  # Opt-in only
+    frequency: daily
+    probability: 0.05  # 5% chance per day
+    failure_types:
+      - api.timeout
+      - api.rate_limit
+      - data.corrupt_payload
+  
+  # Manual injection
+  manual_injection:
+    allowed: true
+    require_approval: true
+    require_justification: true
+    log_all_attempts: true
+
+# ============================================================================
+# INJECTION EXECUTION
+# ============================================================================
+
+injection_execution:
+  # Injection targets
+  target_selection:
+    mode: specific  # specific, random, all
+    components:
+      - api_gateway
+      - database_client
+      - agent_runtime
+      - recovery_engine
+  
+  # Injection duration
+  duration:
+    min_seconds: 10
+    max_seconds: 300
+    default_seconds: 60
+  
+  # Injection intensity
+  intensity:
+    low:
+      description: "Single failure, short duration"
+      failure_count: 1
+      duration_seconds: 30
+    
+    medium:
+      description: "Multiple failures, moderate duration"
+      failure_count: 3
+      duration_seconds: 120
+    
+    high:
+      description: "Cascading failures, long duration"
+      failure_count: 5
+      duration_seconds: 300
+  
+  # Abort conditions
+  abort_injection_if:
+    - unexpected_state_transition
+    - cascading_failures_detected
+    - manual_abort_requested
+    - safety_threshold_exceeded
+    - rollback_failed
+
+# ============================================================================
+# EXPECTED BEHAVIOR VALIDATION
+# ============================================================================
+
+behavior_validation:
+  # What to verify after injection
+  verify:
+    - detection_triggered_correctly
+    - correct_failure_mode_selected
+    - recovery_attempted_appropriately
+    - escalation_fired_when_expected
+    - state_integrity_maintained
+    - no_data_corruption
+    - metrics_within_bounds
+  
+  # Success criteria
+  injection_success_criteria:
+    detection:
+      triggered: true
+      confidence_gte: 0.8
+      within_seconds: 5
+    
+    mode_selection:
+      correct_mode: true
+      mode_transition_valid: true
+    
+    recovery:
+      attempted: true
+      strategy_appropriate: true
+      success_or_escalated: true
+    
+    state:
+      integrity_maintained: true
+      no_illegal_transitions: true
+  
+  # Failure criteria (injection failed to work as expected)
+  injection_failure_criteria:
+    - detection_did_not_trigger
+    - wrong_failure_mode_selected
+    - recovery_not_attempted
+    - expected_escalation_missing
+    - state_corruption_detected
+    - unhandled_exception_raised
+
+# ============================================================================
+# INJECTION REPORTING
+# ============================================================================
+
+injection_reporting:
+  # Generate reports
+  generate_report: true
+  
+  report_contents:
+    - injection_metadata
+    - injected_failure_details
+    - expected_vs_actual_behavior
+    - detection_results
+    - recovery_results
+    - escalation_results
+    - state_transitions
+    - metrics_during_injection
+    - errors_and_warnings
+    - success_or_failure_verdict
+  
+  # Report storage
+  storage:
+    location: "./injection_reports/"
+    format: json
+    retention_days: 90
+  
+  # Metrics
+  emit_metrics:
+    - injection_count_by_type
+    - injection_success_rate
+    - detection_accuracy
+    - recovery_success_rate
+    - mean_time_to_detect
+    - mean_time_to_recover
+
+# ============================================================================
+# CONTINUOUS INJECTION (Opt-In)
+# ============================================================================
+
+continuous_injection:
+  enabled: false  # Must be explicitly enabled
+  
+  configuration:
+    failure_types:
+      - api.timeout
+      - api.rate_limit
+    
+    injection_rate:
+      failures_per_hour: 2
+      max_concurrent: 1
+    
+    time_windows:
+      - start: "09:00"
+        end: "17:00"
+        timezone: UTC
+        days: [monday, tuesday, wednesday, thursday, friday]
+  
+  safety:
+    max_failure_rate: 0.01  # 1% of requests
+    circuit_breaker:
+      enabled: true
+      threshold: 0.05  # Stop if >5% failure rate
+    
+    require_human_approval: true
+    approval_renewal_hours: 24
+
+# ============================================================================
+# EXAMPLES
+# ============================================================================
+
+examples:
+  basic_injection:
+    scenario: "Inject API timeout"
+    command: "ffap inject --failure api.timeout --duration 60s"
+    expected_result:
+      - detection_event_emitted
+      - mode_transitioned_to_soft_fail
+      - retry_recovery_attempted
+      - operation_succeeded_after_retry
+    
+  scheduled_drill:
+    scenario: "Weekly automated drill"
+    schedule: "Every Friday at 2 PM"
+    injected_failures:
+      - api.timeout
+      - data.corrupt_payload
+      - agent.policy_violation
+    validation: "All failures detected, recovered, or escalated correctly"
+    
+  chaos_test:
+    scenario: "High-intensity chaos test"
+    intensity: high
+    failures:
+      - api.timeout
+      - infrastructure.network_partition
+      - agent.hallucination
+    duration: 300
+    expected: "System remains operational in degraded mode"

@@ -1,0 +1,26 @@
+# XCODER Requirements
+# ====================
+
+# Core dependencies (minimal)
+# No required dependencies - XCODER works standalone
+
+# Optional LLM providers (for enhanced translation)
+openai>=1.0.0
+anthropic>=0.7.0
+ollama>=0.1.0
+
+# Development dependencies
+pytest>=7.0.0
+pytest-cov>=4.0.0
+pytest-asyncio>=0.21.0
+black>=23.0.0
+mypy>=1.0.0
+flake8>=6.0.0
+
+# Documentation
+sphinx>=6.0.0
+sphinx-rtd-theme>=1.2.0
+
+# LLM Framework Integration (optional)
+# Uncomment if you have the parent LLM framework installed
+# -e ../llm_framework

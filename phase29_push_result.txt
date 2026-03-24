@@ -1,0 +1,86 @@
+== git status == RC=0
+M BOOT.md
+ M CLAUDE.md
+ M MINING_ROADMAP.md
+ M README.md
+ M layer_2_intelligence/STACK_INDEX.md
+ M layer_2_intelligence/__init__.py
+ M pipeline.py
+?? git_push_phase29.py
+?? layer_2_intelligence/agent_framework_legacy/
+?? layer_2_intelligence/agent_role_boundary_engine/
+?? layer_2_intelligence/autonomous_coding_agent_legacy/
+?? layer_2_intelligence/builder_handoff_engine/
+?? layer_2_intelligence/combat_animation_intelligence/
+?? layer_2_intelligence/comparative_religious_political_intel/
+?? layer_2_intelligence/decision_os_engine/
+?? layer_2_intelligence/documentation_framework_engine/
+?? layer_2_intelligence/doe_directive_engine/
+?? layer_2_intelligence/failsafe_system_engine/
+?? layer_2_intelligence/failure_first_architecture/
+?? layer_2_intelligence/frameworks_adapters/
+?? layer_2_intelligence/learning_loop_engine/
+?? layer_2_intelligence/living_docs_framework/
+?? layer_2_intelligence/llm_framework_adversarial/
+?? layer_2_intelligence/llm_framework_agents/
+?? layer_2_intelligence/llm_framework_api/
+?? layer_2_intelligence/llm_framework_applied/
+?? layer_2_intelligence/llm_framework_coding/
+?? layer_2_intelligence/llm_framework_confidence/
+?? layer_2_intelligence/llm_framework_core/
+?? layer_2_intelligence/llm_framework_core_mods/
+?? layer_2_intelligence/llm_framework_edge/
+?? layer_2_intelligence/llm_framework_embeddings/
+?? layer_2_intelligence/llm_framework_engineering/
+?? layer_2_intelligence/llm_framework_enterprise/
+?? layer_2_intelligence/llm_framework_explainability/
+?? layer_2_intelligence/llm_framework_hitl/
+?? layer_2_intelligence/llm_framework_integration/
+?? layer_2_intelligence/llm_framework_llm/
+?? layer_2_intelligence/llm_framework_logic/
+?? layer_2_intelligence/llm_framework_math/
+?? layer_2_intelligence/llm_framework_memory/
+?? layer_2_intelligence/llm_framework_models/
+?? layer_2_intelligence/llm_framework_modules/
+?? layer_2_intelligence/llm_framework_monitoring/
+?? layer_2_intelligence/llm_framework_observability/
+?? layer_2_intelligence/llm_fr
+== git add -A == RC=128
+STDERR: warning: could not open directory 'layer_2_intelligence/llm_framework_coding/gamedev_system/engines/gamemaker_agent/gamemaker_implementation_intelligence/output/QuickStartPlatformerGM/QuickStartPlatformerGM/scripts/scr_physics_utilities/': Filename too long
+warning: in the working copy of 'CLAUDE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pipeline.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'lay
+== git commit == RC=1
+On branch master
+Your branch is up to date with 'origin/master'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   BOOT.md
+	modified:   CLAUDE.md
+	modified:   MINING_ROADMAP.md
+	modified:   README.md
+	modified:   layer_2_intelligence/STACK_INDEX.md
+	modified:   layer_2_intelligence/__init__.py
+	modified:   pipeline.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	git_push_phase29.py
+	layer_2_intelligence/agent_framework_legacy/
+	layer_2_intelligence/agent_role_boundary_engine/
+	layer_2_intelligence/autonomous_coding_agent_legacy/
+	layer_2_intelligence/builder_handoff_engine/
+	layer_2_intelligence/combat_animation_intelligence/
+	layer_2_intelligence/comparative_religious_political_intel/
+	layer_2_intelligence/decision_os_engine/
+	layer_2_intelligence/documentation_framework_engine/
+	layer_2_intelligence/doe_directive_engine
+== git push == RC=0
+
+PUSH STDERR: Everything up-to-date
+== git log == RC=0
+b96f09b feat: Phase 28 - 40 new modules (197 total) | v2.2.0
+06b0ac0 feat: Phase 27 cross-integration - 43 new modules (157 total)
+59a2e63 feat: Phase 26 - 11 new modules + v2.0 doc refresh (114 modules)

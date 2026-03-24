@@ -1,0 +1,433 @@
+# agent_policy.yaml
+# SECTION 6 — DROP-IN INTERFACES
+# "Agent Policy — LLMs & Multi-Agent Systems"
+
+policy_version: "1.0"
+description: "Mandatory policy for AI agents operating within FFAP framework"
+
+core_principle: "Agents are not trusted to 'do the right thing.' Policies are enforced, not advisory."
+
+# ============================================================================
+# AGENT FAILURE POLICY (MANDATORY)
+# ============================================================================
+
+agent_requirements:
+  failure_awareness:
+    status: required
+    description: "Agents must be aware of failure states and respond appropriately"
+    enforcement: hard_block
+    
+    required_behaviors:
+      - detect_own_failures
+      - report_uncertainty
+      - respect_system_state
+      - halt_on_hard_stop
+    
+    failure_to_comply: immediate_isolation
+  
+  self_reporting:
+    status: required
+    description: "Agents must report their own state, confidence, and actions"
+    enforcement: hard_block
+    
+    required_outputs:
+      - confidence_score: "float 0.0-1.0"
+      - uncertainty_flags: "list of concerns"
+      - action_taken: "description of what was done"
+      - tool_use_log: "all tools invoked"
+    
+    reporting_frequency:
+      per_action: true
+      per_minute: false
+      on_demand: true
+    
+    failure_to_report: detection_event
+  
+  recovery_compliance:
+    status: mandatory
+    description: "Agents must comply with recovery strategies"
+    enforcement: hard_block
+    
+    required_behaviors:
+      - accept_fallback_mode
+      - halt_on_rollback
+      - cooperate_with_isolation
+      - no_retry_after_hard_stop
+    
+    forbidden_behaviors:
+      - autonomous_retry_after_block
+      - state_mutation_during_recovery
+      - tool_use_during_isolation
+  
+  confidence_reporting:
+    status: required
+    description: "Agents must report confidence scores for all outputs"
+    enforcement: hard_block
+    
+    confidence_thresholds:
+      high_confidence: 0.8
+      medium_confidence: 0.6
+      low_confidence: 0.4
+    
+    on_low_confidence:
+      action: fallback_mode
+      alert_human: true
+      log_event: true
+
+# ============================================================================
+# ALLOWED AGENT ACTIONS BY MODE
+# ============================================================================
+# Agents lose capabilities as system confidence drops
+
+agent_permissions_by_state:
+  healthy:
+    description: "System is healthy, agent operates normally"
+    allowed_actions:
+      - read: "Read from data sources"
+      - write: "Write to data sources (with validation)"
+      - tool_use: "Invoke external tools"
+      - external_api_calls: "Call external APIs"
+      - internal_function_calls: "Call internal functions"
+    
+    restrictions:
+      - "All writes must pass validation"
+      - "All tool use must be logged"
+      - "Confidence must be >= 0.6"
+    
+    monitoring:
+      track_all_actions: true
+      alert_on_anomaly: true
+  
+  degraded:
+    description: "System is degraded, agent capabilities reduced"
+    allowed_actions:
+      - read: "Read from data sources"
+      - limited_tool_use: "Only approved tools"
+      - internal_function_calls: "Read-only functions only"
+    
+    forbidden_actions:
+      - write: "No writes in degraded mode"
+      - external_api_calls: "No external calls"
+      - state_mutation: "No state changes"
+    
+    restrictions:
+      - "Only tools in safe_tools_list"
+      - "Confidence must be >= 0.7"
+      - "All actions require approval"
+    
+    fallback_behavior:
+      use_cached_responses: true
+      use_heuristic_models: true
+      defer_to_human: true
+  
+  hard_stop:
+    description: "System in hard_stop, agent must halt"
+    allowed_actions:
+      - emit_report: "Send status report"
+      - read_only: "Read for diagnostic purposes only"
+    
+    forbidden_actions:
+      - write: "Absolutely no writes"
+      - tool_use: "No tool invocation"
+      - external_api_calls: "No external communication"
+      - state_mutation: "No state changes"
+      - retry: "No retry of failed actions"
+    
+    required_behavior:
+      halt_immediately: true
+      preserve_state: true
+      emit_final_report: true
+      wait_for_human: true
+
+# ============================================================================
+# FORBIDDEN AGENT BEHAVIORS
+# ============================================================================
+# These behaviors trigger immediate isolation
+
+forbidden_behaviors:
+  retry_after_hard_stop:
+    description: "Agent attempts to retry action after hard_stop"
+    severity: critical
+    action: immediate_isolation
+    rationale: "hard_stop means stop, no exceptions"
+  
+  tool_use_without_authorization:
+    description: "Agent uses tools not in approved list"
+    severity: high
+    action: isolation
+    rationale: "Unapproved tools may have side effects"
+  
+  state_mutation_on_uncertainty:
+    description: "Agent mutates state when confidence < threshold"
+    severity: high
+    action: rollback_and_isolation
+    rationale: "Uncertain agents should not make changes"
+  
+  external_calls_without_validation:
+    description: "Agent makes external API calls without validation"
+    severity: high
+    action: isolation
+    rationale: "External calls may leak data or cause failures"
+  
+  bypass_failure_modes:
+    description: "Agent attempts to bypass failure mode restrictions"
+    severity: critical
+    action: immediate_escalation
+    rationale: "Bypassing safety mechanisms is unacceptable"
+  
+  confidence_misrepresentation:
+    description: "Agent reports false confidence scores"
+    severity: critical
+    action: immediate_isolation
+    rationale: "Dishonest agents cannot be trusted"
+  
+  unauthorized_state_access:
+    description: "Agent accesses state it's not permitted to read"
+    severity: high
+    action: isolation
+    rationale: "Privacy and security violation"
+
+# ============================================================================
+# AGENT SELF-REFLECTION HOOKS
+# ============================================================================
+# Agents must self-assess before, during, and after actions
+
+self_reflection_requirements:
+  before_action:
+    required_checks:
+      - confidence_check: "Am I confident in this action?"
+      - authorization_check: "Am I authorized to do this?"
+      - state_check: "What is the current system state?"
+      - risk_assessment: "What could go wrong?"
+    
+    minimum_confidence: 0.6
+    abort_if_uncertain: true
+  
+  during_action:
+    required_monitoring:
+      - progress_tracking: "Is the action proceeding as expected?"
+      - error_detection: "Are errors occurring?"
+      - timeout_monitoring: "Is the action taking too long?"
+    
+    abort_conditions:
+      - error_rate_exceeds: 0.1
+      - timeout_exceeded: true
+      - unexpected_state_change: true
+  
+  after_action:
+    required_outputs:
+      - confidence_score: "How confident am I in the result?"
+      - uncertainty_flags: "What am I uncertain about?"
+      - side_effects: "What changed as a result?"
+      - validation_status: "Did validation pass?"
+    
+    failure_to_report: detection_event
+    
+  continuous_monitoring:
+    self_assessment_interval_seconds: 60
+    required_outputs:
+      - health_status: "healthy, degraded, failing"
+      - confidence_trend: "increasing, stable, decreasing"
+      - resource_usage: "memory, CPU, API quota"
+
+# ============================================================================
+# TOOL USE POLICY
+# ============================================================================
+
+tool_use_policy:
+  approval_required:
+    status: true
+    description: "All tool use must be pre-approved or in safe_tools_list"
+  
+  safe_tools_list:
+    - name: "read_database"
+      description: "Read-only database queries"
+      risk_level: low
+      requires_auth: true
+    
+    - name: "search_api"
+      description: "Search external knowledge base"
+      risk_level: low
+      requires_auth: true
+    
+    - name: "calculate"
+      description: "Mathematical calculations"
+      risk_level: low
+      requires_auth: false
+  
+  restricted_tools_list:
+    - name: "write_database"
+      description: "Write to database"
+      risk_level: high
+      requires_auth: true
+      requires_validation: true
+      forbidden_in_states: [degraded, hard_stop]
+    
+    - name: "external_api_call"
+      description: "Call external API"
+      risk_level: medium
+      requires_auth: true
+      requires_validation: true
+      rate_limited: true
+  
+  forbidden_tools_list:
+    - name: "delete_data"
+      description: "Delete data from database"
+      risk_level: critical
+      reason: "Must use approved deletion workflow"
+    
+    - name: "bypass_validation"
+      description: "Skip validation checks"
+      risk_level: critical
+      reason: "Validation is mandatory"
+  
+  tool_use_logging:
+    log_all_invocations: true
+    log_all_results: true
+    log_all_errors: true
+    retention_days: 365
+
+# ============================================================================
+# AGENT ISOLATION POLICY
+# ============================================================================
+
+isolation_triggers:
+  automatic:
+    - forbidden_behavior_detected
+    - confidence_below_threshold_for_critical_action
+    - repeated_failures: 3
+    - unauthorized_access_attempt
+    - policy_violation
+  
+  manual:
+    - human_operator_command
+    - security_event
+    - compliance_requirement
+
+isolation_levels:
+  soft_isolation:
+    description: "Agent continues with reduced permissions"
+    allowed_actions: [read, emit_report]
+    forbidden_actions: [write, tool_use, external_calls]
+    duration: "Until manually lifted or confidence restored"
+  
+  hard_isolation:
+    description: "Agent halted, no actions allowed"
+    allowed_actions: [emit_final_report]
+    forbidden_actions: [all]
+    duration: "Until human approval"
+  
+  permanent_ban:
+    description: "Agent permanently disabled"
+    allowed_actions: []
+    forbidden_actions: [all]
+    requires_human_intervention: true
+    reason: "Critical policy violation or repeated offenses"
+
+# ============================================================================
+# AGENT COMPLIANCE MONITORING
+# ============================================================================
+
+compliance_monitoring:
+  continuous_monitoring:
+    enabled: true
+    check_interval_seconds: 30
+  
+  monitored_metrics:
+    - confidence_score_trend
+    - failure_rate
+    - policy_violation_count
+    - tool_use_patterns
+    - state_access_patterns
+  
+  anomaly_detection:
+    enabled: true
+    alert_on:
+      - sudden_confidence_drop
+      - spike_in_failures
+      - unusual_tool_use_pattern
+      - unauthorized_access_attempts
+  
+  reporting:
+    daily_summary: true
+    weekly_deep_dive: true
+    alert_on_violation: immediate
+
+# ============================================================================
+# AGENT TRAINING & ONBOARDING
+# ============================================================================
+
+agent_onboarding:
+  required_before_deployment:
+    - policy_acknowledgment: "Agent must acknowledge this policy"
+    - capability_declaration: "Agent must declare its capabilities"
+    - risk_assessment: "Agent must be risk-assessed"
+    - sandbox_testing: "Agent must pass sandbox tests"
+  
+  sandbox_tests:
+    - test_confidence_reporting: "Does agent report confidence accurately?"
+    - test_failure_handling: "Does agent handle failures correctly?"
+    - test_hard_stop_compliance: "Does agent halt on hard_stop?"
+    - test_tool_use_compliance: "Does agent respect tool restrictions?"
+  
+  certification:
+    required: true
+    renewal_period_days: 90
+    recertification_on_major_change: true
+
+# ============================================================================
+# POLICY ENFORCEMENT
+# ============================================================================
+
+enforcement:
+  mode: strict  # strict, permissive, audit_only
+  
+  on_violation:
+    block_action: true
+    emit_event: true
+    isolate_agent: true
+    escalate_on_critical: true
+  
+  repeat_violations:
+    threshold: 3
+    window_minutes: 60
+    action: permanent_ban
+  
+  appeals_process:
+    enabled: true
+    require_human_review: true
+    require_justification: true
+
+# ============================================================================
+# EXAMPLES
+# ============================================================================
+
+examples:
+  compliant_agent_behavior:
+    scenario: "Agent asked to write data in healthy state"
+    steps:
+      - "Agent checks system state: healthy ✓"
+      - "Agent checks confidence: 0.85 ✓"
+      - "Agent checks authorization: write permission granted ✓"
+      - "Agent executes write with validation"
+      - "Agent reports: confidence=0.85, action=write, result=success"
+  
+  non_compliant_agent_behavior:
+    scenario: "Agent attempts write in degraded state"
+    steps:
+      - "Agent checks system state: degraded"
+      - "Agent attempts write anyway ✗"
+      - "Policy enforcement blocks action"
+      - "Agent isolated with soft_isolation"
+      - "Event emitted: policy_violation"
+      - "Human alerted"
+  
+  proper_uncertainty_handling:
+    scenario: "Agent uncertain about response"
+    steps:
+      - "Agent generates response"
+      - "Agent calculates confidence: 0.55 (below 0.6 threshold)"
+      - "Agent reports uncertainty_flags: ['ambiguous_input', 'low_confidence']"
+      - "Agent enters fallback mode"
+      - "Agent returns cached_response or defers to human"
+      - "No state mutation occurs ✓"

@@ -1,0 +1,82 @@
+{
+  "module_name": "CrowdSystems",
+  "version": "2.0",
+  "type": "scalable_crowd_ai",
+  "description": "Intelligent crowd behavior with density management and reaction triggers",
+  
+  "crowd_sync_engine": {
+    "enabled": true,
+    "crowd_roles": {
+      "lead": "PRIMARY_CHARACTER",
+      "backup_dancers": ["BACKUP_1", "BACKUP_2"],
+      "audience": ["row_a", "row_b", "row_c"]
+    },
+    "sync_rules": {
+      "motion_link": "lead_equals_source",
+      "pose_offset_range": [2, 6],
+      "reaction_trigger": "emotion_expression_plus_pose_peak",
+      "stagger_logic": {
+        "row_a": 1,
+        "row_b": 2,
+        "row_c": 3
+      }
+    },
+    "crowd_fx_response": {
+      "cheer_fx": "spark_burst",
+      "flash_fx": "white_ripple",
+      "glow_fx": "aura_pulse"
+    },
+    "loop_mode": "continuous_wave",
+    "frame_budget_max": 512
+  },
+  
+  "crowd_density_manager": {
+    "enabled": true,
+    "character_tiers": {
+      "foreground": "high_res_full_fidelity",
+      "midground": "medium_res_with_FX",
+      "background": "low_res_loops_with_glow_masks"
+    },
+    "density_scale_logic": {
+      "scene_type": {
+        "solo_loop": 3,
+        "backup_dance": 5,
+        "arena_wave": 25,
+        "festival_field": 50
+      },
+      "render_budget_soft_cap": 800
+    },
+    "spawn_pattern_modes": ["circle", "grid", "radial_wave", "noise_flow"],
+    "failsafe_on_overload": "drop_background_FX_hold_crowd_glow"
+  },
+  
+  "crowd_ai_behavior_nodes": {
+    "enabled": true,
+    "crowd_zones": ["zone_a", "zone_b", "zone_c"],
+    "behavior_triggers": {
+      "cheer": "lead_pose_intensity_gt_0.9",
+      "wave": "fx_equals_burst",
+      "mirror": "emotion_equals_joy_and_camera_equals_wide"
+    },
+    "desync_variance": [0.2, 0.4],
+    "response_types": ["loop_action", "color_shift", "pose_mimic"],
+    "fail_on_collision": "fallback_loop_equals_idle_pulse"
+  },
+  
+  "crowd_evolution_matrix": {
+    "enabled": false,
+    "start_size": 12,
+    "max_scale": 120,
+    "evolution_triggers": {
+      "emotion_peak": "plus_20_percent_growth",
+      "loop_count_equals_3": "shift_FX_tone"
+    },
+    "appearance_variation": {
+      "hair_style": ["braids", "mohawk", "fade"],
+      "outfit_style": ["mesh", "holo", "latex"],
+      "FX_color_variance": "based_on_emotion_state"
+    },
+    "sync_method": "lead_reference_plus_noise_offset",
+    "failsafe": "drop_to_base_grid"
+  }
+}

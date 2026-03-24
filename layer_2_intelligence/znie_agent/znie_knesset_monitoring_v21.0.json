@@ -1,0 +1,143 @@
+{
+  "timestamp": "2025-10-31T02:41:04.290647+00:00",
+  "decisions": [
+    {
+      "action_id": "ceasefire_diplomacy",
+      "name": "Ceasefire Shuttle Diplomacy",
+      "type": "diplomatic",
+      "domain": "diplomacy",
+      "utility": 0.96,
+      "cost_usd": 50000,
+      "risk_delta": -0.25
+    },
+    {
+      "action_id": "deescalation_confidence",
+      "name": "Deescalation Confidence Measures",
+      "type": "deescalation",
+      "domain": "security",
+      "utility": 0.937,
+      "cost_usd": 25000,
+      "risk_delta": -0.2
+    },
+    {
+      "action_id": "humanitarian_corridors",
+      "name": "Humanitarian Corridors (Gaza/West Bank)",
+      "type": "humanitarian",
+      "domain": "security",
+      "utility": 0.721,
+      "cost_usd": 30000,
+      "risk_delta": -0.15
+    },
+    {
+      "action_id": "humanitarian_access",
+      "name": "Humanitarian Access Agreements",
+      "type": "humanitarian",
+      "domain": "diplomacy",
+      "utility": 0.64,
+      "cost_usd": 20000,
+      "risk_delta": -0.12
+    }
+  ],
+  "optimizer": {
+    "status": "optimal",
+    "chosen": [
+      "ceasefire_diplomacy",
+      "deescalation_confidence",
+      "humanitarian_corridors",
+      "humanitarian_access"
+    ],
+    "utilities": {
+      "deescalation_confidence": 0.937,
+      "humanitarian_corridors": 0.721,
+      "humanitarian_access": 0.64,
+      "ceasefire_diplomacy": 0.96,
+      "diplomatic_outreach": 0.564,
+      "press_briefing": 0.409,
+      "fact_check": 0.367,
+      "cyber_defense": 0.501,
+      "fiscal_stabilization": 0.593,
+      "energy_stabilization": 0.398,
+      "jobs_program": 0.413,
+      "coalition_consultation": 0.412
+    },
+    "budget_used": 125000,
+    "pol_cap_used": 0.77,
+    "risk_net": -0.72
+  },
+  "signals": {
+    "inflation_gap": 0.3,
+    "growth_gap": 0.09999999999999998,
+    "reserves_gap": 0.0,
+    "media_heat": 0.9666666666666667,
+    "media_bad": 0.675,
+    "legis_stage": 0.9,
+    "cabinet_fragility": 0.58,
+    "escalation_risk": 0.72,
+    "intl_pressure": 0.71,
+    "diaspora_gap": 0.2
+  },
+  "metrics": {
+    "economic": {
+      "inflation_yoy": "3.80%",
+      "gdp_growth_yoy": "1.60%",
+      "fx_reserves": "$185.0B"
+    },
+    "political": {
+      "cabinet_fragility": "58.00%",
+      "coalition_size": "64/120",
+      "approval_rating": "36.00%"
+    },
+    "security": {
+      "escalation_risk": "72.00%"
+    },
+    "media": {
+      "sentiment": "-0.35",
+      "volume": 245,
+      "sources": 18
+    },
+    "international": {
+      "pressure_index": "71.00%"
+    }
+  },
+  "bills": [
+    {
+      "bill_id": "KNS-2025-142",
+      "title": "Emergency Humanitarian Access Protocols",
+      "status": "committee",
+      "domain": "security"
+    },
+    {
+      "bill_id": "KNS-2025-089",
+      "title": "Fiscal Stabilization Package 2025",
+      "status": "advances",
+      "domain": "economy"
+    },
+    {
+      "bill_id": "KNS-2025-156",
+      "title": "Coalition Stability Framework",
+      "status": "introduced",
+      "domain": "domestic"
+    },
+    {
+      "bill_id": "KNS-2025-103",
+      "title": "Cyber Defense Infrastructure Expansion",
+      "status": "passed",
+      "domain": "security"
+    },
+    {
+      "bill_id": "KNS-2025-177",
+      "title": "Jobs Creation Initiative",
+      "status": "committee",
+      "domain": "economy"
+    }
+  ],
+  "alerts": [
+    "WARNING: International pressure at 71%, diplomatic outreach needed"
+  ],
+  "znie_metrics": {
+    "KLMQ": 100,
+    "NPRS": 55,
+    "STD": 30,
+    "COLD": 75
+  }
+}

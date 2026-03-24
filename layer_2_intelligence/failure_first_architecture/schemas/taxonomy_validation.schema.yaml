@@ -1,0 +1,212 @@
+# Taxonomy Validation Schema
+# Section 1.2 - Required fields for every taxonomy entry
+
+schema_version: "1.0.0"
+last_updated: "2026-01-05"
+enforcement: "strict"
+
+# Required fields for every failure entry
+required_fields:
+  class:
+    type: "enum"
+    required: true
+    description: "Top-level failure class"
+    allowed_values:
+      - "infra"
+      - "dependency"
+      - "data"
+      - "logic"
+      - "agent"
+      - "security"
+      - "human"
+    validation: "Must be exactly one of the allowed values"
+    
+  type:
+    type: "string"
+    required: true
+    description: "Specific failure type within the class"
+    examples:
+      - "resource_exhaustion"
+      - "connectivity"
+      - "authentication"
+    validation: "Must be non-empty string"
+    
+  severity:
+    type: "enum"
+    required: true
+    description: "Impact severity"
+    allowed_values:
+      - "low"
+      - "medium"
+      - "high"
+      - "critical"
+      - "existential"
+    validation: "Must match severity_scale.yaml definitions"
+    
+  blast_radius:
+    type: "enum"
+    required: true
+    description: "Scope of impact"
+    allowed_values:
+      - "local"
+      - "system"
+      - "multi_system"
+      - "organization"
+      - "legal"
+      - "user"
+    validation: "Must match severity_scale.yaml blast_radius definitions"
+    
+  reversibility:
+    type: "boolean"
+    required: true
+    description: "Can the failure be recovered without data loss"
+    validation: "Must be true or false"
+    
+  detectability:
+    type: "enum"
+    required: true
+    description: "How easily the failure can be detected"
+    allowed_values:
+      - "high"
+      - "medium"
+      - "low"
+    validation: "Must match severity_scale.yaml detectability definitions"
+    
+  default_response:
+    type: "enum"
+    required: true
+    description: "Default recovery action"
+    allowed_values:
+      - "soft_fail"
+      - "hard_stop"
+      - "degrade"
+      - "immediate_isolation"
+      - "immediate_escalation"
+      - "restart"
+      - "rollback"
+      - "soft_fail_then_escalate"
+      - "reject_and_log"
+    validation: "Must match severity_scale.yaml response_types"
+    
+  owner:
+    type: "string"
+    required: true
+    description: "Responsible team"
+    validation: "Must exist in ownership_map.yaml teams"
+
+# Recommended fields (strong recommendation but not blocking)
+recommended_fields:
+  detection_signals:
+    type: "array"
+    description: "List of observable signals that indicate this failure"
+    min_items: 1
+    
+  recovery_strategies:
+    type: "array"
+    description: "List of recovery actions to attempt"
+    min_items: 1
+    
+  escalation_threshold:
+    type: "string"
+    description: "When to escalate to human intervention"
+    examples:
+      - "immediate"
+      - "3 failures in 5 minutes"
+      - "sustained for 10 minutes"
+
+# Validation rules
+validation_rules:
+  completeness:
+    rule: "All required fields must be present"
+    error_level: "blocking"
+    
+  consistency:
+    rule: "Severity must match blast_radius expectations"
+    checks:
+      - condition: "blast_radius == 'organization' OR blast_radius == 'legal'"
+        require: "severity IN ['critical', 'existential']"
+      - condition: "severity == 'existential'"
+        require: "blast_radius IN ['organization', 'legal']"
+    error_level: "blocking"
+    
+  ownership:
+    rule: "Owner must be defined in ownership_map.yaml"
+    error_level: "blocking"
+    
+  response_appropriateness:
+    rule: "Default response must be appropriate for severity"
+    checks:
+      - condition: "severity == 'existential'"
+        require: "default_response IN ['immediate_isolation', 'immediate_escalation']"
+      - condition: "reversibility == false"
+        require: "default_response != 'soft_fail'"
+    error_level: "warning"
+    
+  security_special_handling:
+    rule: "Security failures require immediate response"
+    checks:
+      - condition: "class == 'security'"
+        require: "default_response IN ['immediate_isolation', 'immediate_escalation', 'reject_and_log']"
+    error_level: "blocking"
+
+# Quality checks (non-blocking but recommended)
+quality_checks:
+  detection_coverage:
+    check: "Every failure should have at least one detection signal"
+    severity: "warning"
+    
+  recovery_strategies:
+    check: "High severity failures should have multiple recovery strategies"
+    severity: "warning"
+    condition: "severity IN ['high', 'critical', 'existential']"
+    require: "len(recovery_strategies) >= 2"
+    
+  escalation_defined:
+    check: "Every failure should define escalation threshold"
+    severity: "info"
+
+# Mutation rules (for extending taxonomy)
+mutation_rules:
+  adding_new_failure:
+    allowed: true
+    requires_approval: true
+    validation: "Must pass all validation rules"
+    process:
+      - "Add entry to failure_taxonomy.yaml"
+      - "Ensure owner team exists in ownership_map.yaml"
+      - "Run validation: validate_taxonomy()"
+      - "Submit for review"
+      
+  modifying_existing_failure:
+    allowed: true
+    requires_approval: true
+    immutable_fields:
+      - "class"  # Cannot change class of existing failure
+    audit_required: true
+    
+  removing_failure:
+    allowed: false
+    rationale: "Failures should be deprecated, not removed"
+    alternative: "Mark as deprecated and add migration path"
+
+# Example valid entry
+example_entry:
+  failure_name:
+    class: "infra"
+    type: "resource_exhaustion"
+    severity: "high"
+    blast_radius: "local"
+    reversibility: true
+    detectability: "high"
+    default_response: "soft_fail"
+    owner: "platform_team"
+    detection_signals:
+      - "cpu_usage > 90%"
+    recovery_strategies:
+      - "reduce_load"
+      - "scale_horizontally"
+    escalation_threshold: "sustained for 5 minutes"
+
+meta:
+  purpose: "Ensure taxonomy entries are complete and internally consistent"
+  automation: "Used by TaxonomyValidator class to validate new entries"

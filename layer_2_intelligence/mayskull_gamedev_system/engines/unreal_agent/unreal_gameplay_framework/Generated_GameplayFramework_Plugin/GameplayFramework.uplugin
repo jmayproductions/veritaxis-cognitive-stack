@@ -1,0 +1,17 @@
+{
+    "FileVersion": 3,
+    "Version": 1,
+    "VersionName": "1.0.0",
+    "FriendlyName": "Gameplay Framework Enhanced",
+    "Description": "Production-ready gameplay framework base classes",
+    "Category": "Gameplay",
+    "CreatedBy": "Unreal Agent System",
+    "CanContainContent": true,
+    "Modules": [
+        {
+            "Name": "GameplayFramework",
+            "Type": "Runtime",
+            "LoadingPhase": "Default"
+        }
+    ]
+}

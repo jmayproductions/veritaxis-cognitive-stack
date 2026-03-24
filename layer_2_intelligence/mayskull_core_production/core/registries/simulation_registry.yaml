@@ -1,0 +1,257 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_LLM_CORE - Simulation Registry
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+description: Simulation environments, testing scenarios, and mock configurations
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SIMULATION MODES
+# ═══════════════════════════════════════════════════════════════════════════════
+
+modes:
+  mock:
+    description: Full mock mode with canned responses
+    llm_provider: mock
+    deterministic: true
+    
+  replay:
+    description: Replay recorded interactions
+    llm_provider: replay
+    deterministic: true
+    
+  shadow:
+    description: Shadow real traffic with parallel mock
+    llm_provider: shadow
+    deterministic: false
+    
+  chaos:
+    description: Inject failures and edge cases
+    llm_provider: chaos
+    deterministic: false
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# MOCK PROVIDERS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+mock_providers:
+  static:
+    description: Return static responses
+    adapter: simulation.providers.StaticMockProvider
+    config:
+      default_response: "This is a mock response."
+      delay_ms: 100
+      
+  template:
+    description: Template-based responses
+    adapter: simulation.providers.TemplateMockProvider
+    config:
+      templates_dir: ./simulation/templates
+      
+  llm_lite:
+    description: Lightweight local LLM for testing
+    adapter: simulation.providers.LiteLLMProvider
+    config:
+      model: gpt-4o-mini
+      temperature: 0
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# TEST SCENARIOS
+# ═══════════════════════════════════════════════════════════════════════════════
+
+scenarios:
+  happy_path:
+    description: Normal successful operation
+    probability: 0.8
+    config:
+      success: true
+      latency_ms: 100
+      
+  slow_response:
+    description: Delayed response
+    probability: 0.1
+    config:
+      success: true
+      latency_ms: 5000
+      
+  rate_limited:
+    description: Rate limiting triggered
+    probability: 0.05
+    config:
+      success: false
+      error_code: 429
+      retry_after_seconds: 60
+      
+  server_error:
+    description: Internal server error
+    probability: 0.03
+    config:
+      success: false
+      error_code: 500
+      
+  timeout:
+    description: Request timeout
+    probability: 0.02
+    config:
+      success: false
+      timeout: true
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# CHAOS ENGINEERING
+# ═══════════════════════════════════════════════════════════════════════════════
+
+chaos:
+  enabled: false
+  
+  faults:
+    latency:
+      enabled: true
+      probability: 0.1
+      min_delay_ms: 1000
+      max_delay_ms: 10000
+      
+    error:
+      enabled: true
+      probability: 0.05
+      error_codes: [500, 502, 503]
+      
+    corruption:
+      enabled: false
+      probability: 0.01
+      corruption_type: truncate
+      
+    partition:
+      enabled: false
+      probability: 0.01
+      duration_seconds: 30
+      
+  blast_radius:
+    percentage: 10
+    user_ids: []
+    exclude_critical: true
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# RECORDING & REPLAY
+# ═══════════════════════════════════════════════════════════════════════════════
+
+recording:
+  enabled: false
+  
+  storage:
+    path: ./simulation/recordings
+    format: jsonl
+    compression: gzip
+    
+  filters:
+    exclude_pii: true
+    exclude_headers:
+      - Authorization
+      - X-API-Key
+      
+  retention_days: 30
+
+replay:
+  enabled: false
+  
+  sources:
+    - name: golden_dataset
+      path: ./simulation/recordings/golden
+      description: Verified correct responses
+      
+    - name: regression
+      path: ./simulation/recordings/regression
+      description: Previously failing cases
+      
+  matching:
+    strategy: semantic
+    similarity_threshold: 0.95
+    fallback: mock
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# TEST DATA
+# ═══════════════════════════════════════════════════════════════════════════════
+
+test_data:
+  users:
+    - id: test_user_1
+      name: Test User
+      role: user
+      
+    - id: test_admin_1
+      name: Test Admin
+      role: admin
+      
+  conversations:
+    - id: conv_001
+      description: Simple greeting
+      messages:
+        - role: user
+          content: Hello!
+        - role: assistant
+          content: Hello! How can I help you today?
+          
+    - id: conv_002
+      description: Multi-turn conversation
+      messages:
+        - role: user
+          content: What is the capital of France?
+        - role: assistant
+          content: The capital of France is Paris.
+        - role: user
+          content: And its population?
+        - role: assistant
+          content: Paris has a population of approximately 2.1 million in the city proper.
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# BENCHMARKING
+# ═══════════════════════════════════════════════════════════════════════════════
+
+benchmarks:
+  suites:
+    - name: latency
+      description: Measure response latency
+      iterations: 100
+      warmup: 10
+      metrics:
+        - p50_latency_ms
+        - p95_latency_ms
+        - p99_latency_ms
+        
+    - name: throughput
+      description: Measure requests per second
+      duration_seconds: 60
+      concurrency: 10
+      metrics:
+        - requests_per_second
+        - errors_per_second
+        
+    - name: quality
+      description: Measure response quality
+      dataset: golden_dataset
+      metrics:
+        - exact_match_rate
+        - semantic_similarity
+        - factual_accuracy
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# A/B TESTING
+# ═══════════════════════════════════════════════════════════════════════════════
+
+ab_testing:
+  enabled: false
+  
+  experiments:
+    - name: model_comparison
+      description: Compare different models
+      traffic_split:
+        control: 0.5
+        variant: 0.5
+      variants:
+        control:
+          model: gpt-4o
+        variant:
+          model: claude-sonnet-4-20250514
+      metrics:
+        - response_quality
+        - latency
+        - cost

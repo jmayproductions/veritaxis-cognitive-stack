@@ -1,0 +1,34 @@
+# XCODER Development Requirements
+# ================================
+
+# Include production requirements
+-r requirements.txt
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+pytest-asyncio>=0.21.0
+pytest-xdist>=3.0.0
+pytest-mock>=3.10.0
+
+# Code quality
+black>=23.0.0
+isort>=5.12.0
+mypy>=1.0.0
+flake8>=6.0.0
+pylint>=2.17.0
+
+# Type stubs
+types-requests
+types-pyyaml
+
+# Documentation
+sphinx>=6.0.0
+sphinx-rtd-theme>=1.2.0
+sphinx-autodoc-typehints>=1.22.0
+
+# Build tools
+build>=0.10.0
+twine>=4.0.0
+setuptools>=61.0.0
+wheel>=0.40.0

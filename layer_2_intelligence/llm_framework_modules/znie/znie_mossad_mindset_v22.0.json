@@ -1,0 +1,217 @@
+{
+  "system": "ZNIE v22.0: Mossad Mindset Forensic Analysis",
+  "timestamp": "2025-10-30T19:45:17.564442",
+  "mission": "Protect Israel's national security through intelligence collection, covert operations, and counterterrorism",
+  "key_characteristics": [
+    "Preemptive Pragmatism",
+    "Secrecy and Disinformation",
+    "Moral Absolutism",
+    "Technological Superiority",
+    "Global Alliances"
+  ],
+  "psychological_drivers": [
+    {
+      "name": "Survival Imperative",
+      "causal_strength": 0.85,
+      "is_dominant": true,
+      "examples": [
+        "Iran nuclear threat",
+        "Hezbollah rocket arsenal",
+        "Hamas tunnel networks"
+      ]
+    },
+    {
+      "name": "Moral Justification",
+      "causal_strength": 0.8,
+      "is_dominant": true,
+      "examples": [
+        "Never again doctrine",
+        "Jewish persecution history",
+        "Fortress Israel mentality"
+      ]
+    },
+    {
+      "name": "Confirmation Bias",
+      "causal_strength": 0.7,
+      "is_dominant": false,
+      "examples": [
+        "Intelligence assessments emphasizing threats",
+        "Media focus on adversary capabilities",
+        "Recursive threat modeling"
+      ]
+    }
+  ],
+  "social_drivers": [
+    {
+      "name": "Strategic Alliances",
+      "relationship_strength": 0.85,
+      "is_critical": true,
+      "actors": [
+        "CIA",
+        "MI6",
+        "Israeli PM Office",
+        "Five Eyes"
+      ]
+    },
+    {
+      "name": "Geopolitical Pressure",
+      "relationship_strength": 0.75,
+      "is_critical": false,
+      "actors": [
+        "Iran",
+        "Hezbollah",
+        "Hamas",
+        "Syria"
+      ]
+    },
+    {
+      "name": "Covert Influence",
+      "relationship_strength": 0.7,
+      "is_critical": false,
+      "actors": [
+        "Israeli media",
+        "Allied intelligence",
+        "Think tanks"
+      ]
+    }
+  ],
+  "historical_operations": [
+    {
+      "name": "Eichmann Capture",
+      "year": 1960,
+      "type": "targeted_assassination",
+      "target": "Adolf Eichmann (Nazi fugitive)",
+      "outcome": "Successful capture in Argentina, trial in Israel",
+      "civilian_casualties": 0,
+      "public_scrutiny": 0.9
+    },
+    {
+      "name": "Operation Wrath of God",
+      "year": 1972,
+      "type": "targeted_assassination",
+      "target": "Munich massacre perpetrators",
+      "outcome": "Multiple targets eliminated, some civilian casualties",
+      "civilian_casualties": 5,
+      "public_scrutiny": 0.6
+    },
+    {
+      "name": "Stuxnet",
+      "year": 2010,
+      "type": "cyber_espionage",
+      "target": "Iran Natanz nuclear facility",
+      "outcome": "1,000 centrifuges destroyed, program delayed 2 years",
+      "civilian_casualties": 0,
+      "public_scrutiny": 0.7
+    },
+    {
+      "name": "Haniyeh Assassination (alleged)",
+      "year": 2024,
+      "type": "targeted_assassination",
+      "target": "Ismail Haniyeh (Hamas leader)",
+      "outcome": "Killed in Tehran, Israel neither confirms nor denies",
+      "civilian_casualties": 2,
+      "public_scrutiny": 0.8
+    },
+    {
+      "name": "Beirut Strikes (alleged)",
+      "year": 2025,
+      "type": "counterterrorism",
+      "target": "Hezbollah leadership/infrastructure",
+      "outcome": "Ongoing scrutiny for civilian casualties",
+      "civilian_casualties": 120,
+      "public_scrutiny": 0.95
+    }
+  ],
+  "manipulation_risks": [
+    {
+      "type": "Disinformation Campaigns",
+      "score": 0.4,
+      "description": "Covert narratives obscure operations (e.g., denying civilian targets)",
+      "mitigation": "Independent journalism, leak verification"
+    },
+    {
+      "type": "Allied Policy Influence",
+      "score": 0.4,
+      "description": "Shaping U.S. policy via intelligence-sharing",
+      "mitigation": "Congressional oversight, FOIA transparency"
+    },
+    {
+      "type": "Self-Defense Framing",
+      "score": 0.35,
+      "description": "Claims of 'preemptive self-defense' justify extrajudicial actions",
+      "mitigation": "International law enforcement, ICC jurisdiction"
+    },
+    {
+      "type": "Secrecy Loops",
+      "score": 0.4,
+      "description": "Covert operations entrench mindset, resist oversight",
+      "mitigation": "Democratic accountability mechanisms"
+    }
+  ],
+  "module_scores": {
+    "dialectical": {
+      "coherence": 0.8,
+      "manipulation_risk": 0.3,
+      "risk_level": "MEDIUM",
+      "plausibility": 0.85,
+      "entropy": 0.68
+    },
+    "systems": {
+      "coherence": 0.87,
+      "manipulation_risk": 0.4,
+      "risk_level": "HIGH",
+      "plausibility": 0.75,
+      "entropy": 0.19999999999999996
+    },
+    "recursive": {
+      "coherence": 0.85,
+      "manipulation_risk": 0.4,
+      "risk_level": "HIGH",
+      "plausibility": 0.6699999999999999,
+      "entropy": 0.4
+    },
+    "lateral": {
+      "coherence": 0.82,
+      "manipulation_risk": 0.4,
+      "risk_level": "HIGH",
+      "plausibility": 0.8,
+      "entropy": 0.72
+    }
+  },
+  "ethical_concerns": [
+    "PROPORTIONALITY VIOLATION: Civilian harm exceeds military necessity threshold (IHL Art 51)",
+    "CIVILIAN HARM: 120 non-combatants killed, violates IHL principle of distinction",
+    "EXTRAJUDICIAL KILLING: Violates international norms (ICCPR Art 6)",
+    "CIVILIAN HARM: 5 non-combatants killed, violates IHL principle of distinction",
+    "CIVILIAN HARM: 2 non-combatants killed, violates IHL principle of distinction"
+  ],
+  "znie_metrics": {
+    "NDPQ": 85,
+    "NPRS": 37,
+    "STD": 0,
+    "COLD": 70
+  },
+  "comparisons": {
+    "Mossad vs. AIPAC": {
+      "mossad_focus": "Covert operations",
+      "other_focus": "Lobbying/political influence",
+      "shared_goal": "Israel security (rs=0.85)",
+      "manipulation_risk": "Both ~0.4 (disinformation/narrative control)",
+      "synthesis": "Complementary: kinetic ops + political support"
+    },
+    "Mossad vs. CIA": {
+      "mossad_focus": "Israel-centric survival",
+      "other_focus": "U.S. global hegemony",
+      "shared_trait": "Preemptive action, secrecy (ls=0.82)",
+      "difference": "Mossad higher moral absolutism (historical trauma)",
+      "collaboration": "$500M annual intelligence-sharing"
+    },
+    "Mossad vs. ADL": {
+      "mossad_focus": "Covert intelligence operations",
+      "other_focus": "Public narrative control (hate monitoring)",
+      "shared_goal": "Israel state protection (rs=0.84)",
+      "difference": "Mossad kinetic, ADL rhetorical suppression",
+      "synthesis": "Layered defense: covert ops + narrative shielding"
+    }
+  }
+}

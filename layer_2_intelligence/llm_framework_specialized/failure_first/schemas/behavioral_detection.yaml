@@ -1,0 +1,413 @@
+# Behavioral Detection - System Shape Changes
+# Section 2.8 - Detect failures that look normal locally but wrong globally
+# Catches: runaway agents, tool misuse, emergent loops
+
+version: "1.0.0"
+last_updated: "2026-01-05"
+scope: "system_behavior_patterns"
+
+# ===================================================================
+# EVENT FREQUENCY MONITORING
+# ===================================================================
+# Detect abnormal event rates that indicate systemic issues
+
+event_frequency:
+  enabled: true
+  
+  baselines:
+    api_calls:
+      expected_per_min: 60
+      deviation_threshold: 0.4  # 40% deviation triggers alert
+      
+    database_queries:
+      expected_per_min: 120
+      deviation_threshold: 0.5
+      
+    message_processing:
+      expected_per_min: 100
+      deviation_threshold: 0.3
+      
+    agent_decisions:
+      expected_per_min: 10
+      deviation_threshold: 0.6
+      
+  detection_rules:
+    - name: "event_rate_spike"
+      condition: "current_rate > expected * (1 + deviation_threshold)"
+      severity: "medium"
+      failure_mode: "load_spike_or_loop"
+      action: "investigate_cause"
+      confidence: 0.75
+      
+    - name: "event_rate_drop"
+      condition: "current_rate < expected * (1 - deviation_threshold)"
+      severity: "high"
+      failure_mode: "partial_outage"
+      action: "check_upstream_dependencies"
+      confidence: 0.8
+      
+    - name: "event_rate_oscillation"
+      condition: "rate_variance > threshold OVER 5 minutes"
+      severity: "medium"
+      failure_mode: "unstable_system"
+      action: "identify_oscillation_source"
+      confidence: 0.7
+
+# ===================================================================
+# CALL GRAPH DEPTH MONITORING
+# ===================================================================
+# Detect excessively deep call stacks indicating recursion issues
+
+call_graph_depth:
+  enabled: true
+  
+  thresholds:
+    max_depth: 12
+    warning_depth: 10
+    critical_depth: 15
+    
+  detection_rules:
+    - name: "deep_call_stack"
+      condition: "call_depth > max_depth"
+      severity: "high"
+      failure_mode: "potential_stack_overflow"
+      action: "terminate_if_exceeds_critical"
+      confidence: 0.9
+      
+    - name: "increasing_depth_trend"
+      condition: "call_depth_increasing_monotonically OVER 10 calls"
+      severity: "high"
+      failure_mode: "runaway_recursion"
+      action: "hard_stop"
+      confidence: 0.85
+      
+  tracking:
+    sample_rate: "all_calls"  # Critical for recursion detection
+    max_history: 100
+
+# ===================================================================
+# RECURSION GUARD
+# ===================================================================
+# Prevent infinite loops and runaway agent behavior
+
+recursion_guard:
+  enabled: true
+  
+  thresholds:
+    max_reentries: 3
+    max_recursive_depth: 10
+    time_window_sec: 60
+    
+  detection_rules:
+    - name: "same_function_reentry"
+      condition: "function_called_recursively > max_reentries"
+      severity: "critical"
+      failure_mode: "infinite_loop"
+      action: "hard_stop"
+      confidence: 0.95
+      
+    - name: "mutual_recursion"
+      condition: "function_A_calls_B_calls_A detected"
+      severity: "critical"
+      failure_mode: "mutual_recursion"
+      action: "hard_stop"
+      confidence: 0.9
+      
+    - name: "agent_loop"
+      condition: "agent_repeating_same_action > max_reentries"
+      severity: "critical"
+      failure_mode: "agent_stuck_in_loop"
+      action: "break_loop_and_escalate"
+      confidence: 0.95
+      
+  tracking:
+    call_stack_hashing: true
+    detect_identical_states: true
+
+# ===================================================================
+# AGENT DECISION PATTERNS
+# ===================================================================
+# Monitor agent decision-making for abnormal patterns
+
+agent_decision_patterns:
+  enabled: true
+  
+  metrics:
+    decision_repetition:
+      max_identical_decisions: 5
+      window: 20
+      
+    action_diversity:
+      min_unique_actions: 3
+      window: 10
+      
+    goal_switching:
+      max_switches_per_minute: 5
+      
+  detection_rules:
+    - name: "stuck_decision"
+      condition: "same_decision_repeated > max_identical_decisions"
+      severity: "high"
+      failure_mode: "agent_stuck"
+      action: "inject_randomness_or_reset"
+      confidence: 0.85
+      
+    - name: "low_action_diversity"
+      condition: "unique_actions < min_unique_actions IN window"
+      severity: "medium"
+      failure_mode: "limited_strategy"
+      action: "expand_action_space"
+      confidence: 0.7
+      
+    - name: "goal_thrashing"
+      condition: "goal_switches > max_switches_per_minute"
+      severity: "high"
+      failure_mode: "goal_instability"
+      action: "stabilize_objectives"
+      confidence: 0.8
+
+# ===================================================================
+# RESOURCE CONSUMPTION PATTERNS
+# ===================================================================
+# Detect abnormal resource usage indicating issues
+
+resource_patterns:
+  enabled: true
+  
+  metrics:
+    api_call_clustering:
+      max_burst_size: 10
+      time_window_sec: 5
+      
+    token_consumption:
+      expected_per_request: 500
+      deviation_threshold: 2.0  # 2x expected
+      
+    execution_time:
+      expected_ms: 200
+      deviation_threshold: 3.0  # 3x expected
+      
+  detection_rules:
+    - name: "api_burst"
+      condition: "api_calls > max_burst_size IN time_window"
+      severity: "medium"
+      failure_mode: "aggressive_polling"
+      action: "rate_limit"
+      confidence: 0.85
+      
+    - name: "token_waste"
+      condition: "token_usage > expected * deviation_threshold"
+      severity: "low"
+      failure_mode: "inefficient_prompting"
+      action: "optimize_prompts"
+      confidence: 0.7
+      
+    - name: "execution_slowdown"
+      condition: "execution_time > expected * deviation_threshold"
+      severity: "medium"
+      failure_mode: "performance_degradation"
+      action: "investigate_bottleneck"
+      confidence: 0.75
+
+# ===================================================================
+# STATE MACHINE VIOLATIONS
+# ===================================================================
+# Detect invalid state transitions and sequence violations
+
+state_machine_monitoring:
+  enabled: true
+  
+  rules:
+    valid_transitions:
+      enforce: true
+      definition_source: "ffap_state_model"
+      
+    state_duration_limits:
+      enabled: true
+      max_time_in_state:
+        degraded: 900  # 15 minutes
+        unstable: 600  # 10 minutes
+        
+  detection_rules:
+    - name: "invalid_state_transition"
+      condition: "transition_not_in_allowed_set"
+      severity: "critical"
+      failure_mode: "state_machine_violation"
+      action: "hard_stop"
+      confidence: 1.0
+      
+    - name: "state_stuck"
+      condition: "time_in_state > max_allowed"
+      severity: "high"
+      failure_mode: "recovery_stalled"
+      action: "force_transition_or_escalate"
+      confidence: 0.9
+      
+    - name: "rapid_state_cycling"
+      condition: "state_changes > 10 IN 60 seconds"
+      severity: "high"
+      failure_mode: "unstable_system"
+      action: "isolate_component"
+      confidence: 0.85
+
+# ===================================================================
+# INTERACTION PATTERNS
+# ===================================================================
+# Monitor how components interact for abnormal patterns
+
+interaction_patterns:
+  enabled: true
+  
+  metrics:
+    request_response_ratio:
+      expected: 1.0
+      deviation_threshold: 0.2
+      
+    circular_dependencies:
+      max_depth: 3
+      
+    fan_out:
+      max_downstream_calls: 5
+      
+  detection_rules:
+    - name: "unbalanced_communication"
+      condition: "request_response_ratio deviates > threshold"
+      severity: "medium"
+      failure_mode: "communication_imbalance"
+      action: "check_for_deadlock"
+      confidence: 0.7
+      
+    - name: "circular_dependency_detected"
+      condition: "component_A_depends_on_itself THROUGH others"
+      severity: "critical"
+      failure_mode: "circular_dependency"
+      action: "refactor_dependencies"
+      confidence: 0.95
+      
+    - name: "excessive_fan_out"
+      condition: "downstream_calls > max_fan_out"
+      severity: "medium"
+      failure_mode: "cascading_requests"
+      action: "implement_batching"
+      confidence: 0.75
+
+# ===================================================================
+# TEMPORAL PATTERNS
+# ===================================================================
+# Detect time-based anomalies
+
+temporal_patterns:
+  enabled: true
+  
+  metrics:
+    operation_timing:
+      expected_duration_ms: 100
+      timing_variance_threshold: 0.5
+      
+    retry_intervals:
+      expected_backoff: "exponential"
+      
+    periodic_events:
+      expected_interval_sec: 60
+      jitter_tolerance: 5
+      
+  detection_rules:
+    - name: "timing_anomaly"
+      condition: "operation_duration_variance > threshold"
+      severity: "medium"
+      failure_mode: "inconsistent_performance"
+      action: "investigate_latency_source"
+      confidence: 0.7
+      
+    - name: "retry_storm"
+      condition: "retry_rate_exceeds_expected"
+      severity: "high"
+      failure_mode: "thundering_herd"
+      action: "implement_circuit_breaker"
+      confidence: 0.85
+      
+    - name: "missed_periodic_event"
+      condition: "event_interval > expected + jitter"
+      severity: "medium"
+      failure_mode: "scheduler_failure"
+      action: "check_scheduler_health"
+      confidence: 0.8
+
+# ===================================================================
+# EMERGENT BEHAVIOR DETECTION
+# ===================================================================
+# Detect unexpected system-level behaviors
+
+emergent_behavior:
+  enabled: true
+  
+  patterns:
+    - name: "cascading_timeouts"
+      definition: "Multiple components timing out sequentially"
+      severity: "high"
+      failure_mode: "dependency_chain_failure"
+      
+    - name: "resource_starvation_spiral"
+      definition: "Components competing for same resource"
+      severity: "critical"
+      failure_mode: "resource_contention"
+      
+    - name: "spontaneous_load_balancing"
+      definition: "Traffic unexpectedly redistributing"
+      severity: "medium"
+      failure_mode: "routing_instability"
+      
+  detection_rules:
+    - name: "cascading_failure"
+      condition: "failure_propagation_detected"
+      severity: "critical"
+      failure_mode: "system_cascade"
+      action: "implement_circuit_breakers"
+      confidence: 0.9
+      
+    - name: "positive_feedback_loop"
+      condition: "metric_amplifying_itself"
+      severity: "critical"
+      failure_mode: "runaway_feedback"
+      action: "break_feedback_loop"
+      confidence: 0.85
+
+# ===================================================================
+# BEHAVIORAL DETECTION OUTPUT
+# ===================================================================
+# Structured output for behavioral detections
+
+behavioral_detection_event:
+  schema:
+    pattern_name: "required"
+    severity: "required"
+    confidence: "required"
+    observed_behavior: "required"
+    expected_behavior: "required"
+    deviation_magnitude: "required"
+    affected_components: "required"
+    suggested_action: "required"
+    
+  example:
+    pattern_name: "event_rate_spike"
+    severity: "medium"
+    confidence: 0.8
+    observed_behavior:
+      metric: "api_calls_per_minute"
+      current_value: 120
+      window: "5 minutes"
+    expected_behavior:
+      baseline: 60
+      deviation_threshold: 0.4
+    deviation_magnitude: 1.0  # 100% over expected
+    affected_components: ["api_gateway", "backend_service"]
+    suggested_action: "investigate_cause_of_spike"
+
+meta:
+  purpose: "Detect systemic behavioral anomalies that indicate failure"
+  coverage: "Monitors shape, patterns, and interactions across system"
+  use_cases:
+    - "Runaway agent detection"
+    - "Infinite loop prevention"
+    - "Cascading failure early warning"
+    - "Resource exhaustion prediction"

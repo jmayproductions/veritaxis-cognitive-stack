@@ -1,0 +1,543 @@
+# human_override.audit.schema.yaml
+# SECTION 5 — HUMAN ESCALATION & INCIDENT CONTEXT
+# "Overrides are dangerous and tracked"
+
+schema_version: "1.0"
+description: "Audit schema for human override actions during incidents"
+
+core_principle: "Overrides do not erase automation history. Every override is tracked, audited, and reviewable."
+
+# ============================================================================
+# OVERRIDE AUDIT RECORD SCHEMA
+# ============================================================================
+
+required_fields:
+  override_id:
+    type: "uuid"
+    description: "Unique identifier for this override event"
+    format: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+    example: "d3f7c10b-58cc-4372-a567-0e02b2c3d999"
+    indexed: true
+  
+  incident_id:
+    type: "uuid"
+    description: "Link to the incident being overridden"
+    foreign_key: "incidents.incident_id"
+    example: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+    indexed: true
+  
+  timestamp:
+    type: "iso8601"
+    description: "When the override was executed (UTC)"
+    format: "YYYY-MM-DDTHH:MM:SSZ"
+    example: "2026-01-05T14:32:15Z"
+    indexed: true
+  
+  operator_identity:
+    type: "object"
+    description: "Authenticated identity of the human who executed the override"
+    required_properties:
+      user_id:
+        type: "string"
+        example: "alice@company.com"
+      
+      role:
+        type: "enum"
+        values: [oncall_engineer, sre, security_team, executive, automated_system]
+        example: "oncall_engineer"
+      
+      authentication_method:
+        type: "enum"
+        values: [sso, mfa, api_key, emergency_access]
+        example: "mfa"
+      
+      session_id:
+        type: "string"
+        description: "Session or token used for authentication"
+        example: "sess_abc123xyz789"
+      
+      source_ip:
+        type: "string"
+        format: "ipv4 or ipv6"
+        example: "192.168.1.100"
+    
+    rationale: "Full identity tracking for accountability and security audit"
+  
+  override_type:
+    type: "enum"
+    description: "Category of override action taken"
+    allowed_values:
+      - lift_automation_lock
+      - approve_restart
+      - approve_rollback
+      - approve_isolation
+      - force_escalation
+      - suppress_escalation
+      - bypass_rate_limit
+      - manual_state_edit
+      - emergency_shutdown
+    example: "approve_rollback"
+  
+  justification:
+    type: "string"
+    description: "Human-provided reason for the override"
+    min_length: 20
+    max_length: 1000
+    required: true
+    rationale: "No override without explanation"
+    example: "Rollback to snapshot_v3 approved after confirming snapshot integrity and invariants. Restores payment API to 14:20 state with minimal data loss."
+  
+  system_state_before:
+    type: "object"
+    description: "System state snapshot before override was applied"
+    required_properties:
+      state:
+        type: "enum"
+        values: [healthy, degraded, failing, hard_stop, isolated]
+        example: "hard_stop"
+      
+      health_score:
+        type: "float"
+        range: [0.0, 1.0]
+        example: 0.15
+      
+      active_failures:
+        type: "integer"
+        example: 3
+      
+      automation_locked:
+        type: "boolean"
+        example: true
+      
+      services_affected:
+        type: "array"
+        items: "string"
+        example: ["payment_api", "order_service"]
+    
+    rationale: "Capture state before human intervention for comparison"
+  
+  system_state_after:
+    type: "object"
+    description: "System state snapshot after override was applied"
+    required_properties:
+      state:
+        type: "enum"
+        values: [healthy, degraded, failing, hard_stop, isolated]
+        example: "degraded"
+      
+      health_score:
+        type: "float"
+        range: [0.0, 1.0]
+        example: 0.75
+      
+      active_failures:
+        type: "integer"
+        example: 1
+      
+      automation_locked:
+        type: "boolean"
+        example: false
+      
+      services_affected:
+        type: "array"
+        items: "string"
+        example: ["payment_api"]
+    
+    rationale: "Measure impact of human action"
+  
+  action_taken:
+    type: "string"
+    description: "Specific action executed as part of the override"
+    max_length: 500
+    example: "Executed rollback to snapshot_v3 (14:20:00), validated invariants, restarted payment API with traffic drain"
+  
+  outcome:
+    type: "enum"
+    description: "Result of the override action"
+    allowed_values:
+      - success_fully_recovered
+      - success_partially_recovered
+      - no_effect
+      - made_worse
+      - aborted_by_operator
+      - blocked_by_system
+    example: "success_fully_recovered"
+  
+  duration_ms:
+    type: "integer"
+    description: "Time taken to execute the override (milliseconds)"
+    minimum: 0
+    example: 45000
+    rationale: "Track human response time and action duration"
+
+# ============================================================================
+# OPTIONAL FIELDS
+# ============================================================================
+
+optional_fields:
+  pre_override_warnings:
+    type: "array"
+    description: "Warnings presented to operator before override"
+    items: "string"
+    example:
+      - "Rollback will lose 5 minutes of transaction data"
+      - "Snapshot age: 12 minutes (acceptable: <30 min)"
+      - "Invariant validation required after rollback"
+    rationale: "Document that human was informed of risks"
+  
+  override_token:
+    type: "string"
+    description: "One-time token required for high-risk overrides"
+    example: "override_token_abc123"
+    rationale: "Prevent accidental or unauthorized overrides"
+  
+  approval_chain:
+    type: "array"
+    description: "For multi-approval overrides (e.g., emergency shutdowns)"
+    items:
+      type: "object"
+      properties:
+        approver:
+          type: "string"
+        role:
+          type: "string"
+        approved_at:
+          type: "iso8601"
+    example:
+      - approver: "bob@company.com"
+        role: "sre_lead"
+        approved_at: "2026-01-05T14:30:00Z"
+      - approver: "carol@company.com"
+        role: "vp_engineering"
+        approved_at: "2026-01-05T14:31:30Z"
+  
+  automation_actions_suppressed:
+    type: "array"
+    description: "Automated actions that were blocked by this override"
+    items: "string"
+    example:
+      - "Automatic retry to dependency_api"
+      - "Scheduled health check polling"
+    rationale: "Show what automation was prevented from doing"
+  
+  risk_assessment:
+    type: "object"
+    description: "System-generated risk assessment shown to operator"
+    properties:
+      risk_level:
+        type: "enum"
+        values: [low, medium, high, critical]
+        example: "medium"
+      
+      risk_factors:
+        type: "array"
+        items: "string"
+        example:
+          - "Snapshot age: 12 minutes (recent)"
+          - "Rollback count: 1 (within limit of 2)"
+          - "Data loss: ~5 minutes of transactions"
+      
+      recommended:
+        type: "boolean"
+        description: "Whether system recommends this override"
+        example: true
+  
+  related_overrides:
+    type: "array"
+    description: "Other overrides executed in this incident"
+    items: "uuid"
+    example:
+      - "d3f7c10b-58cc-4372-a567-0e02b2c3d888"
+      - "d3f7c10b-58cc-4372-a567-0e02b2c3d777"
+  
+  automated_actions_after_override:
+    type: "array"
+    description: "Automation actions that resumed after override lifted lock"
+    items:
+      type: "object"
+      properties:
+        action:
+          type: "string"
+        executed_at:
+          type: "iso8601"
+        result:
+          type: "string"
+    example:
+      - action: "Health check validation"
+        executed_at: "2026-01-05T14:33:00Z"
+        result: "Passed"
+      - action: "Invariant verification"
+        executed_at: "2026-01-05T14:33:15Z"
+        result: "Passed"
+  
+  postmortem_link:
+    type: "string"
+    description: "Link to incident postmortem document"
+    format: "url"
+    example: "https://docs.company.com/incidents/INC-2026-001-postmortem"
+  
+  lessons_learned:
+    type: "string"
+    description: "Post-incident notes about override effectiveness"
+    max_length: 2000
+    example: "Rollback was effective. Automation correctly identified snapshot integrity and blocked unsafe rollback attempts before human intervention. Future: add automatic retry with longer backoff before hard_stop."
+
+# ============================================================================
+# OVERRIDE RISK LEVELS AND APPROVAL REQUIREMENTS
+# ============================================================================
+
+risk_levels:
+  low_risk:
+    description: "Overrides with minimal system impact"
+    examples:
+      - approve_restart (with traffic drain)
+      - suppress_escalation (low severity)
+      - bypass_rate_limit (for testing)
+    approval_required: "single_operator"
+    override_token_required: false
+    audit_retention_days: 90
+  
+  medium_risk:
+    description: "Overrides with moderate system impact or data risk"
+    examples:
+      - approve_rollback (recent snapshot, validated)
+      - lift_automation_lock (for manual investigation)
+      - approve_isolation (service degradation expected)
+    approval_required: "single_operator"
+    override_token_required: true
+    audit_retention_days: 365
+  
+  high_risk:
+    description: "Overrides with significant system impact or data loss risk"
+    examples:
+      - approve_rollback (old snapshot, data loss expected)
+      - manual_state_edit (bypass invariants)
+      - emergency_shutdown (service unavailability)
+    approval_required: "dual_approval"  # Two engineers
+    override_token_required: true
+    audit_retention_days: 1825  # 5 years
+    legal_review_required: false
+  
+  critical_risk:
+    description: "Overrides with catastrophic potential or legal implications"
+    examples:
+      - manual_state_edit (financial data)
+      - bypass_security_controls
+      - emergency_shutdown (multi-region)
+    approval_required: "executive_approval"
+    override_token_required: true
+    audit_retention_days: 3650  # 10 years
+    legal_review_required: true
+
+# ============================================================================
+# FORBIDDEN OVERRIDES
+# ============================================================================
+
+forbidden_overrides:
+  never_allowed:
+    - bypass_invariants_without_validation
+    - delete_audit_logs
+    - disable_monitoring
+    - silent_state_mutation
+  
+  rationale: "These actions compromise system safety or compliance"
+  enforcement: "hard_block at system level"
+  
+  if_attempted:
+    - log_security_event
+    - notify_security_team
+    - create_incident_report
+
+# ============================================================================
+# AUDIT TRAIL INTEGRITY
+# ============================================================================
+
+integrity:
+  immutability:
+    description: "Override audit records are write-once, read-many"
+    enforcement: "database_constraint"
+    rationale: "Prevent tampering with override history"
+  
+  checksum:
+    algorithm: "sha256"
+    required: true
+    includes: "all required fields + timestamp + operator_identity"
+    example: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  
+  signature:
+    algorithm: "ed25519"
+    required: true
+    signer: "system_private_key"
+    rationale: "Cryptographic proof of authenticity"
+  
+  retention:
+    minimum_days: 365
+    compliance_requirements:
+      - "SOC 2: retain for 1 year"
+      - "GDPR: retain for audit purposes"
+      - "Internal: retain high-risk overrides for 5 years"
+  
+  encryption:
+    at_rest: "aes-256"
+    in_transit: "tls_1.3"
+    key_rotation: "90 days"
+
+# ============================================================================
+# QUERY PATTERNS
+# ============================================================================
+
+common_queries:
+  overrides_by_operator:
+    description: "All overrides by a specific operator"
+    query: "SELECT * FROM overrides WHERE operator_identity.user_id = ?"
+    use_case: "Performance review, security audit"
+  
+  overrides_for_incident:
+    description: "All overrides during a specific incident"
+    query: "SELECT * FROM overrides WHERE incident_id = ? ORDER BY timestamp"
+    use_case: "Incident postmortem, root cause analysis"
+  
+  high_risk_overrides:
+    description: "All high or critical risk overrides"
+    query: "SELECT * FROM overrides WHERE override_type IN (manual_state_edit, emergency_shutdown)"
+    use_case: "Executive reporting, compliance audit"
+  
+  overrides_with_negative_outcome:
+    description: "Overrides that made things worse"
+    query: "SELECT * FROM overrides WHERE outcome IN (made_worse, no_effect)"
+    use_case: "Learning from mistakes, training"
+  
+  recent_overrides:
+    description: "All overrides in last N days"
+    query: "SELECT * FROM overrides WHERE timestamp >= NOW() - INTERVAL ? DAY"
+    use_case: "Daily review, trend analysis"
+
+# ============================================================================
+# COMPLIANCE AND REPORTING
+# ============================================================================
+
+compliance:
+  soc2:
+    requirement: "Audit trail of all privileged actions"
+    satisfied_by: "Override audit records with operator identity and justification"
+  
+  iso27001:
+    requirement: "Access control and accountability"
+    satisfied_by: "Operator authentication, role tracking, approval chains"
+  
+  gdpr:
+    requirement: "Right to audit data access"
+    satisfied_by: "Operator identity, action taken, data accessed"
+  
+  internal_policy:
+    requirement: "Postmortem review of all high-risk overrides"
+    process: "Weekly review meeting, lessons learned documented"
+
+reporting:
+  daily_summary:
+    metrics:
+      - total_overrides
+      - overrides_by_type
+      - overrides_by_operator
+      - average_duration_ms
+      - outcome_distribution
+  
+  weekly_deep_dive:
+    includes:
+      - high_risk_overrides_review
+      - negative_outcome_analysis
+      - operator_training_needs
+      - automation_improvement_opportunities
+  
+  quarterly_compliance:
+    includes:
+      - total_overrides_by_risk_level
+      - approval_chain_compliance
+      - audit_record_integrity_verification
+      - retention_policy_compliance
+
+# ============================================================================
+# EXAMPLE OVERRIDE AUDIT RECORDS
+# ============================================================================
+
+example_records:
+  example_1_approved_rollback:
+    override_id: "d3f7c10b-58cc-4372-a567-0e02b2c3d999"
+    incident_id: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+    timestamp: "2026-01-05T14:32:15Z"
+    operator_identity:
+      user_id: "alice@company.com"
+      role: "oncall_engineer"
+      authentication_method: "mfa"
+      session_id: "sess_abc123xyz789"
+      source_ip: "192.168.1.100"
+    override_type: "approve_rollback"
+    justification: "Rollback to snapshot_v3 approved after verifying snapshot integrity (checksum match) and validating all invariants. Restores payment API to 14:20 state, loses ~5 min of transactions (acceptable per SLA)."
+    system_state_before:
+      state: "hard_stop"
+      health_score: 0.15
+      active_failures: 3
+      automation_locked: true
+      services_affected: ["payment_api", "order_service"]
+    system_state_after:
+      state: "degraded"
+      health_score: 0.75
+      active_failures: 1
+      automation_locked: false
+      services_affected: ["payment_api"]
+    action_taken: "Executed rollback to snapshot_v3 (timestamp 14:20:00), validated invariants (schema, referential integrity, business rules all passed), restarted payment_api with 60s traffic drain, health check passed"
+    outcome: "success_fully_recovered"
+    duration_ms: 45000
+    pre_override_warnings:
+      - "Rollback will lose approximately 5 minutes of transaction data"
+      - "Snapshot age: 12 minutes (acceptable: <30 min)"
+      - "Invariant validation will be performed post-rollback"
+    risk_assessment:
+      risk_level: "medium"
+      risk_factors:
+        - "Snapshot age: 12 minutes (recent)"
+        - "Rollback count: 1 of max 2"
+        - "Data loss: ~5 min of transactions (~50 transactions)"
+      recommended: true
+  
+  example_2_emergency_shutdown:
+    override_id: "d3f7c10b-58cc-4372-a567-0e02b2c3d888"
+    incident_id: "f47ac10b-58cc-4372-a567-0e02b2c3d480"
+    timestamp: "2026-01-05T15:45:00Z"
+    operator_identity:
+      user_id: "bob@company.com"
+      role: "security_team"
+      authentication_method: "mfa"
+      session_id: "sess_def456uvw012"
+      source_ip: "192.168.1.200"
+    override_type: "emergency_shutdown"
+    justification: "Authentication breach detected with confirmed unauthorized access to payment data. Immediate shutdown required to prevent further data exfiltration. Legal and security teams notified."
+    system_state_before:
+      state: "isolated"
+      health_score: 0.30
+      active_failures: 1
+      automation_locked: true
+      services_affected: ["payment_api"]
+    system_state_after:
+      state: "hard_stop"
+      health_score: 0.0
+      active_failures: 1
+      automation_locked: true
+      services_affected: ["payment_api", "all_services"]
+    action_taken: "Emergency shutdown of all payment services, revoked all active authentication tokens, isolated database connections, preserved forensic logs and snapshots"
+    outcome: "success_fully_recovered"  # From security perspective
+    duration_ms: 8000
+    approval_chain:
+      - approver: "bob@company.com"
+        role: "security_lead"
+        approved_at: "2026-01-05T15:45:00Z"
+      - approver: "carol@company.com"
+        role: "vp_engineering"
+        approved_at: "2026-01-05T15:44:30Z"
+    risk_assessment:
+      risk_level: "critical"
+      risk_factors:
+        - "Complete service outage expected"
+        - "Security breach confirmed"
+        - "Legal implications possible"
+      recommended: true

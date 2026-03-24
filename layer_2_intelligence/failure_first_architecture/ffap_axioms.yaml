@@ -1,0 +1,56 @@
+# FFAP Axioms - Constitutional Law for Failure-First Architecture
+# Section 0.3 - Core Design Axioms
+# These axioms must be true at all times. Violating any axiom is a design error, not a runtime bug.
+
+version: "1.0.0"
+last_updated: "2026-01-05"
+enforcement: "mandatory"
+scope: "global"
+
+axioms:
+  failure_is_inevitable:
+    enabled: true
+    priority: 1
+    description: "Assumption of success is forbidden. All components must enumerate failure modes."
+    enforcement_rule: "Every component must declare known failure modes before integration."
+    violation_consequence: "Integration blocked until failure modes are documented."
+    
+  detection_precedes_recovery:
+    enabled: true
+    priority: 2
+    description: "Recovery without detection is guessing. Guessing is forbidden."
+    enforcement_rule: "No recovery action may execute without explicit failure signal detection."
+    violation_consequence: "Recovery attempt rejected; system must identify failure type first."
+    
+  recovery_precedes_escalation:
+    enabled: true
+    priority: 3
+    description: "Systems attempt self-repair before waking humans."
+    enforcement_rule: "Automated recovery strategies must be exhausted before human escalation."
+    violation_consequence: "Escalation rejected; recovery attempts incomplete."
+    
+  humans_are_last_resort:
+    enabled: true
+    priority: 4
+    description: "Humans intervene only when automation is exhausted or unsafe."
+    enforcement_rule: "Human escalation requires proof of exhausted automation or safety risk."
+    violation_consequence: "Unnecessary escalation logged as architecture violation."
+    
+  silence_is_failure:
+    enabled: true
+    priority: 5
+    description: "Missing signals are failures. Quiet systems are untrusted systems."
+    enforcement_rule: "All components must emit health signals at defined intervals."
+    violation_consequence: "Silent components automatically marked as failed."
+    
+  state_integrity_over_availability:
+    enabled: true
+    priority: 6
+    description: "It is better to stop than to corrupt state."
+    enforcement_rule: "When state integrity is uncertain, component must halt operations."
+    violation_consequence: "Continued operation with uncertain state triggers isolation."
+
+meta:
+  rationale: "Most outages are not caused by new failures—they are caused by bad responses to known failures. FFAP prevents panic coding from entering production."
+  engine_used: "Claude Opus 4.5"
+  architectural_level: "constitutional"

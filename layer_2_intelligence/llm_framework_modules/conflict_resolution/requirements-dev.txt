@@ -1,0 +1,6 @@
+# Core Dependencies
+# (None - pure Python with only stdlib)
+
+# Development Dependencies
+pytest>=7.0
+pytest-cov>=4.0

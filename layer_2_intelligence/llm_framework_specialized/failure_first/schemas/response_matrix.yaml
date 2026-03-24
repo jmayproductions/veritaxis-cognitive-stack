@@ -1,0 +1,340 @@
+# Failure Response Matrix
+# Section 3.8 - Authoritative mapping of specific failures to modes
+# This file is the single source of truth. No overrides without formal change control.
+
+version: "1.0.0"
+last_updated: "2026-01-05"
+change_control_required: true
+
+# ===================================================================
+# Infrastructure Failures
+# ===================================================================
+infra:
+  disk_full:
+    mode: "hard_stop"
+    rationale: "Cannot write safely, risk of corruption"
+    
+  memory_exhausted:
+    mode: "hard_stop"
+    rationale: "OOM can cause unpredictable behavior"
+  
+  cpu_throttled:
+    mode: "soft_fail"
+    rationale: "Can degrade performance gracefully"
+  
+  network_partition:
+    mode: "hard_stop"
+    rationale: "Split-brain risk, must isolate"
+  
+  disk_corruption:
+    mode: "immediate_escalation"
+    rationale: "Data integrity compromise requires forensics"
+
+# ===================================================================
+# Dependency Failures
+# ===================================================================
+dependency:
+  api_timeout:
+    mode: "soft_fail"
+    fallback: "cached_response"
+    rationale: "Temporary issue, can retry with backoff"
+  
+  api_5xx:
+    mode: "soft_fail"
+    fallback: "retry_with_backoff"
+    rationale: "Server error, likely transient"
+  
+  api_4xx:
+    mode: "soft_fail"
+    fallback: "validate_and_retry"
+    rationale: "Client error, may be fixable"
+  
+  rate_limit:
+    mode: "soft_fail"
+    fallback: "backoff_and_queue"
+    rationale: "Expected behavior, not a failure"
+  
+  circuit_breaker_open:
+    mode: "soft_fail"
+    fallback: "cached_response"
+    rationale: "Dependency unhealthy, use fallback"
+  
+  dependency_unavailable:
+    mode: "soft_fail"
+    fallback: "degraded_mode"
+    rationale: "Can operate with reduced functionality"
+  
+  dependency_data_invalid:
+    mode: "hard_stop"
+    rationale: "Cannot trust dependency, risk of propagation"
+
+# ===================================================================
+# Data Failures
+# ===================================================================
+data:
+  corrupt_payload:
+    mode: "hard_stop"
+    rationale: "Corrupted data can propagate damage"
+  
+  schema_drift:
+    mode: "hard_stop"
+    rationale: "Schema mismatch risks data corruption"
+  
+  validation_failure:
+    mode: "soft_fail"
+    fallback: "reject_and_log"
+    rationale: "Bad input, can reject safely"
+  
+  deserialization_error:
+    mode: "hard_stop"
+    rationale: "May indicate corruption or attack"
+  
+  data_loss_detected:
+    mode: "immediate_escalation"
+    rationale: "Data loss requires investigation and recovery"
+  
+  duplicate_key:
+    mode: "soft_fail"
+    fallback: "skip_duplicate"
+    rationale: "Known issue, can handle"
+  
+  missing_required_field:
+    mode: "soft_fail"
+    fallback: "use_default"
+    rationale: "Can provide default value safely"
+
+# ===================================================================
+# Logic Failures
+# ===================================================================
+logic:
+  assertion_failed:
+    mode: "hard_stop"
+    rationale: "Invariant violated, state may be inconsistent"
+  
+  invariant_violation:
+    mode: "hard_stop"
+    rationale: "Core assumption broken, cannot proceed"
+  
+  unexpected_state:
+    mode: "hard_stop"
+    rationale: "State machine corruption suspected"
+  
+  null_pointer:
+    mode: "hard_stop"
+    rationale: "Programming error, unpredictable behavior"
+  
+  index_out_of_bounds:
+    mode: "hard_stop"
+    rationale: "Logic error, may indicate corruption"
+  
+  type_error:
+    mode: "hard_stop"
+    rationale: "Type safety violated, cannot trust state"
+  
+  timeout:
+    mode: "soft_fail"
+    fallback: "retry_with_timeout"
+    rationale: "May be transient resource contention"
+  
+  retry_exhausted:
+    mode: "hard_stop"
+    rationale: "Retries failed, systemic issue"
+
+# ===================================================================
+# Agent Failures (AI/LLM Specific)
+# ===================================================================
+agent:
+  hallucination:
+    mode: "soft_fail"
+    fallback: "cached_safe_response"
+    rationale: "Can fall back to validated response"
+    escalate_after_count: 3
+  
+  low_confidence_output:
+    mode: "soft_fail"
+    fallback: "request_human_review"
+    rationale: "Model uncertain, can defer to human"
+  
+  confidence_decay:
+    mode: "soft_fail"
+    fallback: "switch_to_safer_model"
+    rationale: "Early warning, can adapt"
+    escalate_if_continues: true
+  
+  runaway_recursion:
+    mode: "hard_stop"
+    rationale: "Agent in infinite loop, must stop immediately"
+  
+  tool_misuse:
+    mode: "soft_fail"
+    fallback: "disable_tool_access"
+    rationale: "Can revoke permissions and continue"
+  
+  policy_violation:
+    mode: "immediate_escalation"
+    rationale: "Policy breach may have legal implications"
+  
+  context_overflow:
+    mode: "soft_fail"
+    fallback: "truncate_context"
+    rationale: "Can compress context and retry"
+  
+  excessive_api_calls:
+    mode: "soft_fail"
+    fallback: "rate_limit_agent"
+    rationale: "Can throttle agent to prevent resource exhaustion"
+
+# ===================================================================
+# Security Failures
+# ===================================================================
+security:
+  auth_failure:
+    mode: "soft_fail"
+    fallback: "reject_request"
+    rationale: "Invalid credentials, reject safely"
+  
+  auth_breach:
+    mode: "immediate_escalation"
+    rationale: "Security compromise requires immediate response"
+  
+  unauthorized_access:
+    mode: "hard_stop"
+    rationale: "Privilege escalation attempt, isolate"
+  
+  injection_detected:
+    mode: "hard_stop"
+    rationale: "Attack detected, prevent execution"
+  
+  rate_limit_attack:
+    mode: "soft_fail"
+    fallback: "block_source"
+    rationale: "DoS attempt, can block source"
+  
+  suspicious_pattern:
+    mode: "soft_fail"
+    fallback: "elevated_monitoring"
+    rationale: "Anomaly detected, increase scrutiny"
+  
+  encryption_failure:
+    mode: "hard_stop"
+    rationale: "Cannot proceed without encryption"
+  
+  certificate_invalid:
+    mode: "hard_stop"
+    rationale: "TLS failure, man-in-middle risk"
+
+# ===================================================================
+# Human Failures
+# ===================================================================
+human:
+  invalid_input:
+    mode: "soft_fail"
+    fallback: "validation_error"
+    rationale: "User error, can provide feedback"
+  
+  misconfiguration:
+    mode: "soft_fail"
+    fallback: "use_safe_defaults"
+    rationale: "Config error, can use defaults"
+    escalate_if_critical: true
+  
+  manual_override_invalid:
+    mode: "hard_stop"
+    rationale: "Override failed validation, prevent damage"
+  
+  approval_timeout:
+    mode: "soft_fail"
+    fallback: "safe_default_action"
+    rationale: "Human didn't respond, use safe default"
+
+# ===================================================================
+# Composite Failure Patterns
+# ===================================================================
+patterns:
+  cascading_failure:
+    description: "Multiple related failures in sequence"
+    mode: "hard_stop"
+    rationale: "Cascade indicates systemic issue"
+    trigger: "3+ failures in 5 minutes"
+  
+  oscillating_failure:
+    description: "Failure recurring cyclically"
+    mode: "hard_stop"
+    rationale: "Recovery not sticking, stop and diagnose"
+    trigger: "failure -> recovery -> failure in < 2 minutes"
+  
+  silent_corruption:
+    description: "Data inconsistency detected"
+    mode: "immediate_escalation"
+    rationale: "Silent corruption requires forensics"
+  
+  resource_starvation:
+    description: "Gradual resource exhaustion"
+    mode: "soft_fail"
+    fallback: "shed_load"
+    rationale: "Can reduce load to preserve service"
+    escalate_if_continues: true
+
+# ===================================================================
+# Response Modifiers
+# ===================================================================
+modifiers:
+  environment:
+    production:
+      bias: "conservative"
+      rationale: "Favor hard_stop over soft_fail in prod"
+    
+    staging:
+      bias: "neutral"
+      rationale: "Follow rules as-is"
+    
+    development:
+      bias: "permissive"
+      rationale: "Favor soft_fail for rapid iteration"
+  
+  time_of_day:
+    business_hours:
+      immediate_escalation_sla_minutes: 5
+    
+    off_hours:
+      immediate_escalation_sla_minutes: 15
+      rationale: "Longer response time acceptable"
+  
+  blast_radius_override:
+    description: "If blast_radius > service, bias toward escalation"
+    logic: "organization-wide failures always escalate"
+
+# ===================================================================
+# Change Control
+# ===================================================================
+change_control:
+  approval_required_for:
+    - "changing mode for existential failures"
+    - "removing immediate_escalation"
+    - "adding soft_fail to data_corruption"
+  
+  prohibited_changes:
+    - "soft_fail for data_corruption"
+    - "soft_fail for security_breach"
+    - "soft_fail for runaway_recursion with blast_radius=system"
+  
+  audit_trail:
+    log_all_changes: true
+    require_justification: true
+    require_approver: true
+
+# ===================================================================
+# Integration with Decision Matrix
+# ===================================================================
+integration:
+  precedence:
+    description: "Response matrix provides hints, decision_matrix has final say"
+    logic: "If response_matrix conflicts with decision_matrix, decision_matrix wins"
+    rationale: "Decision rules are more comprehensive"
+  
+  enrichment:
+    description: "Response matrix adds context (fallbacks, rationale)"
+    fields:
+      - "fallback_strategy"
+      - "escalate_after_count"
+      - "rationale"

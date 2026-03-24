@@ -1,0 +1,448 @@
+# Pipeline Registry Configuration
+# Reusable pipeline templates for common LLM workflows
+
+pipelines:
+  # RAG Pipeline
+  - pipeline_id: rag_pipeline
+    type: sequential
+    name: RAG Pipeline
+    description: Retrieval-augmented generation with context
+    version: "1.0.0"
+    execution_strategy: fail_fast
+    stages:
+      - stage_id: retrieve
+        type: preprocessing
+        name: Retrieve Documents
+        description: Search vector store for relevant documents
+        handler: vector_store.retrieve
+        parameters:
+          - name: query
+            description: Search query
+            type: string
+            required: true
+          - name: top_k
+            description: Number of documents to retrieve
+            type: integer
+            required: false
+            default: 5
+        timeout_seconds: 10
+      
+      - stage_id: rerank
+        type: preprocessing
+        name: Rerank Results
+        description: Rerank retrieved documents by relevance
+        handler: reranker.rerank
+        dependencies: ["retrieve"]
+        parameters:
+          - name: method
+            description: Reranking method
+            type: string
+            required: false
+            default: "cross_encoder"
+        timeout_seconds: 5
+      
+      - stage_id: generate
+        type: reasoning
+        name: Generate Response
+        description: Generate answer using LLM with context
+        handler: llm.generate
+        dependencies: ["rerank"]
+        parameters:
+          - name: model
+            description: Model to use
+            type: string
+            required: false
+            default: "gpt-4o"
+          - name: max_tokens
+            description: Maximum response tokens
+            type: integer
+            required: false
+            default: 2048
+        timeout_seconds: 30
+        retry_count: 2
+      
+      - stage_id: cite
+        type: postprocessing
+        name: Add Citations
+        description: Add source citations to response
+        handler: citation.add_sources
+        dependencies: ["generate"]
+        timeout_seconds: 5
+    
+    parameters:
+      - name: query
+        description: User query
+        type: string
+        required: true
+      - name: include_citations
+        description: Whether to include citations
+        type: boolean
+        required: false
+        default: true
+    
+    tags: ["rag", "retrieval", "qa"]
+    metadata:
+      use_case: "Question answering with sources"
+      complexity: "medium"
+  
+  # Chain of Thought Pipeline
+  - pipeline_id: cot_pipeline
+    type: sequential
+    name: Chain of Thought Pipeline
+    description: Multi-step reasoning with explicit thinking
+    version: "1.0.0"
+    execution_strategy: fail_fast
+    stages:
+      - stage_id: decompose
+        type: preprocessing
+        name: Decompose Problem
+        description: Break down complex problem into steps
+        handler: reasoning.decompose
+        parameters:
+          - name: problem
+            description: Problem to decompose
+            type: string
+            required: true
+        timeout_seconds: 10
+      
+      - stage_id: reason_step1
+        type: reasoning
+        name: Reasoning Step 1
+        description: Execute first reasoning step
+        handler: reasoning.step
+        dependencies: ["decompose"]
+        timeout_seconds: 20
+      
+      - stage_id: reason_step2
+        type: reasoning
+        name: Reasoning Step 2
+        description: Execute second reasoning step
+        handler: reasoning.step
+        dependencies: ["reason_step1"]
+        timeout_seconds: 20
+      
+      - stage_id: reason_step3
+        type: reasoning
+        name: Reasoning Step 3
+        description: Execute third reasoning step
+        handler: reasoning.step
+        dependencies: ["reason_step2"]
+        timeout_seconds: 20
+      
+      - stage_id: synthesize
+        type: aggregation
+        name: Synthesize Answer
+        description: Combine reasoning steps into final answer
+        handler: reasoning.synthesize
+        dependencies: ["reason_step1", "reason_step2", "reason_step3"]
+        timeout_seconds: 15
+    
+    tags: ["reasoning", "cot", "multi-step"]
+    metadata:
+      use_case: "Complex problem solving"
+      complexity: "high"
+  
+  # Parallel Multi-Model Pipeline
+  - pipeline_id: multi_model_pipeline
+    type: parallel
+    name: Multi-Model Pipeline
+    description: Query multiple models in parallel and aggregate
+    version: "1.0.0"
+    execution_strategy: continue_on_error
+    stages:
+      - stage_id: gpt4_query
+        type: reasoning
+        name: GPT-4 Query
+        description: Query GPT-4
+        handler: llm.query
+        parameters:
+          - name: model
+            description: Model name
+            type: string
+            required: false
+            default: "gpt-4o"
+        timeout_seconds: 30
+      
+      - stage_id: claude_query
+        type: reasoning
+        name: Claude Query
+        description: Query Claude
+        handler: llm.query
+        parameters:
+          - name: model
+            description: Model name
+            type: string
+            required: false
+            default: "claude-3-5-sonnet-20241022"
+        timeout_seconds: 30
+      
+      - stage_id: local_query
+        type: reasoning
+        name: Local Model Query
+        description: Query local model
+        handler: llm.query
+        parameters:
+          - name: model
+            description: Model name
+            type: string
+            required: false
+            default: "llama2"
+        timeout_seconds: 60
+      
+      - stage_id: aggregate
+        type: aggregation
+        name: Aggregate Responses
+        description: Combine and rank responses
+        handler: aggregation.vote
+        dependencies: ["gpt4_query", "claude_query", "local_query"]
+        timeout_seconds: 10
+    
+    parameters:
+      - name: prompt
+        description: Prompt for all models
+        type: string
+        required: true
+    
+    tags: ["ensemble", "multi-model", "parallel"]
+    metadata:
+      use_case: "High-confidence responses via consensus"
+      complexity: "medium"
+  
+  # Content Moderation Pipeline
+  - pipeline_id: moderation_pipeline
+    type: sequential
+    name: Content Moderation Pipeline
+    description: Safety checks before and after generation
+    version: "1.0.0"
+    execution_strategy: fail_fast
+    stages:
+      - stage_id: input_check
+        type: validation
+        name: Input Moderation
+        description: Check input for policy violations
+        handler: safety.moderate_input
+        parameters:
+          - name: input
+            description: User input to check
+            type: string
+            required: true
+        timeout_seconds: 5
+      
+      - stage_id: pii_detection
+        type: validation
+        name: PII Detection
+        description: Detect personally identifiable information
+        handler: safety.detect_pii
+        dependencies: ["input_check"]
+        timeout_seconds: 5
+      
+      - stage_id: generate
+        type: reasoning
+        name: Generate Response
+        description: Generate LLM response
+        handler: llm.generate
+        dependencies: ["pii_detection"]
+        timeout_seconds: 30
+        retry_count: 2
+      
+      - stage_id: output_check
+        type: validation
+        name: Output Moderation
+        description: Check output for policy violations
+        handler: safety.moderate_output
+        dependencies: ["generate"]
+        timeout_seconds: 5
+    
+    tags: ["safety", "moderation", "compliance"]
+    metadata:
+      use_case: "Safe content generation"
+      complexity: "low"
+  
+  # Code Generation Pipeline
+  - pipeline_id: code_gen_pipeline
+    type: sequential
+    name: Code Generation Pipeline
+    description: Generate, validate, and test code
+    version: "1.0.0"
+    execution_strategy: retry_on_error
+    stages:
+      - stage_id: analyze_requirements
+        type: preprocessing
+        name: Analyze Requirements
+        description: Parse and analyze code requirements
+        handler: code.analyze_requirements
+        parameters:
+          - name: requirements
+            description: Code requirements
+            type: string
+            required: true
+        timeout_seconds: 10
+      
+      - stage_id: generate_code
+        type: reasoning
+        name: Generate Code
+        description: Generate code based on requirements
+        handler: code.generate
+        dependencies: ["analyze_requirements"]
+        parameters:
+          - name: language
+            description: Programming language
+            type: string
+            required: false
+            default: "python"
+        timeout_seconds: 30
+        retry_count: 3
+      
+      - stage_id: lint
+        type: validation
+        name: Lint Code
+        description: Check code style and quality
+        handler: code.lint
+        dependencies: ["generate_code"]
+        timeout_seconds: 10
+      
+      - stage_id: test
+        type: validation
+        name: Run Tests
+        description: Execute unit tests
+        handler: code.test
+        dependencies: ["lint"]
+        timeout_seconds: 60
+      
+      - stage_id: refine
+        type: transformation
+        name: Refine Code
+        description: Fix issues found in validation
+        handler: code.refine
+        dependencies: ["test"]
+        timeout_seconds: 30
+        retry_count: 2
+    
+    tags: ["code", "generation", "validation"]
+    metadata:
+      use_case: "Automated code generation with quality checks"
+      complexity: "high"
+  
+  # Summarization Pipeline
+  - pipeline_id: summarization_pipeline
+    type: sequential
+    name: Summarization Pipeline
+    description: Multi-stage document summarization
+    version: "1.0.0"
+    execution_strategy: fail_fast
+    stages:
+      - stage_id: chunk
+        type: preprocessing
+        name: Chunk Document
+        description: Split large document into chunks
+        handler: text.chunk
+        parameters:
+          - name: chunk_size
+            description: Size of each chunk
+            type: integer
+            required: false
+            default: 2000
+        timeout_seconds: 10
+      
+      - stage_id: summarize_chunks
+        type: reasoning
+        name: Summarize Chunks
+        description: Summarize each chunk independently
+        handler: summarization.summarize_chunk
+        dependencies: ["chunk"]
+        timeout_seconds: 60
+      
+      - stage_id: combine
+        type: aggregation
+        name: Combine Summaries
+        description: Combine chunk summaries
+        handler: summarization.combine
+        dependencies: ["summarize_chunks"]
+        timeout_seconds: 30
+      
+      - stage_id: final_summary
+        type: reasoning
+        name: Final Summary
+        description: Create final concise summary
+        handler: summarization.finalize
+        dependencies: ["combine"]
+        parameters:
+          - name: max_length
+            description: Maximum summary length
+            type: integer
+            required: false
+            default: 500
+        timeout_seconds: 20
+    
+    tags: ["summarization", "text", "hierarchical"]
+    metadata:
+      use_case: "Long document summarization"
+      complexity: "medium"
+  
+  # DAG Example: Research Pipeline
+  - pipeline_id: research_pipeline
+    type: dag
+    name: Research Pipeline
+    description: Complex research workflow with parallel stages
+    version: "1.0.0"
+    execution_strategy: continue_on_error
+    stages:
+      - stage_id: define_query
+        type: preprocessing
+        name: Define Research Query
+        description: Refine and structure research query
+        handler: research.define_query
+        timeout_seconds: 10
+      
+      - stage_id: web_search
+        type: preprocessing
+        name: Web Search
+        description: Search web for sources
+        handler: research.web_search
+        dependencies: ["define_query"]
+        timeout_seconds: 30
+      
+      - stage_id: academic_search
+        type: preprocessing
+        name: Academic Search
+        description: Search academic databases
+        handler: research.academic_search
+        dependencies: ["define_query"]
+        timeout_seconds: 30
+      
+      - stage_id: extract_web
+        type: transformation
+        name: Extract Web Content
+        description: Extract and clean web content
+        handler: research.extract_content
+        dependencies: ["web_search"]
+        timeout_seconds: 20
+      
+      - stage_id: extract_academic
+        type: transformation
+        name: Extract Academic Content
+        description: Extract academic paper content
+        handler: research.extract_content
+        dependencies: ["academic_search"]
+        timeout_seconds: 20
+      
+      - stage_id: synthesize
+        type: reasoning
+        name: Synthesize Findings
+        description: Combine all sources into coherent analysis
+        handler: research.synthesize
+        dependencies: ["extract_web", "extract_academic"]
+        timeout_seconds: 60
+      
+      - stage_id: cite
+        type: postprocessing
+        name: Add Citations
+        description: Add proper citations
+        handler: research.cite
+        dependencies: ["synthesize"]
+        timeout_seconds: 10
+    
+    tags: ["research", "dag", "complex"]
+    metadata:
+      use_case: "Comprehensive research with multiple sources"
+      complexity: "very_high"

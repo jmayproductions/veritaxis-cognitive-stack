@@ -1,0 +1,355 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MarketplaceListing",
+  "description": "Schema for marketplace listing of assets, datasets, pipelines, and modules",
+  "type": "object",
+  "required": [
+    "listing_id",
+    "version",
+    "entity",
+    "creator",
+    "license_options",
+    "pricing",
+    "metadata"
+  ],
+  "properties": {
+    "listing_id": {
+      "type": "string",
+      "pattern": "^lst_[a-z0-9_]+$",
+      "description": "Unique listing identifier"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of the listing"
+    },
+    "entity": {
+      "type": "object",
+      "required": ["type", "fingerprint", "name", "description"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["ASSET", "DATASET", "PIPELINE", "MODULE"],
+          "description": "Type of entity being listed"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 fingerprint of entity"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 100,
+          "description": "Display name of entity"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 5000,
+          "description": "Detailed description of entity"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^v\\d+\\.\\d+\\.\\d+$",
+          "description": "Entity version"
+        },
+        "file_size_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Size of entity artifacts in bytes"
+        },
+        "artifact_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Download URL for entity artifacts"
+        },
+        "preview_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to preview/demo of entity"
+        }
+      }
+    },
+    "creator": {
+      "type": "object",
+      "required": ["creator_id", "name"],
+      "properties": {
+        "creator_id": {
+          "type": "string",
+          "pattern": "^creator_[a-z0-9_]+$",
+          "description": "Unique creator identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Creator display name"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Creator website or portfolio URL"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Creator contact email"
+        },
+        "reputation_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Creator reputation score (0-100)"
+        },
+        "verified": {
+          "type": "boolean",
+          "description": "Whether creator identity is verified"
+        }
+      }
+    },
+    "license_options": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Available license types for this entity",
+      "items": {
+        "type": "object",
+        "required": ["license_type", "pricing"],
+        "properties": {
+          "license_type": {
+            "type": "string",
+            "enum": [
+              "OPEN_PUBLIC",
+              "OPEN_ATTRIBUTION",
+              "COMMERCIAL_STANDARD",
+              "COMMERCIAL_PER_SEAT",
+              "COMMERCIAL_PER_PROJECT",
+              "COMMERCIAL_PER_BUILD",
+              "SUBSCRIPTION_MONTHLY",
+              "SUBSCRIPTION_ANNUAL",
+              "ENTERPRISE_SITE",
+              "ENTERPRISE_GLOBAL",
+              "NON_COMMERCIAL",
+              "EVALUATION",
+              "INTERNAL_ONLY"
+            ]
+          },
+          "pricing": {
+            "type": "object",
+            "required": ["model", "amount", "currency"],
+            "properties": {
+              "model": {
+                "type": "string",
+                "enum": ["free", "one_time", "subscription", "revenue_share", "custom"]
+              },
+              "amount": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Price in specified currency"
+              },
+              "currency": {
+                "type": "string",
+                "enum": ["USD", "EUR", "GBP", "JPY"],
+                "default": "USD"
+              },
+              "revenue_share_percentage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "Revenue share percentage (if applicable)"
+              },
+              "billing_period": {
+                "type": "string",
+                "enum": ["monthly", "annual"],
+                "description": "Billing period for subscriptions"
+              }
+            }
+          },
+          "terms": {
+            "type": "object",
+            "properties": {
+              "commercial_use": {"type": "boolean"},
+              "modification_allowed": {"type": "boolean"},
+              "redistribution_allowed": {"type": "boolean"},
+              "attribution_required": {"type": "boolean"},
+              "source_disclosure_required": {"type": "boolean"},
+              "usage_restrictions": {
+                "type": "object",
+                "properties": {
+                  "max_projects": {
+                    "type": ["integer", "null"],
+                    "minimum": 1
+                  },
+                  "max_builds": {
+                    "type": ["integer", "null"],
+                    "minimum": 1
+                  },
+                  "max_users": {
+                    "type": ["integer", "null"],
+                    "minimum": 1
+                  },
+                  "geographic_restrictions": {
+                    "type": "array",
+                    "items": {"type": "string"}
+                  },
+                  "industry_restrictions": {
+                    "type": "array",
+                    "items": {"type": "string"}
+                  }
+                }
+              },
+              "technical_restrictions": {
+                "type": "object",
+                "properties": {
+                  "watermark_required": {"type": "boolean"},
+                  "drm_required": {"type": "boolean"},
+                  "offline_allowed": {"type": "boolean"},
+                  "ci_cd_allowed": {"type": "boolean"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "description": "Default pricing information",
+      "required": ["starting_price", "currency"],
+      "properties": {
+        "starting_price": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Lowest price option available"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD", "EUR", "GBP", "JPY"],
+          "default": "USD"
+        },
+        "discounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {"type": "string"},
+              "percentage": {"type": "number", "minimum": 0, "maximum": 100},
+              "valid_until": {"type": "string", "format": "date-time"}
+            }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "tags": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Searchable tags"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Characters",
+            "Environments",
+            "Props",
+            "Animations",
+            "Materials",
+            "Datasets_ML",
+            "Datasets_Training",
+            "Pipelines_Capture",
+            "Pipelines_Export",
+            "Modules_Blender",
+            "Modules_Validation"
+          ]
+        },
+        "preview_images": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "description": "URLs to preview images"
+        },
+        "preview_video_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to preview video"
+        },
+        "documentation_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to documentation"
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "entity_id": {"type": "string"},
+              "version_requirement": {"type": "string"},
+              "required": {"type": "boolean"}
+            }
+          },
+          "description": "Required or optional dependencies"
+        },
+        "compatible_engines": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["Blender", "Unity", "Godot", "Unreal", "Generic"]
+          }
+        },
+        "blender_version_min": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+$",
+          "description": "Minimum Blender version required"
+        },
+        "quality_rating": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "Average user rating (0-5 stars)"
+        },
+        "total_downloads": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of downloads"
+        },
+        "total_reviews": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of user reviews"
+        }
+      }
+    },
+    "publishing": {
+      "type": "object",
+      "properties": {
+        "published_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Initial publication timestamp"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published", "deprecated", "removed"],
+          "default": "draft"
+        },
+        "deprecation_notice": {
+          "type": "string",
+          "description": "Deprecation message if status is deprecated"
+        },
+        "sunset_date": {
+          "type": "string",
+          "format": "date",
+          "description": "Date when listing will be removed"
+        }
+      }
+    }
+  }
+}

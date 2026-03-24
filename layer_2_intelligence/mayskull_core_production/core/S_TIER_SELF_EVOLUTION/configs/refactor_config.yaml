@@ -1,0 +1,186 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# S_TIER_SELF_EVOLUTION - Refactor Configuration
+# ═══════════════════════════════════════════════════════════════════════════════
+
+version: "1.0.0"
+codename: "ADAPTIVE_INTELLIGENCE"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Refactor Engine Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+refactor_engine:
+  enabled: true
+  
+  # Refactoring types
+  types:
+    - extract
+    - inline
+    - rename
+    - move
+    - merge
+    - split
+    - simplify
+  
+  # Auto-approve thresholds
+  auto_approve:
+    enabled: true
+    min_benefit_risk_ratio: 0.6
+    max_risk: 0.4
+  
+  # Snapshot configuration
+  snapshots:
+    enabled: true
+    max_snapshots: 100
+    auto_cleanup: true
+    cleanup_age_hours: 24
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Structure Optimization
+# ─────────────────────────────────────────────────────────────────────────────
+
+structure:
+  enabled: true
+  
+  # Target patterns
+  target_patterns:
+    - modular
+    - layered
+    - hierarchical
+  
+  # Default target
+  default_pattern: modular
+  
+  # Structure issues to detect
+  detect_issues:
+    - deep_nesting
+    - circular_dependency
+    - god_object
+    - orphan_component
+    - bottleneck
+  
+  # Thresholds
+  thresholds:
+    max_nesting_depth: 5
+    max_connections_per_component: 10
+    min_components_for_analysis: 3
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Complexity Reduction
+# ─────────────────────────────────────────────────────────────────────────────
+
+complexity:
+  enabled: true
+  
+  # Complexity metrics
+  metrics:
+    - cyclomatic
+    - cognitive
+    - halstead
+    - lines_of_code
+    - coupling
+  
+  # Thresholds
+  thresholds:
+    cyclomatic: 10
+    cognitive: 15
+    halstead: 100
+    lines_of_code: 200
+    coupling: 5
+  
+  # Reduction strategies
+  strategies:
+    - decompose
+    - extract
+    - simplify
+    - delegate
+    - cache
+  
+  # Reduction factors (expected improvement)
+  reduction_factors:
+    decompose: 0.5
+    extract: 0.4
+    simplify: 0.3
+    delegate: 0.35
+    cache: 0.2
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Dependency Optimization
+# ─────────────────────────────────────────────────────────────────────────────
+
+dependency:
+  enabled: true
+  
+  # Dependency types
+  types:
+    - direct
+    - transitive
+    - optional
+    - circular
+    - phantom
+  
+  # Optimization targets
+  targets:
+    max_direct_dependencies: 10
+    max_transitive_depth: 5
+    circular_dependencies: 0
+  
+  # Actions
+  actions:
+    - remove_unused
+    - break_cycles
+    - reduce_coupling
+    - introduce_abstractions
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Modularity Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+modularity:
+  enabled: true
+  
+  # Module patterns
+  patterns:
+    - cohesive
+    - loosely_coupled
+    - encapsulated
+    - composable
+    - reusable
+  
+  # Scoring thresholds
+  thresholds:
+    min_cohesion: 0.6
+    max_coupling: 0.4
+    min_encapsulation: 0.6
+    min_overall: 0.5
+  
+  # Problems to detect
+  problems:
+    - low_cohesion
+    - high_coupling
+    - leaky_abstraction
+    - feature_envy
+    - god_module
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Refactoring Safety
+# ─────────────────────────────────────────────────────────────────────────────
+
+safety:
+  # Pre-refactor checks
+  pre_checks:
+    - verify_tests_pass
+    - create_snapshot
+    - check_dependencies
+  
+  # Post-refactor checks
+  post_checks:
+    - run_tests
+    - verify_functionality
+    - check_performance
+  
+  # Rollback configuration
+  rollback:
+    auto_rollback_on_failure: true
+    rollback_timeout: 60
+    preserve_failed_snapshot: true

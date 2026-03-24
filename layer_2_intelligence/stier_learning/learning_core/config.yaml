@@ -1,0 +1,307 @@
+# LearningCore Configuration
+# Complete platform learning and adaptation system
+
+version: "1.0.0"
+
+# Global Settings
+learning_core:
+  enabled: true
+  learning_mode: "continuous"  # continuous | batch | episodic | hybrid
+  async_learning: true
+  distributed_learning: false
+  
+# Feedback System
+feedback:
+  enabled: true
+  real_time_processing: true
+  batch_size: 100
+  sentiment_analysis: true
+  priority_scoring: true
+  aggregation_window_hours: 24
+  feedback_sources:
+    user: true
+    system: true
+    performance: true
+    error: true
+    governance: true
+    economic: true
+    agent: true
+    security: true
+
+# Performance Learning
+performance_learning:
+  enabled: true
+  algorithm: "bandit"  # bandit | reinforcement | statistical
+  baseline_sample_size: 100
+  anomaly_threshold_stds: 3.0
+  regression_threshold: -0.05  # -5%
+  improvement_threshold: 0.05  # 5%
+  optimization_targets:
+    - routing_quality
+    - cost_efficiency
+    - safety
+    - reliability
+    - response_quality
+
+# Routing Learning
+routing_learning:
+  enabled: true
+  exploration_rate: 0.1  # epsilon for epsilon-greedy
+  confidence_threshold: 0.3
+  pattern_min_usage: 10
+  optimize_for: "success_rate"  # success_rate | cost | latency | balanced
+  model_selection:
+    learning_algorithm: "contextual_bandit"
+    context_features:
+      - task_type
+      - input_size
+      - complexity
+      - priority
+      - cost_budget
+
+# Failure Learning
+failure_learning:
+  enabled: true
+  pattern_detection: true
+  mitigation_learning: true
+  min_frequency_threshold: 5
+  severity_threshold: 0.7
+  time_window_hours: 24
+  auto_mitigation: false  # require manual approval
+  similarity_threshold: 0.7
+
+# Strategy Evolution
+strategy_evolution:
+  enabled: true
+  evolution_strategy: "genetic"  # genetic | mutation | gradient | simulated_annealing
+  population_size: 20
+  mutation_rate: 0.1
+  crossover_rate: 0.8
+  elitism_count: 2
+  tournament_size: 3
+  generations_per_cycle: 10
+  fitness_evaluation:
+    min_samples: 50
+    confidence_level: 0.95
+
+# Model Learning
+model_learning:
+  enabled: true
+  score_adjustment_rate: 0.1
+  success_weight: 0.4
+  cost_weight: 0.3
+  latency_weight: 0.2
+  quality_weight: 0.1
+  confidence_threshold: 0.5
+  min_evaluations: 20
+
+# Memory Learning
+memory_learning:
+  enabled: true
+  reinforcement_types:
+    - positive  # strengthen frequently accessed
+    - negative  # weaken failed retrievals
+    - decay     # natural forgetting
+  reinforcement_strength: 0.1
+  decay_rate: 0.01
+  access_threshold: 10
+  quality_threshold: 0.7
+
+# Policy Learning
+policy_learning:
+  enabled: true
+  policy_types:
+    - governance
+    - security
+    - economic
+    - resource
+  learning_rate: 0.05
+  validation_required: true
+  rollback_support: true
+  gradient_descent: true
+  parameter_bounds:
+    min: 0.0
+    max: 1.0
+
+# Economic Learning
+economic_learning:
+  enabled: true
+  optimization_targets:
+    - cost_reduction
+    - profit_maximization
+    - roi_improvement
+    - margin_protection
+  learning_algorithm: "reinforcement"
+  reward_discount: 0.9
+  exploration_budget: 0.1
+  cost_sensitivity: high
+
+# Governance Learning
+governance_learning:
+  enabled: true
+  trust_score_learning: true
+  compliance_learning: true
+  risk_assessment_learning: true
+  policy_refinement: true
+  learning_rate: 0.05
+  validation_required: true
+
+# Agent Learning
+agent_learning:
+  enabled: true
+  performance_tracking: true
+  capability_learning: true
+  specialization_detection: true
+  trust_evolution: true
+  reputation_learning: true
+  min_interactions: 20
+
+# Learning Router
+learning_router:
+  enabled: true
+  orchestration: true
+  priority_queue: true
+  parallel_learning: true
+  max_concurrent_learners: 5
+  routing_rules:
+    - domain: feedback
+      priority: 1
+      frequency: "real_time"
+    - domain: performance
+      priority: 2
+      frequency: "hourly"
+    - domain: routing
+      priority: 3
+      frequency: "hourly"
+    - domain: failure
+      priority: 1
+      frequency: "real_time"
+    - domain: strategy
+      priority: 4
+      frequency: "daily"
+
+# Learning Scheduler
+learning_scheduler:
+  enabled: true
+  scheduler_type: "cron"  # cron | interval | event_driven
+  schedules:
+    performance_optimization:
+      frequency: "0 * * * *"  # hourly
+      enabled: true
+      priority: 2
+    routing_optimization:
+      frequency: "0 */2 * * *"  # every 2 hours
+      enabled: true
+      priority: 3
+    failure_analysis:
+      frequency: "0 */6 * * *"  # every 6 hours
+      enabled: true
+      priority: 1
+    strategy_evolution:
+      frequency: "0 0 * * *"  # daily
+      enabled: true
+      priority: 4
+    model_scoring:
+      frequency: "0 */4 * * *"  # every 4 hours
+      enabled: true
+      priority: 3
+    memory_reinforcement:
+      frequency: "0 2 * * *"  # daily at 2am
+      enabled: true
+      priority: 4
+    policy_refinement:
+      frequency: "0 0 * * 0"  # weekly
+      enabled: true
+      priority: 5
+    economic_optimization:
+      frequency: "0 */6 * * *"  # every 6 hours
+      enabled: true
+      priority: 2
+
+# Checkpointing & Rollback
+checkpointing:
+  enabled: true
+  checkpoint_frequency: "0 0 * * *"  # daily
+  max_checkpoints: 30
+  compress_checkpoints: true
+  rollback_enabled: true
+  automatic_rollback:
+    enabled: true
+    performance_degradation_threshold: -0.1  # -10%
+    failure_rate_threshold: 0.15  # 15%
+
+# Integration
+integration:
+  cognitive_router:
+    enabled: true
+    sync_routing_patterns: true
+    adaptive_routing: true
+  model_intelligence:
+    enabled: true
+    sync_model_scores: true
+    capability_learning: true
+  memory_core:
+    enabled: true
+    sync_reinforcements: true
+    memory_optimization: true
+  governance_core:
+    enabled: true
+    sync_policies: true
+    trust_learning: true
+  economics_core:
+    enabled: true
+    sync_optimizations: true
+    cost_learning: true
+  agent_substrate:
+    enabled: true
+    sync_agent_performance: true
+    reputation_learning: true
+
+# Governance Controls
+governance:
+  learning_approval_required: false  # for non-critical changes
+  critical_learning_approval: true
+  audit_all_learning: true
+  explainable_learning: true
+  reversible_learning: true
+  human_in_loop:
+    enabled: true
+    threshold_changes: true
+    policy_changes: true
+    critical_decisions: true
+
+# Performance & Resources
+performance:
+  max_memory_mb: 2048
+  max_cpu_cores: 4
+  batch_processing: true
+  parallel_learning: true
+  gpu_acceleration: false
+  distributed_training: false
+
+# Monitoring & Diagnostics
+monitoring:
+  enabled: true
+  metrics_collection: true
+  learning_dashboard: true
+  alerts:
+    enabled: true
+    performance_degradation: true
+    learning_failures: true
+    rollback_events: true
+  diagnostics:
+    enabled: true
+    learning_traces: true
+    decision_explanations: true
+
+# Feature Flags
+features:
+  adaptive_routing: true
+  self_optimization: true
+  automated_policy_refinement: false  # manual approval
+  automated_strategy_evolution: true
+  failure_prediction: true
+  proactive_mitigation: true
+  continuous_learning: true
+  transfer_learning: false  # future feature
+  meta_learning: false  # future feature

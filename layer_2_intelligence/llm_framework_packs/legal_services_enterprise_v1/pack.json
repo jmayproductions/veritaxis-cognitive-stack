@@ -1,0 +1,216 @@
+{
+  "pack_id": "legal_services_enterprise_v1",
+  "pack_name": "Legal Services Enterprise Pack",
+  "version": "1.0.0",
+  "description": "Legal AI pack with contract analysis, legal research, and compliance",
+  "ontology": {
+    "domain_id": "legal_services_v1",
+    "domain_name": "Legal Services & Law",
+    "version": "1.0.0",
+    "description": "Legal domain covering contracts, litigation, compliance, and legal research",
+    "entities": {
+      "Contract": {
+        "properties": [
+          "id",
+          "parties",
+          "effective_date",
+          "terms",
+          "status"
+        ],
+        "required": [
+          "id",
+          "parties",
+          "effective_date"
+        ]
+      },
+      "Case": {
+        "properties": [
+          "case_number",
+          "jurisdiction",
+          "parties",
+          "status",
+          "filing_date"
+        ],
+        "required": [
+          "case_number",
+          "jurisdiction"
+        ]
+      },
+      "Statute": {
+        "properties": [
+          "citation",
+          "title",
+          "text",
+          "jurisdiction",
+          "effective_date"
+        ],
+        "required": [
+          "citation",
+          "jurisdiction"
+        ]
+      }
+    },
+    "relationships": [],
+    "taxonomies": {
+      "practice_areas": [
+        "Corporate",
+        "Litigation",
+        "IP",
+        "Tax",
+        "Real Estate",
+        "Employment"
+      ],
+      "document_types": [
+        "Contract",
+        "Brief",
+        "Motion",
+        "Opinion",
+        "Statute"
+      ]
+    },
+    "constraints": [],
+    "terminology": {
+      "MSJ": "Motion for Summary Judgment",
+      "MTD": "Motion to Dismiss",
+      "SOL": "Statute of Limitations"
+    },
+    "abbreviations": {},
+    "synonyms": {},
+    "created_at": "2026-01-10T07:51:08.076824",
+    "updated_at": "2026-01-10T07:51:08.076824"
+  },
+  "prompt_library": {
+    "contract_analysis": {
+      "template_id": "contract_analysis",
+      "name": "Contract Risk Analysis",
+      "description": "Analyze contracts for risks and obligations",
+      "template": "Analyze the following contract for legal risks.\n\nCONTRACT:\n{contract_text}\n\nIdentify:\n1. Key obligations for each party\n2. Potential risks and liabilities\n3. Unusual or concerning clauses\n4. Compliance issues\n5. Recommendations",
+      "variables": [
+        "contract_text"
+      ],
+      "required_context": [],
+      "output_format": "structured_json",
+      "token_estimate": null,
+      "temperature": 0.2,
+      "max_tokens": null,
+      "use_cases": [
+        "contract_review",
+        "due_diligence"
+      ],
+      "tags": [
+        "contract",
+        "risk",
+        "analysis"
+      ]
+    }
+  },
+  "agent_roles": {
+    "contract_reviewer": {
+      "role_id": "contract_reviewer",
+      "role_name": "Contract Review Agent",
+      "description": "Automated contract analysis and review",
+      "capabilities": [
+        "analysis",
+        "extraction"
+      ],
+      "system_prompt": "You are a contract review specialist. Analyze agreements for risks and obligations.",
+      "max_iterations": 10,
+      "requires_human_approval": true,
+      "allowed_tools": [],
+      "forbidden_actions": [],
+      "upstream_agents": [],
+      "downstream_agents": [],
+      "expected_latency_ms": null,
+      "quality_threshold": 0.85
+    }
+  },
+  "rag_schemas": {
+    "case_law": {
+      "schema_id": "case_law",
+      "schema_name": "Case Law Database",
+      "description": "Legal precedents and court decisions",
+      "document_fields": {
+        "case_name": "string",
+        "citation": "string",
+        "opinion": "string",
+        "jurisdiction": "string"
+      },
+      "metadata_fields": {},
+      "chunk_size": 768,
+      "chunk_overlap": 50,
+      "chunking_method": "sliding_window",
+      "embedding_model": "text-embedding-ada-002",
+      "embedding_dimensions": 1536,
+      "retrieval_method": "hybrid",
+      "top_k": 10,
+      "similarity_threshold": 0.7,
+      "reranking_enabled": true,
+      "index_type": "faiss",
+      "index_params": {}
+    }
+  },
+  "compliance_rules": {
+    "privilege_protection": {
+      "rule_id": "privilege_protection",
+      "rule_name": "Attorney-Client Privilege",
+      "description": "Protect privileged communications",
+      "level": "critical",
+      "category": "confidentiality",
+      "condition": "",
+      "validation_method": "",
+      "regulations": [
+        "Model Rules of Professional Conduct"
+      ],
+      "jurisdiction": [],
+      "violation_message": "",
+      "remediation_steps": [],
+      "auto_remediate": false,
+      "continuous_monitoring": true,
+      "alert_threshold": 1
+    }
+  },
+  "benchmarks": {
+    "legal_accuracy": {
+      "benchmark_id": "legal_accuracy",
+      "benchmark_name": "Legal Analysis Accuracy",
+      "description": "Evaluate legal reasoning and citation accuracy",
+      "test_cases": [],
+      "metrics": [
+        "citation_accuracy",
+        "reasoning_quality",
+        "precedent_relevance"
+      ],
+      "quality_gates": {
+        "citation_accuracy": 0.95
+      },
+      "dataset_ids": [],
+      "ground_truth_source": null,
+      "execution_mode": "automated",
+      "time_budget_minutes": null
+    }
+  },
+  "sku": "VIP-LEGAL-ENT-001",
+  "pricing_tier": "enterprise",
+  "license_type": "proprietary",
+  "target_industries": [
+    "Law Firms",
+    "Corporate Legal",
+    "Legal Tech"
+  ],
+  "use_cases": [
+    "Contract Review",
+    "Legal Research",
+    "Due Diligence",
+    "Compliance"
+  ],
+  "integration_requirements": [],
+  "required_models": [
+    "gpt-4",
+    "text-embedding-ada-002"
+  ],
+  "required_packages": [],
+  "documentation_url": null,
+  "support_url": null,
+  "created_at": "2026-01-10T07:51:08.076824",
+  "updated_at": "2026-01-10T07:51:08.076824"
+}

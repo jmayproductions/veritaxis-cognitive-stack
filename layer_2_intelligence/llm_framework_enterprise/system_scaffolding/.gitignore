@@ -1,0 +1,30 @@
+# Language-specific
+*.pyc
+__pycache__/
+node_modules/
+vendor/
+target/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
+# Test
+coverage/
+.pytest_cache/
+.coverage
